@@ -1,0 +1,12 @@
+# Applied AI cohort: session notes
+
+My own notes and interview Q&A from six sessions on building reliable LLM systems. Each file ends with an interview Q&A table.
+
+| # | Session |
+| --- | --- |
+| 01 | [Prompting LLMs reliably](./01-prompting-llms-reliably.md) |
+| 02 | [Tool use and RAG](./02-tool-use-and-rag.md) |
+| 03 | [Building agents](./03-building-agents.md) |
+| 04 | [Memory and multi-agent](./04-memory-and-multi-agent.md) |
+| 05 | [Evals, safety and agentic systems](./05-evals-safety-and-agentic-systems.md) |
+| 06 | [Productionization and gotchas](./06-productionization-and-gotchas.md) |
