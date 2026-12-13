@@ -33,5 +33,12 @@ def check_openrouter_key():
         print(f"❌ Connection error: {e}")
         return False
 
-if __name__ == "__main__":
-    check_openrouter_key()
+# if __name__ == "__main__":
+#     check_openrouter_key()
+
+
+from langchain_ollama import ChatOllama
+
+llm = ChatOllama(model="qwen2.5:7b", temperature=0.2)
+response = llm.invoke("Explain RAG in one sentence")
+print(response.content)
