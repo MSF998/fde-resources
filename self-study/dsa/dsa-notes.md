@@ -367,3 +367,93 @@ Source: 10 lessons (Arrays intro, static vs dynamic, optional JS classes, implem
 | When is an array a poor choice? | Frequent inserts or deletes at the front or middle |
 
 **LeetCode after this topic:** [344. Reverse String](https://leetcode.com/problems/reverse-string/) (Easy; in place with two pointers, O(1) space), [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) (Easy; merge into `nums1` from the back), and [1. Two Sum](https://leetcode.com/problems/two-sum/) if not done yet.
+
+## 6. Hash tables
+
+Source: 11 lessons (intro, hash function, collisions, in different languages, implement a hash table exercise and solution, `keys`, hash tables vs arrays, first recurring character exercise and solution, review). Lessons 008 and 012 had no transcript.
+
+**What a hash table is**
+
+- Key-value storage. Other names: hash map, map, unordered map, dictionary (Python), object (JS), Map (Java), hash (Ruby).
+- The key goes through a hash function, which gives an address (index) in memory where the key and value are stored together in a bucket. You pick the key, unlike array indexes 0, 1, 2.
+- Used everywhere: databases, caches, and almost every coding interview along with arrays.
+
+**Hash function**
+
+- Takes any input and returns a fixed-length value. Properties: one way (you can't recover the input), deterministic (same input always gives the same output, called idempotent in the lesson), and a tiny input change gives a completely different output (MD5 of `hello` vs `Hello`).
+- For a hash table, the hash is then mapped into the table's address range (modulo the size).
+- Hash tables use a very fast built-in hash function and assume O(1). Slow ones like SHA-256 are for cryptography, where being slow is a feature.
+
+**Big O**
+
+| Operation | Average | Worst case |
+| --- | --- | --- |
+| Insert | O(1) | O(n) |
+| Lookup | O(1) | O(n) |
+| Delete | O(1) | O(n) |
+| Search by key | O(1) | O(n) |
+| Iterate all keys | O(n) over the whole memory space |  |
+
+- No shifting of indexes like arrays, because there is no order.
+
+**Collisions**
+
+- Two different keys hash to the same address. Unavoidable: limited memory plus enough data.
+- Separate chaining (shown in the course): the bucket holds a list of key-value pairs (a linked list, coming up in a later section); lookup scans the bucket.
+- Other methods: open addressing and Robin Hood hashing.
+- Many collisions make read/write O(n/k) where k is the table size. Dropping the constant gives O(n).
+- In practice the language handles this, and it's rarely asked to implement, but you should be able to explain it.
+
+**Different languages**
+
+- JS objects only allow string keys (numbers and functions are converted to strings). Values can be anything, including functions and other objects.
+- JS `Map`: any type as the key, and keeps insertion order. JS `Set`: like a Map but stores only keys.
+- Objects and plain hash tables have no guaranteed order.
+
+**Implementing a hash table (exercise)**
+
+- Constructor takes a size and creates `this.data = new Array(size)`.
+- `_hash(key)`: loop over the characters, `hash = (hash + key.charCodeAt(i) * i) % this.data.length`. The underscore is only a JS convention for "private"; it is not enforced.
+- `set(key, value)`: `address = this._hash(key)`; if `this.data[address]` is empty, create an array there; then `push([key, value])`. Always pushing handles collisions. Without that, a second key at the same address overwrote the first (shown live).
+- `get(key)`: hash it, take the bucket at that address; if it exists, loop through the bucket and return the value for the pair whose key matches; otherwise `undefined`.
+- `keys()`: loop over all `this.data.length` slots, and for each non-empty slot push the key. Cost is O(size of memory space), not O(number of keys). This is the main drawback versus arrays.
+- Complexity: `set` O(1), `get` O(1) usually, O(n) if one bucket grows long (small table, bad hash).
+- Slip in the lesson: `keys` takes `this.data[i][0][0]`, which returns only the first key in a bucket. With collisions, other keys in that bucket are missed. A correct version loops over every pair in the bucket.
+- Slip in the lesson: `set` doesn't check whether the key already exists, so setting the same key twice adds a second pair (and `get` returns the first). Update in place if the key is found.
+
+**Hash tables vs arrays**
+
+- Hash tables: fast lookup by key, fast insert and delete, flexible keys. Weak at: no order, slow key iteration, extra memory, collisions.
+- Arrays: ordered, items next to each other in memory, fast iteration; slow search by value and slow insert/delete in the middle.
+- A hash table is like an array with a hash function that lets you choose the keys.
+
+**Exercise: first recurring character** (`[2,5,1,2,3,5,1,2,4]` gives 2; `[2,1,1,2,3,5,1,2,4]` gives 1; all unique gives `undefined`)
+
+- Brute force: nested loop, outer `i`, inner `j` starting at `i+1` (starting at 1 would compare an item to itself on later passes). Return `input[i]` on the first match. O(n^2) time, O(1) space.
+- Hash version: one loop, check whether the item is already a key in the map; if yes return it, else add it. O(n) time, O(n) space. Same trade-off: spend memory to save time.
+- Gotcha: store index `0` as the value and `if (map[item])` is falsy for 0. Check `!== undefined` (or use `in` / `has`).
+- The two versions can return different answers: for `[2,5,5,2,...]`, brute force returns 2 (the first element that ever repeats), hash returns 5 (the first element whose repeat appears earliest). Ask the interviewer which meaning they want. The lesson leaves the brute-force fix as a bonus challenge (track the earliest second occurrence).
+
+**Review points**
+
+- Pattern: hash maps usually turn O(n^2) nested loops into O(n), at the cost of O(n) extra space. Seen again in the common-item two arrays problem and later in dynamic programming.
+- Interview heuristics: "hash map to improve time complexity" and "space-time trade-off".
+
+**Interview line:** "A hash table hashes the key to an address, so insert, lookup and delete are O(1) on average. Collisions are handled by chaining or open addressing, and a badly overloaded table degrades to O(n). The trade-offs are no ordering, slow key iteration and extra memory. In interviews I reach for a hash map to replace a nested loop and get O(n) time with O(n) space."
+
+**Quick Q&A**
+
+| Question | Answer |
+| --- | --- |
+| Why is hash table lookup O(1)? | The hash of the key gives the address directly, no scanning |
+| What is a collision? | Two keys hash to the same address |
+| How do you handle it? | Separate chaining (list per bucket), open addressing, Robin Hood hashing |
+| When does lookup become O(n)? | Many keys in the same bucket (O(n/k) which simplifies to O(n)) |
+| Why can't hash tables return keys in order? | Items sit at hashed addresses, not sequentially; JS `Map` keeps insertion order |
+| Map vs object in JS? | Map allows any key type and keeps insertion order; object keys are strings |
+| Set vs Map? | Set stores only keys |
+| Why is `keys()` slow in a hand-built table? | You scan every slot of the memory space, not just filled ones |
+| Why not use SHA-256 for a hash table? | Too slow; it is designed for cryptography |
+| What does a hash map trade for speed? | O(n) extra space |
+
+**LeetCode after this topic:** [706. Design HashMap](https://leetcode.com/problems/design-hashmap/) (Easy; matches the build-your-own exercise), [387. First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) (Easy; count with a map), and redo [1. Two Sum](https://leetcode.com/problems/two-sum/) with a hash map in O(n).
