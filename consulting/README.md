@@ -9,3 +9,7 @@ An FDE lives at the intersection of strategic design, client delivery and engine
 - [Governance and ROI](./roi/)
 - [Domain context](./domain-context/)
 - [AI agency](./ai-agency/)
+
+---
+
+[Home](../README.md)

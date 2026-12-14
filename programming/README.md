@@ -4,4 +4,8 @@
 - [NumPy](./numpy/)
 - [pandas](./pandas/)
 - [SQL](./sql/)
-- [Data structures and algorithms](./dsa/dsa-notes.md)
+- [Data structures and algorithms](./dsa/)
+
+---
+
+[Home](../README.md)

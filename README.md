@@ -20,6 +20,10 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 - [Projects](./projects/) — builds, domain research and post-build discussions
 - [References](./references/) — skills and personal development notes
 
+## How to Revise
+
+Open a topic, then a folder. Every folder's README lists what is inside, and most end with questions to answer from memory. Start with the [RAG revision sheet](./ai-engineering/rag/revision.md).
+
 ## Progress
 
 See [PROGRESS.md](./PROGRESS.md).

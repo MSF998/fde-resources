@@ -10,3 +10,7 @@ Design document guides are in [system design](../system-design/design-docs/).
 ## Template
 
 Use [`_template.md`](./_template.md) when adding a new person/source-based reference file.
+
+---
+
+[Home](../README.md)
