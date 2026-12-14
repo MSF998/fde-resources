@@ -1,39 +1,32 @@
 # Progress Tracker
 
-**At a glance:** 18 sessions logged (13 technical, 4 consultancy, 1 weekend) · 1 project shipped end-to-end · 1 project's domain research underway · next up: the 23-video backend roadmap.
+Tracked by topic. Ticked items have notes logged.
 
-## Technical Track
+## AI Engineering
 
-<!-- - [x] 01-topic-name -->
+- [x] [AI landscape](./ai-engineering/foundations/ai-landscape/)
+- [x] [Machine learning](./ai-engineering/foundations/machine-learning/)
+- [x] [Prompt engineering](./ai-engineering/prompting/)
+- [x] [LangChain](./ai-engineering/frameworks/langchain/)
+- [x] [Strands Agents SDK](./ai-engineering/frameworks/strands-agents-sdk/)
+- [x] [Agentic AI](./ai-engineering/agents/)
+- [x] [Harness engineering](./ai-engineering/agents/harness-engineering/)
+- [x] [Observability](./ai-engineering/evals-observability/observability/)
+- [x] [Amazon Bedrock](./ai-engineering/cloud/amazon-bedrock/)
 
-- [x] [01-ai-landscape](./technical/01-ai-landscape/)
-- [x] [02-prompt-engineering](./technical/02-prompt-engineering/)
-- [x] [03-python](./technical/03-python/)
-- [x] [04-numpy](./technical/04-numpy/)
-- [x] [05-pandas](./technical/05-pandas/)
-- [x] [06-sql](./technical/06-sql/)
-- [x] [07-machine-learning](./technical/07-machine-learning/)
-- [x] [09-langchain](./technical/09-langchain/)
-- [x] [10-harness-engineering](./technical/10-harness-engineering/)
-- [x] [11-amazon-bedrock](./technical/11-amazon-bedrock/)
-- [x] [12-strands-agents-sdk](./technical/12-strands-agents-sdk/)
-- [x] [13-observability](./technical/13-observability/)
-- [x] [14-agentic-ai](./technical/14-agentic-ai/)
+## Programming
 
-## Consultancy Track
+- [x] [Python](./programming/python/)
+- [x] [NumPy](./programming/numpy/)
+- [x] [pandas](./programming/pandas/)
+- [x] [SQL](./programming/sql/)
 
-<!-- - [x] 01-topic-name -->
+## Consulting
 
-- [x] [01-client-psychology](./consultancy/01-client-psychology/)
-- [x] [02-costing](./consultancy/02-costing/)
-- [x] [03-roi](./consultancy/03-roi/)
-- [x] [04-domain-context](./consultancy/04-domain-context/)
-
-## Weekend Sessions
-
-<!-- - [x] 01-session-name -->
-
-- [x] [project-discussion](./weekend/project-discussion/)
+- [x] [Client psychology](./consulting/client-psychology/)
+- [x] [Costing](./consulting/costing/)
+- [x] [Governance and ROI](./consulting/roi/)
+- [x] [Domain context](./consulting/domain-context/)
 
 ## Projects
 
@@ -43,19 +36,20 @@
 - [ ] 04-hotel-revenue-prediction
 - [ ] 05-full-stack-ai-ordering-system
 - [ ] [06-freight-logistics-ops](./projects/06-freight-logistics-ops/) — domain research only, not yet built
+- [x] [Slice Matic post-development discussion](./projects/slice-matic-discussion/)
 
 ## Questions / Gaps
 
-- **[Client Psychology](./consultancy/01-client-psychology/notes.md):** Learn how to build a BRD (Business Requirements Document)
-- **[Costing](./consultancy/02-costing/notes.md):** Commercial models of Salesforce and Adobe
-- **[Agent Core Identity](./technical/11-amazon-bedrock/agent-core-identity.md):** OAuth2.0, SigV4
-- **[Agent Core Gateway](./technical/11-amazon-bedrock/agent-core-gateway.md):** OAuth, Inbound/Outbound traffic, ARN, tenant isolation, Ingress Traffic, VPC endpoint, JWT Tokens, IAM Roles
-- **[Agent Core Tools](./technical/11-amazon-bedrock/agent-core-tools.md):** Playwright, ephemeral (compute)
-- **[Agent Core Memory](./technical/11-amazon-bedrock/agent-core-memory.md):** Namespace, checkpoint
+- **[Client Psychology](./consulting/client-psychology/notes.md):** Learn how to build a BRD (Business Requirements Document)
+- **[Costing](./consulting/costing/notes.md):** Commercial models of Salesforce and Adobe
+- **[Agent Core Identity](./ai-engineering/cloud/amazon-bedrock/agent-core-identity.md):** OAuth2.0, SigV4
+- **[Agent Core Gateway](./ai-engineering/cloud/amazon-bedrock/agent-core-gateway.md):** OAuth, Inbound/Outbound traffic, ARN, tenant isolation, Ingress Traffic, VPC endpoint, JWT Tokens, IAM Roles
+- **[Agent Core Tools](./ai-engineering/cloud/amazon-bedrock/agent-core-tools.md):** Playwright, ephemeral (compute)
+- **[Agent Core Memory](./ai-engineering/cloud/amazon-bedrock/agent-core-memory.md):** Namespace, checkpoint
 
 ## To Do
 
-- [ ] [Backend from first principles](https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) — Sriniously playlist, 23 videos — notes in [self-study/backend-first-principles](./self-study/backend-first-principles/notes.md)
+- [ ] [Backend from first principles](https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) — Sriniously playlist, 23 videos — notes in [backend](./backend/notes.md)
   - [ ] [1. Roadmap for backend from first principles](https://www.youtube.com/watch?v=0Rwb4Xmlcwc&list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) (31:24)
   - [ ] [2. Walk the path of a true backend engineer](https://www.youtube.com/watch?v=3qFjZbFRSAU&list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) (3:53)
   - [ ] [3. What is a Backend, how do they work and why do we need them?](https://www.youtube.com/watch?v=6Ss4dJD9Kzg&list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1) (19:01)

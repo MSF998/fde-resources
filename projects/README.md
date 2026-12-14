@@ -1,7 +1,6 @@
 # Projects
 
-Hands-on builds from the course and beyond. Each project is self-contained with its own README, source code, and reflection notes.
+Hands-on builds, the research behind them and discussions after.
 
-| Project         | Stack | Description |
-| --------------- | ----- | ----------- |
-| _(coming soon)_ |       |             |
+- [Freight and logistics ops](./06-freight-logistics-ops/) — domain research, not yet built
+- [Slice Matic post-development discussion](./slice-matic-discussion/)
