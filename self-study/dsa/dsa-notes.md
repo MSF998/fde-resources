@@ -75,6 +75,8 @@ Source: Big O section, 22 lesson transcripts (examples in JavaScript). Three les
 | What counts toward space complexity? | Extra memory the function allocates (variables, new structures, call stack), not the input. |
 | Time vs space trade off? | Using more memory (for example a lookup table) can make code faster, and saving memory often costs speed. |
 
+**LeetCode after this topic:** [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) (Easy). Write the O(n^2) nested-loop version, the O(n log n) sort version and the O(n) hash set version, and state the time and space of each.
+
 ## 2. Interview cheat sheet
 
 Source: the course's interview cheat sheet PDF (from the Data Structures + Algorithms course), condensed.
@@ -125,6 +127,8 @@ Source: the course's interview cheat sheet PDF (from the Data Structures + Algor
 - Always communicate your thought process. Finishing fast matters less than showing every step.
 
 **Interview line:** "I restate the problem and the inputs and outputs, give the brute force version and its cost, find the bottleneck, improve it (often with a hash map, sorting or binary search), code it in small named functions, then test edge cases and talk through trade offs."
+
+**LeetCode after this topic:** [1. Two Sum](https://leetcode.com/problems/two-sum/) (Easy). Walk it through the 15 steps out loud: clarify, examples, brute force, optimize, test.
 
 ## 3. Solving problems in coding interviews
 
@@ -202,6 +206,8 @@ Source: 8 lessons from the interview section (overview, what companies look for,
 | What did the optimised version cost? | Extra memory: O(a) space instead of O(1). |
 | How do you show you thought about edge cases without coding them? | List the checks (missing or null inputs), say you would add them and unit test, and ask what you may assume. |
 
+**LeetCode after this topic:** [349. Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) (Easy). It is the common-item problem: brute force O(a\*b), then a hash set for O(a+b).
+
 ## 4. Data structures: the basics
 
 Source: 5 lessons that open the data structures section (overview, what a data structure is, how computers store data, data structures in different languages, operations).
@@ -271,6 +277,8 @@ Each structure is good at some operations and weak at others:
 | What is a bit, a byte and an address? | A bit is a 1 or 0. A byte is 8 bits. An address is the numbered location of a byte in RAM. |
 | What operations do you compare structures on? | Access, search, insertion, deletion (plus traversal and sorting). |
 | How do you pick the right one? | Match the operations the problem uses most to the structure's Big O for them, then weigh time, memory and readability. |
+
+**LeetCode after this topic:** [1480. Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) (Easy). Pure traversal and access: one pass, O(n) time.
 
 ## 5. Arrays
 
@@ -357,3 +365,5 @@ Source: 10 lessons (Arrays intro, static vs dynamic, optional JS classes, implem
 | Merge two sorted arrays? | Two pointers, push the smaller each step; O(a+b) time and space |
 | Why handle empty arrays first? | Returns early and avoids undefined comparisons |
 | When is an array a poor choice? | Frequent inserts or deletes at the front or middle |
+
+**LeetCode after this topic:** [344. Reverse String](https://leetcode.com/problems/reverse-string/) (Easy; in place with two pointers, O(1) space), [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) (Easy; merge into `nums1` from the back), and [1. Two Sum](https://leetcode.com/problems/two-sum/) if not done yet.
