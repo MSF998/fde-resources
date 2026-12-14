@@ -1,12 +1,6 @@
-# [Topic Name]
+# Relational Databases
 
 **Source:** Self-study
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
-
--
 
 ## Key Concepts
 
@@ -14,31 +8,11 @@
   - Transaction
     - atomic unit work
     - eg. set of query
-  - A: Atomocity
+  - A: Atomicity
     - all the statements within a transaction take effect or none of them take effect
   - C: Consistency
     - Data will never go inconsistent
   - D: Durability
     - once a transaction commits, the changes outlive the outage
   - I: Isolation
-    - the level of transperancy that should be availble to an onther transaction when multiple transactions run concurrently
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--
+    - the level of transparency that should be available to an other transaction when multiple transactions run concurrently

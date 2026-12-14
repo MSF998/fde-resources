@@ -4,10 +4,6 @@
 
 **Date:** 2026-07-29 | **Track:** Technical | **Session:** 11
 
-## Going In
-
--
-
 ## Key Concepts
 
 - Model Selection
@@ -23,8 +19,8 @@
           - domain specific
             - models trained on targeted fields
           - agentic
-            - to build autonmous task completion
-            - orchetrator
+            - to build autonomous task completion
+            - orchestrator
             - tool selection
       - Consult external benchmarks
         - using model comparison tools
@@ -39,32 +35,12 @@
 
   - Optimize
     - prompt optimization
-      - fine tuning the instruction provided to our model. Resourece: Nove Prompt Optimizer
+      - fine tuning the instruction provided to our model. Resource: Nova Prompt Optimizer
     - combine models to balance price tailored to specific business functions
     - evaluate use of SLMs
     - Fine tune models
-    - Keep revisting the inital model selections
+    - Keep revisiting the initial model selections
     - Model customization techniques
       - Supervised fine tuning
       - Reinforcement fine tuning
       - Model distillation
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

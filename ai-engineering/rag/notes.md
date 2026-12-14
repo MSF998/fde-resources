@@ -1,12 +1,10 @@
-# [Topic Name]
+# RAG
 
 **Source:** FDE course, technical session 16
 
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
 ## Going In
 
-- attention mechanins: importance of cross dependancy of words
+- attention mechanisms: importance of cross dependency of words
   - each word is attending to each other word
 
 - context window
@@ -19,7 +17,7 @@
 
 - RAG
   - ingestion
-  - Retrivel
+  - Retrieval
   - Generation
 
 - Types of RAG
@@ -39,7 +37,7 @@
       - No RAG, keyword based search, semantic, regex (grep)
   - graph RAG
     - knowledge graph
-      - graph representaion of our data
+      - graph representation of our data
       - neo4j
 
 - Chunking
@@ -51,13 +49,13 @@
   - chunking strategies
     - page chunking
       - one page, one chunk
-    - delimter chunking
-      - choose a delimeter
+    - delimiter chunking
+      - choose a delimiter
     - recursive character chunking
-    - prepostion chunking
+    - proposition chunking
   - character text splitter
     - define
-      - delimeter
+      - delimiter
       - chunk size
       - chunk overlap
   - recursive character text splitter
@@ -75,24 +73,4 @@
   - use the same embedding model used during ingestion
   - use cosine similarity
   - the input question also converts into vector representation using the same embedding models
-- the retrivel step is carried out using cosine similarity. Two vectors are considered close if the angle between them is small.
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--
+- the retrieval step is carried out using cosine similarity. Two vectors are considered close if the angle between them is small.

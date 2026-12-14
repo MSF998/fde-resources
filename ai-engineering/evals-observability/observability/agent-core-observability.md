@@ -1,18 +1,13 @@
-# [Topic Name]
+# AgentCore Observability
 
 **Source:** FDE course, technical session 13
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
--
 
 ## Key Concepts
 - Agentcore observability is built on top of cloud watch
 - supports OTEL compatible
 - concepts
     - sessions: complete user conversation or interaction context
-    - trace: individual request-response cylces within sessions
+    - trace: individual request-response cycles within sessions
     - spans: specific operation within a trace
 
 - OTEL Example
@@ -26,18 +21,3 @@ def handle_request(query):
 
     # Agent logic
 ```
-
-## What I Built / Tried
--
-
-## Insights & Opinions
--
-
-## Questions / Gaps
--
-
-## Links to Projects
--
-
-## Coming Out
--

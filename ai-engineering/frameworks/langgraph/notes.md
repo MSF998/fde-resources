@@ -295,20 +295,4 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 
-
 ```
-
-### [Unit / Video / Chapter Name] — YYYY-MM-DD
-
-- Key takeaways:
--
-- Questions / Gaps:
--
-
-## Insights & Opinions
-
--
-
-## Links to Projects
-
--

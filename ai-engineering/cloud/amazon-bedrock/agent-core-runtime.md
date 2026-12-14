@@ -2,12 +2,6 @@
 
 **Source:** FDE course, technical session 11
 
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
-
--
-
 ## Key Concepts
 
 - Building an Agentic System
@@ -17,11 +11,11 @@
   - AWS Lambda function: Route logic to call containerized agents
   - Amazon bedrock for agents
   - S3: storage
-  - DynamoDB: for maintaing states
+  - DynamoDB: for maintaining states
 
 - Agentic Core Runtime
   - serverless runtime
-  - build to build and deploye AI agents and tools regardless of framework, protocol or model choice
+  - build to build and deploy AI agents and tools regardless of framework, protocol or model choice
   - session isolation
   - complete memory isolation
   - dedicated ram for each session
@@ -95,29 +89,11 @@ if __name__ == "__main__":
   - 500 active session workloads
   - session suspended after 5 minutes of inactivity. cuts down CPU cycles
     - application state, file system and env vars are maintained
-  - sessions timeout after 15 minutues of inactivity
+  - sessions timeout after 15 minutes of inactivity
   - max session duration is 8 hrs
   - pay only for active cpu usage
 
 - MCP Servers within Agent Core Runtime
-  - All mcp servers need to be avaialble at port 8000
+  - All mcp servers need to be available at port 8000
   - security is implemented using OAuth from cognito
   - run on agent core runtime
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out

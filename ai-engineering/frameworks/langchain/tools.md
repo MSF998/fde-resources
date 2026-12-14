@@ -6,7 +6,7 @@
 
 ## Key Concepts
 
-### Principles to remeber while building any AI app
+### Principles to remember while building any AI app
 
 1. Who is talking (Session ID)
 2. What should the your model see
@@ -36,7 +36,7 @@ else:
   response.content
 ```
 
-- Langchain tool defination
+- Langchain tool definition
 
 ```python
 from langchain_core.tools import tool
@@ -84,7 +84,7 @@ get_city_weather.invoke({"city":"Delhi"})
 - bind tools with llm object example
 
 ```python
-sysmsg = "Imagine you're a helpful travel assistant, please answer the query carefuly, call the tools if necessary, don't followup just answer"
+sysmsg = "Imagine you're a helpful travel assistant, please answer the query carefully, call the tools if necessary, don't followup just answer"
 from langchain.messages import HumanMessage, SystemMessage, ToolMessage
 
 # Defining your LLM
@@ -109,7 +109,7 @@ llm.invoke(messages_to_send).content
 
 ```python
 message_to_send = []
-sysmsg = "IMagine you're a helpful travel assistant, please answer the query carefuly, call the tools if necessary, don't followup just answer"
+sysmsg = "IMagine you're a helpful travel assistant, please answer the query carefully, call the tools if necessary, don't followup just answer"
 from langchain.messages import HumanMessage, SystemMessage, ToolMessage
 
 # Defining your LLM
@@ -129,7 +129,6 @@ user_message = HumanMessage(content = user_query)
 # COmbine the messages
 messages_to_send = [system_message, user_message]
 
-
 response = llm_with_tools.invoke(messages_to_send)
 
 # Append the AI message
@@ -141,7 +140,7 @@ if(response.tool_calls):
   # GEt the name of the tool to call
   tool_name = tool_details['name']
   # Calling that tool from repo with all tool details
-  tool_output = tool_repo[tool_name].invoke(tool_details) # Ooutput will be tool message
+  tool_output = tool_repo[tool_name].invoke(tool_details) # Output will be tool message
 
   messages_to_send.append(tool_output)
   response = llm_with_tools.invoke(messages_to_send)
@@ -172,7 +171,7 @@ tool_repo = {
 # {'get_city_weather': StructuredTool(name='get_city_weather', description='Fetches the current weather conditions for a specified city.\n\nUse this tool whenever a user asks about the weather, temperature,\nor humidity in a specific location.\n\nArgs:\n    city (str): The name of the city to check the weather for.\n                Examples: "Delhi", "Mumbai", "Bengaluru", "New York".\n\nReturns:\n    dict: A dictionary containing the weather details with the following keys:\n        - temperature (int): The current temperature in degrees Celsius.\n        - humidity (int): The relative humidity percentage.\n        - condition (str): A brief, readable description of the weather\n                           (e.g., "Hot", "Humid", "Pleasant", "Unknown").', args_schema=<class 'langchain_core.utils.pydantic.get_city_weather'>, func=<function get_city_weather at 0x7aa1cef22700>),
 #  'duckduckgo_search': DuckDuckGoSearchRun(api_wrapper=DuckDuckGoSearchAPIWrapper(region='wt-wt', safesearch='moderate', time='y', max_results=5, backend='auto', source='text'))}
 message_to_send = []
-sysmsg = "IMagine you're a helpful travel assistant, please answer the query carefuly, call the tools if necessary, don't followup just answer"
+sysmsg = "IMagine you're a helpful travel assistant, please answer the query carefully, call the tools if necessary, don't followup just answer"
 
 # Defining your LLM
 llm = ChatOpenAI(
@@ -191,7 +190,6 @@ user_message = HumanMessage(content = user_query)
 # COmbine the messages
 messages_to_send = [system_message, user_message]
 
-
 response = llm_with_tools.invoke(messages_to_send)
 
 # Append the AI message
@@ -203,7 +201,7 @@ if(response.tool_calls):
   # GEt the name of the tool to call
   tool_name = tool_details['name']
   # Calling that tool from repo with all tool details
-  tool_output = tool_repo[tool_name].invoke(tool_details) # Ooutput will be tool message
+  tool_output = tool_repo[tool_name].invoke(tool_details) # Output will be tool message
 
   messages_to_send.append(tool_output)
   response = llm_with_tools.invoke(messages_to_send)

@@ -7,7 +7,7 @@
 - HTTP methods define the intent of the interaction
 - GET, POST, PUT, PATCH, DELETE
 - Idempotent states that when you call a method any number of times the result will always be the same. GET will always return the same result for the same requests
-- CORS: It is a security mechanism enforced by browsers that control how web apps interact with resources hosted on differnt domains.
+- CORS: It is a security mechanism enforced by browsers that control how web apps interact with resources hosted on different domains.
 - CORS Specify how and who can interact
 
 - Request

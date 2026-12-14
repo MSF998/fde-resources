@@ -21,7 +21,7 @@
 #### Identify the below ASAP
 
 1. Champion
-   - Aligned person. Person who has been solled on the idea
+   - Aligned person. Person who has been sold on the idea
 2. Sponsor
    - The one who sign offs. Cheque
 3. Blocker
@@ -36,7 +36,7 @@
 ## The message skeleton (Questions to ask myself)
 
 1. What
-   - What happend
+   - What happened
    - The facts
    - No spin
    - No interpretation
@@ -48,11 +48,11 @@
 3. No What
    - What you need from them.
    - Specific ask
-   - Action or consensux depends in the quadrant
+   - Action or consensus depends in the quadrant
 
 ### FDE is a mindset
 
-- The ability to hold the business and the technical constraint in your head simultaneoulsy, in a live client conversation and make good decisions about the tradeoff in real time.
+- The ability to hold the business and the technical constraint in your head simultaneously, in a live client conversation and make good decisions about the tradeoff in real time.
 
 ## Real-World Examples Discussed
 
@@ -74,14 +74,10 @@
 
 ## **Summary**
 
-- Diagnostice pipeline
+- Diagnostics pipeline
   - Role: Identify who
   - Fear: Decode what drives them
   - Matrix: State & Strategy
   - What, So What, No What: AI Impact & Self-Assessment
   - Send: Action or Consensus
   - Closed Loop: Decisions Owners
-
-## Questions / Gaps
-
--

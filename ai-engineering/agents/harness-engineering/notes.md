@@ -4,17 +4,13 @@
 
 **Date:** 2026-07-29 | **Track:** Technical | **Session:** 10
 
-## Going In
-
--
-
 ## Key Concepts
 
 - Harness Engineering
   - Managing Models, Tools, Memory and Skills effectively
 
 - Open Telemetry
-  - Open souce logger
+  - Open source logger
   - open-source framework for collecting observability data from applications — specifically traces, metrics, and logs
 
 - Trace
@@ -27,23 +23,3 @@
 
 - Agent Core
   - Will create its own virtual environment
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

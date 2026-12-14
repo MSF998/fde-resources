@@ -1,8 +1,5 @@
-# [Topic Name]
+# AI Agency
 **Source:** Self-study
-
-## Overview
--
 
 ## Log
 - Merchant trades value
@@ -23,15 +20,3 @@
 
 ![alt text](image.png)
 ![alt text](image-2.png)
-
-### [Unit / Video / Chapter Name] — YYYY-MM-DD
-- Key takeaways:
--
-- Questions / Gaps:
--
-
-## Insights & Opinions
--
-
-## Links to Projects
--

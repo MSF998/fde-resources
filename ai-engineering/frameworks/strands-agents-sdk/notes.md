@@ -4,13 +4,9 @@
 
 **Date:** 2026-07-29 | **Track:** Technical | **Session:** 12
 
-## Going In
-
--
-
 ## Key Concepts
 
-- Strands Agents is an open source SDK for builing AI Agents
+- Strands Agents is an open source SDK for building AI Agents
 
 ## Multi-Agent Patterns
 
@@ -77,23 +73,3 @@ graph TD
 ```
 
 **Quick comparison:** Swarm = emergent/agent-decided handoffs · Graph = deterministic branching with shared state & cycles · Workflow = fixed DAG of tasks, no shared conversation, built for repeatable pipelines.
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

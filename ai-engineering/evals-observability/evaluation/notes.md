@@ -1,8 +1,6 @@
-# [Topic Name]
+# Evaluation
 
 **Source:** FDE course, technical session 15
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
 
 ## Going In
 
@@ -18,27 +16,3 @@
       - tone of message
       - sensitive data
       - cluster fit
-
-## Key Concepts
-
--
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

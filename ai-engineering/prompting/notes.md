@@ -2,13 +2,13 @@
 
 **Source:** FDE course, technical session 02
 
-### To remeber
+### To remember
 
 - Longer prompts are fine
 - Build model specific prompts
   - Claude prefers XML
   - GPT prefers markdown
-- Keep updaing prompts when models update
+- Keep updating prompts when models update
 - LLMs degrade when overwhelmed with irrelevant tokens
   - Curate
 - Hallucinations increase with noise
@@ -51,7 +51,7 @@
 - Learn more on Harness Engineering
   - the discipline of designing the environment, tools, and feedback loops that govern autonomous AI agents
     - System Prompt
-    - Tool Definations
+    - Tool Definitions
     - Memory
     - Routing Logic
     - Output Validation

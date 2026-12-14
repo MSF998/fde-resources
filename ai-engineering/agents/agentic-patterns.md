@@ -1,12 +1,6 @@
-# [Topic Name]
+# Agentic Patterns
 
 **Source:** FDE course, technical session 14
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
-
--
 
 ## Key Concepts
 
@@ -14,7 +8,7 @@
   - Rule based RPA
     - requires more human oversight
   - Generative AI assistants
-    - achieves a specific predifined goal
+    - achieves a specific predefined goal
     - understand natural language
   - Goal Driven AI agents
     - works towards a high level object
@@ -49,7 +43,7 @@
 - Design Process
   - Define requirements
   - review common agent design patterns
-  - select a patter
+  - select a pattern
   - improve
 
 - Common Design Patterns
@@ -66,7 +60,7 @@
     - workflow pattern
       - for highly structured repeatable process
       - not so flexible
-      - less adaptibility
+      - less adaptability
       - a sequential agent calling subagents in a sequence where each agent's output serves as the next agent's input
     - parallel pattern
       - agents performing tasks parallely
@@ -80,23 +74,3 @@
       - generator agent creates
       - critic subagent reviews it and passes feedback to generator agent
       - has a dedicated verification step
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

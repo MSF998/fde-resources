@@ -55,19 +55,3 @@
 
   #reduce() is designed to return X variable as the final result i.e 15
   ```
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--

@@ -1,8 +1,6 @@
-# [Topic Name]
+# AgentCore Gateway
 
 **Source:** FDE course, technical session 11
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
 
 ## Going In
 
@@ -23,27 +21,3 @@
 
 - Gateway Interceptors
   - run custom code during each invocation
-
-## Key Concepts
-
--
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

@@ -17,8 +17,8 @@
 - Pricing Models
   - Fixed Price
     - Scope -> Effort -> Rate x Contingency= Price
-    - FDE obsorbs scope creep.
-    - Client gets certainity
+    - FDE absorbs scope creep.
+    - Client gets certainty
     - Best for
       - Well scoped, well understood work
       - stable requirements
@@ -30,9 +30,9 @@
   - Time & Material
     - Actual hours x day rate = Invoice
     - Client bears scope creep
-    - FDE has low uncertainity
+    - FDE has low uncertainty
     - Best for
-      - Risk Obsorption
+      - Risk Absorption
       - Know environment
       - unclear final scope
       - discovery-heavy work
@@ -53,12 +53,12 @@
       - payment lags delivery
     - Margin
       - Highest potential
-      - Highes risk if baseline is set incorrectly
+      - Highest risk if baseline is set incorrectly
 
 ## Fixed Price
 
 - How to structure it safely
-  - Scope boundry document
+  - Scope boundary document
 - NASA/ISRO use fixed price because they have the capability to over engineer. They spend more time on requirements that on the actual development
 
 ## How saleforce negotiates
@@ -72,22 +72,6 @@
 - **Expectation is always the outcome**
 - Focus on the outcome, use T&M where we are uncertain, switch to fixed price once requirements are established
 - **It all boils down to who can convince whom**
-- Estabish my domain competency at the very beginning
+- Establish my domain competency at the very beginning
 - math behind the commercial model should be in my fingertips
 - always have a plan B & C
-
-## How This Applies to AI Projects
-
--
-
-## Real-World Examples Discussed
-
--
-
-## My Take
-
--
-
-## Questions / Gaps
-
--

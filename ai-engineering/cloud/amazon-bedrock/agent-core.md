@@ -2,12 +2,6 @@
 
 **Source:** FDE course, technical session 11
 
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
-
--
-
 ## Key Concepts
 
 - Agent Core is a an agentic platform with the following components
@@ -90,23 +84,3 @@
   - intercepts every action and validates if the action is allowed
   - policy enforcement
   - custom evaluation
-
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
-## Questions / Gaps
-
--
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

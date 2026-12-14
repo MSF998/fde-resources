@@ -1,8 +1,5 @@
 # Freight & Logistics Ops — Domain Research
 
-## Why I Built This
--
-
 ## Domain Context
 
 - Mid-tier company, ops in a logistics company
@@ -22,15 +19,3 @@
 - Gate
 - Yard
 - Dock Door
-
-## Key Decisions
--
-
-## What Worked
--
-
-## What I'd Do Differently
--
-
-## Next Steps / Extensions
--

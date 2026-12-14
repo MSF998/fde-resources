@@ -4,10 +4,6 @@
 
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 13
 
-## Going In
-
--
-
 ## Key Concepts
 
 - Open Telemetry
@@ -36,14 +32,6 @@ When something's wrong, don't guess — walk layers in this order:
 
 5. Outcome — is each layer's output the right shape, not just "did it error." Your confirmation_failure incident (send_confirmation raises RuntimeError("SMTP unavailable")) shows up here differently than at dependency: the tool call fails cleanly (an error span), but premature_order is worse — create_order succeeds with no error at all, yet business-wise it's wrong (retailer said "not yet"). Root-level status stays green. Only outcome-layer inspection (or eval) catches it.
 
-## What I Built / Tried
-
--
-
-## Insights & Opinions
-
--
-
 ## Questions / Gaps
 
 - Instrumentation, trace, span, run — telemetry vocab
@@ -52,11 +40,3 @@ When something's wrong, don't guess — walk layers in this order:
 - Offline evaluation
 - Online evaluation
 - LLM-as-judge + rubrics
-
-## Links to Projects
-
--
-
-## Coming Out
-
--

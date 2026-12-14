@@ -33,7 +33,7 @@
     - Menu
     - Orders
     - Analytics
-    - Recommendation reciever
+    - Recommendation receiver
 
   - DB Service
     - Database (Supabase)
@@ -43,12 +43,12 @@
   - start with real user action
   - expand the hidden flow. Be as technical as possible
   - split the work that changes for different reasons
-  - group replated work
+  - group related work
   - hide replaceble tech
 
 - Functions
   - Menu
-    - Recieve the menu request
+    - Receive the menu request
     - read the active bases, toppings, pizza from the DB
     - return the active menu
   - Order
@@ -68,12 +68,12 @@
   - Access the menu
   - Menu Repository can be reused in Order API
 
-- LLD of Recommendation reciever
+- LLD of Recommendation receiver
   - Reuse Customer Repository
 
 - LLD of Order API
   - hidden flow
-    - recieve the item ids
+    - receive the item ids
     - validate the request
     - read the item prices
     - calculate the total
@@ -84,7 +84,7 @@
   - split the work that changes for different reasons
   - Have a coordinator which will call the below specialists
     - Menu Repository
-      - recieve the item ids
+      - receive the item ids
       - validate the request
       - read the item prices
     - Pricing policy
@@ -99,14 +99,6 @@
 - 3 layer architecture
   - controller
   - manager
-
-## What I Built / Key Takeaways
-
--
-
-## Insights & Opinions
-
--
 
 ## Open Questions
 

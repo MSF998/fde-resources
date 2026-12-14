@@ -1,16 +1,11 @@
-# [Topic Name]
+# AgentCore Tools
 
 **Source:** FDE course, technical session 11
-
-**Date:** YYYY-MM-DD | **Track:** Technical | **Session:** XX
-
-## Going In
--
 
 ## Key Concepts
 - Browser tools
     - web navigation
-    - wokflow automation
+    - workflow automation
     - web scraping
     - supports upto 500 concurrent sessions
     - CDP
@@ -23,19 +18,3 @@
 
     - patterns
     -  nova act -> browser tool
-
-
-## What I Built / Tried
--
-
-## Insights & Opinions
--
-
-## Questions / Gaps
--
-
-## Links to Projects
--
-
-## Coming Out
--

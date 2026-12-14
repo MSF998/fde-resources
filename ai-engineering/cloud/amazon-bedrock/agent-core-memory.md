@@ -4,10 +4,6 @@
 
 **Date:** 2026-07-31 | **Track:** Technical | **Session:**
 
-## Going In
-
--
-
 ## Key Concepts
 
 - how to build context aware agents
@@ -45,10 +41,6 @@
       - extract memory
       - consolidate
         - retrieve similar memories
-      - embedding & indexgin
+      - embedding & indexing
 
 - serverless
-
-## Questions / Gaps
-
--

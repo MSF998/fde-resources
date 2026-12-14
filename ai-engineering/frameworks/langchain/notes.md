@@ -230,7 +230,6 @@ class OrderItem(BaseModel):
     ]
     quantity: int = Field(gt=0)
 
-
 class KioskOrder(BaseModel):
     items: list[OrderItem]
     order_type: Literal["dine_in", "takeaway"]
@@ -445,7 +444,6 @@ Customer: Give me two paneer tikkas and one cold coffee.
 This is takeaway, I will pay by UPI.
 Apply a 10 percent discount.
 """
-
 
 result = order_chain.invoke({
     "conversation": order_text
