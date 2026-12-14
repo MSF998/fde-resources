@@ -1,6 +1,6 @@
-**Source:** Backend from First Principles (Sriniously playlist)
+# HTTP
 
-## HTTP
+**Source:** Backend from First Principles (Sriniously playlist)
 
 - HTTP states that communication must always begin from the client
 - TCP is the medium by which HTTP communicates with the client and server

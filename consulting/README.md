@@ -8,6 +8,4 @@ An FDE lives at the intersection of strategic design, client delivery and engine
 - [Costing](./costing/)
 - [Governance and ROI](./roi/)
 - [Domain context](./domain-context/)
-- [Objection handling](./objection-handling/)
-- [Scope protection](./scope-protection/)
 - [AI agency](./ai-agency/)

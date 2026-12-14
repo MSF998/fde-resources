@@ -1,4 +1,4 @@
-# Agentic AI
+# AgentCore Memory
 
 **Source:** FDE course, technical session 11
 
