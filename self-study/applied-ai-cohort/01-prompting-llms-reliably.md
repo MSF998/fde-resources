@@ -1,6 +1,5 @@
 # Applied AI notes: prompting LLMs reliably
 
-Dec 10, 2026 · @MSF
 
 Session 1 notes. Later transcripts get added as new sessions below.
 
