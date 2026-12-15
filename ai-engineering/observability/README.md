@@ -6,9 +6,18 @@ Seeing what an AI app is doing in production, and running it reliably and afford
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | OpenTelemetry, traces and spans, five layer monitoring, LangSmith |
+| [Notes](./notes.md) | OpenTelemetry, traces and spans, five layer monitoring, diagnosing by layer, the default LangSmith dashboard and its limits, building derived charts, a practice project |
 | [AgentCore Observability](./agent-core-observability.md) | CloudWatch and OpenTelemetry example |
 | [Cohort session 6](./applied-ai-06-productionization-and-gotchas.md) | Degradation, prompt caching, cost, production gotchas |
+
+## Jump to: notes
+
+- [Diagnose by layer](./notes.md#diagnose-by-layer)
+- [The default LangSmith dashboard and its limits](./notes.md#the-default-langsmith-dashboard-and-its-limits)
+- [Worked diagnoses](./notes.md#worked-diagnoses)
+- [Metric catalogue by layer](./notes.md#metric-catalogue-by-layer)
+- [Building a derived chart in LangSmith](./notes.md#building-a-derived-chart-in-langsmith)
+- [Practice project: the distributor agent](./notes.md#practice-project-the-distributor-agent)
 
 ## Jump to: cohort session 6
 
@@ -28,6 +37,8 @@ Answer from memory, then open the notes.
 2. Name the five monitoring layers, in the order you would check them.
 3. How do offline and online evaluation differ?
 4. Cost jumps but latency does not: which layer, and what do you compare?
+5. Trace latency is 45 seconds but LLM and tool latency look normal. What is missing from the default dashboard, and what do you look at next?
+6. Why is median tool latency not enough, and what do you add?
 
 ## Related
 

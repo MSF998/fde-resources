@@ -18,8 +18,13 @@ Cohort session 5 is spread across these three files.
 - [Why evals](./evals.md#why-evals)
 - [Build the eval set](./evals.md#build-the-eval-set)
 - [Running evals in LangSmith](./evals.md#running-evals-in-langsmith)
+- [Online evaluation with an LLM judge](./evals.md#online-evaluation-with-an-llm-judge)
+- [Passive and inline online evaluation](./evals.md#passive-and-inline-online-evaluation-for-rag)
 - [LLM as judge](./evals.md#llm-as-judge)
+- [Choosing rubrics: four layers plus tool use](./evals.md#choosing-rubrics-four-layers-plus-tool-use)
 - [Evals for RAG and agents](./evals.md#evals-for-rag-and-agents)
+- [The four RAGAS metrics](./evals.md#the-four-ragas-metrics-what-each-one-compares)
+- [A golden dataset for RAG](./evals.md#a-golden-dataset-for-rag)
 - [Where to run evals](./evals.md#where-to-run-evals)
 - [Regression harness](./evals.md#regression-harness)
 
@@ -46,6 +51,9 @@ Answer from memory, then open the notes.
 10. How would you size the code reviewer, starting from PRs per second?
 11. Why are BLEU and ROUGE rarely used for LLMs, and which rubric metrics can be plain code?
 12. What are the four parts of an offline evaluation in LangSmith?
+13. Which RAGAS metrics need the expected answer, and what falls if an irrelevant chunk is ranked first?
+14. What does a golden dataset row contain, and why does the pipeline never see the reference answer?
+15. Passive or inline online evaluation: which adds latency, and when is it worth it?
 
 ## Related
 

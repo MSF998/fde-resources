@@ -7,6 +7,7 @@ Running AI systems on cloud platforms.
 | Open | What it covers |
 | --- | --- |
 | [Amazon Bedrock and AgentCore](./amazon-bedrock/) | Model selection and the AgentCore services |
+| [Deploying an AI service](./deployment-and-cicd.md) | Docker image rules, Artifact Registry and Cloud Run, image tags, CI vs CD, three deployment patterns |
 
 ---
 
