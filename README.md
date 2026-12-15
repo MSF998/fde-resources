@@ -26,7 +26,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | --- | --- |
 | AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Agents](./ai-engineering/agents/) · [Frameworks](./ai-engineering/frameworks/) · [Evals and observability](./ai-engineering/evals-observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) |
 | Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/frameworks/model-context-protocol/) |
-| System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Design documents](./system-design/design-docs/) |
+| System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Arpit Bhayani Masterclass](./system-design/arpit-bhayani-masterclass/) · [Design documents](./system-design/design-docs/) |
 | Programming | [Python](./programming/python/) · [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) · [DSA](./programming/dsa/) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
 | Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) · [AI agency](./consulting/ai-agency/) |
