@@ -4,7 +4,7 @@ Data structures and algorithms, main points for building and interviews. Each ne
 
 ## 1. Big O
 
-Source: Big O section, 22 lesson transcripts (examples in JavaScript). Three lessons in the numbering (004, 009, 011) are exercise videos with no transcript, so they are not covered.
+Source: Big O section, 22 lesson transcripts. Three lessons in the numbering (004, 009, 011) are exercise videos with no transcript, so they are not covered.
 
 ### Why it matters
 
@@ -22,9 +22,9 @@ Source: Big O section, 22 lesson transcripts (examples in JavaScript). Three les
 
 | Notation | Name | Example from the course | Rating on the course's chart |
 | --- | --- | --- | --- |
-| O(1) | Constant | Read the first item. Logging two items is O(2), which rounds to O(1) | Excellent |
+| O(1) | Constant | Read the first item. Printing two items is O(2), which rounds to O(1) | Excellent |
 | O(n) | Linear | One loop over the input (find Nemo, compress each box) | Fair |
-| O(n^2) | Quadratic | Nested loops, such as logging all pairs of an array | Horrible |
+| O(n^2) | Quadratic | Nested loops, such as printing all pairs of an array | Horrible |
 | O(n!) | Factorial | A nested loop added for every input. You will almost never see it | Worst |
 
 - O(log n) (searching), O(n log n) (sorting) and O(2^n) (recursion) are named in the cheat sheet but deferred to the data structures and algorithms sections.
@@ -46,15 +46,15 @@ Source: Big O section, 22 lesson transcripts (examples in JavaScript). Three les
 - Same notation, applied to memory. Runtime memory has the **heap** (variables and values) and the **stack** (function calls).
 - Count **additional** space only. The input itself is not counted.
 - Space comes from variables, data structures (arrays, objects, hash tables), function calls and allocations.
-- Example: a function that loops and logs "boo" with only a loop counter is O(1) space. A function that builds a new array of n "hi" strings is O(n) space.
+- Example: a function that loops and prints "boo" with only a loop counter is O(1) space. A function that builds a new array of n "hi" strings is O(n) space.
 - The three pillars of good code: **readable, fast (time complexity), memory efficient (space complexity)**. There is usually a trade off between speed and memory.
 
 ### Using it in real decisions
 
-- Array methods have a cost: reading an index is O(1), but shift or unshift is O(n) (explained in the arrays lessons later). Every data structure has different costs for search, insert and delete, which is how you choose between them (see bigocheatsheet.com). Data structures store data, algorithms are how you use them.
+- Array methods have a cost: reading an index is O(1), but adding or removing at the start is O(n) (explained in the arrays lessons later). Every data structure has different costs for search, insert and delete, which is how you choose between them (see bigocheatsheet.com). Data structures store data, algorithms are how you use them.
 - Twitter exercise: first and last tweet from an array is O(1) (index 0 and length minus 1). Comparing every tweet against every other is O(n^2), which is expensive for a user with many tweets, so raise it and change how the data is stored.
-- Does `.length` cost O(n)? It depends on the language. In JavaScript it is a stored property, so O(1). Know how your language implements it.
-- Loop syntax (for, forEach, for...of) changes readability, not complexity.
+- Does getting the length cost O(n)? It depends on the language. Many store it alongside the array, so it is O(1). Know how your language implements it.
+- Loop syntax (counter loop, for-each) changes readability, not complexity.
 
 ### Judgment
 
@@ -103,7 +103,7 @@ Source: the course's interview cheat sheet PDF (from the Data Structures + Algor
 10. Start coding, easy part first. If you forget a method, make up a function name and move on. Never begin a whiteboard unsure how it will work.
 11. Think about breaking it. Never assume the input is good. Write comments for the checks you would add, then say you would now write tests to make it fail (you do not need to write them).
 12. Use readable names, not i and j.
-13. Test: no params, 0, undefined, null, huge arrays, async code. Ask whether you can assume things. Look for repetition.
+13. Test: no params, 0, missing values, null, huge arrays, async code. Ask whether you can assume things. Look for repetition.
 14. Finish by saying how you would improve it: other approaches, readability, performance, what you would look up.
 15. Expect follow ups, for example input too large for memory or arriving as a stream (common at Google). The usual answer is divide and conquer: process chunks, write results to disk, combine later, distributed if needed.
 
@@ -163,30 +163,30 @@ Source: 8 lessons from the interview section (overview, what companies look for,
 
 - Time: **O(a \* b)** (the two arrays can have different sizes, so not O(n^2) unless they match). Space: O(1).
 
-**Steps 7 and 8 (find the bottleneck and plan):** the nested loop repeats work. A common pattern for nested loops is a hash table (an object in JavaScript).
+**Steps 7 and 8 (find the bottleneck and plan):** the nested loop repeats work. A common pattern for nested loops is a hash table.
 
-1. Loop through array 1 and build an object whose properties are the items (for example a: true, b: true).
-2. Loop through array 2 and check whether each item exists as a property on that object.
+1. Loop through array 1 and build a hash table whose keys are the items (for example a: true, b: true).
+2. Loop through array 2 and check whether each item exists as a key in that table.
 
-- Two separate loops instead of nested ones: time **O(a + b)**. Space becomes **O(a)** because the object holds array 1.
+- Two separate loops instead of nested ones: time **O(a + b)**. Space becomes **O(a)** because the table holds array 1.
 
-**Step 10 (code it):** build the map (check the property with the item itself, array1\[i\], not the index i, which was a mistake caught in the lesson), then loop through array 2 and return true on the first hit, else return false. Test with a match, no match and repeated items.
+**Step 10 (code it):** build the map (look up the key with the item itself, array1\[i\], not the index i, which was a mistake caught in the lesson), then loop through array 2 and return true on the first hit, else return false. Test with a match, no match and repeated items.
 
 **Steps 11 to 13 (break it):**
 
 - Tried: duplicates, numbers instead of strings, an empty array, null inside an array. All behaved.
-- Fails: no second argument (error) and null as the second argument (cannot read length of null). Say you would add input checks (if statements) and unit tests. Describing them is enough, you do not have to code them.
+- Fails: no second argument (error) and null as the second argument (you cannot read the length of null). Say you would add input checks (if statements) and unit tests. Describing them is enough, you do not have to code them.
 - Naming: i and j are fine as loop indexes, but meaningful parameter names (userArray, itemsArray) and a name like tally instead of map read better.
 
 **Step 14 (improve):**
 
-- The object approach only works cleanly for values usable as property keys (strings, numbers, booleans), not arbitrary objects.
-- A one line version with built in methods, array1.some(item => array2.includes(item)), is more readable. Note it is still nested work under the hood (includes scans array 2), so it is O(a \* b) time like the brute force. Readability can still win on a team that knows the language.
-- The Google interview solution in the review lesson uses a single loop with a Set (new Set) for the better approach. Practice both versions in your own language.
+- The hash table approach only works cleanly for values usable as keys (strings, numbers, booleans), not arbitrary objects, in many languages.
+- A one line version with built-ins ("is any item of array 1 contained in array 2?") is more readable. Note it is still nested work under the hood (the contains check scans array 2), so it is O(a \* b) time like the brute force. Readability can still win on a team that knows the language.
+- The Google interview solution in the review lesson uses a single loop with a hash set for the better approach. Practice both versions in your own language.
 
 **Step 15 (follow ups):** compare time against space. The hash approach is faster but uses extra memory, so if memory is limited or expensive, say so. For input too big for memory, see the divide and conquer note in section 2.
 
-**Modularise:** split into small single purpose functions, for example one that maps an array to an object and one that compares an array against the object. Long unreadable code costs companies money because many developers work on it, and small functions are easier to test.
+**Modularise:** split into small single purpose functions, for example one that maps an array to a hash table and one that compares an array against the table. Long unreadable code costs companies money because many developers work on it, and small functions are easier to test.
 
 ### Takeaways
 
@@ -221,10 +221,10 @@ Source: 5 lessons that open the data structures section (overview, what a data s
 
 - Think of containers: a backpack for books, drawers for clothes, a fridge for food. Each is specialised, and you would not store yogurt in a drawer. Likewise each data structure is specialised for what it does well.
 - It is a way to organise data so it is easy to put in and take out. Programs model real life scenarios and data structures are how they organise that data.
-- JavaScript's arrays and objects are data structures. Blockchain is also just a data structure.
+- Arrays and hash tables are data structures. Blockchain is also just a data structure.
 - There are many (the Wikipedia list is long), but only about five or six matter for interviews.
 - Every one has trade offs (readability, memory, speed), which is why several exist.
-- Two skills: **how to build one** and **how to use one**. Using them is more important, because they are usually pre built. The goal is picking the right structure for the problem (as with an object vs an array earlier).
+- Two skills: **how to build one** and **how to use one**. Using them is more important, because they are usually pre built. The goal is picking the right structure for the problem (as with a hash table vs an array earlier).
 
 ### How computers store data
 
@@ -239,14 +239,14 @@ Source: 5 lessons that open the data structures section (overview, what a data s
 - A memory controller connects the CPU to every shelf, so any address can be read directly without walking past the others. That is what "random access" means.
 - Locality: programs tend to use nearby addresses, and computers are faster at reading addresses close together (0 and 1 faster than 0 and 1,000).
 - The **CPU cache** is a tiny, very fast memory with copies of recent data. LRU cache is a common type.
-- An integer is commonly stored in 32 bits (4 bytes, 4 shelves), now often 64 bits. Another variable goes in the next block. A fixed number of bits limits the biggest number you can store. In JavaScript, a number too large (for example 6 to the power of 1000) shows as Infinity. JavaScript numbers are actually 64 bit floats.
+- An integer is commonly stored in 32 bits (4 bytes, 4 shelves), now often 64 bits. Another variable goes in the next block. A fixed number of bits limits the biggest number you can store. Going past that limit (for example 6 to the power of 1000) overflows or loses precision, depending on the language.
 - Every data type has a set number of bits.
 - A data structure is an arrangement of data in RAM and the rules for working with it. Some are stored next to each other, others spread apart, with different costs for access and writes. The aim is to minimise the work the CPU does to read and write.
 
 ### Built in structures differ by language
 
-- Each language has built in data types (JavaScript: number, string, boolean, undefined) and data structures to organise them (arrays, objects). Other languages (for example Java) offer more built in, such as linked lists, stacks and priority queues.
-- If a language lacks one, you can build it yourself (for example a stack in JavaScript).
+- Each language has built in data types (for example numbers, strings and booleans) and data structures to organise them (for example arrays and hash maps). Other languages (for example Java) offer more built in, such as linked lists, stacks and priority queues.
+- If a language lacks one, you can build it yourself (for example a stack).
 - The course covers the roughly 90% of structures that interviews use. Each is marked on the course's roadmap diagram.
 
 ### Operations on data structures
@@ -282,7 +282,7 @@ Each structure is good at some operations and weak at others:
 
 ## 5. Arrays
 
-Source: 10 lessons (Arrays intro, static vs dynamic, optional JS classes, implementing an array, strings and arrays, reverse a string, merge sorted arrays, review). Lessons 003, 011 had no transcript.
+Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, strings and arrays, reverse a string, merge sorted arrays, review). Lessons 003, 011 had no transcript.
 
 **What an array is**
 
@@ -290,80 +290,72 @@ Source: 10 lessons (Arrays intro, static vs dynamic, optional JS classes, implem
 - Best when you just store and iterate, or know the index you need.
 - Example sizing: 4 items x 4 bytes (32-bit) = 16 bytes. (The lesson says "20 or 16"; 16 is right.)
 
-**Big O of array operations (JavaScript)**
+**Big O of array operations**
 
-| Operation | Method | Time | Why |
-| --- | --- | --- | --- |
-| Access | `arr[2]` | O(1) | Computer knows the start address and index |
-| Append | `push` | O(1)\* | Writes at the end, no looping |
-| Remove last | `pop` | O(1) | Last position is known |
-| Add at start | `unshift` | O(n) | Every index must shift by one |
-| Insert in middle | `splice(i, 0, x)` | O(n) | About n/2 shifts, constants dropped |
-| Delete | `splice` / shift left | O(n) | Items after it shift left |
-| Search (unsorted) | loop | O(n) | Check each item |
+| Operation | Time | Why |
+| --- | --- | --- |
+| Access by index | O(1) | Computer knows the start address and index |
+| Append | O(1)\* | Writes at the end, no looping |
+| Remove last | O(1) | Last position is known |
+| Add at start | O(n) | Every index must shift by one |
+| Insert in middle | O(n) | About n/2 shifts, constants dropped |
+| Delete | O(n) | Items after it shift left |
+| Search (unsorted) | O(n) | Check each item |
 
 \*Dynamic arrays: see below.
 
 **Static vs dynamic arrays**
 
 - Static (C++ `int a[20]`): fixed size declared up front, because adjacent memory after it is not guaranteed free. Adding past the limit means copying to a bigger block by hand.
-- Dynamic (JS arrays, Python lists, Java ArrayList): copy to a new, larger block automatically when full. Easier, but you give up control over memory (low-level languages like C++ can be faster because of that control).
-- Why `push` is "O(1) mostly, sometimes O(n)": when the block is full, the array is copied into a new block (the course shows 4 to 8 slots, 7 to 14). That copy is O(n). Most pushes are cheap, so the average (amortized) cost stays O(1).
-- In interviews assume dynamic arrays and O(1) push; mention the occasional O(n) resize if asked.
+- Dynamic (Python lists, Java ArrayList): copy to a new, larger block automatically when full. Easier, but you give up control over memory (low-level languages like C++ can be faster because of that control).
+- Why append is "O(1) mostly, sometimes O(n)": when the block is full, the array is copied into a new block (the course shows 4 to 8 slots, 7 to 14). That copy is O(n). Most appends are cheap, so the average (amortized) cost stays O(1).
+- In interviews assume dynamic arrays and O(1) append; mention the occasional O(n) resize if asked.
 
 **Implementing an array (not usually asked)**
 
-- JS arrays are objects with integer keys. A class holding `length` and `data = {}` is enough.
-- `get(i)` returns `data[i]`. `push(item)` sets `data[length] = item` then `length++`. `pop()` reads `data[length-1]`, deletes it, `length--`.
-- `delete(index)`: save the item, shift everything after it left by one in a loop (`data[i] = data[i+1]`), then delete the last slot and `length--`. The loop is exactly why delete is O(n). Forgetting to delete the last slot leaves a stale duplicate.
+- A class holding `length` and a `data` map from integer index to item is enough.
+- `get(i)` returns `data[i]`. `append(item)` sets `data[length] = item` then adds 1 to `length`. `remove_last()` reads `data[length-1]`, deletes it, then subtracts 1 from `length`.
+- `delete(index)`: save the item, shift everything after it left by one in a loop (`data[i] = data[i+1]`), then delete the last slot and subtract 1 from `length`. The loop is exactly why delete is O(n). Forgetting to delete the last slot leaves a stale duplicate.
 - Lesson point: data structures are things you can build yourself, often on top of other structures.
-
-**JS side topic (optional lesson on objects/classes)**
-
-- Objects are reference types: `a = b` copies the address, so changing one changes the other. Two separate objects with equal contents are not `===`. Primitives (numbers, strings, booleans, null, undefined, symbol) are fixed by the language.
-- `this` is the object to the left of the dot at call time (the window object at top level). Scope is different: it is created by curly brackets.
-- Classes make instances with `new`. `extends` plus `super(...)` runs the parent constructor first; `this` can't be used before `super`. Old style used `prototype`, which the course advises against.
 
 **Strings are arrays of characters**
 
-- Treat string questions as array questions: convert (`split`, spread, or index with `s[i]`), loop or use an array method, then `join` back to a string.
+- Treat string questions as array questions: convert to an array of characters (or index with `s[i]`), loop or use a built-in, then join back to a string.
 
 **Exercise 1: reverse a string**
 
-- Check input first: not a string, undefined, or length < 2 means nothing to do (return it).
-- Version 1: loop `i` from `length-1` down to 0, push `s[i]` into a new array, `join('')`. O(n) time, O(n) space.
-- Version 2: `s.split('').reverse().join('')`.
-- Version 3: `const reverse = s => [...s].reverse().join('')` (arrow function and spread operator).
+- Check input first: not a string, missing, or length < 2 means nothing to do (return it).
+- Version 1: loop `i` from `length-1` down to 0, append `s[i]` to a new array, then join it. O(n) time, O(n) space.
+- Version 2: split into characters, reverse with the built-in, join.
 - Interview point: many solutions are fine; explain trade-offs. Built-ins are shorter but know what they cost (O(n)).
-- Slip in the lesson: the loop used an undefined `length` variable before it was renamed to `totalItems`. Fixed on camera.
 
 **Exercise 2: merge two sorted arrays** (e.g. `[0,3,4,31]` + `[4,6,30]` gives `[0,3,4,4,6,30,31]`)
 
 - Edge cases first: if one array is empty, return the other.
-- Two-pointer idea: keep the current item and index of each array. While either has items, compare the two current items, push the smaller into `merged`, advance that array's pointer.
-- Gotcha: with `while (item1 || item2)`, one side becomes `undefined` when it runs out. `undefined < 6` is false, so the else branch happened to work but the loop crashed the browser until the fix: `if (!item2 || item1 < item2)` push item1, else push item2.
-- Complexity: O(a + b) time, O(a + b) space for the new array. (Not stated in the lesson. Calling `.sort()` on the concatenation would be O(n log n) and ignores the sorted input.)
-- Interview points: test as you go, log values, and say out loud that you would extract `shouldPushFirstItem`-style helper functions for readability even if you don't have time to code it.
+- Two-pointer idea: keep the current item and index of each array. While either has items, compare the two current items, append the smaller to `merged`, advance that array's pointer.
+- Gotcha: one array runs out before the other, so check for that before comparing. Take from the first array if the second is used up, or if the first still has an item and it is smaller; otherwise take from the second.
+- Complexity: O(a + b) time, O(a + b) space for the new array. (Not stated in the lesson. Sorting the concatenation would be O(n log n) and ignores the sorted input.)
+- Interview points: test as you go, print values, and say out loud that you would extract `should_take_first_item`-style helper functions for readability even if you don't have time to code it.
 
 **Arrays review: when to use**
 
-- Good: fast lookups by index, fast push/pop at the end, ordered, cache-friendly (items sit next to each other in memory), good for sorted data.
+- Good: fast lookups by index, fast adds and removes at the end, ordered, cache-friendly (items sit next to each other in memory), good for sorted data.
 - Bad: slow inserts and deletes except at the end (shifting), static arrays have a fixed size.
 - Arrays reappear later as the base for stacks and queues.
 
-**Interview line:** "Arrays give O(1) index access and O(1) amortized append because items sit contiguously; inserting or deleting anywhere but the end is O(n) because the following items must shift. Dynamic arrays resize by copying into a bigger block, so a single push can be O(n) but the average is O(1). I treat strings as arrays of characters."
+**Interview line:** "Arrays give O(1) index access and O(1) amortized append because items sit contiguously; inserting or deleting anywhere but the end is O(n) because the following items must shift. Dynamic arrays resize by copying into a bigger block, so a single append can be O(n) but the average is O(1). I treat strings as arrays of characters."
 
 **Quick Q&A**
 
 | Question | Answer |
 | --- | --- |
 | Why is array access O(1)? | Start address plus index tells the computer exactly where the item is |
-| Why is `unshift` O(n)? | Every existing item's index moves up by one |
-| Why can `push` be O(n)? | A full dynamic array is copied into a bigger block; amortized it is O(1) |
+| Why is adding at the start O(n)? | Every existing item's index moves up by one |
+| Why can append be O(n)? | A full dynamic array is copied into a bigger block; amortized it is O(1) |
 | Static vs dynamic array? | Static has a fixed size set up front; dynamic resizes itself by copying |
 | Reverse a string? | Convert to array, reverse (loop or built-in), join; O(n) |
-| Merge two sorted arrays? | Two pointers, push the smaller each step; O(a+b) time and space |
-| Why handle empty arrays first? | Returns early and avoids undefined comparisons |
+| Merge two sorted arrays? | Two pointers, take the smaller each step; O(a+b) time and space |
+| Why handle empty arrays first? | Returns early and avoids comparing missing items |
 | When is an array a poor choice? | Frequent inserts or deletes at the front or middle |
 
 **LeetCode after this topic:** [344. Reverse String](https://leetcode.com/problems/reverse-string/) (Easy; in place with two pointers, O(1) space), [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) (Easy; merge into `nums1` from the back), and [1. Two Sum](https://leetcode.com/problems/two-sum/) if not done yet.
@@ -374,7 +366,7 @@ Source: 11 lessons (intro, hash function, collisions, in different languages, im
 
 **What a hash table is**
 
-- Key-value storage. Other names: hash map, map, unordered map, dictionary (Python), object (JS), Map (Java), hash (Ruby).
+- Key-value storage. Other names: hash map, map, unordered map, dictionary (Python), Map (Java), hash (Ruby).
 - The key goes through a hash function, which gives an address (index) in memory where the key and value are stored together in a bucket. You pick the key, unlike array indexes 0, 1, 2.
 - Used everywhere: databases, caches, and almost every coding interview along with arrays.
 
@@ -406,19 +398,19 @@ Source: 11 lessons (intro, hash function, collisions, in different languages, im
 
 **Different languages**
 
-- JS objects only allow string keys (numbers and functions are converted to strings). Values can be anything, including functions and other objects.
-- JS `Map`: any type as the key, and keeps insertion order. JS `Set`: like a Map but stores only keys.
-- Objects and plain hash tables have no guaranteed order.
+- Some built-in structures only allow string keys (other types are converted to strings). Others allow any type as the key.
+- Some map types keep insertion order; plain hash tables have no guaranteed order.
+- A set is like a map but stores only keys.
 
 **Implementing a hash table (exercise)**
 
-- Constructor takes a size and creates `this.data = new Array(size)`.
-- `_hash(key)`: loop over the characters, `hash = (hash + key.charCodeAt(i) * i) % this.data.length`. The underscore is only a JS convention for "private"; it is not enforced.
-- `set(key, value)`: `address = this._hash(key)`; if `this.data[address]` is empty, create an array there; then `push([key, value])`. Always pushing handles collisions. Without that, a second key at the same address overwrote the first (shown live).
-- `get(key)`: hash it, take the bucket at that address; if it exists, loop through the bucket and return the value for the pair whose key matches; otherwise `undefined`.
-- `keys()`: loop over all `this.data.length` slots, and for each non-empty slot push the key. Cost is O(size of memory space), not O(number of keys). This is the main drawback versus arrays.
+- Constructor takes a size and creates `self.data`, an array with `size` slots.
+- `_hash(key)`: loop over the characters, `hash = (hash + char_code(key[i]) * i) % length(self.data)`.
+- `set(key, value)`: `address = self._hash(key)`; if `self.data[address]` is empty, create an array there; then append `[key, value]`. Always appending handles collisions. Without that, a second key at the same address overwrote the first (shown live).
+- `get(key)`: hash it, take the bucket at that address; if it exists, loop through the bucket and return the value for the pair whose key matches; otherwise nothing.
+- `keys()`: loop over every slot in `self.data`, and for each non-empty slot collect the key. Cost is O(size of memory space), not O(number of keys). This is the main drawback versus arrays.
 - Complexity: `set` O(1), `get` O(1) usually, O(n) if one bucket grows long (small table, bad hash).
-- Slip in the lesson: `keys` takes `this.data[i][0][0]`, which returns only the first key in a bucket. With collisions, other keys in that bucket are missed. A correct version loops over every pair in the bucket.
+- Slip in the lesson: `keys` takes `self.data[i][0][0]`, which returns only the first key in a bucket. With collisions, other keys in that bucket are missed. A correct version loops over every pair in the bucket.
 - Slip in the lesson: `set` doesn't check whether the key already exists, so setting the same key twice adds a second pair (and `get` returns the first). Update in place if the key is found.
 
 **Hash tables vs arrays**
@@ -427,11 +419,11 @@ Source: 11 lessons (intro, hash function, collisions, in different languages, im
 - Arrays: ordered, items next to each other in memory, fast iteration; slow search by value and slow insert/delete in the middle.
 - A hash table is like an array with a hash function that lets you choose the keys.
 
-**Exercise: first recurring character** (`[2,5,1,2,3,5,1,2,4]` gives 2; `[2,1,1,2,3,5,1,2,4]` gives 1; all unique gives `undefined`)
+**Exercise: first recurring character** (`[2,5,1,2,3,5,1,2,4]` gives 2; `[2,1,1,2,3,5,1,2,4]` gives 1; all unique gives nothing)
 
 - Brute force: nested loop, outer `i`, inner `j` starting at `i+1` (starting at 1 would compare an item to itself on later passes). Return `input[i]` on the first match. O(n^2) time, O(1) space.
 - Hash version: one loop, check whether the item is already a key in the map; if yes return it, else add it. O(n) time, O(n) space. Same trade-off: spend memory to save time.
-- Gotcha: store index `0` as the value and `if (map[item])` is falsy for 0. Check `!== undefined` (or use `in` / `has`).
+- Gotcha: store index `0` as the value and a check like `if map[item]` treats 0 as false. Check whether the key exists instead.
 - The two versions can return different answers: for `[2,5,5,2,...]`, brute force returns 2 (the first element that ever repeats), hash returns 5 (the first element whose repeat appears earliest). Ask the interviewer which meaning they want. The lesson leaves the brute-force fix as a bonus challenge (track the earliest second occurrence).
 
 **Review points**
@@ -449,8 +441,7 @@ Source: 11 lessons (intro, hash function, collisions, in different languages, im
 | What is a collision? | Two keys hash to the same address |
 | How do you handle it? | Separate chaining (list per bucket), open addressing, Robin Hood hashing |
 | When does lookup become O(n)? | Many keys in the same bucket (O(n/k) which simplifies to O(n)) |
-| Why can't hash tables return keys in order? | Items sit at hashed addresses, not sequentially; JS `Map` keeps insertion order |
-| Map vs object in JS? | Map allows any key type and keeps insertion order; object keys are strings |
+| Why can't hash tables return keys in order? | Items sit at hashed addresses, not sequentially (some map types do keep insertion order) |
 | Set vs Map? | Set stores only keys |
 | Why is `keys()` slow in a hand-built table? | You scan every slot of the memory space, not just filled ones |
 | Why not use SHA-256 for a hash table? | Too slow; it is designed for cryptography |
