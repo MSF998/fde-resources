@@ -7,7 +7,6 @@ Building blocks first (sections 1 to 17), then case studies (18 to 28).
 | Open | What it covers |
 | --- | --- |
 | [Notes](./notes.md) | All 28 sections in one file |
-| [Diagrams](./diagrams.md) | Decision charts, building blocks and case studies in pictures |
 
 ## Jump to: section
 

@@ -8,7 +8,19 @@ Main points from the course, for building and interviews. Each new transcript ba
 
 Source: lessons 1 to 3 (course introduction, what is system design, how to approach system design). The course has 36 lessons.
 
-Diagram: [The process](./diagrams.md#the-process-1-2)
+**Diagram: The process**
+
+```mermaid
+flowchart TD
+    A["1. Requirements and scale"] --> B["2. Estimate size and load"]
+    B --> C["3. Split into components"]
+    C --> D["4. For each component decide:<br/>storage, scaling and fault tolerance,<br/>async work, communication"]
+    D --> E{"Is each responsibility clear<br/>and exclusive?"}
+    E -- no --> C
+    E -- yes --> F{"Any single point of failure<br/>or part that cannot scale?"}
+    F -- yes --> D
+    F -- no --> G["Done. Explain the trade-offs"]
+```
 
 **What system design is**
 
@@ -49,7 +61,35 @@ Diagram: [The process](./diagrams.md#the-process-1-2)
 
 Source: lesson 4 (how do you evaluate that you have built a good system).
 
-Diagram: [The process](./diagrams.md#the-process-1-2)
+**Diagram: A starting picture**
+
+Most designs are a subset of this. Start with the client, one server and one database, then add a box only when you have a reason.
+
+```mermaid
+flowchart LR
+    U[Client] --> CDN[CDN: static files]
+    U --> LB[Load balancer]
+    LB --> API[Stateless API servers]
+    API --> C[(Cache)]
+    API --> DB[(Primary database)]
+    DB -. replication .-> R[(Read replicas)]
+    API --> R
+    API --> Q[Queue or stream]
+    Q --> W[Workers]
+    W --> DB
+    API --> S3[(Blob storage)]
+    W --> S3
+```
+
+| Add this | When you see |
+| --- | --- |
+| Load balancer and more servers | One server cannot take the load, or must not be a single point of failure |
+| Cache | The same data is read again and again |
+| Read replicas | Reads far outnumber writes |
+| Sharding | Writes or data outgrow one machine |
+| Queue and workers | Work is slow and the user need not wait |
+| Blob storage | Files such as images, video or exports |
+| CDN | Static files and far away users |
 
 Any system can be extended forever, so you need a test for when a design is good enough.
 
@@ -91,8 +131,6 @@ Components may share a database. What must not overlap is the job each one does.
 ## 3. Relational databases and ACID
 
 Source: lesson 5 (relational databases).
-
-Diagram: [Transactions and isolation](./diagrams.md#transactions-and-isolation-3-4)
 
 The database is the most brittle part of most architectures. It accounts for much of the latency, and if it goes down it takes everything with it.
 
@@ -139,7 +177,29 @@ A **transaction** is a group of statements treated as one unit: start it, run th
 
 Source: lesson 6 (database isolation levels, demonstrated on MySQL).
 
-Diagram: [Transactions and isolation](./diagrams.md#transactions-and-isolation-3-4)
+**Diagram: Transactions and isolation**
+
+Under **repeatable read**, T2 keeps seeing the old value even after T1 commits.
+
+```mermaid
+sequenceDiagram
+    participant T1
+    participant DB
+    participant T2
+    T2->>DB: read row
+    DB-->>T2: a
+    T1->>DB: update row to b
+    T1->>DB: commit
+    T2->>DB: read row again
+    DB-->>T2: still a
+```
+
+| Level | Second read in T2 |
+| --- | --- |
+| Read uncommitted | `b`, even before the commit |
+| Read committed | `b`, after the commit |
+| Repeatable read | `a` |
+| Serializable | T1's update and T2's read block each other until one finishes |
 
 Isolation levels set how much one transaction can see of another that is running at the same time. SQL-92 defines four.
 
@@ -178,7 +238,35 @@ Isolation levels set how much one transaction can see of another that is running
 
 Source: lesson 7 (scaling databases). The same strategies apply to other stateful systems, relational or not.
 
-Diagram: [The database is struggling](./diagrams.md#the-database-is-struggling-5-6) · [Replication: synchronous vs asynchronous](./diagrams.md#replication-synchronous-vs-asynchronous-5)
+**Diagram: The database is struggling**
+
+```mermaid
+flowchart TD
+    A[Database is overloaded] --> B{"Can it be made bigger?"}
+    B -- yes --> V["Scale up<br/>(short downtime)"]
+    B -- "no, or not enough" --> C{"Mostly reads?"}
+    C -- yes --> R["Read replicas<br/>or a cache"]
+    C -- "no, writes or size" --> S["Shard. Choose a key that<br/>avoids cross-shard queries"]
+```
+
+**Diagram: Replication: synchronous vs asynchronous**
+
+```mermaid
+sequenceDiagram
+    participant A as API server
+    participant M as Master
+    participant R as Replica
+    Note over A,R: Synchronous: slower, no lag
+    A->>M: write
+    M->>R: write
+    R-->>M: done
+    M-->>A: done
+    Note over A,R: Asynchronous: fast, replica can lag
+    A->>M: write
+    M-->>A: done
+    R->>M: what is new?
+    M-->>R: changes
+```
 
 **Vertical scaling**
 
@@ -224,7 +312,14 @@ Diagram: [The database is struggling](./diagrams.md#the-database-is-struggling-5
 
 Source: lesson 8 (sharding and partitioning).
 
-Diagram: [The database is struggling](./diagrams.md#the-database-is-struggling-5-6) · [Sharding and partitioning](./diagrams.md#sharding-and-partitioning-6)
+**Diagram: Sharding and partitioning**
+
+```mermaid
+flowchart LR
+    API["API server<br/>routing logic"] -->|keys A to J| S1[(Shard 1)]
+    API -->|keys K to T| S2[(Shard 2)]
+    API -->|keys U to Z| S3[(Shard 3)]
+```
 
 People use the two words loosely. In short, a **database is sharded** and **data is partitioned**.
 
@@ -273,8 +368,6 @@ People use the two words loosely. In short, a **database is sharded** and **data
 
 Source: lesson 9 (non-relational databases).
 
-Diagram: [Which database?](./diagrams.md#which-database-7-8)
-
 "NoSQL" covers very different databases. What loosely joins them is **sharding out of the box**: they do not assume all data is on one node.
 
 - "NoSQL scales and relational does not" is a misconception. A relational database can be sharded if you give up cross-shard foreign keys and transactions.
@@ -308,7 +401,21 @@ Diagram: [Which database?](./diagrams.md#which-database-7-8)
 
 Source: lessons 10 (picking the right database) and 11 (what is caching).
 
-Diagram: [Which database?](./diagrams.md#which-database-7-8) · [Cache-aside read](./diagrams.md#cache-aside-read-8-9)
+**Diagram: Which database?**
+
+```mermaid
+flowchart TD
+    A{"Need sophisticated<br/>graph algorithms?"} -- yes --> G[Graph database]
+    A -- no --> B{"Fits on one node?"}
+    B -- yes --> C{"Key lookups only,<br/>and very fast?"}
+    C -- yes --> RD[Redis]
+    C -- no --> REL["Relational<br/>(correctness, complex queries)"]
+    B -- no --> D{"Access only by key?"}
+    D -- yes --> KV[Key-value store]
+    D -- no --> E{"Need joins and<br/>know SQL well?"}
+    E -- yes --> SH[Relational, sharded by hand]
+    E -- no --> DOC[Document database]
+```
 
 **Picking a database**
 
@@ -355,7 +462,25 @@ Diagram: [Which database?](./diagrams.md#which-database-7-8) · [Cache-aside rea
 
 Source: lessons 12 (populating and scaling a cache) and 13 (caching at different levels).
 
-Diagram: [Cache-aside read](./diagrams.md#cache-aside-read-8-9) · [Blob storage and CDN](./diagrams.md#blob-storage-and-cdn-9-14)
+**Diagram: Cache-aside read**
+
+```mermaid
+sequenceDiagram
+    participant A as API server
+    participant C as Cache
+    participant D as Database
+    A->>C: get key
+    alt hit
+        C-->>A: value
+    else miss
+        C-->>A: nothing
+        A->>D: query
+        D-->>A: rows
+        A->>C: set key with expiry
+    end
+```
+
+Where to cache, nearest the user first: client, CDN, remote cache, database. Every extra layer is one more thing to invalidate.
 
 **Populating a cache**
 
@@ -415,7 +540,34 @@ Diagram: [Cache-aside read](./diagrams.md#cache-aside-read-8-9) · [Blob storage
 
 Source: lessons 14 (message brokers and queues) and 15 (message streams and Kafka essentials).
 
-Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Queue vs stream](./diagrams.md#queue-vs-stream-10)
+**Diagram: How should two parts talk?**
+
+```mermaid
+flowchart TD
+    A{"Does the caller need<br/>the answer now?"} -- yes --> B{"Must the server push<br/>updates later?"}
+    B -- yes --> WS[WebSocket]
+    B -- no --> H[HTTP request]
+    A -- no --> C{"Who should get<br/>the message?"}
+    C -- "one of many identical workers" --> Q[Message queue]
+    C -- "every interested service" --> K["Stream, such as Kafka"]
+    C -- "whoever is listening now,<br/>loss is fine" --> P[Pub/sub]
+```
+
+**Diagram: Queue vs stream**
+
+```mermaid
+flowchart LR
+    subgraph Queue: each message goes to one worker
+        P1[Producer] --> Q[[Queue]]
+        Q --> W1[Worker 1]
+        Q --> W2[Worker 2]
+    end
+    subgraph Stream: every group reads every message
+        P2[Producer] --> T[[Topic with partitions]]
+        T --> G1[Search indexer group]
+        T --> G2[Counter group]
+    end
+```
 
 **Synchronous vs asynchronous**
 
@@ -473,7 +625,17 @@ Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10
 
 Source: lessons 16 (real-time pub/sub) and 17 (load balancers).
 
-Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Load balancing](./diagrams.md#load-balancing-11)
+**Diagram: Load balancing**
+
+```mermaid
+flowchart LR
+    C[Clients] --> LB{Load balancer}
+    LB --> S1[Server 1]
+    LB --> S2[Server 2]
+    LB -. unhealthy, skipped .-> S3[Server 3]
+```
+
+Servers alike: round robin. Unequal: weighted. Uneven request times: least connections. Need stickiness: hash.
 
 **Real-time pub/sub**
 
@@ -518,7 +680,16 @@ Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10
 
 Source: lessons 18 (circuit breakers; the file is titled "Circuit Balancers") and 19 (data redundancy and recovery).
 
-Diagram: [Circuit breaker](./diagrams.md#circuit-breaker-12)
+**Diagram: Circuit breaker**
+
+```mermaid
+flowchart TD
+    A[Feed service] --> F{"Flag: is profile<br/>service healthy?"}
+    F -- yes --> P[Call profile service]
+    F -- no --> D[Return a default, or leave it out]
+    Ops[Operator or health check] -->|sets flag| Store[(Flag store)]
+    Store -. push by pub/sub to cached flags .-> F
+```
 
 **Cascading failures**
 
@@ -564,7 +735,16 @@ Diagram: [Circuit breaker](./diagrams.md#circuit-breaker-12)
 
 Source: lessons 20 (leader election for auto-recovery) and 21 (client-server model and communication protocols).
 
-Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Leader election](./diagrams.md#leader-election-13)
+**Diagram: Leader election**
+
+```mermaid
+flowchart TD
+    L[Orchestrator leader] -->|watches and replaces| W1[Worker 1]
+    L --> W2[Worker 2]
+    W1 -->|watch and replace| S[Backend servers]
+    W2 --> S
+    W1 -. if the leader dies, workers elect a new one .-> L
+```
 
 **Leader election for automatic recovery**
 
@@ -613,7 +793,16 @@ Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10
 
 Source: lesson 22 (blob storage and S3).
 
-Diagram: [Blob storage and CDN](./diagrams.md#blob-storage-and-cdn-9-14)
+**Diagram: Blob storage and CDN**
+
+```mermaid
+flowchart LR
+    U[User] -->|upload| API[API server]
+    API --> S3[(Blob storage)]
+    API --> DB[(Database: object key only)]
+    U -->|download static file| CDN[CDN edge]
+    CDN -->|on a miss| S3
+```
 
 **What blob storage is**
 
@@ -662,7 +851,14 @@ Diagram: [Blob storage and CDN](./diagrams.md#blob-storage-and-cdn-9-14)
 
 Source: lesson 23 (Bloom filters).
 
-Diagram: [Bloom filter](./diagrams.md#bloom-filter-15)
+**Diagram: Bloom filter**
+
+```mermaid
+flowchart TD
+    A[Is this item in the set?] --> B{"Bits for its hashes<br/>all set?"}
+    B -- no --> N[Definitely not. Trust it]
+    B -- yes --> M["Maybe. Check the source of truth<br/>if a wrong yes matters"]
+```
 
 **What and why**
 
@@ -709,7 +905,18 @@ Diagram: [Bloom filter](./diagrams.md#bloom-filter-15)
 
 Source: lesson 24 (consistent hashing).
 
-Diagram: [Consistent hashing](./diagrams.md#consistent-hashing-16)
+**Diagram: Consistent hashing**
+
+A key belongs to the first node clockwise. The ring here runs from 0 to 15.
+
+```mermaid
+flowchart LR
+    N0["Node 0 at 3<br/>owns 13 to 3"] --> N2["Node 2 at 8<br/>owns 4 to 8"]
+    N2 --> N1["Node 1 at 12<br/>owns 9 to 12"]
+    N1 --> N0
+```
+
+Adding a node takes keys only from the next node clockwise. Removing one hands its keys to that next node.
 
 **What it is (and isn't)**
 
@@ -754,7 +961,18 @@ Diagram: [Consistent hashing](./diagrams.md#consistent-hashing-16)
 
 Source: lesson 25 (introduction to big data tools).
 
-Diagram: [Big data job](./diagrams.md#big-data-job-17)
+**Diagram: Big data job**
+
+```mermaid
+flowchart LR
+    J[Job] --> M[Coordinator]
+    M --> W1[Worker: part 1]
+    M --> W2[Worker: part 2]
+    M --> W3[Worker: part 3]
+    W1 --> R[Merged result]
+    W2 --> R
+    W3 --> R
+```
 
 **What big data processing is**
 
@@ -793,7 +1011,19 @@ Diagram: [Big data job](./diagrams.md#big-data-job-17)
 
 Source: lesson 26 (design e-commerce product listing). The remaining lessons (27 to 36) are case studies, which follow in later sections.
 
-Diagram: [E-commerce product listing](./diagrams.md#e-commerce-product-listing-18)
+**Diagram: E-commerce product listing**
+
+```mermaid
+flowchart LR
+    Cu[Customer site] --> LB[Load balancer]
+    Ad[Admin site] --> LB
+    LB --> API[Catalog backend]
+    API -->|writes and reads| P[(Primary)]
+    API -->|reads| R[(Replicas)]
+    P -. replication .-> R
+```
+
+**Reuse:** size the data first. Replicas need no invalidation, a cache does.
 
 **Requirements:** a small shop owner with about 100 products. The owner adds, updates and deletes products; customers browse the catalog. No payments. Traffic from customers is read heavy; writes come only from the owner.
 
@@ -832,7 +1062,17 @@ Diagram: [E-commerce product listing](./diagrams.md#e-commerce-product-listing-1
 
 Source: lesson 27 (designing an API rate limiter).
 
-Diagram: [API rate limiter](./diagrams.md#api-rate-limiter-19)
+**Diagram: API rate limiter**
+
+```mermaid
+flowchart LR
+    C[Client] --> G["Gateway or middleware<br/>with limiter library"]
+    G -->|count per user, with expiry| R[(Sharded Redis)]
+    G -->|under limit| S[Service]
+    G -->|over limit| X[429]
+```
+
+**Reuse:** a library avoids the network hops of another service.
 
 **Requirements:** limit the requests in a given period (e.g. 1,000 per second, drop the rest); let developers set thresholds at a granular level (per API route, e.g. via an annotation); and add no meaningful overhead to each request. A breach returns HTTP 429 (too many requests).
 
@@ -882,7 +1122,24 @@ Diagram: [API rate limiter](./diagrams.md#api-rate-limiter-19)
 
 Source: lesson 28 (designing and scaling notifications).
 
-Diagram: [Notification service](./diagrams.md#notification-service-20)
+**Diagram: Notification service**
+
+```mermaid
+flowchart LR
+    T[Teams] --> CS[Control service]
+    CS --> Meta[(Templates)]
+    CS -->|single| PQ[[Priority queues P1 P2 P3]]
+    CS -->|bulk| BQ[[Bulk queue]]
+    BQ --> It[Iterator servers]
+    It --> UR[(Users replica)]
+    It -->|already sent?| BF[(Bloom filter)]
+    It --> PQ
+    PQ --> W[Workers]
+    W --> Pr[Email, push and SMS providers]
+    W --> BF
+```
+
+**Reuse:** separate priorities so bulk work cannot starve urgent work.
 
 **Requirements:** send notifications to users over several channels (email, Android push, iOS push, SMS), horizontally scalable, with high fan-out. Design for extensibility, and anticipate unstated needs.
 
@@ -918,7 +1175,16 @@ Diagram: [Notification service](./diagrams.md#notification-service-20)
 
 Source: lesson 29 (designing a real-time abuse masker).
 
-Diagram: [Real-time abuse masker](./diagrams.md#real-time-abuse-masker-21)
+**Diagram: Real-time abuse masker**
+
+```mermaid
+flowchart LR
+    V[Viewers] <-->|WebSocket| S["Stream server<br/>trie in memory"]
+    A[Admin UI] --> F[(Word list in S3)]
+    F -->|loaded at boot| S
+```
+
+**Reuse:** not everything needs to be a service.
 
 **Problem:** a live stream served by one server, with a chat box. Abusive words in chat messages must be masked in real time (replaced with stars, or deleted). The point of the lesson: not everything needs to be a service.
 
@@ -957,7 +1223,23 @@ Diagram: [Real-time abuse masker](./diagrams.md#real-time-abuse-masker-21)
 
 Source: lesson 30 (designing a Tinder feed).
 
-Diagram: [Tinder-style feed](./diagrams.md#tinder-style-feed-22)
+**Diagram: Tinder-style feed**
+
+```mermaid
+flowchart LR
+    App[App] --> API[API]
+    App -->|location| Geo[(Redis geo)]
+    API --> Q[[Queue]]
+    Q --> Gen[Feed generator]
+    Gen --> Geo
+    Gen --> Prof[(Profiles)]
+    Gen --> BF[(Bloom filter per user)]
+    Gen --> Feed[(Feed table)]
+    API --> Feed
+    API -->|both said yes| M[(Matches)]
+```
+
+**Reuse:** one record per feed item, never one ever-growing list.
 
 **Problem:** show each user a feed of nearby profiles with common interests; support swipe left (no) and right (yes); never show a profile the user has already swiped; create a match when both swipe right. Lesson goals: geospatial data and efficiency at scale.
 
@@ -1019,7 +1301,23 @@ Diagram: [Tinder-style feed](./diagrams.md#tinder-style-feed-22)
 
 Source: lesson 31 (designing Twitter trends).
 
-Diagram: [Twitter trends](./diagrams.md#twitter-trends-23)
+**Diagram: Twitter trends**
+
+```mermaid
+flowchart LR
+    Tw[Tweets] --> K[[Kafka]]
+    K --> N[Fetch news links and cluster]
+    N --> ES[(Elasticsearch clusters)]
+    K --> Cl[Clean and tag entities]
+    Cl --> Ct[(Counts per time window)]
+    Ct --> Rank[Score and rank]
+    Rank --> Job[Periodic enrich job]
+    ES --> Job
+    Job --> Tr[(Trends table)]
+    API[Trends API] --> Tr
+```
+
+**Reuse:** do the heavy work in the background and serve a precomputed table.
 
 **Problem:** the trends page shows trending topics and entities (not just hashtags). Clicking a trend shows a representative image and top articles from reliable sources. Lesson point: a simple-looking feature hides many components; build it one piece at a time from input to output.
 
@@ -1066,7 +1364,25 @@ Diagram: [Twitter trends](./diagrams.md#twitter-trends-23)
 
 Source: lesson 32 (designing a URL shortener).
 
-Diagram: [URL shortener](./diagrams.md#url-shortener-24)
+**Diagram: URL shortener**
+
+```mermaid
+flowchart TD
+    subgraph Create
+        A[API server] -->|random server and range| T[(Ticket servers)]
+        A -->|base-62 code| KV[(Code to URL store)]
+    end
+    subgraph Redirect
+        U[Browser] --> B[API server]
+        B --> C[(Redis)]
+        B -->|on miss| KV
+        B --> K[[Kafka]]
+        K --> An[(Analytics store)]
+        B -->|301| U
+    end
+```
+
+**Reuse:** hand out ranges so many nodes can create unique ids.
 
 **Requirements:** generate pseudo-random, human-readable short URLs that are hard to guess; visiting one redirects to the original. Custom aliases are out of scope. Scale: 100 million new URLs per month. Lesson goals: partitioning, sharding and an out-of-the-box id scheme.
 
@@ -1120,7 +1436,19 @@ Diagram: [URL shortener](./diagrams.md#url-shortener-24)
 
 Source: lesson 33 (designing GitHub Gists and Pastebin).
 
-Diagram: [Pastebin / Gists](./diagrams.md#pastebin--gists-25)
+**Diagram: Pastebin / Gists**
+
+```mermaid
+flowchart LR
+    U[User] --> API[API server]
+    API --> S3[(S3: file)]
+    API --> DB[(Metadata)]
+    Cron[Daily cleanup] --> DB
+    Cron --> S3
+    API --> K[[Kafka]] --> ES[(Analytics)]
+```
+
+**Reuse:** derive the file path instead of storing it, and skip a cache when reads are rare.
 
 **Requirements:** store a text file (up to 10 MB) and share it by URL, public or secret (anyone with the link can open it; secret means it isn't listed on the owner's profile); optional expiry with automatic deletion; unique URLs; only the owner can edit. Lesson goals: don't store what you can derive, and design cost-effectively instead of reflexively adding a cache.
 
@@ -1173,7 +1501,27 @@ Diagram: [Pastebin / Gists](./diagrams.md#pastebin--gists-25)
 
 Source: lesson 34 (designing a fraud detection system).
 
-Diagram: [Fraud detection](./diagrams.md#fraud-detection-26)
+**Diagram: Fraud detection**
+
+```mermaid
+flowchart TD
+    subgraph Online: within 200 ms
+        T[Transaction API] --> F["Fraud service<br/>model in memory"]
+        T --> DB[(Transactions)]
+        F -->|fraud| Sup[Customer support]
+    end
+    subgraph Offline
+        Sup --> SDB[(Support database)]
+        SDB --> Spark[Spark: join and clean]
+        DB --> Spark
+        Spark --> S3[(S3 data)]
+        S3 --> Train[Spark MLlib training]
+        Train --> Model[(Model in S3)]
+    end
+    Model -->|loaded at boot| F
+```
+
+**Reuse:** train offline, serve from memory online.
 
 **Problem:** before a bank transfer completes, check if it's fraudulent. If suspicious, notify or call the customer (for large amounts, support confirms by phone; for small ones, an SMS); the transfer proceeds only when confirmed. Lesson goal: see where big data tools fit and what problem they solve.
 
@@ -1220,7 +1568,22 @@ Diagram: [Fraud detection](./diagrams.md#fraud-detection-26)
 
 Source: lesson 35 (designing a recommendation engine). The running example is Amazon product recommendations.
 
-Diagram: [Recommendation engine](./diagrams.md#recommendation-engine-27)
+**Diagram: Recommendation engine**
+
+```mermaid
+flowchart LR
+    Src[(Orders, products, users)] --> Sp[Spark jobs]
+    Sp --> S3[(S3)]
+    S3 --> ML[Cluster items and users]
+    ML --> G[(Graph database)]
+    ML --> Gen[Generator]
+    G --> Gen
+    Gen --> Rec[(Per user list)]
+    API[Recommendation API] --> Rec
+    API -->|list used up| Gen
+```
+
+**Reuse:** precompute what is too slow to compute on request.
 
 **Start naive:** recommend the most popular items to everyone. Simple, but not personal (it may suggest something already bought or far outside the user's price range). Personalization needs ML.
 
@@ -1270,7 +1633,21 @@ Diagram: [Recommendation engine](./diagrams.md#recommendation-engine-27)
 
 Source: lesson 36 (designing a web crawler). Approach: work backwards from the output, one small problem at a time.
 
-Diagram: [Web crawler](./diagrams.md#web-crawler-28)
+**Diagram: Web crawler**
+
+```mermaid
+flowchart LR
+    Sch[Scheduler and re-index requests] -->|hash domain onto ring| Q[[Queue per crawler group]]
+    Q --> C[Crawlers]
+    C --> UDB[(URL and domain database)]
+    C --> D[Local disk]
+    D --> Z[Zip and upload daemon]
+    Z --> S3[(S3 batches)]
+    S3 --> Sp[Spark parse]
+    Sp --> Idx[(Inverted index)]
+```
+
+**Reuse:** work backwards from the output, and batch small writes.
 
 **Goal and scope:** crawl a huge number of HTTP pages and build an inverted index (for each word, the list of documents that contain it). Relevance ranking is out of scope (TF-IDF is the keyword to look up). Scale and efficiency matter. A crawler (spider) starts from seed URLs, downloads pages, extracts links and visits them breadth-first. Scrapy is the well-known open source tool.
 
@@ -1327,6 +1704,34 @@ Diagram: [Web crawler](./diagrams.md#web-crawler-28)
 | How is a domain assigned to a crawler? | Consistent hashing of the domain onto a ring of crawler groups |
 | What is a champion list? | Keep only the most important documents per word to save space |
 | What triggers a crawl? | Messages from the scheduler or user re-index requests |
+
+## Design worksheet
+
+Copy this for your own design.
+
+```text
+Problem:
+Core features (and what is out):
+Scale: users, requests per second, data size, read to write ratio:
+
+Components          Responsibility (one line each)
+-
+
+For each component:
+  Storage:
+  Scaling and fault tolerance:
+  Async work:
+  Communication:
+
+What happens if ___ goes down?
+Single points of failure:
+Trade-offs I chose, and why:
+```
+
+```mermaid
+flowchart LR
+    Client --> Server --> Database[(Database)]
+```
 
 ## Notes
 
