@@ -32,11 +32,25 @@ When something's wrong, don't guess — walk layers in this order:
 
 5. Outcome — is each layer's output the right shape, not just "did it error." Your confirmation_failure incident (send_confirmation raises RuntimeError("SMTP unavailable")) shows up here differently than at dependency: the tool call fails cleanly (an error span), but premature_order is worse — create_order succeeds with no error at all, yet business-wise it's wrong (retailer said "not yet"). Root-level status stays green. Only outcome-layer inspection (or eval) catches it.
 
+### Diagnose by layer
+
+From the Thursday quiz. Start from the symptom, pick the layer, then say what to compare. The figures are illustrative.
+
+| Symptom | Layer | What to inspect |
+| --- | --- | --- |
+| A campaign request suddenly costs much more, but latency and tool activity are unchanged | Input | Input tokens per trace and LLM input tokens per trace. A bloated prompt or history is the usual cause |
+| Trace P99 jumps (for example 7 seconds to 24 seconds) | Dependency first, then trajectory | The slowest trace is the whole chain, not only the LLM. Compare P99 and error rate per component. Then check LLM calls and tool calls per trace to see if it simply does more work |
+| P99 jumps but the execution shape barely changes | Dependency | Per-component P99 and error rate, to find the one tool or call that got slower |
+| One tool (for example "send for approval") is called far more often | Decision | Compare runs by tool and tool usage rate before and after the change |
+| Everything is green in LangSmith, but approval calls returned "not sent" | Outcome | A custom success-rate metric, such as the share of approval calls that really sent. Status codes do not catch this |
+
+Habit: ask "is the LLM the only thing that could be slow?" It is not. Prompts, tools and the chain all add time.
+
 ## Questions / Gaps
 
 - Instrumentation, trace, span, run — telemetry vocab
 - 5-layer monitoring model (dependency/trajectory/decision/input/outcome)
 - LangSmith custom dashboard metrics (ratio charts)
-- Offline evaluation
+- Offline evaluation: now in [evals](../evals/evals.md#running-evals-in-langsmith)
 - Online evaluation
 - LLM-as-judge + rubrics

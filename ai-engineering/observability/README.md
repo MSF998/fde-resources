@@ -27,10 +27,11 @@ Answer from memory, then open the notes.
 1. What are a session, a trace and a span?
 2. Name the five monitoring layers, in the order you would check them.
 3. How do offline and online evaluation differ?
+4. Cost jumps but latency does not: which layer, and what do you compare?
 
 ## Related
 
-- [Evals](../evals/): how you decide the system is good enough before and after release.
+- [Evals](../evals/): offline evaluation in LangSmith, and how you decide the system is good enough before and after release.
 
 ---
 

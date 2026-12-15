@@ -34,6 +34,30 @@ Two ways to judge model output:
 
 Similarity needs a human reference answer. A rubric does not, so it can score new inputs. The same rubric can be handed to an [LLM as judge](#llm-as-judge), which is how rubrics are applied at scale.
 
+**Old and modern ways to score text**
+
+| Era | Method | How it works | Status |
+| --- | --- | --- | --- |
+| Early language models | BLEU (bilingual evaluation understudy), ROUGE (recall-oriented understudy for gisting evaluation) and similar | Compare the model's words with a human answer, word by word or in n-grams (pairs and triples of words). More overlap gives a higher score | Rarely used now. Still asked about in interviews |
+| Embedding era | Semantic similarity | Cosine of the two embeddings | Occasionally used, needs a human reference |
+| Now | Rubrics you design per use case, scored by code, a model or an LLM | See below | The default |
+
+Word-overlap scores fail on language models because two good answers can share no words. "Paris is a great city" and "Paris is good, you should visit" score as a poor match. They were built for models trained on fixed question and answer pairs, where the answer should match the reference. The classic data science metrics (accuracy, precision, recall, F1, AUC) are not obsolete: they still apply wherever the output is a label or an extracted value, as in the next table.
+
+**Which rubric metrics need an LLM**
+
+| Metric | Code is enough | Needs an LLM or a trained model |
+| --- | --- | --- |
+| Length | Yes, count characters or tokens | |
+| Uniqueness | Yes, compare with earlier outputs (exact match, or embedding distance) | |
+| Sensitive data | Mostly, with regular expressions for card numbers, emails and IDs | An LLM catches what the patterns miss |
+| Relevance | | Yes |
+| Tone | | Yes |
+| Groundedness (supported by the sources) | | Yes |
+| Cluster or audience fit | | An LLM, or a classifier trained on past results |
+
+Build the cheap deterministic checks first. They are fast, free and repeatable, and an LLM judge is then only used where it is needed. Many teams reach for an LLM judge for everything, which is slower, costs tokens and adds noise.
+
 **Common metrics by kind of task**
 
 | Task | Metrics | Meaning |
@@ -115,6 +139,43 @@ If retrieval is bad, fix chunking, embeddings or search. If retrieval is good an
 
 Agent traces from [observability](../observability/) are the raw material for these evals.
 
+## Running evals in LangSmith
+
+An **offline evaluation** runs your system over a saved dataset and scores the results, before release. In LangSmith it has four parts.
+
+```mermaid
+flowchart LR
+    D[(Dataset of example inputs)] --> T[Target: your chat function]
+    T --> O[Output as a dictionary]
+    O --> E[Evaluators: code or LLM]
+    E --> X[Experiment: scores per example and pass rate]
+```
+
+| Part | What it is |
+| --- | --- |
+| Dataset | The test inputs, stored in LangSmith. Create it once from a script, from your own data or from production traces |
+| Target | The function under test. It takes one example's inputs and returns a dictionary, such as `{"response": text}`. It is your real driver function (the one that calls the agent), not a raw message object |
+| Evaluators | Functions that take the output and return a score, plus an optional comment. You can pass several. Each becomes a column of feedback |
+| Experiment | One run over the whole dataset. LangSmith stores each input, output and score, and shows a pass rate |
+
+The call is one line: `client.evaluate(target, data=<dataset name>, evaluators=[...])`. LangSmith reads each example from the dataset, passes its inputs to the target, takes the output and hands it to each evaluator.
+
+**Example from the session:** a campaign message agent with two code evaluators, message format and length, and message uniqueness. The first test run used a mock target that returned canned responses, so the whole pipeline could be tried without an LLM. Result: 67% of outputs followed the length rule, so 33% broke it. Opening the experiment as a table showed which responses failed. In the real project the same target calls the agent for each input.
+
+**Layout that worked for the project**
+
+- A script that creates the dataset in LangSmith.
+- A module of evaluator functions.
+- An offline evaluation script that wires the target, the dataset name and the evaluators together.
+
+The evaluator functions are written in Python and passed to LangSmith. The session recommended this over building evaluators in the LangSmith web UI, because code is versioned and reproducible, and it is closer to production.
+
+**Why the output format matters:** the target must return a plain dictionary. If it returns the framework's message object, the evaluators will not find the field they expect.
+
+**Interview line:** "I keep a dataset in LangSmith, a target function that calls the real agent, and a set of code and LLM evaluators. Each run is an experiment, so I can compare pass rates before and after a change."
+
+The same idea applies to online evaluation, which scores a sample of live traces. This session did not cover it, nor custom metrics, regression testing or feedback mechanisms.
+
 ## Where to run evals
 
 ```mermaid
@@ -165,13 +226,17 @@ A fixed eval set, run on every PR, model change or prompt change (or daily), wit
 | Where do evals run? | Inline asserts for critical checks, async or sampled for quality, plus CI, canary, shadow and continuous simulation |
 | Eval vs guardrail? | An eval measures, a guardrail acts. Evals reveal whether guardrails hold |
 | What is a regression harness? | A fixed eval set plus scorer in CI that blocks prompt or model changes that break known behavior |
+| Why are BLEU and ROUGE rarely used for LLMs? | They count word overlap with a reference, and two good answers can share no words. Rubrics and judges replaced them |
+| Which rubric metrics can be plain code? | Length, uniqueness and most sensitive-data checks. Relevance, tone and groundedness need an LLM |
+| What is an offline evaluation in LangSmith? | Run a target function over a stored dataset, score each output with evaluators, and compare experiments |
+| What goes into `client.evaluate`? | The target function, the dataset name and a list of evaluators |
 | What do precision and recall mean? | Precision: of what it flagged, how much was right. Recall: of what was there, how much it found |
 
 ## Related
 
 - [Adversarial testing and prompt injection](./adversarial-testing.md), the attack side of evals.
 - [Worked designs](./worked-designs.md): an agentic code reviewer and self-updating API docs.
-- [Observability](../observability/): traces and production monitoring that feed new eval cases.
+- [Observability](../observability/notes.md): traces, the five-layer model and diagnosing by layer, which feed new eval cases.
 - [AI system design](../ai-system-design.md): where evals fit in the design steps.
 
 ## Notes
@@ -180,6 +245,12 @@ A fixed eval set, run on every PR, model change or prompt change (or daily), wit
 - Sections added beyond the source: common metrics by task, build the eval set, pairwise judging, the judge bias table and checking the judge, evals for RAG and agents, the diagrams and the Quick Q&A rows. Position, verbosity and self-preference bias, and the retrieval and generation metrics, are standard terms I added.
 - The source called the default list length effect "egocentric bias". In judge literature that name means self-preference, so I renamed it. "Lost in the middle" is a context effect, listed in the same table for convenience.
 - "Cluster fit" was a bare label in the source, so I read it as fit to an expected group or category. Check that against the session recording.
+- Added from the Evaluation Basics with LangSmith session: old and modern scoring, which metrics need an LLM, and the LangSmith section.
+  - The session said word-overlap metrics and the classic data science metrics are "not going to be used with LLMs". That is too strong, so I said precision, recall and F1 still apply to labels and extracted values.
+  - BLEU and ROUGE: the session gave a partial name for BLEU and could not recall the other. I added the full names from standard knowledge.
+  - "Cluster fit" was first said to need an LLM, then a trained model was agreed to work, so the table lists both.
+  - The 67% result, the mock target and the file layout are from the session. The call signature and the dictionary output are as described there. Check against the LangSmith docs for your installed version.
+  - Left out: quiz and attendance talk, setup of API keys and environment files, and a note about moving the code into the main codebase. The recording ends partway through the walk-through.
 - The "Training vs test data" point in the source is now part of "Build the eval set", and the TPC-H comparison was replaced with a plain description.
 
 ---

@@ -6,7 +6,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 
 | Open | What it covers |
 | --- | --- |
-| [Evals](./evals.md) | Similarity and rubrics, metrics, why evals, building an eval set, LLM as judge and its biases, evals for RAG and agents, where to run them, the regression harness |
+| [Evals](./evals.md) | Similarity, old and modern metrics, rubrics, running evals in LangSmith, metrics, why evals, building an eval set, LLM as judge and its biases, evals for RAG and agents, where to run them, the regression harness |
 | [Adversarial testing](./adversarial-testing.md) | Attack types, prompt injection, token smuggling, system prompt extraction, defences, generating attack cases |
 | [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
 
@@ -17,6 +17,7 @@ Cohort session 5 is spread across these three files.
 - [Evaluation basics](./evals.md#evaluation-basics)
 - [Why evals](./evals.md#why-evals)
 - [Build the eval set](./evals.md#build-the-eval-set)
+- [Running evals in LangSmith](./evals.md#running-evals-in-langsmith)
 - [LLM as judge](./evals.md#llm-as-judge)
 - [Evals for RAG and agents](./evals.md#evals-for-rag-and-agents)
 - [Where to run evals](./evals.md#where-to-run-evals)
@@ -43,6 +44,8 @@ Answer from memory, then open the notes.
 8. What is token smuggling, and where should the real guard sit?
 9. How does the code reviewer deduplicate webhooks and order PR events?
 10. How would you size the code reviewer, starting from PRs per second?
+11. Why are BLEU and ROUGE rarely used for LLMs, and which rubric metrics can be plain code?
+12. What are the four parts of an offline evaluation in LangSmith?
 
 ## Related
 
