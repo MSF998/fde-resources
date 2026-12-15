@@ -1,5 +1,7 @@
 # AI Engineering
 
+Designing a system? Start with [how to approach AI system design](./ai-system-design.md).
+
 | Topic | Notes |
 | --- | --- |
 | Foundations | [foundations](./foundations/): [AI landscape](./foundations/ai-landscape/), [machine learning](./foundations/machine-learning/) |
