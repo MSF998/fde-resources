@@ -360,6 +360,51 @@ Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, stri
 
 **LeetCode after this topic:** [344. Reverse String](https://leetcode.com/problems/reverse-string/) (Easy; in place with two pointers, O(1) space), [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) (Easy; merge into `nums1` from the back), and [1. Two Sum](https://leetcode.com/problems/two-sum/) if not done yet.
 
+### Array patterns
+
+A pattern is a reusable shape of solution. Find the clue in the question, then reach for the matching pattern.
+
+| Clue in the question | Pattern |
+| --- | --- |
+| Sorted array, find a pair; reverse or edit in place | Two pointers |
+| Longest, shortest or best **contiguous** subarray or substring | Sliding window |
+| Many range sum queries | Prefix sums |
+| Sorted array, find a value or a position | Binary search |
+
+**1. Two pointers**
+
+- Idea: keep two indexes and move them by a rule, instead of checking every pair.
+- Opposite ends: start at both ends. For a pair with a target sum in a sorted array, move the left pointer up if the sum is too small and the right pointer down if it is too big.
+- Example: `[1,3,4,6,8]`, target 10. 1+8=9 (move left), 3+8=11 (move right), 3+6=9 (move left), 4+6=10 (found).
+- Same direction: a read pointer visits every item and a write pointer marks where the next kept item goes. Moving zeroes to the end turns `[0,1,0,3,12]` into `[1,3,12,0,0]`.
+- Cost: O(n) time, O(1) extra space. Merging two sorted arrays (exercise 2 above) is also this pattern.
+- Practice: [344. Reverse String](https://leetcode.com/problems/reverse-string/), [167. Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/), [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/)
+
+**2. Sliding window**
+
+- Idea: keep a stretch of neighbouring items and update it as it moves, instead of recomputing each stretch.
+- Fixed size k: add the item entering, subtract the item leaving. For `[2,1,5,1,3,2]` and k=3 the sums are 8, 7, 9, 6, so the best is 9.
+- Variable size: move the right end to grow. While the window breaks the rule, move the left end to shrink. Record the best valid window.
+- Example: longest substring without repeats in `abcabcbb` is `abc`, length 3.
+- Cost: O(n), because each end only moves forward. A sum rule such as "at least k" needs non-negative numbers, otherwise shrinking does not reliably lower the sum.
+- Practice: [643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/), [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+
+**3. Prefix sums**
+
+- Idea: precompute running totals once, then any range sum is one subtraction.
+- `prefix[i]` is the sum of the first `i` items, so the sum from index `l` to `r` is `prefix[r+1] - prefix[l]`.
+- Example: `[3,1,4,1,5]` gives prefix `[0,3,4,8,9,14]`. The sum of indexes 1 to 3 is 9 - 3 = 6.
+- Cost: O(n) to build, O(1) per query, O(n) space.
+- Practice: [303. Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/), [724. Find Pivot Index](https://leetcode.com/problems/find-pivot-index/)
+
+**4. Binary search**
+
+- Idea: look at the middle of a sorted range and throw away the half that cannot hold the answer.
+- Keep `low` and `high`. While `low <= high`, check the middle. If it is too small set `low = mid + 1`, if too big set `high = mid - 1`.
+- Example: find 9 in `[1,3,5,7,9,11]`. The middle is 5 (go right), then 9 (found).
+- Cost: O(log n) time, O(1) space.
+- Practice: [704. Binary Search](https://leetcode.com/problems/binary-search/), [35. Search Insert Position](https://leetcode.com/problems/search-insert-position/)
+
 ## 6. Hash tables
 
 Source: 11 lessons (intro, hash function, collisions, in different languages, implement a hash table exercise and solution, `keys`, hash tables vs arrays, first recurring character exercise and solution, review). Lessons 008 and 012 had no transcript.
@@ -448,3 +493,52 @@ Source: 11 lessons (intro, hash function, collisions, in different languages, im
 | What does a hash map trade for speed? | O(n) extra space |
 
 **LeetCode after this topic:** [706. Design HashMap](https://leetcode.com/problems/design-hashmap/) (Easy; matches the build-your-own exercise), [387. First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) (Easy; count with a map), and redo [1. Two Sum](https://leetcode.com/problems/two-sum/) with a hash map in O(n).
+
+### Hash map patterns
+
+The common thread: remember what you have seen so you do not have to search for it again.
+
+| Clue in the question | Pattern |
+| --- | --- |
+| "Have I seen this?", duplicates, first repeat | Seen set |
+| Find a pair that adds up to a target | Complement lookup |
+| Counts, anagrams, most frequent | Frequency count |
+| Put items that belong together in groups | Group by key |
+| Count subarrays with a given sum | Prefix sums with a map |
+
+**1. Seen set**
+
+- Idea: walk the items once. If the current one is already in the set, you have your answer, otherwise add it.
+- Example: `[2,5,1,2,3]`: the second 2 is already in the set, so 2 is the first recurring character.
+- Cost: O(n) time, O(n) space, instead of O(n^2) with nested loops.
+- Practice: [217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
+
+**2. Complement lookup**
+
+- Idea: for each number, the partner you need is `target - number`. Look it up, and if it is not there, store the current number with its index.
+- Check before storing, so an item is not paired with itself.
+- Example: `[2,7,11,15]`, target 9. Store 2 at index 0. At 7, the partner 2 is in the map, so the answer is indexes 0 and 1.
+- Cost: O(n) time, O(n) space. Works on unsorted input, unlike two pointers.
+- Practice: [1. Two Sum](https://leetcode.com/problems/two-sum/)
+
+**3. Frequency count**
+
+- Idea: map each item to how many times it appears, then read the counts.
+- Example: `listen` and `silent` give the same letter counts, so they are anagrams.
+- Cost: O(n) time, O(k) space for k distinct items.
+- Practice: [242. Valid Anagram](https://leetcode.com/problems/valid-anagram/), [387. First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/)
+
+**4. Group by key**
+
+- Idea: work out a key that is identical for items in the same group, and append each item to the list under that key.
+- Example: using the sorted letters as the key, `eat`, `tea` and `ate` all go under `aet`.
+- Cost: O(n) lookups, plus the cost of building each key.
+- Practice: [49. Group Anagrams](https://leetcode.com/problems/group-anagrams/)
+
+**5. Prefix sums with a map**
+
+- Idea: a subarray sums to k when the current running total minus an earlier running total equals k. Keep a map of how often each total has appeared.
+- Start with `{0: 1}`. At each item, add it to the total, add the count stored for `total - k` to the answer, then record the total.
+- Example: `[1,2,3]`, k=3 gives 2 subarrays: `[1,2]` and `[3]`.
+- Cost: O(n) time, O(n) space. Handles negative numbers, unlike a sliding window.
+- Practice: [560. Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/)
