@@ -1,6 +1,6 @@
 # Foundations
 
-**Source:** FDE course: technical sessions 01 (AI landscape) and 07 (machine learning), and the Week 1 Tech session "AI Landscape" (instructor Sumit Shukla)
+**Source:** FDE course: technical sessions 01 (AI landscape) and 07 (machine learning), and the two Week 1 Tech sessions (AI landscape, then the follow-up on context and RAG), instructor Sumit Shukla
 
 **Dates:** 2026-01-22 and 2026-05-28 for the first two | **Track:** Technical
 
@@ -34,7 +34,7 @@ The vocabulary everything else builds on: what machine learning is, how we got f
 | About 2015 | Rule-based chatbots | No natural language understanding, tied to one domain, slow |
 | 2017 | "Attention Is All You Need": the Transformer and the attention mechanism | The breakthrough that made training on internet-scale data possible |
 | November 2022 | ChatGPT (GPT-3.5). GPT = Generative Pre-trained Transformer | Fun, but no clear use case: it hallucinated, could not reach tools, could not think |
-| 2023 to 2025 | Reasoning, multimodality, structured output, tool access, then agents | See section 6 |
+| 2023 to 2025 | Reasoning, multimodality, structured output, tool access, then agents | See section 8 |
 
 ### From deep learning to GPT
 
@@ -101,7 +101,65 @@ An LLM is a neural network with billions of parameters, trained to predict the n
 - **A wrong goal means wrong reasoning.** If the model builds the wrong context at the start, everything after it is wrong, however careful. This is the instructor's explanation of failures like counting letters in "strawberry" or the "should I walk to the car wash" puzzle. Part of the answer is tokenisation, which comes next session.
 - **Models can still be wrong even when they reason**, because each reasoning step is also generated.
 
-## 6. What was added after ChatGPT
+## 6. What the model knows, and how to feed it
+
+### Parametric knowledge and the knowledge cutoff
+
+- Training on internet data produces the model's **weights**, also called **parameters**. What the model knows from training is its **parametric knowledge**.
+- Training stops on a date, the **knowledge cutoff**. For anything newer the model relies on a tool call. Ask "who won the 2026 T20 World Cup?" and a model with a web search tool sees that its parametric knowledge cannot answer, calls the tool, and uses the result to write the reply.
+- The **number** of weights is fixed by the architecture before training starts. More data makes each weight more accurate, not the model larger.
+- The **precision** of the weights (how many decimals) changes the size in GB. With the same number of weights, 2.1 takes less space than 2.1234567. This is the same idea as quantization in section 10.
+- The **transformer** is the smallest building block. How transformers are connected is the **architecture**, which differs by provider. Gemma runs on phones and edge devices because of its architecture.
+- The instructor's analogy: some parameters are idle and only wake up when needed, like opening the "unscrewing" folder in your head, so the model does not burn all its memory at once. He said he would explain when this happens in a later session.
+- Weights are fixed after training. Each input produces numbers that decide the next token, and that token plus the numbers decide the one after.
+- Words and tokens are roughly but not exactly the same. A word can be split anywhere, by a tokenisation algorithm, not by spaces or commas.
+
+### The context window and context rot
+
+- The **context window** is how many tokens the model can attend to at once. Each question and answer is appended to it. When it is full the model says to start a new conversation.
+- **Context rot:** if you give the model a huge document, little room is left for its own knowledge. Two problems follow. Long chats run out of space sooner, and a window that is 90% document leaves no memory for the model to load what it knows, so it keeps answering from the document even for questions the document does not cover, and hallucinates.
+- You cannot paste a 7,000 page company policy into the model. The model also does not know your private data.
+
+### Context engineering: RAG and tool calls
+
+**Context engineering** is the engineering that manages the context window while still getting good answers. There are two ways to add knowledge:
+
+| Way | How it works |
+| --- | --- |
+| **RAG** | Retrieve the relevant part of your documents and put only that into the prompt |
+| **Tool calls** | The model asks a tool, such as web search, with a JSON query. The result becomes extra context |
+
+**RAG (Retrieval-Augmented Generation) in short**
+
+1. Split the document into **chunks** (for example one page each).
+2. An **embedding model** turns each chunk into a vector that carries its meaning.
+3. Store the vectors in a **vector database**.
+4. At question time the **retriever** turns the question into a vector too, runs a **similarity search**, and finds the closest chunk (say page 5000).
+5. The question plus that chunk go to the LLM, which writes the answer.
+
+"Retrieval" because you fetch the chunk, "augmented" because the LLM now has your content added, "generation" because it writes the reply. For chunking strategies, types of RAG, embeddings and retrieval in depth, see the [RAG notes](../rag/notes.md).
+
+## 7. Open source and proprietary models
+
+| | Open source | Proprietary |
+| --- | --- | --- |
+| Examples | Gemma (Google), Llama (Meta), Qwen | Gemini (Google), GPT (OpenAI), Claude (Anthropic) |
+| Access | Download from Hugging Face and run it yourself | Used through the provider's servers or paid plan |
+| Capability | Less capable, in the instructor's words | Stronger at solving problems |
+| Good for | Daily tasks on a local machine, such as rewriting English, and as a base to fine-tune | Hard problems, agentic work |
+
+Why Gemini differs from Gemma, per the instructor, even though both come from the same company:
+
+- **More parameters** (a bigger knowledge base) in Gemini.
+- **Tool calling built in**, so it is agentic out of the box. With Gemma you code the tool calling yourself.
+- **Extra domain-specific data** that belongs to Google, where the open model uses public data only.
+- **Human fine-tuning:** people talked to Gemini and tuned it on user responses. Gemma did not go through this.
+
+Hugging Face works like a social site for models: you can see what was just released, what is trending, and how many parameters each model has.
+
+**Fine-tuning** was introduced as the way to adapt a general model to your domain, for example for a medical or pharmaceutical company. The transcript cuts off before the explanation, and the question of whether fine-tuning changes the weights was deferred, so this is left for a later session.
+
+## 8. What was added after ChatGPT
 
 | Capability | What it means | Notes |
 | --- | --- | --- |
@@ -128,7 +186,7 @@ Example: "I am hungry, book me a meal on Zomato."
 - Different providers connect tools in different ways. Claude uses MCP (Model Context Protocol), and each provider has had its own mechanism. MCP is a later topic.
 - Web search runs on a search engine and needs no login. Services such as Zomato or Razorpay need the user to authorise first (for example with an OTP).
 
-## 7. Agents and multi-agent systems
+## 9. Agents and multi-agent systems
 
 - **Agent:** an LLM connected to a tool, specialised to solve one problem. LLM plus tools.
 - **Multi-agent system:** a **master LLM** coordinating several agents. Each agent has its own LLM (its own brain) and its own tools, and its own schema for its own service. You cannot reuse one handshake across services, so each worker agent handles its own.
@@ -138,7 +196,7 @@ Example: "I am hungry, book me a meal on Zomato."
 
 This is where the industry value is: autonomous agents that take over iterative, repetitive tasks. See the [agents notes](../agents/) for how to build them.
 
-## 8. When not to use an LLM
+## 10. When not to use an LLM
 
 AI is an addition, not a replacement. The question for a forward deployed engineer is whether a problem needs an LLM at all.
 
@@ -169,6 +227,11 @@ Model weights are numbers with many decimal places. **Quantization** keeps fewer
 | What is reasoning, and what does it cost? | The model thinks and questions itself before answering. More thinking uses more tokens, so it costs more |
 | Why does tool calling need structured output? | A service accepts only a strict request format. The model must produce exactly that, or the call fails |
 | What is an agent, and what is a multi-agent system? | An agent is an LLM plus tools. A multi-agent system is a master LLM directing several agents toward a goal, autonomously |
+| What is parametric knowledge, and what is the knowledge cutoff? | What the model learned in training (its weights), and the date training stopped. For newer facts it calls a tool |
+| Why not paste a 7,000 page document into the prompt? | It may not fit the context window, and a window full of document leaves no room for the model's own knowledge (context rot) |
+| What is context engineering? | Managing what goes into the context window. The two ways are RAG and tool calls |
+| How does RAG work? | Chunk, embed, store in a vector database, embed the question, similarity search, send the best chunk plus the question to the LLM |
+| How do open source and proprietary models differ? | Open ones you download and host and are less capable. Proprietary ones are bigger, come with tool calling and extra tuning, and are used through the provider |
 | When should you not use an LLM? | When the task is deterministic (labelling, rules, RPA) and classical ML or rules do it more controllably |
 
 ## Notes
@@ -182,4 +245,8 @@ Model weights are numbers with many decimal places. **Quantization** keeps fewer
   - The embedding size of 1024 was quoted for OpenAI. Sizes vary by model, so I described it as "many numbers" with 1024 as the quoted example.
   - The side question on Google's quantization paper was only partly explained and the audio was garbled, so I kept only the general idea of quantization.
   - "Claude uses MCP, OpenAI uses its own mechanism" is how the instructor described it. MCP is now supported across providers, so read it as the situation at the time.
-- The Quick Q&A rows from "How does an LLM write an answer?" down are new, built from the Week 1 session.
+- The Quick Q&A rows from "How does an LLM write an answer?" down are new, built from the two Week 1 sessions.
+- **Second session** (the file was named "Dev Env Setup" but holds a follow-up on context, RAG and model types, with no setup content). The transcript is an excerpt with gaps (for example 01:44 to 02:27), and it opens with a recap quiz that I left out along with course logistics.
+- Sections 6 and 7 came from it. The RAG outline there is short on purpose, with the detail left in the [RAG notes](../rag/notes.md).
+- Two claims are the instructor's and I did not verify them: that Gemma and Gemini share the same training data, and that open source models are less capable. Treat both as general, not exact.
+- The idle and active parameters analogy was deferred by the instructor. I recorded only the analogy.

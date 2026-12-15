@@ -1,6 +1,6 @@
 # RAG
 
-**Source:** FDE course, technical session 16
+**Source:** FDE course, technical session 16, and the Week 1 Tech session 2 (the example below)
 
 ## Going In
 
@@ -74,3 +74,14 @@
   - use cosine similarity
   - the input question also converts into vector representation using the same embedding models
 - the retrieval step is carried out using cosine similarity. Two vectors are considered close if the angle between them is small.
+
+## Worked example: company leave policy
+
+Used in Week 1 to show why RAG exists. For the wider picture (context window, context rot, context engineering) see the [foundations notes](../foundations/notes.md#6-what-the-model-knows-and-how-to-feed-it).
+
+- **Problem:** "How many days of leave can I take as per my company policy?" The model does not know your policy, and a 7,000 page document will not fit the context window. Even if it fit, it would crowd out the model's own memory.
+- **Ingest:** each page is a chunk. An embedding model turns each page into a vector, and the vectors go into a vector database.
+- **Retrieve:** the question becomes a query vector. The retriever finds the most similar vector, say page 5000.
+- **Generate:** the question plus page 5000 go to the LLM, which answers from that page.
+- **Why the name:** retrieval because you fetch the page, augmentation because the LLM is given the page with the question, generation because it writes the reply.
+- Context engineering can also be done with a tool call, such as a web search, which returns extra context to the LLM.

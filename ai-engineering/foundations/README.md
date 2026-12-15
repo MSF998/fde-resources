@@ -6,7 +6,7 @@ The background everything else builds on: what machine learning is, the layers o
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, LLM limits, reasoning, structured output and tool calling, agents and multi-agent systems, when not to use an LLM |
+| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, LLM limits, parametric knowledge and the context window, RAG in short, open source vs proprietary models, reasoning, structured output and tool calling, agents and multi-agent systems, when not to use an LLM |
 
 ## Jump to
 
@@ -15,9 +15,11 @@ The background everything else builds on: what machine learning is, the layers o
 - [How AI evolved](./notes.md#3-how-ai-evolved)
 - [How an LLM responds](./notes.md#4-how-an-llm-responds)
 - [LLMs and their limits](./notes.md#5-llms-and-their-limits)
-- [What was added after ChatGPT](./notes.md#6-what-was-added-after-chatgpt)
-- [Agents and multi-agent systems](./notes.md#7-agents-and-multi-agent-systems)
-- [When not to use an LLM](./notes.md#8-when-not-to-use-an-llm)
+- [What the model knows, and how to feed it](./notes.md#6-what-the-model-knows-and-how-to-feed-it)
+- [Open source and proprietary models](./notes.md#7-open-source-and-proprietary-models)
+- [What was added after ChatGPT](./notes.md#8-what-was-added-after-chatgpt)
+- [Agents and multi-agent systems](./notes.md#9-agents-and-multi-agent-systems)
+- [When not to use an LLM](./notes.md#10-when-not-to-use-an-llm)
 
 ## Check yourself
 
@@ -32,6 +34,9 @@ Answer from memory, then open the notes.
 7. Why does tool calling need structured output?
 8. What makes a system multi-agent? Walk through the hiring example.
 9. When would you choose classical ML or rules over an LLM?
+10. What are parametric knowledge, the knowledge cutoff and context rot?
+11. Walk through RAG with the company leave policy example.
+12. How do open source and proprietary models differ?
 
 ## Related
 
