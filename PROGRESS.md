@@ -4,8 +4,7 @@ Tracked by topic. Ticked items have notes logged.
 
 ## AI Engineering
 
-- [x] [AI landscape](./ai-engineering/foundations/ai-landscape/)
-- [x] [Machine learning](./ai-engineering/foundations/machine-learning/)
+- [x] [Foundations: machine learning and AI landscape](./ai-engineering/foundations/)
 - [x] [Prompt engineering](./ai-engineering/prompting/)
 - [x] [LangChain](./ai-engineering/frameworks/langchain/)
 - [x] [Strands Agents SDK](./ai-engineering/frameworks/strands-agents-sdk/)

@@ -4,7 +4,7 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 
 | Topic | Notes |
 | --- | --- |
-| Foundations | [foundations](./foundations/): [AI landscape](./foundations/ai-landscape/), [machine learning](./foundations/machine-learning/) |
+| Foundations | [foundations](./foundations/): machine learning, the layers of AI, LLM history and limits |
 | Prompting | [prompting](./prompting/) |
 | RAG | [rag](./rag/), [revision sheet](./rag/revision.md) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
