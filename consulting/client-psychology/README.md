@@ -7,6 +7,7 @@ Understanding who you are talking to.
 | Open | What it covers |
 | --- | --- |
 | [Notes](./notes.md) | Stakeholder types, trust and agreement, message skeleton |
+| [Full session notes](./session-notes.md) | The whole session: personas, styles, worked examples, rules and Q&A |
 | [Resources](./resources.md) | Books and models |
 
 ## Check yourself
