@@ -29,7 +29,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Arpit Bhayani Masterclass](./system-design/arpit-bhayani-masterclass/) · [Design documents](./system-design/design-docs/) |
 | Programming | [Python](./programming/python/) · [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) · [DSA](./programming/dsa/) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
-| Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) · [AI agency](./consulting/ai-agency/) |
+| Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) |
 | Projects | [Freight and logistics](./projects/06-freight-logistics-ops/) · [Slice Matic](./projects/slice-matic-discussion/) |
 
 ## How to Revise
