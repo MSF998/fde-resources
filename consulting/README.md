@@ -5,6 +5,7 @@ AI solution design, stakeholder management, business cases and client communicat
 An FDE lives at the intersection of strategic design, client delivery and engineering depth.
 
 - [Client psychology](./client-psychology/)
+- [Discovery and problem definition](./discovery/)
 - [Costing](./costing/)
 - [Governance and ROI](./roi/)
 - [Domain context](./domain-context/)
