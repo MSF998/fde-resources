@@ -1,8 +1,10 @@
 # Foundations
 
-**Source:** FDE course, technical sessions 01 (AI landscape) and 07 (machine learning)
+**Source:** FDE course: technical sessions 01 (AI landscape) and 07 (machine learning), and the Week 1 Tech session "AI Landscape" (instructor Sumit Shukla)
 
-**Dates:** 2026-01-22 and 2026-05-28 | **Track:** Technical
+**Dates:** 2026-01-22 and 2026-05-28 for the first two | **Track:** Technical
+
+The vocabulary everything else builds on: what machine learning is, how we got from rule-based chatbots to LLMs, how an LLM produces text, what was added after ChatGPT (reasoning, multimodality, structured output, tools), and how agents come out of that. Each topic gets its own deeper session later.
 
 ## 1. What machine learning is
 
@@ -22,15 +24,19 @@
 - **Generative AI:** deep learning that creates new content
 - **Agentic AI:** GenAI plus tools. AI with a task and a tool
 
-## 3. How an LLM responds
+**Why neural networks at all?** Exploratory data analysis (EDA) finds the visible patterns. Real outcomes depend on hidden interdependencies: age depends on income, income on credit cards, and so on, across huge data. No human can write that as a formula. A network learns it, because each node does a simple calculation (`y = mx + c` plus a bend) and many nodes together draw a complex boundary. The TensorFlow Playground shows this: a single straight line cannot separate a circle of dots, but a few hidden nodes can.
 
-Tokenise the input prompt, find patterns using attention layers, then predict the most likely token.
+## 3. How AI evolved
 
-**Context engineering** is the systematic practice of curating, structuring and managing everything that is fed into an AI model such as an LLM.
+| When | What | Limit |
+| --- | --- | --- |
+| Before about 2015 | Classical ML at companies like Amazon and Netflix: recommendation systems, where the output is a user, a number or a label | Predicts, does not converse |
+| About 2015 | Rule-based chatbots | No natural language understanding, tied to one domain, slow |
+| 2017 | "Attention Is All You Need": the Transformer and the attention mechanism | The breakthrough that made training on internet-scale data possible |
+| November 2022 | ChatGPT (GPT-3.5). GPT = Generative Pre-trained Transformer | Fun, but no clear use case: it hallucinated, could not reach tools, could not think |
+| 2023 to 2025 | Reasoning, multimodality, structured output, tool access, then agents | See section 6 |
 
-Components of an AI app: system prompt, LLM, memory, tools.
-
-## 4. From deep learning to GPT
+### From deep learning to GPT
 
 Deep learning deals with unstructured data such as images, video and text. It comes in three forms of neural network:
 
@@ -52,13 +58,100 @@ Deep learning deals with unstructured data such as images, video and text. It co
 - In 2017 Ashish Vaswani and team published "Attention Is All You Need". It introduced two ideas that cracked the scaling problem: the attention mechanism and the Transformer architecture (encoder plus decoder).
 - Encoders are stacked on top of each other, and so are decoders. The paper used 6 encoder layers and 6 decoder layers.
 - Flow: input -> encoder -> decoder -> predicted output.
+- It is called an **LLM** because it is trained on a large amount of language data.
+
+## 4. How an LLM responds
+
+Tokenise the input prompt, find patterns using attention layers, then predict the most likely token.
+
+**Context engineering** is the systematic practice of curating, structuring and managing everything that is fed into an AI model such as an LLM. Components of an AI app: system prompt, LLM, memory, tools.
+
+### The generation loop
+
+1. The model reads the prompt and builds a **context**: it summarises the request into a goal, the way you would when someone asks you to make tea.
+2. The context goes through the model and the first word comes out. "Write a story" starts with "Once" because most stories in the training data do.
+3. The context plus the words so far go through the model again for the next word, and so on.
+4. It stops when the model produces a special **end of sentence** word.
+
+(The lesson says "word" on purpose. The real unit is a token, which comes in a later session.)
+
+- **Early models only predicted the next word.** No reasoning, so "how many times can you subtract 10 from 100?" got a fast wrong "10 times". The right answer is once, because after that you are subtracting from 90.
+- **Generation is one way.** If a word is wrong, the model does not go back. The next word is built on top of it.
+- **It is probabilistic and non-deterministic.** At each step the model computes the probability of the next word given the previous ones and the context. Two people with the same prompt get different answers. Even the best models carry "can make mistakes" for this reason. Settings such as temperature help, but you cannot fully control it.
+- **It is not rule-based.** A rule-based system answers "hello" the same way every time. An LLM may say "hello, how are you", "hi" or "hey".
+- **The API is stateless.** ChatGPT.com keeps the conversation history and sends it with every new question, which is why replies improve over a chat. Over an API, every call starts blank unless you send the history yourself.
+- **Everything is a number.** The model produces numbers, not letters. "Hello" might be 1021. Images, audio and video have their own numbers, which is why one family of models can generate all of them.
+- **Embeddings:** each token becomes a vector with many numbers, each standing for a concept (fruit, technology, sweetness, richness). The lesson quoted 1024 numbers per vector for an OpenAI model. How embeddings are made is a later topic.
+
+### Attention in plain words
+
+- Take the sentence "I love Apple products". The model works out how much each word depends on every other word: I to love, I to Apple, love to products, and so on. Each calculation gives an attention score.
+- **Multi-head attention** runs the same process several times in parallel, each time through a different concept. Through a technology concept, "Apple" and "products" score high. Through a fruit concept, "Apple" and "love" score higher. This is how one word gets understood in several contexts.
+- The scores are then fed through a neural network (add and normalise, feed forward) to produce one context. More layers give a better understanding, because the sentence is seen from more angles.
+- **Weights versus scores:** the weights are fixed once training ends. The attention scores are computed fresh for every input.
+- The instructor's reading is that small differences in these scores between runs change the context, which changes the output. See the Notes below for a caveat: in practice the main source of variation is that the next word is sampled from a probability distribution.
 
 ## 5. LLMs and their limits
 
 An LLM is a neural network with billions of parameters, trained to predict the next word by calculating probabilities.
 
-- **Hallucination:** the model invents facts, citations and so on. It sounds right but is not.
-- **Knowledge cutoff:** every LLM's memory freezes on the day its training stopped.
+- **Hallucination:** the model invents facts, citations and so on. It sounds right but is not, and fluent writing makes people believe it. Evals exist to catch this.
+- **Knowledge cutoff:** every LLM's memory freezes on the day its training stopped. Today's models search the web when the answer is not in what they learned ("parametric knowledge"), so asking about a phone that does not exist now ends in "I could not find it, here is the nearest match, can you tell me more?".
+- **Non-determinism breaks workflows through the output.** If a flow says "when the model returns yes, run the next step", the model may return "okay" next time. The fix is engineering: pick the right context, break the task down, and add structure and checks. LLMs cannot be trusted 100%, and this is the engineer's job.
+- **A wrong goal means wrong reasoning.** If the model builds the wrong context at the start, everything after it is wrong, however careful. This is the instructor's explanation of failures like counting letters in "strawberry" or the "should I walk to the car wash" puzzle. Part of the answer is tokenisation, which comes next session.
+- **Models can still be wrong even when they reason**, because each reasoning step is also generated.
+
+## 6. What was added after ChatGPT
+
+| Capability | What it means | Notes |
+| --- | --- | --- |
+| **Reasoning** (2023) | The model listens, thinks, then answers: it questions itself, plans and checks before replying | Multi-level reasoning asks itself several times and takes a lot of tokens, so "pro" modes cost more than fast modes. Choose per use case |
+| **Multimodality** | Input and output beyond text: images, audio, video, screenshots | "Modality" means dimension |
+| **Structured output** | The model is trained to follow a strict schema, such as JSON with fixed keys | The base for tool calling. Enforced with schemas such as Pydantic that limit the model to allowed keys and values |
+| **Tool access** (2024) | The model can call external services, such as web search, Zomato, Razorpay or Airbnb | Gives the "brain" hands |
+
+### Reasoning: when to use it
+
+Reasoning is not always the better choice. Polishing the English of an email needs speed, not deep thought. Strict answers, decisions and planning need reasoning. In a multi-agent system the choice of model per step is also how you save cost.
+
+### Tool calling in four steps
+
+Example: "I am hungry, book me a meal on Zomato."
+
+1. **Context:** the model breaks the request into goals (food, Zomato).
+2. **Plan (reasoning):** check memory for preferences, find none, so ask the user, check the saved address, find restaurants nearby, show the menu, confirm, book.
+3. **Execute:** only the steps it has tools for. Without a Zomato connection it cannot go further.
+4. **Connect the tool:** give the model a Zomato connection and it can carry out the plan.
+
+**Why structured output matters:** a service such as Zomato accepts requests in one strict structure. That structure is a contract, like a language the service speaks. If the model does not follow it, the API call fails. So the model produces something like `{"query": "best restaurants Noida sector 18"}`, the tool runs, the result comes back as extra context, and the model writes the final answer. You can see this in the browser's network tab on ChatGPT: a tool name and a JSON query.
+
+- Different providers connect tools in different ways. Claude uses MCP (Model Context Protocol), and each provider has had its own mechanism. MCP is a later topic.
+- Web search runs on a search engine and needs no login. Services such as Zomato or Razorpay need the user to authorise first (for example with an OTP).
+
+## 7. Agents and multi-agent systems
+
+- **Agent:** an LLM connected to a tool, specialised to solve one problem. LLM plus tools.
+- **Multi-agent system:** a **master LLM** coordinating several agents. Each agent has its own LLM (its own brain) and its own tools, and its own schema for its own service. You cannot reuse one handshake across services, so each worker agent handles its own.
+- Two traits make it a multi-agent system: it is **goal-oriented** (you give it a high-level goal) and **autonomous** (it plans, and changes the plan on the fly).
+
+**Example: hiring.** Goal: "hire two SDEs with 5 years of experience". The master LLM asks a Naukri agent and a LinkedIn agent for 10 profiles each. Each worker decides how to search its own API. The master then asks a Gmail agent to email the candidates for resumes. If Naukri is down, try LinkedIn. If LinkedIn is down, wait two days and retry. If a candidate does not reply, send a reminder. All of this fault tolerance is the master LLM's job.
+
+This is where the industry value is: autonomous agents that take over iterative, repetitive tasks. See the [agents notes](../agents/) for how to build them.
+
+## 8. When not to use an LLM
+
+AI is an addition, not a replacement. The question for a forward deployed engineer is whether a problem needs an LLM at all.
+
+- If the task is **labelling or classification** with a deterministic need, classical ML is more controlled (the instructor used a random forest for a client this way).
+- If a process is rule based, **RPA** may be enough.
+- LLMs fit where **judgment** is needed, such as reading a customer's sentiment to decide whether to reply or just thank them.
+- A model that always generated the same thing would be overfitted and not useful for open-ended work. The point of an LLM is variety within a guided system.
+
+How to decide is what the rest of the course teaches. See [how to approach AI system design](../ai-system-design.md), where "does it need a model at all?" is one of the first questions.
+
+### A side note: quantization
+
+Model weights are numbers with many decimal places. **Quantization** keeps fewer digits (for example 32 bits down to a few). The model gets smaller and faster, and accuracy drops a little. It is how large models are shrunk for small devices.
 
 ## Quick Q&A
 
@@ -69,8 +162,24 @@ An LLM is a neural network with billions of parameters, trained to predict the n
 | Name the path from deep learning to GPT | Deep learning, RNN, LSTM, GRU, attention, encoder-decoder, Transformer, BERT, GPT |
 | How do generative AI and agentic AI differ? | Generative AI creates content. Agentic AI adds tools and a task |
 | What are hallucination and knowledge cutoff? | Confident invented facts, and memory frozen at the end of training |
+| How does an LLM write an answer? | It builds a context, then predicts one word at a time, feeding each word back in, until an end-of-sentence word |
+| Why do two people get different answers to the same prompt? | Each next word is sampled from probabilities, so generation is non-deterministic |
+| Why does a chat improve over turns but an API call does not? | The chat app resends the history. API calls are stateless |
+| What is multi-head attention? | The same attention process run in parallel through different concepts, so a word is understood in several contexts |
+| What is reasoning, and what does it cost? | The model thinks and questions itself before answering. More thinking uses more tokens, so it costs more |
+| Why does tool calling need structured output? | A service accepts only a strict request format. The model must produce exactly that, or the call fails |
+| What is an agent, and what is a multi-agent system? | An agent is an LLM plus tools. A multi-agent system is a master LLM directing several agents toward a goal, autonomously |
+| When should you not use an LLM? | When the task is deterministic (labelling, rules, RPA) and classical ML or rules do it more controllably |
 
 ## Notes
 
-- Merged from the former `ai-landscape` and `machine-learning` notes. Content is unchanged apart from tidying: the machine learning note was one run-on paragraph and is now a table, and the author of the definition (Tom Mitchell) is named.
-- The Quick Q&A section is new and is built from the old "Check yourself" questions.
+- Merged from the former `ai-landscape` and `machine-learning` notes, plus the Week 1 Tech session. Earlier content is unchanged apart from tidying: the machine learning note was one run-on paragraph and is now a table, and the author of the definition (Tom Mitchell) is named.
+- **Source:** the Week 1 transcript is a raw 2.5 hour Zoom capture. I kept the teaching and the substantive questions, and left out the host's welcome, class logistics, the instructor's self-introduction, the Discord and LMS chatter, and questions that were deferred to later sessions.
+- **Not covered yet, by the instructor's own plan:** tokenisation, embeddings in depth, parametric knowledge, MCP, the Google quantization paper, and how images and video are produced from numbers.
+- **Corrections and caveats from me:**
+  - The instructor said ChatGPT launched on "20th or 22nd of November 2022". I wrote "November 2022". Check the exact date before quoting it.
+  - The explanation that attention scores themselves vary between runs is the instructor's view. The standard explanation is that the model computes a probability for every possible next token and then samples from it (temperature and similar settings control how). Given identical input, the attention calculation itself is deterministic. I kept both points, and the section 4 line says the sampling matters most. Treat the sampling account as the one to use in an interview.
+  - The embedding size of 1024 was quoted for OpenAI. Sizes vary by model, so I described it as "many numbers" with 1024 as the quoted example.
+  - The side question on Google's quantization paper was only partly explained and the audio was garbled, so I kept only the general idea of quantization.
+  - "Claude uses MCP, OpenAI uses its own mechanism" is how the instructor described it. MCP is now supported across providers, so read it as the situation at the time.
+- The Quick Q&A rows from "How does an LLM write an answer?" down are new, built from the Week 1 session.

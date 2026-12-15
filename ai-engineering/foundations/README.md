@@ -1,20 +1,23 @@
 # Foundations
 
-The background everything else builds on: what machine learning is, the layers of AI, how LLMs came about and where they fall short.
+The background everything else builds on: what machine learning is, the layers of AI, how AI evolved to LLMs, how an LLM produces text, and how tools, agents and multi-agent systems come out of that.
 
 ## Index
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, how an LLM responds, deep learning to GPT, LLM limits |
+| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, LLM limits, reasoning, structured output and tool calling, agents and multi-agent systems, when not to use an LLM |
 
 ## Jump to
 
 - [What machine learning is](./notes.md#1-what-machine-learning-is)
 - [The layers of AI](./notes.md#2-the-layers-of-ai)
-- [How an LLM responds](./notes.md#3-how-an-llm-responds)
-- [From deep learning to GPT](./notes.md#4-from-deep-learning-to-gpt)
+- [How AI evolved](./notes.md#3-how-ai-evolved)
+- [How an LLM responds](./notes.md#4-how-an-llm-responds)
 - [LLMs and their limits](./notes.md#5-llms-and-their-limits)
+- [What was added after ChatGPT](./notes.md#6-what-was-added-after-chatgpt)
+- [Agents and multi-agent systems](./notes.md#7-agents-and-multi-agent-systems)
+- [When not to use an LLM](./notes.md#8-when-not-to-use-an-llm)
 
 ## Check yourself
 
@@ -25,6 +28,14 @@ Answer from memory, then open the notes.
 3. Name the path from deep learning to GPT.
 4. How do generative AI and agentic AI differ?
 5. What are hallucination and knowledge cutoff?
+6. Walk through how an LLM writes an answer, and why two runs differ.
+7. Why does tool calling need structured output?
+8. What makes a system multi-agent? Walk through the hiring example.
+9. When would you choose classical ML or rules over an LLM?
+
+## Related
+
+- [Agents](../agents/) and [AI system design](../ai-system-design.md): where these ideas get built.
 
 ---
 
