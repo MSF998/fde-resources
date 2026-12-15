@@ -9,7 +9,8 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 | RAG | [rag](./rag/), [revision sheet](./rag/revision.md) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
 | Frameworks | [all](./frameworks/): [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [MCP](./frameworks/model-context-protocol/) |
-| Evals and observability | [evaluation](./evals-observability/evaluation/), [observability](./evals-observability/observability/), [all](./evals-observability/) |
+| Evals | [evals](./evals/) |
+| Observability | [observability](./observability/) |
 | Cloud | [Amazon Bedrock and AgentCore](./cloud/amazon-bedrock/) |
 
 The [Applied AI cohort](./applied-ai-cohort.md) notes are spread across these topics; that page lists them in order.

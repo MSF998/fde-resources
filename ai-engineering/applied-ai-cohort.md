@@ -8,5 +8,5 @@ My own notes and interview Q&A from six sessions on building reliable LLM system
 | 02 | [Tool use and RAG](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 03 | [Building agents](./agents/applied-ai-03-building-agents.md) |
 | 04 | [Memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md) |
-| 05 | [Evals, safety and agentic systems](./evals-observability/applied-ai-05-evals-safety-and-agentic-systems.md) |
-| 06 | [Productionization and gotchas](./evals-observability/applied-ai-06-productionization-and-gotchas.md) |
+| 05 | [Evals, safety and agentic systems](./evals/applied-ai-05-evals-safety-and-agentic-systems.md) |
+| 06 | [Productionization and gotchas](./observability/applied-ai-06-productionization-and-gotchas.md) |

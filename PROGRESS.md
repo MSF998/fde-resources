@@ -10,7 +10,7 @@ Tracked by topic. Ticked items have notes logged.
 - [x] [Strands Agents SDK](./ai-engineering/frameworks/strands-agents-sdk/)
 - [x] [Agentic AI](./ai-engineering/agents/)
 - [x] [Harness engineering](./ai-engineering/agents/harness-engineering/)
-- [x] [Observability](./ai-engineering/evals-observability/observability/)
+- [x] [Observability](./ai-engineering/observability/)
 - [x] [Amazon Bedrock](./ai-engineering/cloud/amazon-bedrock/)
 
 ## Programming

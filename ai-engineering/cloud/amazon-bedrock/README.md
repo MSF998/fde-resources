@@ -26,7 +26,7 @@ Answer from memory, then open the notes.
 
 ## Related
 
-- [AgentCore Observability](../../evals-observability/observability/agent-core-observability.md)
+- [AgentCore Observability](../../observability/agent-core-observability.md)
 
 ---
 

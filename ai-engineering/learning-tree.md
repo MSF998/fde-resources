@@ -51,7 +51,7 @@ flowchart LR
 | Step in the trunk | Question it raises | Go to |
 | --- | --- | --- |
 | Before the trunk | What is a model, and what can it do? | [Foundations](./foundations/) |
-| 2. Define good | How do I measure quality? | [Evaluation](./evals-observability/evaluation/) |
+| 2. Define good | How do I measure quality? | [Evaluation](./evals/) |
 | 3. Pick the shape | Does it need documents? | [RAG](./rag/) |
 | 3. Pick the shape | Does the model choose the steps? | [Agents](./agents/), [agentic patterns](./agents/agentic-patterns.md) |
 | 3. Pick the shape | Do I need several agents? | [Memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md) |
@@ -60,8 +60,8 @@ flowchart LR
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/) |
 | 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/) |
-| 7. Failures | What goes wrong and how do I limit it? | [Safety and productionization](./evals-observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |
-| 8. Evals and monitoring | How do I see it in production? | [Observability](./evals-observability/observability/) |
+| 7. Failures | What goes wrong and how do I limit it? | [Safety and productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |
+| 8. Evals and monitoring | How do I see it in production? | [Observability](./observability/) |
 
 ## AgentCore branch
 
@@ -73,7 +73,7 @@ flowchart LR
 | Gateway | [Gateway](./cloud/amazon-bedrock/agent-core-gateway.md) |
 | Identity | [Identity](./cloud/amazon-bedrock/agent-core-identity.md) |
 | Tools | [Tools](./cloud/amazon-bedrock/agent-core-tools.md) |
-| Observability | [AgentCore observability](./evals-observability/observability/agent-core-observability.md) |
+| Observability | [AgentCore observability](./observability/agent-core-observability.md) |
 | Choosing a model | [Model selection](./cloud/amazon-bedrock/model-selection.md) |
 
 ## Suggested order
@@ -82,7 +82,7 @@ flowchart LR
 2. [Prompting](./prompting/), then [RAG](./rag/), because most designs start there.
 3. [Agents](./agents/), then [memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md).
 4. A framework: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/) for stateful flows.
-5. [Evaluation](./evals-observability/evaluation/) and [observability](./evals-observability/observability/), which you should already be doing alongside the steps above.
+5. [Evaluation](./evals/) and [observability](./observability/), which you should already be doing alongside the steps above.
 6. [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/) to run it for real.
 
 The order is my suggestion. Change it to match what you are building.
