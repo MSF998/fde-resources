@@ -8,6 +8,8 @@ Main points from the course, for building and interviews. Each new transcript ba
 
 Source: lessons 1 to 3 (course introduction, what is system design, how to approach system design). The course has 36 lessons.
 
+Diagram: [The process](./diagrams.md#the-process-1-2)
+
 **What system design is**
 
 - You have requirements and need to build a product. You decide the architecture (databases, API servers, CDN), the components inside each module (web server, database, cache) and the modules (e.g. authentication inside Facebook), and how they interact.
@@ -46,6 +48,8 @@ Source: lessons 1 to 3 (course introduction, what is system design, how to appro
 ## 2. How to tell you have built a good system
 
 Source: lesson 4 (how do you evaluate that you have built a good system).
+
+Diagram: [The process](./diagrams.md#the-process-1-2)
 
 Any system can be extended forever, so you need a test for when a design is good enough.
 
@@ -87,6 +91,8 @@ Components may share a database. What must not overlap is the job each one does.
 ## 3. Relational databases and ACID
 
 Source: lesson 5 (relational databases).
+
+Diagram: [Transactions and isolation](./diagrams.md#transactions-and-isolation-3-4)
 
 The database is the most brittle part of most architectures. It accounts for much of the latency, and if it goes down it takes everything with it.
 
@@ -133,6 +139,8 @@ A **transaction** is a group of statements treated as one unit: start it, run th
 
 Source: lesson 6 (database isolation levels, demonstrated on MySQL).
 
+Diagram: [Transactions and isolation](./diagrams.md#transactions-and-isolation-3-4)
+
 Isolation levels set how much one transaction can see of another that is running at the same time. SQL-92 defines four.
 
 | Level | A read sees | Problem | Cost |
@@ -169,6 +177,8 @@ Isolation levels set how much one transaction can see of another that is running
 ## 5. Scaling databases: vertical, read replicas and sharding
 
 Source: lesson 7 (scaling databases). The same strategies apply to other stateful systems, relational or not.
+
+Diagram: [The database is struggling](./diagrams.md#the-database-is-struggling-5-6) · [Replication: synchronous vs asynchronous](./diagrams.md#replication-synchronous-vs-asynchronous-5)
 
 **Vertical scaling**
 
@@ -213,6 +223,8 @@ Source: lesson 7 (scaling databases). The same strategies apply to other statefu
 ## 6. Sharding and partitioning
 
 Source: lesson 8 (sharding and partitioning).
+
+Diagram: [The database is struggling](./diagrams.md#the-database-is-struggling-5-6) · [Sharding and partitioning](./diagrams.md#sharding-and-partitioning-6)
 
 People use the two words loosely. In short, a **database is sharded** and **data is partitioned**.
 
@@ -261,6 +273,8 @@ People use the two words loosely. In short, a **database is sharded** and **data
 
 Source: lesson 9 (non-relational databases).
 
+Diagram: [Which database?](./diagrams.md#which-database-7-8)
+
 "NoSQL" covers very different databases. What loosely joins them is **sharding out of the box**: they do not assume all data is on one node.
 
 - "NoSQL scales and relational does not" is a misconception. A relational database can be sharded if you give up cross-shard foreign keys and transactions.
@@ -293,6 +307,8 @@ Source: lesson 9 (non-relational databases).
 ## 8. Picking the right database, and what caching is
 
 Source: lessons 10 (picking the right database) and 11 (what is caching).
+
+Diagram: [Which database?](./diagrams.md#which-database-7-8) · [Cache-aside read](./diagrams.md#cache-aside-read-8-9)
 
 **Picking a database**
 
@@ -338,6 +354,8 @@ Source: lessons 10 (picking the right database) and 11 (what is caching).
 ## 9. Populating and scaling a cache, and caching at different levels
 
 Source: lessons 12 (populating and scaling a cache) and 13 (caching at different levels).
+
+Diagram: [Cache-aside read](./diagrams.md#cache-aside-read-8-9) · [Blob storage and CDN](./diagrams.md#blob-storage-and-cdn-9-14)
 
 **Populating a cache**
 
@@ -397,6 +415,8 @@ Source: lessons 12 (populating and scaling a cache) and 13 (caching at different
 
 Source: lessons 14 (message brokers and queues) and 15 (message streams and Kafka essentials).
 
+Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Queue vs stream](./diagrams.md#queue-vs-stream-10)
+
 **Synchronous vs asynchronous**
 
 - Synchronous: the request is handled and answered immediately (load a feed, log in, make a payment).
@@ -453,6 +473,8 @@ Source: lessons 14 (message brokers and queues) and 15 (message streams and Kafk
 
 Source: lessons 16 (real-time pub/sub) and 17 (load balancers).
 
+Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Load balancing](./diagrams.md#load-balancing-11)
+
 **Real-time pub/sub**
 
 - Queues and streams are pull-based: consumers fetch messages at their own pace from a buffer. Pub/sub pushes: when a publisher sends an event on a channel, the broker immediately forwards it to everyone currently subscribed.
@@ -495,6 +517,8 @@ Source: lessons 16 (real-time pub/sub) and 17 (load balancers).
 ## 12. Circuit breakers and data redundancy
 
 Source: lessons 18 (circuit breakers; the file is titled "Circuit Balancers") and 19 (data redundancy and recovery).
+
+Diagram: [Circuit breaker](./diagrams.md#circuit-breaker-12)
 
 **Cascading failures**
 
@@ -539,6 +563,8 @@ Source: lessons 18 (circuit breakers; the file is titled "Circuit Balancers") an
 ## 13. Leader election, client-server model, HTTP and WebSockets
 
 Source: lessons 20 (leader election for auto-recovery) and 21 (client-server model and communication protocols).
+
+Diagram: [How should two parts talk?](./diagrams.md#how-should-two-parts-talk-10-11-13) · [Leader election](./diagrams.md#leader-election-13)
 
 **Leader election for automatic recovery**
 
@@ -587,6 +613,8 @@ Source: lessons 20 (leader election for auto-recovery) and 21 (client-server mod
 
 Source: lesson 22 (blob storage and S3).
 
+Diagram: [Blob storage and CDN](./diagrams.md#blob-storage-and-cdn-9-14)
+
 **What blob storage is**
 
 - Blob = binary large object: any file, treated as a stream of bytes with no schema or format constraints. S3 (AWS managed service) is the best-known example; GCS, Azure storage and HDFS are similar.
@@ -634,6 +662,8 @@ Source: lesson 22 (blob storage and S3).
 
 Source: lesson 23 (Bloom filters).
 
+Diagram: [Bloom filter](./diagrams.md#bloom-filter-15)
+
 **What and why**
 
 - A Bloom filter is a probabilistic (approximate) data structure. If it says "no", the item is definitely not in the set. If it says "yes", the item may be in the set (a false positive is possible).
@@ -679,6 +709,8 @@ Source: lesson 23 (Bloom filters).
 
 Source: lesson 24 (consistent hashing).
 
+Diagram: [Consistent hashing](./diagrams.md#consistent-hashing-16)
+
 **What it is (and isn't)**
 
 - Consistent hashing is an algorithm, really a function call, that answers one question: which node owns this key (or request, or partition)? It is not a service, and it does not move data for you.
@@ -722,6 +754,8 @@ Source: lesson 24 (consistent hashing).
 
 Source: lesson 25 (introduction to big data tools).
 
+Diagram: [Big data job](./diagrams.md#big-data-job-17)
+
 **What big data processing is**
 
 - A set of tools that process data in a distributed way on commodity hardware (ordinary general-purpose cloud machines, not costly specialized hardware): divide and conquer when one machine isn't enough.
@@ -759,6 +793,8 @@ Source: lesson 25 (introduction to big data tools).
 
 Source: lesson 26 (design e-commerce product listing). The remaining lessons (27 to 36) are case studies, which follow in later sections.
 
+Diagram: [E-commerce product listing](./diagrams.md#e-commerce-product-listing-18)
+
 **Requirements:** a small shop owner with about 100 products. The owner adds, updates and deletes products; customers browse the catalog. No payments. Traffic from customers is read heavy; writes come only from the owner.
 
 **Design steps**
@@ -795,6 +831,8 @@ Source: lesson 26 (design e-commerce product listing). The remaining lessons (27
 ## 19. Case study: API rate limiter
 
 Source: lesson 27 (designing an API rate limiter).
+
+Diagram: [API rate limiter](./diagrams.md#api-rate-limiter-19)
 
 **Requirements:** limit the requests in a given period (e.g. 1,000 per second, drop the rest); let developers set thresholds at a granular level (per API route, e.g. via an annotation); and add no meaningful overhead to each request. A breach returns HTTP 429 (too many requests).
 
@@ -844,6 +882,8 @@ Source: lesson 27 (designing an API rate limiter).
 
 Source: lesson 28 (designing and scaling notifications).
 
+Diagram: [Notification service](./diagrams.md#notification-service-20)
+
 **Requirements:** send notifications to users over several channels (email, Android push, iOS push, SMS), horizontally scalable, with high fan-out. Design for extensibility, and anticipate unstated needs.
 
 **Build-up**
@@ -877,6 +917,8 @@ Source: lesson 28 (designing and scaling notifications).
 ## 21. Case study: real-time abuse masker
 
 Source: lesson 29 (designing a real-time abuse masker).
+
+Diagram: [Real-time abuse masker](./diagrams.md#real-time-abuse-masker-21)
 
 **Problem:** a live stream served by one server, with a chat box. Abusive words in chat messages must be masked in real time (replaced with stars, or deleted). The point of the lesson: not everything needs to be a service.
 
@@ -914,6 +956,8 @@ Source: lesson 29 (designing a real-time abuse masker).
 ## 22. Case study: Tinder-style feed
 
 Source: lesson 30 (designing a Tinder feed).
+
+Diagram: [Tinder-style feed](./diagrams.md#tinder-style-feed-22)
 
 **Problem:** show each user a feed of nearby profiles with common interests; support swipe left (no) and right (yes); never show a profile the user has already swiped; create a match when both swipe right. Lesson goals: geospatial data and efficiency at scale.
 
@@ -975,6 +1019,8 @@ Source: lesson 30 (designing a Tinder feed).
 
 Source: lesson 31 (designing Twitter trends).
 
+Diagram: [Twitter trends](./diagrams.md#twitter-trends-23)
+
 **Problem:** the trends page shows trending topics and entities (not just hashtags). Clicking a trend shows a representative image and top articles from reliable sources. Lesson point: a simple-looking feature hides many components; build it one piece at a time from input to output.
 
 **A. Input: tweets into Kafka**
@@ -1019,6 +1065,8 @@ Source: lesson 31 (designing Twitter trends).
 ## 24. Case study: URL shortener
 
 Source: lesson 32 (designing a URL shortener).
+
+Diagram: [URL shortener](./diagrams.md#url-shortener-24)
 
 **Requirements:** generate pseudo-random, human-readable short URLs that are hard to guess; visiting one redirects to the original. Custom aliases are out of scope. Scale: 100 million new URLs per month. Lesson goals: partitioning, sharding and an out-of-the-box id scheme.
 
@@ -1072,6 +1120,8 @@ Source: lesson 32 (designing a URL shortener).
 
 Source: lesson 33 (designing GitHub Gists and Pastebin).
 
+Diagram: [Pastebin / Gists](./diagrams.md#pastebin--gists-25)
+
 **Requirements:** store a text file (up to 10 MB) and share it by URL, public or secret (anyone with the link can open it; secret means it isn't listed on the owner's profile); optional expiry with automatic deletion; unique URLs; only the owner can edit. Lesson goals: don't store what you can derive, and design cost-effectively instead of reflexively adding a cache.
 
 **Storage decision by numbers**
@@ -1123,6 +1173,8 @@ Source: lesson 33 (designing GitHub Gists and Pastebin).
 
 Source: lesson 34 (designing a fraud detection system).
 
+Diagram: [Fraud detection](./diagrams.md#fraud-detection-26)
+
 **Problem:** before a bank transfer completes, check if it's fraudulent. If suspicious, notify or call the customer (for large amounts, support confirms by phone; for small ones, an SMS); the transfer proceeds only when confirmed. Lesson goal: see where big data tools fit and what problem they solve.
 
 **Transaction path**
@@ -1167,6 +1219,8 @@ Source: lesson 34 (designing a fraud detection system).
 ## 27. Case study: recommendation engine
 
 Source: lesson 35 (designing a recommendation engine). The running example is Amazon product recommendations.
+
+Diagram: [Recommendation engine](./diagrams.md#recommendation-engine-27)
 
 **Start naive:** recommend the most popular items to everyone. Simple, but not personal (it may suggest something already bought or far outside the user's price range). Personalization needs ML.
 
@@ -1215,6 +1269,8 @@ Source: lesson 35 (designing a recommendation engine). The running example is Am
 ## 28. Case study: web crawler
 
 Source: lesson 36 (designing a web crawler). Approach: work backwards from the output, one small problem at a time.
+
+Diagram: [Web crawler](./diagrams.md#web-crawler-28)
 
 **Goal and scope:** crawl a huge number of HTTP pages and build an inverted index (for each word, the list of documents that contain it). Relevance ranking is out of scope (TF-IDF is the keyword to look up). Scale and efficiency matter. A crawler (spider) starts from seed URLs, downloads pages, extracts links and visits them breadth-first. Scrapy is the well-known open source tool.
 

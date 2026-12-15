@@ -12,7 +12,7 @@ Diagrams and flows for [the notes](./notes.md), to learn from and to reuse in yo
 
 ## Apply it: designing your own system
 
-### The process (1, 2)
+### The process ([1](./notes.md#1-what-system-design-is-and-how-to-approach-it), [2](./notes.md#2-how-to-tell-you-have-built-a-good-system))
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,7 @@ flowchart LR
 
 ## Decision charts
 
-### Which database? (7, 8)
+### Which database? ([7](./notes.md#7-non-relational-databases), [8](./notes.md#8-picking-the-right-database-and-what-caching-is))
 
 ```mermaid
 flowchart TD
@@ -74,7 +74,7 @@ flowchart TD
     E -- no --> DOC[Document database]
 ```
 
-### The database is struggling (5, 6)
+### The database is struggling ([5](./notes.md#5-scaling-databases-vertical-read-replicas-and-sharding), [6](./notes.md#6-sharding-and-partitioning))
 
 ```mermaid
 flowchart TD
@@ -85,7 +85,7 @@ flowchart TD
     C -- "no, writes or size" --> S["Shard. Choose a key that<br/>avoids cross-shard queries"]
 ```
 
-### How should two parts talk? (10, 11, 13)
+### How should two parts talk? ([10](./notes.md#10-asynchronous-processing-message-queues-and-kafka), [11](./notes.md#11-real-time-pubsub-and-load-balancers), [13](./notes.md#13-leader-election-client-server-model-http-and-websockets))
 
 ```mermaid
 flowchart TD
@@ -100,7 +100,7 @@ flowchart TD
 
 ## Building blocks
 
-### Cache-aside read (8, 9)
+### Cache-aside read ([8](./notes.md#8-picking-the-right-database-and-what-caching-is), [9](./notes.md#9-populating-and-scaling-a-cache-and-caching-at-different-levels))
 
 ```mermaid
 sequenceDiagram
@@ -120,7 +120,7 @@ sequenceDiagram
 
 Where to cache, nearest the user first: client, CDN, remote cache, database. Every extra layer is one more thing to invalidate.
 
-### Transactions and isolation (3, 4)
+### Transactions and isolation ([3](./notes.md#3-relational-databases-and-acid), [4](./notes.md#4-database-isolation-levels))
 
 Under **repeatable read**, T2 keeps seeing the old value even after T1 commits.
 
@@ -144,7 +144,7 @@ sequenceDiagram
 | Repeatable read | `a` |
 | Serializable | T1's update and T2's read block each other until one finishes |
 
-### Replication: synchronous vs asynchronous (5)
+### Replication: synchronous vs asynchronous ([5](./notes.md#5-scaling-databases-vertical-read-replicas-and-sharding))
 
 ```mermaid
 sequenceDiagram
@@ -163,7 +163,7 @@ sequenceDiagram
     M-->>R: changes
 ```
 
-### Sharding and partitioning (6)
+### Sharding and partitioning ([6](./notes.md#6-sharding-and-partitioning))
 
 ```mermaid
 flowchart LR
@@ -172,7 +172,7 @@ flowchart LR
     API -->|keys U to Z| S3[(Shard 3)]
 ```
 
-### Queue vs stream (10)
+### Queue vs stream ([10](./notes.md#10-asynchronous-processing-message-queues-and-kafka))
 
 ```mermaid
 flowchart LR
@@ -188,7 +188,7 @@ flowchart LR
     end
 ```
 
-### Load balancing (11)
+### Load balancing ([11](./notes.md#11-real-time-pubsub-and-load-balancers))
 
 ```mermaid
 flowchart LR
@@ -200,7 +200,7 @@ flowchart LR
 
 Servers alike: round robin. Unequal: weighted. Uneven request times: least connections. Need stickiness: hash.
 
-### Circuit breaker (12)
+### Circuit breaker ([12](./notes.md#12-circuit-breakers-and-data-redundancy))
 
 ```mermaid
 flowchart TD
@@ -211,7 +211,7 @@ flowchart TD
     Store -. push by pub/sub to cached flags .-> F
 ```
 
-### Leader election (13)
+### Leader election ([13](./notes.md#13-leader-election-client-server-model-http-and-websockets))
 
 ```mermaid
 flowchart TD
@@ -222,7 +222,7 @@ flowchart TD
     W1 -. if the leader dies, workers elect a new one .-> L
 ```
 
-### Blob storage and CDN (9, 14)
+### Blob storage and CDN ([9](./notes.md#9-populating-and-scaling-a-cache-and-caching-at-different-levels), [14](./notes.md#14-blob-storage-and-s3))
 
 ```mermaid
 flowchart LR
@@ -233,7 +233,7 @@ flowchart LR
     CDN -->|on a miss| S3
 ```
 
-### Bloom filter (15)
+### Bloom filter ([15](./notes.md#15-bloom-filters))
 
 ```mermaid
 flowchart TD
@@ -242,7 +242,7 @@ flowchart TD
     B -- yes --> M["Maybe. Check the source of truth<br/>if a wrong yes matters"]
 ```
 
-### Consistent hashing (16)
+### Consistent hashing ([16](./notes.md#16-consistent-hashing))
 
 A key belongs to the first node clockwise. The ring here runs from 0 to 15.
 
@@ -255,7 +255,7 @@ flowchart LR
 
 Adding a node takes keys only from the next node clockwise. Removing one hands its keys to that next node.
 
-### Big data job (17)
+### Big data job ([17](./notes.md#17-introduction-to-big-data-tools))
 
 ```mermaid
 flowchart LR
@@ -272,7 +272,7 @@ flowchart LR
 
 Each one ends with the idea worth reusing.
 
-### E-commerce product listing (18)
+### E-commerce product listing ([18](./notes.md#18-case-study-e-commerce-product-listing-page))
 
 ```mermaid
 flowchart LR
@@ -286,7 +286,7 @@ flowchart LR
 
 **Reuse:** size the data first. Replicas need no invalidation, a cache does.
 
-### API rate limiter (19)
+### API rate limiter ([19](./notes.md#19-case-study-api-rate-limiter))
 
 ```mermaid
 flowchart LR
@@ -298,7 +298,7 @@ flowchart LR
 
 **Reuse:** a library avoids the network hops of another service.
 
-### Notification service (20)
+### Notification service ([20](./notes.md#20-case-study-notification-service))
 
 ```mermaid
 flowchart LR
@@ -317,7 +317,7 @@ flowchart LR
 
 **Reuse:** separate priorities so bulk work cannot starve urgent work.
 
-### Real-time abuse masker (21)
+### Real-time abuse masker ([21](./notes.md#21-case-study-real-time-abuse-masker))
 
 ```mermaid
 flowchart LR
@@ -328,7 +328,7 @@ flowchart LR
 
 **Reuse:** not everything needs to be a service.
 
-### Tinder-style feed (22)
+### Tinder-style feed ([22](./notes.md#22-case-study-tinder-style-feed))
 
 ```mermaid
 flowchart LR
@@ -346,7 +346,7 @@ flowchart LR
 
 **Reuse:** one record per feed item, never one ever-growing list.
 
-### Twitter trends (23)
+### Twitter trends ([23](./notes.md#23-case-study-twitter-trends-page))
 
 ```mermaid
 flowchart LR
@@ -364,7 +364,7 @@ flowchart LR
 
 **Reuse:** do the heavy work in the background and serve a precomputed table.
 
-### URL shortener (24)
+### URL shortener ([24](./notes.md#24-case-study-url-shortener))
 
 ```mermaid
 flowchart TD
@@ -384,7 +384,7 @@ flowchart TD
 
 **Reuse:** hand out ranges so many nodes can create unique ids.
 
-### Pastebin / Gists (25)
+### Pastebin / Gists ([25](./notes.md#25-case-study-pastebin--github-gists))
 
 ```mermaid
 flowchart LR
@@ -398,7 +398,7 @@ flowchart LR
 
 **Reuse:** derive the file path instead of storing it, and skip a cache when reads are rare.
 
-### Fraud detection (26)
+### Fraud detection ([26](./notes.md#26-case-study-fraud-detection-system))
 
 ```mermaid
 flowchart TD
@@ -420,7 +420,7 @@ flowchart TD
 
 **Reuse:** train offline, serve from memory online.
 
-### Recommendation engine (27)
+### Recommendation engine ([27](./notes.md#27-case-study-recommendation-engine))
 
 ```mermaid
 flowchart LR
@@ -437,7 +437,7 @@ flowchart LR
 
 **Reuse:** precompute what is too slow to compute on request.
 
-### Web crawler (28)
+### Web crawler ([28](./notes.md#28-case-study-web-crawler))
 
 ```mermaid
 flowchart LR
