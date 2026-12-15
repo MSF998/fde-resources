@@ -6,7 +6,7 @@ Finding the real problem before you build anything.
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | Mera Store scenario, picking four primaries, People-Process-System map, SPIN questions, persona role plays, the problem definition sheet, Q&A |
+| [Notes](./notes.md) | How to run discovery step by step, then the worked example: Mera Store scenario, picking four primaries, People-Process-System map, SPIN questions, persona role plays, the problem definition sheet, Q&A |
 
 ## Check yourself
 

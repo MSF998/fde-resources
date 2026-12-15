@@ -9,6 +9,67 @@ The session ran as a role play. The instructor played each stakeholder and volun
 
 ---
 
+## How to run discovery (the method)
+
+The Mera Store scenario below is only the worked example. This is the method, in order. Each step points to the section that shows it in action.
+
+```mermaid
+flowchart TD
+    A[Vague mandate from the first sponsor] --> B[1. Get the mandate and the hints]
+    B --> C[2. Draft a PPS map in your head]
+    C --> D[3. Pick four primaries]
+    D --> E[4. Get introduced, talk to each]
+    E --> F[5. Run SPIN conversations]
+    F --> G[6. Fill the problem definition sheet]
+    G --> H{Gaps or untested guesses?}
+    H -->|yes| E
+    H -->|no| I[Discovery done, move to RAPID]
+```
+
+### Step by step
+
+| Step | What you do | Details |
+| --- | --- | --- |
+| 1. First meeting | Meet whoever called you in (usually the CEO). Say little about tech. Note the words they repeat (the "hints"), the metric they worry about, and their deadline | Section 6, Arjun. Goal: the big picture, the implication and need, rapport, an introduction to the sponsor |
+| 2. Draft the map | Before more meetings, sketch People, Process, System: who touches the work, the workflow as trigger, task, decision, handoff, and what systems and failure modes exist. It will be mostly blank. That is fine | Section 4 |
+| 3. Pick four primaries | One each of sponsor, champion, blocker, user. Mark everyone else adjacent | Section 2 |
+| 4. Get introduced | Ask "can you connect me to Priya?" instead of sending your own invite. Ask each person "who else should I talk to?" | Section 5, last rules |
+| 5. Run the conversations | Open with situation questions, listen, mirror emotion, let the problem come out, then let them say the implication and the need | Sections 5 and 6 |
+| 6. Fill the sheet | After each conversation write what you learned into the problem definition sheet. Mark guesses as hypotheses | Section 7 |
+| 7. Test and loop | Take a guess from one person to another ("Priya says NPS, does Rahul feel it?"). Go back to people with "here is what I heard" | Section 5, close each call |
+| 8. Stop | Stop when all sheet fields are filled and tested, not when the calendar says so. If late, escalate, do not start building | Section 3 |
+
+### What to do in each conversation
+
+1. **Before:** know their role, what they likely care about (see client psychology), and what you want from them (map, problem, metric, or introduction).
+2. **Open:** acknowledge their time and pressure. Do not pitch, and do not use technical words.
+3. **Situation:** "Walk me through what happens today." Ask what triggered this, what changed, who else is involved.
+4. **Problem:** follow the pain they mention. "What happened then?" Repeat their own words back.
+5. **Implication:** only when they have named the problem, ask what it costs in numbers (NPS, tickets, hours, money).
+6. **Need payoff:** "What would good look like?" Capture the success metric in their words.
+7. **Close:** "I am speaking to others and will come back." Ask who else to see. Write the notes the same day.
+
+### What to listen for
+
+- Hints that repeat (a metric, a fear, a past failure).
+- Names that are dropped (a blocker, an earlier vendor, a person to see next).
+- Workarounds off the system (the phone call to the supplier).
+- Numbers: volume, time, cost. Get them from the user, cross-check with the champion.
+- Emotion: it is data, mirror it.
+
+### Common mistakes
+
+| Mistake | Fix |
+| --- | --- |
+| Starting with your solution or tech vocabulary | Hold it until discovery is done |
+| Treating the person who called you in as the sponsor | Check who has time and budget to fight for you |
+| Jumping to implication | Situation, then problem, then let them say it |
+| Chasing the villain (Kabir) | Log the constraint, do not do their politics |
+| Skipping the user | The real process lives with the user |
+| Starting to build while discovery is open | Escalate and finish the sheet first |
+
+---
+
 ## 1. The scenario used all session
 
 | Item | Detail |
@@ -241,4 +302,4 @@ Homework: another case study with personas, done in pairs, to practise the perso
 - The slide table (Arjun to Meera, sponsor/champion/blocker/user assignments) was read out, not shown, so the rationale column is a reconstruction of what was said.
 - The instructor said "the problem will be told by champion and user" and "implication comes from your map". The one-line definitions above compress those statements.
 - Left out: breakout room logistics, poll mechanics, LMS and recording chatter, the instructor's personal advice on career, patience and the AI consulting start-up he is building (kept only the point that FDE roles are splitting into BD/PM, data, and agent engineering).
-- Added beyond the source: the Interview line in section 2 and the Quick Q&A phrasing.
+- Added beyond the source: the Interview line in section 2 and the Quick Q&A phrasing. The "How to run discovery" section at the top is my synthesis of the session, ordered as a playbook. The step order, the per-conversation checklist and the mistakes table are my arrangement of what the instructor said, not his slide.
