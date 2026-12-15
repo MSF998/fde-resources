@@ -77,7 +77,7 @@
 
 ## Worked example: company leave policy
 
-Used in Week 1 to show why RAG exists. For the wider picture (context window, context rot, context engineering) see the [foundations notes](../foundations/notes.md#6-what-the-model-knows-and-how-to-feed-it).
+Used in Week 1 to show why RAG exists. For the wider picture (context window, context rot, context engineering) see the [foundations notes](../foundations/notes.md#7-context-engineering-rag-and-tool-calls).
 
 - **Problem:** "How many days of leave can I take as per my company policy?" The model does not know your policy, and a 7,000 page document will not fit the context window. Even if it fit, it would crowd out the model's own memory.
 - **Ingest:** each page is a chunk. An embedding model turns each page into a vector, and the vectors go into a vector database.

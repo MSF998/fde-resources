@@ -6,18 +6,18 @@ The background everything else builds on: what machine learning is, the layers o
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, LLM limits, parametric knowledge and the context window, RAG in short, open source vs proprietary models, reasoning, structured output and tool calling, agents and multi-agent systems, when not to use an LLM |
+| [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, weights and precision, what the model knows and where it fails, reasoning, structured output and tool calling, context engineering (RAG and tool calls), open source vs proprietary models, agents and multi-agent systems, when not to use an LLM |
 
 ## Jump to
 
 - [What machine learning is](./notes.md#1-what-machine-learning-is)
 - [The layers of AI](./notes.md#2-the-layers-of-ai)
 - [How AI evolved](./notes.md#3-how-ai-evolved)
-- [How an LLM responds](./notes.md#4-how-an-llm-responds)
-- [LLMs and their limits](./notes.md#5-llms-and-their-limits)
-- [What the model knows, and how to feed it](./notes.md#6-what-the-model-knows-and-how-to-feed-it)
-- [Open source and proprietary models](./notes.md#7-open-source-and-proprietary-models)
-- [What was added after ChatGPT](./notes.md#8-what-was-added-after-chatgpt)
+- [How an LLM works](./notes.md#4-how-an-llm-works)
+- [What the model knows, and where it fails](./notes.md#5-what-the-model-knows-and-where-it-fails)
+- [What was added after ChatGPT](./notes.md#6-what-was-added-after-chatgpt)
+- [Context engineering: RAG and tool calls](./notes.md#7-context-engineering-rag-and-tool-calls)
+- [Open source and proprietary models](./notes.md#8-open-source-and-proprietary-models)
 - [Agents and multi-agent systems](./notes.md#9-agents-and-multi-agent-systems)
 - [When not to use an LLM](./notes.md#10-when-not-to-use-an-llm)
 
