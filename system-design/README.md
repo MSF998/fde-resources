@@ -2,7 +2,6 @@
 
 - [Zero To Mastery, part 1](./zero-to-mastery/) — requests, scaling, caching, queues, networking, CAP
 - [Arpit Bhayani, System Design for Beginners](./arpit-bhayani-for-beginners/) — building blocks and case studies
-- [Databases and basics](./databases-and-basics/) — approach to system design, relational databases
 - [Design documents](./design-docs/) — the design pipeline, one file per stage:
   1. [BRD](./design-docs/what-is-a-brd.md)
   2. [PRD](./design-docs/what-is-a-prd.md)
