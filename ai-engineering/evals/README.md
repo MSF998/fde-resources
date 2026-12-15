@@ -6,33 +6,49 @@ Measuring whether a system works: the first thing to define in an AI design and 
 
 | Open | What it covers |
 | --- | --- |
-| [Evals note](./applied-ai-05-evals-safety-and-agentic-systems.md) | Similarity and rubrics, why evals, LLM as judge, adversarial testing, regression harness, two system designs, interview questions |
+| [Evals](./evals.md) | Similarity and rubrics, metrics, why evals, building an eval set, LLM as judge and its biases, evals for RAG and agents, where to run them, the regression harness |
+| [Adversarial testing](./adversarial-testing.md) | Attack types, prompt injection, token smuggling, system prompt extraction, defences, generating attack cases |
+| [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
 
-## Jump to
+Cohort session 5 is spread across these three files.
 
-- [Evaluation basics](./applied-ai-05-evals-safety-and-agentic-systems.md#evaluation-basics)
-- [Why evals](./applied-ai-05-evals-safety-and-agentic-systems.md#why-evals)
-- [LLM as judge](./applied-ai-05-evals-safety-and-agentic-systems.md#llm-as-judge)
-- [Where to run evals](./applied-ai-05-evals-safety-and-agentic-systems.md#where-to-run-evals)
-- [Adversarial evals and prompt injection](./applied-ai-05-evals-safety-and-agentic-systems.md#adversarial-evals-and-prompt-injection)
-- [Regression harness](./applied-ai-05-evals-safety-and-agentic-systems.md#regression-harness)
-- [System design: agentic code reviewer](./applied-ai-05-evals-safety-and-agentic-systems.md#system-design-agentic-code-reviewer)
-- [System design: self-updating API documentation](./applied-ai-05-evals-safety-and-agentic-systems.md#system-design-self-updating-api-documentation)
-- [Other notes](./applied-ai-05-evals-safety-and-agentic-systems.md#other-notes)
-- [Interview questions](./applied-ai-05-evals-safety-and-agentic-systems.md#interview-questions)
+## Jump to: evals
+
+- [Evaluation basics](./evals.md#evaluation-basics)
+- [Why evals](./evals.md#why-evals)
+- [Build the eval set](./evals.md#build-the-eval-set)
+- [LLM as judge](./evals.md#llm-as-judge)
+- [Evals for RAG and agents](./evals.md#evals-for-rag-and-agents)
+- [Where to run evals](./evals.md#where-to-run-evals)
+- [Regression harness](./evals.md#regression-harness)
+
+## Jump to: adversarial testing and worked designs
+
+- [Attack types](./adversarial-testing.md#attack-types)
+- [Defences](./adversarial-testing.md#defences)
+- [System design: agentic code reviewer](./worked-designs.md#system-design-agentic-code-reviewer)
+- [System design: self-updating API documentation](./worked-designs.md#system-design-self-updating-api-documentation)
 
 ## Check yourself
 
-Answer from memory, then open the note.
+Answer from memory, then open the notes.
 
-1. How can you compare model output with a human answer?
-2. What is a rubric? Name four metrics.
-3. What makes an eval good, and why keep the suite small?
-4. How does a regression harness protect a prompt or model change?
+1. How can you compare model output with a human answer? What is a rubric, and what are four rubric metrics?
+2. Where do eval cases come from, and how do you keep the set small?
+3. Name three biases of an LLM judge and a fix for each.
+4. How do you evaluate a RAG system, and why separately for retrieval and generation?
+5. How do you evaluate an agent beyond its final answer?
+6. Where can evals run, and what is the difference between an eval and a guardrail?
+7. What is a regression harness and what should it block?
+8. What is token smuggling, and where should the real guard sit?
+9. How does the code reviewer deduplicate webhooks and order PR events?
+10. How would you size the code reviewer, starting from PRs per second?
 
 ## Related
 
 - [Observability](../observability/): seeing the same system in production, where bad traces become new eval cases.
+- [AI system design](../ai-system-design.md): where evals fit in the design steps.
+- [RAG](../rag/) and [prompting](../prompting/): what evals measure and the injection defences.
 
 ---
 

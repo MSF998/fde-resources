@@ -60,8 +60,8 @@ flowchart LR
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/) |
 | 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/) |
-| 7. Failures | What goes wrong and how do I limit it? | [Adversarial evals and prompt injection](./evals/applied-ai-05-evals-safety-and-agentic-systems.md#adversarial-evals-and-prompt-injection), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |
-| 8. Evals and monitoring | How do I know a change did not break it before release? | [Regression harness](./evals/applied-ai-05-evals-safety-and-agentic-systems.md#regression-harness) |
+| 7. Failures | What goes wrong and how do I limit it? | [Adversarial evals and prompt injection](./evals/adversarial-testing.md), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |
+| 8. Evals and monitoring | How do I know a change did not break it before release? | [Regression harness](./evals/evals.md#regression-harness) |
 | 8. Evals and monitoring | How do I see it in production? | [Observability](./observability/) |
 
 ## AgentCore branch

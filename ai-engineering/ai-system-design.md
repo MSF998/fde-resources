@@ -36,7 +36,7 @@ flowchart LR
 ## 2. Define "good" before designing
 
 - Name the quality measure (accuracy, groundedness, task completion) and the bar to ship.
-- Collect example inputs with expected outputs, including hard and hostile ones. This is the first [eval set](./evals/applied-ai-05-evals-safety-and-agentic-systems.md#why-evals).
+- Collect example inputs with expected outputs, including hard and hostile ones. This is the first [eval set](./evals/evals.md#build-the-eval-set).
 
 ## 3. Pick the simplest shape that can work
 
@@ -157,7 +157,7 @@ Put hard limits in code. A prompt is a request, not a guarantee.
 
 ## 8. Evaluate, observe, improve
 
-- **Before release:** run the eval set on every prompt, model or retrieval change ([regression harness](./evals/applied-ai-05-evals-safety-and-agentic-systems.md#regression-harness)).
+- **Before release:** run the eval set on every prompt, model or retrieval change ([regression harness](./evals/evals.md#regression-harness)).
 - **In production:** [trace every call](./observability/applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution) with inputs, outputs, tokens, latency and cost.
 - **Feedback:** turn bad traces and user corrections into new eval cases.
 - **Rollout:** shadow or suggest-only first, then give more autonomy as the scores earn it.
@@ -226,7 +226,7 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 | --- | --- |
 | [RAG over 10 million documents](./rag/applied-ai-02-tool-use-and-rag.md#system-design-rag-over-10-million-documents) | Sizing, retrieval, ingestion |
 | [Fact-checking agent](./prompting/applied-ai-01-prompting-llms-reliably.md#worked-system-design-fact-checking-agent) | Async processing, voting, idempotency |
-| [Agentic code reviewer](./evals/applied-ai-05-evals-safety-and-agentic-systems.md#system-design-agentic-code-reviewer) | Context building, ordering, capacity |
+| [Agentic code reviewer](./evals/worked-designs.md#system-design-agentic-code-reviewer) | Context building, ordering, capacity |
 | [Incident auto-remediation](./agents/applied-ai-04-memory-and-multi-agent.md#system-design-incident-auto-remediation) | Priorities, human approval, resilience |
 | [Natural language workflow engine](./observability/applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio) | Checkpointing, tool connectors, cost |
 
