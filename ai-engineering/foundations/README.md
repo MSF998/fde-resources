@@ -6,6 +6,7 @@ The background everything else builds on: what machine learning is, the layers o
 
 | Open | What it covers |
 | --- | --- |
+| [Transformers deep dive](./transformers.md) | The pipeline from text to the next token, what is inside a block, encoder vs decoder, size and parameters, misconceptions, interview prep |
 | [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, weights and precision, what the model knows and where it fails, reasoning, structured output and tool calling, context engineering (RAG and tool calls), open source vs proprietary models, agents and multi-agent systems, when not to use an LLM |
 
 ## Jump to
@@ -20,6 +21,25 @@ The background everything else builds on: what machine learning is, the layers o
 - [Open source and proprietary models](./notes.md#8-open-source-and-proprietary-models)
 - [Agents and multi-agent systems](./notes.md#9-agents-and-multi-agent-systems)
 - [When not to use an LLM](./notes.md#10-when-not-to-use-an-llm)
+
+## Jump to: transformers deep dive
+
+- [How to learn this](./transformers.md#how-to-learn-this)
+- [Where the transformer sits](./transformers.md#1-where-the-transformer-sits)
+- [The big picture](./transformers.md#2-the-big-picture)
+- [Worked example](./transformers.md#3-worked-example-today-is-sunday)
+- [Inside one block](./transformers.md#4-inside-one-block)
+- [Encoder, decoder and how they connect](./transformers.md#5-encoder-decoder-and-how-they-connect)
+- [Size, parameters and dimensions](./transformers.md#6-size-parameters-and-dimensions)
+- [Context window and output limits](./transformers.md#7-context-window-and-output-limits)
+- [Common misconceptions](./transformers.md#8-common-misconceptions)
+- [Interview prep](./transformers.md#9-interview-prep)
+
+## Suggested reading order
+
+1. [Notes](./notes.md), to get the vocabulary and the story.
+2. [Transformers deep dive](./transformers.md), to open the box.
+3. Then move on to [RAG](../rag/) and [agents](../agents/).
 
 ## Check yourself
 
@@ -37,6 +57,7 @@ Answer from memory, then open the notes.
 10. What are parametric knowledge, the knowledge cutoff and context rot?
 11. Walk through RAG with the company leave policy example.
 12. How do open source and proprietary models differ?
+13. Draw the transformer pipeline and one block from memory (see the deep dive).
 
 ## Related
 

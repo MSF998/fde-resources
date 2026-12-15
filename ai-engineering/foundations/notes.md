@@ -79,6 +79,7 @@ Tokenise the input prompt, find patterns using attention layers, then predict th
 - In 2017 Ashish Vaswani and team published "Attention Is All You Need". It introduced two ideas that cracked the scaling problem: the attention mechanism and the Transformer architecture (encoder plus decoder).
 - Encoders are stacked on top of each other, and so are decoders. The paper used 6 encoder layers and 6 decoder layers.
 - Flow: input -> encoder -> decoder -> predicted output.
+- Most chat LLMs today are **decoder-only**: the prompt is simply the start of the sequence and the decoder continues it. For the full pipeline, what is inside a block, and interview prep, see the [transformers deep dive](./transformers.md).
 - It is called an **LLM** because it is trained on a large amount of language data.
 
 #### Attention in plain words
