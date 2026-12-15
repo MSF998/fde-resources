@@ -1,6 +1,6 @@
 # AI Engineering
 
-Designing a system? Start with [how to approach AI system design](./ai-system-design.md).
+Designing a system? Start with [how to approach AI system design](./ai-system-design.md). See the [tree](./learning-tree.md) for how every topic below branches off it.
 
 | Topic | Notes |
 | --- | --- |
