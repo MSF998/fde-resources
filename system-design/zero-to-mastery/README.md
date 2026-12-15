@@ -91,5 +91,5 @@ flowchart LR
 
 ## Related
 
-- [Arpit Bhayani, System Design for Beginners](../arpit-bhayani-for-beginners/notes.md): building blocks and case studies
+- [Arpit Bhayani, System Design for Beginners](../arpit-bhayani-for-beginners/): building blocks and case studies
 - [Design document guides](../design-docs/)
