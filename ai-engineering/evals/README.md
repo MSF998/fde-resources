@@ -6,11 +6,11 @@ Measuring whether a system works: the first thing to define in an AI design and 
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./notes.md) | Cosine similarity against human output, rubric metrics |
-| [Cohort session 5](./applied-ai-05-evals-safety-and-agentic-systems.md) | Evals, LLM as judge, adversarial testing, regression |
+| [Evals note](./applied-ai-05-evals-safety-and-agentic-systems.md) | Similarity and rubrics, why evals, LLM as judge, adversarial testing, regression harness, two system designs, interview questions |
 
-## Jump to: cohort session 5
+## Jump to
 
+- [Evaluation basics](./applied-ai-05-evals-safety-and-agentic-systems.md#evaluation-basics)
 - [Why evals](./applied-ai-05-evals-safety-and-agentic-systems.md#why-evals)
 - [LLM as judge](./applied-ai-05-evals-safety-and-agentic-systems.md#llm-as-judge)
 - [Where to run evals](./applied-ai-05-evals-safety-and-agentic-systems.md#where-to-run-evals)
@@ -23,10 +23,12 @@ Measuring whether a system works: the first thing to define in an AI design and 
 
 ## Check yourself
 
-Answer from memory, then open the notes.
+Answer from memory, then open the note.
 
 1. How can you compare model output with a human answer?
 2. What is a rubric? Name four metrics.
+3. What makes an eval good, and why keep the suite small?
+4. How does a regression harness protect a prompt or model change?
 
 ## Related
 

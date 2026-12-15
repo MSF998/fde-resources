@@ -1,8 +1,26 @@
 # Session 5: Evals, safety and agentic systems
 
-**Source:** Applied AI cohort, session 5
+**Source:** Applied AI cohort, session 5, plus the FDE course basics (technical session 15)
 
-Evals (design, LLM as judge, where to run them), adversarial testing and prompt injection, the regression harness, then two system designs: an agentic code reviewer and a self-updating API documentation platform.
+The basics of measuring output (similarity and rubrics), then evals (design, LLM as judge, where to run them), adversarial testing and prompt injection, the regression harness, then two system designs: an agentic code reviewer and a self-updating API documentation platform.
+
+## Evaluation basics
+
+Two ways to judge model output, from the course:
+
+1. **Semantic similarity:** compare the model's output with a human-written answer. Take the cosine of the two embeddings. The closer to 1, the closer in meaning.
+2. **Rubrics:** evaluation done against a rubric, which is a set of metrics you create for your own use case.
+
+| Rubric metric | What it checks |
+| --- | --- |
+| Length | Is the output the right size? |
+| Uniqueness | Is it different from other outputs, not a repeat? |
+| Relevance | Does it answer what was asked? |
+| Tone of message | Does it sound the way it should? |
+| Sensitive data | Does it leak anything it should not? |
+| Cluster fit | Does it belong to the expected group or category? |
+
+Similarity needs a human reference answer. A rubric does not, so it can score new inputs. The same rubric can be handed to an [LLM as judge](#llm-as-judge), which is how rubrics are applied at scale.
 
 ## Why evals
 
@@ -154,3 +172,8 @@ Same architecture (webhook, Kafka, Postgres, enricher with Graphify, S3). Only t
 | How do you size an LLM code reviewer? | PRs per second times chunks times calls per chunk gives LLM calls per second, then cores from I/O concurrency. |
 | Why drift in long reviews? | The guideline is far back in a long context and local patterns dominate. Keep contexts short and restate rules. |
 | Why not regenerate docs fully? | Lossy, noisy diffs, harms SEO. Ask for a minimal delta and check deterministically. |
+
+## Notes
+
+- Merged from the former `notes.md` (course note, technical session 15). Its two ideas are now the Evaluation basics section above.
+- The sentences about similarity needing a reference answer, rubrics not needing one, and rubrics being applied by an LLM judge are my additions. "Cluster fit" was a bare label in the source, so I read it as fit to an expected group or category. Check that against the session recording.
