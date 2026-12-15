@@ -1,6 +1,8 @@
-# Jinja2 Prompting & Prompt Management Notes
+# Managing prompts: Jinja templates, versioning and documents
 
 **Source:** FDE course, technical session 02
+
+How to keep prompts out of your code, version them, and feed retrieved documents into them. For how to write the prompt itself, see [writing prompts](./writing-prompts.md).
 
 ## 1. Jinja2 for Prompt Templating
 
@@ -274,3 +276,12 @@ docs = [
 ```
 
 **Flow summary:** file → text extraction → chunking → vector search → plain dict/list → Jinja template (pure string rendering, no file I/O).
+
+## Notes
+
+- Renamed from `jinja-prompting.md`. Content is unchanged.
+- Further reading: [Jinja2 prompting guide](https://medium.com/@alecgg27895/jinja2-prompting-a-guide-on-using-jinja2-templates-for-prompt-management-in-genai-applications-e36e5c1243cf) (moved here from the old notes page).
+
+---
+
+[Prompting](./README.md) · [Home](../../README.md)

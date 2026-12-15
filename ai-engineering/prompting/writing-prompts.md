@@ -1,12 +1,25 @@
-# Prompt Engineering
+# Writing prompts
 
 **Source:** FDE course, technical session 02
 
 **Date:** 2026-04-25 | **Track:** Technical | **Session:** 02
 
-## Key Concepts
+How to write a prompt: habits to keep, the main prompt styles, and what a production system prompt looks like. For keeping prompts in files and versioning them, see [managing prompts](./managing-prompts.md).
 
-### 7 tag prompt engineering technique
+## 1. Habits to remember
+
+- Longer prompts are fine
+- Build model specific prompts
+  - Claude prefers XML
+  - GPT prefers markdown
+- Keep updating prompts when models update
+- LLMs degrade when overwhelmed with irrelevant tokens
+  - Curate
+- Hallucinations increase with noise
+- Start small
+- Keep your prompts specific
+
+## 2. 7 tag prompt engineering technique
 
 - Role: The persona
 - Task: The goal. What the LLM wants to achieve. Better to have task as one liner. Task will be used by the LLM to strategize its actions. it is the high level goal
@@ -45,7 +58,7 @@ Stop Conditions: just generate the plan in two table with no additional supporti
 Output Style: Two table, one with road trip and other one with city exploration.
 ```
 
-### Markdown Prompting Technique
+## 3. Markdown Prompting Technique
 
 - Why
   - LLMs are pattern-matching engines; they process raw text. If you feed them a wall of text, their attention mechanism diffuses. If you use basic Markdown syntax (#, -, ), you force a hierarchical semantic structure onto the prompt.
@@ -84,7 +97,7 @@ Provide the response using the following structure:
 **Missing Core Skills:** [Bullet list of missing Target Stack items]
 ```
 
-### Keyword Prompting
+## 4. Keyword Prompting
 
 - Keyword Prompting is a blunt instrument. It is the practice of stripping away grammar, syntax, and structural logic entirely, and instead bombarding the AI with a dense, comma-separated list of high-value trigger words
 - Usage:
@@ -94,7 +107,7 @@ Provide the response using the following structure:
   - Natural Language Prompt: "Please draw me a picture of a futuristic city at night while it is raining, and make it look like a high-quality 3D render."
   - Keyword Prompt: "cyberpunk city, neon, heavy rain, night, 8k resolution, unreal engine 5, photorealistic, volumetric lighting."
 
-### JSON Style prompting
+## 5. JSON Style prompting
 
 - What:
   - A JSON Style Transfer prompt is a defensive engineering pattern
@@ -132,7 +145,58 @@ Extract the technical failure points from the `[RAW_TICKET]` and map them to the
 [RAW_TICKET]: "I am so sick of this! I tried to check out on my iPhone 13 and the screen just went completely white after I put in my credit card. I refreshed like five times and it still won't let me buy the shoes. Fix this immediately!"
 ```
 
-## Insights & Opinions
+## 6. What a production system prompt looks like (GPT-5 insights)
+
+- A piece of formatting based on the iCalendar (RFC 5545) specification. Specifically, an RRULE (Recurrence Rule), which calendar applications use to define how often an event repeats.
+
+```
+For example, "every morning" would be:
+  schedule="BEGIN:VEVENT
+  RRULE:FREQ=DAILY;BYHOUR=9;BYMINUTE=0;BYSECOND=0
+  END:VEVENT"
+```
+
+- Tool instructions: if you are generating files, you MUST use the instructed library for each supported file format, and do not assume any other libraries are available:
+
+| Format | Library |
+| --- | --- |
+| pdf | reportlab |
+| docx | python-docx |
+| xlsx | openpyxl |
+| pptx | python-pptx |
+| csv | pandas |
+| rtf, txt, md | pypandoc |
+| ods, odt, odp | odfpy |
+
+- Use the `web` tool to access up-to-date information from the web or when responding to the user requires information about their location:
+  - **Local information:** questions that depend on the user's location, such as the weather, local businesses or events.
+  - **Freshness:** if up-to-date information could change or improve the answer, call the `web` tool any time you would otherwise refuse because your knowledge might be out of date.
+  - **Niche information:** if the answer benefits from detail not widely known (a small neighborhood, a less well-known company, arcane regulations), use web sources directly rather than relying on the distilled knowledge from pretraining.
+  - **Accuracy:** if the cost of a small mistake or outdated information is high (an outdated software library version, the date of the next game for a sports team), use the `web` tool.
+
+## 7. Insights and opinions
 
 - Why do we need Task and Reasoning
   - Writing a particular statement in a prompt 2 times increased the attention mechanism of the LLM to follow the instructions properly
+
+## 8. Hallucination and confabulation
+
+| Hallucination | Confabulation |
+| --- | --- |
+| Fabrication | Plausible but incorrect |
+
+## 9. Gaps
+
+- Learn more about [harness engineering](../agents/harness-engineering/): the discipline of designing the environment, tools and feedback loops that govern autonomous AI agents. Its parts are the system prompt, tool definitions, memory, routing logic, output validation and the feedback loop.
+
+## Notes
+
+- Merged from the former `notes.md` and `techniques.md`, which came from the same session. Sections 1, 6, 8 and 9 came from `notes.md`.
+- In the GPT-5 library list the source had `pypandocdoc` for txt and `pypan` for md. I read both as `pypandoc`, which is also the library for rtf, so check against the original if it matters.
+- The two old files had a duplicate title and no date on `notes.md`. The date 2026-04-25 comes from `techniques.md`.
+- "Keep your prompts where specific" in the original habits list read as a typo, so I wrote "Keep your prompts specific".
+- Sources: [GPT-5 system prompt leaked: 7 prompt engineering tricks](https://medium.com/data-science-in-your-pocket/gpt-5-system-prompt-leaked-7-prompt-engineering-tricks-to-learn-85532a647cdf).
+
+---
+
+[Prompting](./README.md) · [Home](../../README.md)
