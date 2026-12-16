@@ -89,12 +89,12 @@ Steps 1 to 3 **shrink the search space** (the biggest win). Steps 4 and 5 **make
 | 1 | **Query routing** | Work out who is asking (the **backend's** job, from the login, not an LLM's) and which filters apply (country, year, department, document type). Use **rules and regular expressions, not an LLM**, because an LLM adds latency | Costs almost nothing, and everything after it depends on it. Frequent queries use known keywords anyway |
 | 2 | **Partitioning (namespaces or tenants)** | Keep one large index but split it into namespaces such as India x 2025 x HR. A query searches only its namespace | A query touches one slice, not 100 million |
 | 3 | **Metadata filtering** | Inside the namespace, apply the filters the router chose (for example "policy documents on parental leave") | Shrinks the slice further |
-| 4 | **Hybrid retrieval, only after pre-filtering** | Take 20 dense and 20 sparse candidates and combine them, instead of 100 dense | Fewer candidates to merge and re-rank. On its own, hybrid does not fix latency, it only helps accuracy |
+| 4 | **Hybrid retrieval, only after pre-filtering** | Take 20 dense and 20 sparse candidates and combine them, instead of 100 dense (see [what this means](#what-take-20-dense-and-20-sparse-instead-of-100-dense-means)) | Fewer candidates to merge and re-rank. On its own, hybrid does not fix latency, it only helps accuracy |
 | 5 | **ANN index tuning** | HNSW and IVF have parameters, and HNSW has several variants | Trades a little recall for a large speed gain. The detail was promised for a later session. See [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann) |
 | 6 | **Do not cap the candidates** entering the re-ranker | Keep the cap off | He dislikes it, because a cap can cut off a good result. Fix the earlier steps instead |
 | 7 | **Hot shards and caching** | Covered in the next two sections | Stops one node becoming the bottleneck, and skips repeat work |
 
-### Three terms in plain words
+### Terms in plain words
 
 These are the steps people find hardest. Each has a picture, an example and what to remember.
 
@@ -123,6 +123,17 @@ These are the steps people find hardest. Each has a picture, an example and what
 - **Fixes:** give that shard more CPU, put the popular records on a dedicated shard on purpose, replicate it, or rebalance the data. Details in [the next section](#scaling-sharding-and-hot-shards).
 - **Caching:** store the result of a repeated question so the second time skips the search. In RAG you cache the **question and the retrieved chunks**, never the final answer, and the cache key must include the user, tenant and permissions so nobody gets someone else's data. Details in [caching safely](#caching-safely).
 - **Remember:** hot shards are a **traffic** problem (uneven load), and caching is the cheapest cure for repeated traffic. They sit together in step 7 for that reason.
+
+#### What "take 20 dense and 20 sparse instead of 100 dense" means
+
+- **Dense search** is the vector search: it returns the chunks whose embeddings are closest to the query (meaning match).
+- **Sparse search** is keyword search such as BM25: it returns the chunks that share the query's words (exact-term match).
+- **Before:** one search, dense only, asked for the top 100 chunks.
+- **After:** two searches, each asked for only the top 20: 20 from dense and 20 from sparse. You merge the two lists (for example with reciprocal rank fusion, see [the ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder)) and keep the best few. After removing chunks that appear in both lists you have at most 40.
+- **Why it can be faster:** asking an ANN index for 20 results is cheaper than asking for 100, because it checks fewer candidates. The keyword search runs on an inverted index and is cheap. Then the merge and the re-ranker see 40 chunks, not 100.
+- **Why accuracy does not collapse:** the two methods fail in different ways (dense misses exact codes, sparse misses paraphrases). A chunk that one method ranks 30th, the other may rank 3rd, so the union of two short lists often holds the right chunk.
+- **Worked example:** the query is "error 403 on the payments endpoint". Dense top 20 brings chunks about authorisation problems in general. Sparse top 20 brings the chunks that literally contain "403". The merged list puts the chunks that mention 403 and payments near the top.
+- **Caveats:** the numbers 20 and 100 are an example, not a rule, so tune them on your golden set. Hybrid does not fix latency by itself. It only works as part of the plan, after the pre-filter has already shrunk the search space. This explanation is mine, and the instructor gave only the 20 and 100 figures.
 
 ### A worked example of steps 2 and 3 (partition sizes)
 
@@ -214,7 +225,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
   - **Post-filtering as a permission check.** The instructor presented post-filtering as the fix for a restricted document leaking. That works as a safety net, but permissions belong in pre-filtering and in the data layer. I kept both and said so.
   - **"Use CPUs, not GPUs."** A hot shard is a resource issue. Which is better depends on the engine (FAISS can use GPUs). I kept his preference as a preference.
   - **"Pinecone gives you log IDs for versioning."** I read this as Pinecone's ability to list record IDs, which helps you find old versions. The transcript was unsure of the name.
-  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the three-terms explainer with its analogies and illustrative numbers, the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
+  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the plain-words explainer with its analogies and illustrative numbers, the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
   - **Left out:** attendance and office-hours remarks, the US debt analogy used to explain HyDE, the A/B-testing jobs aside, and the discussion of the graph RAG interview, which he deferred.
 
 ---
