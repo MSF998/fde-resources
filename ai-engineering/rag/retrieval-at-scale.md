@@ -62,6 +62,52 @@ The search method inside the vector database.
 
 Tune the number of layers, clusters and clusters probed against your own recall and latency targets. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark: real recall depends on the settings.
 
+### The three index types in plain words
+
+All three answer the same question: how do I avoid comparing the query with every vector? They use different tricks. (The pictures and numbers below are my explanation, not from the session.)
+
+#### HNSW: a map with highways and local roads
+
+- **Name:** hierarchical navigable small world. Think "a layered graph".
+- **Picture:** travelling to a street in a distant city. You take a highway (few stops, big jumps) to the right region, then main roads, then local streets to the exact door. You never visit every street.
+- **How it works:** every vector is a point linked to a handful of its nearest neighbours. The points are stacked in layers. The top layer holds only a few points with long links, and the bottom layer holds all of them with short links. A query enters at the top, hops to whichever linked point is closest to the query, and when it cannot get closer drops one layer down and repeats. At the bottom it has landed next to the true neighbours.
+- **Settings you tune:** how many links each point has, and how wide the search is at build time and at query time. Wider means better recall and slower answers.
+- **Strength and risk:** very fast with good recall, which is why it is the common default. But the links are stored in memory on top of the vectors, so it needs a lot of RAM. And a greedy walk can stop at a point that is close but not the closest.
+
+#### IVF: a library with sections
+
+- **Name:** inverted file index.
+- **Picture:** a library sorted into sections (cooking, history, science). Given a question about volcanoes you go to the science and geography sections and ignore the rest.
+- **How it works:**
+  1. **Build:** group all vectors into clusters (say 1,000) so that similar vectors sit together. Each cluster has a centre point, the **centroid**.
+  2. **Query:** compare the query only with the 1,000 centroids, pick the few nearest (say 10), and search only the vectors in those clusters.
+- **Settings you tune:** how many clusters to make, and how many to check per query (often called nprobe). Checking more clusters means better recall and slower answers.
+- **Strength and risk:** simple, fast and cheaper on memory than HNSW. The risk is the boundary: if the query lies between two clusters, the best match may sit in a cluster you skipped.
+- **Example:** 10 million vectors in 1,000 clusters is about 10,000 per cluster. Checking 10 clusters means comparing about 100,000 vectors, a hundred times fewer than the full 10 million. (Illustrative numbers.)
+
+#### Product quantization (PQ): a compressed copy
+
+- **Picture:** storing a photo as a small thumbnail so a million photos fit on the disk. You lose detail but keep the gist.
+- **What it solves:** a different problem from the other two. HNSW and IVF decide **where to look**. PQ makes **each vector smaller**, so more fit in memory and each comparison is quicker.
+- **How it works:**
+  1. Cut each vector into pieces, for example a 768-number vector into 96 pieces of 8 numbers.
+  2. For each piece position, learn a small **codebook** of typical patterns (say 256).
+  3. Replace each piece with the number of its closest pattern (one byte).
+  4. The vector is now 96 bytes instead of about 3,000. Distances are estimated from the codes.
+- **Strength and risk:** about 30 times smaller (illustrative), so a corpus that needed many machines may fit in far fewer. The cost is accuracy, because the stored vector is only an approximation.
+- **Often combined:** IVF decides which clusters to look in, and PQ compresses the vectors inside them (written IVF-PQ). A common pattern for very large corpora.
+
+#### Which one to pick
+
+| Situation | Reasonable first choice |
+| --- | --- |
+| Enough RAM, want speed and high recall | HNSW |
+| Large corpus, memory is tight | IVF, or IVF with PQ |
+| Huge corpus, cost is the main issue | PQ (compression) combined with IVF |
+| Not sure | Start with the vector database's default, measure recall and latency, then change one setting at a time |
+
+This table is a rule of thumb of mine. Always confirm with recall and latency on your own data.
+
 **Interview line:** "Exact search is the accuracy ceiling but does not scale. ANN indexes like HNSW trade a point or two of recall for large speed and memory savings, and I tune them against recall and latency targets."
 
 ## Interview question: latency grew from 150 ms to 4 s as chunks went from 1M to 100M
@@ -234,7 +280,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
 
 ## Notes
 
-- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included.
+- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included. The plain-words section on HNSW, IVF and PQ, with its pictures, step lists and illustrative numbers, is my addition from standard knowledge.
 - **Split from** the former single retrieval note. The search-method material stays in [retrieval](./retrieval.md).
 - **Corrections to what was said.**
   - A hot shard was explained as a node that most queries hit. It can also come from uneven data, so I listed the standard fixes.
