@@ -33,32 +33,64 @@ Chunking only matters if you have decided to build RAG. That decision (RAG, keyw
 
 ## 2. Chunking strategies
 
-Ordered from simplest to best. The example numbers are from the session's demo article.
+Nine strategies, in three groups that run from simplest to best: split **by size**, **by structure**, then **by meaning**. Each step up costs more and respects the document more. The example counts come from the session's demo article: fixed size made 21 chunks of about 200 characters, paragraph made 25 uneven chunks, and header based made 19.
 
-| Strategy | How it splits | Strength | Weakness |
-| --- | --- | --- | --- |
-| Fixed size | Every N characters or tokens (the demo made 21 chunks of about 200 characters) | Trivial, predictable | Cuts mid-word and mid-idea. Hurts embeddings and retrieval |
-| Token based | Every N tokens | Matches how the model counts, so chunks fit the context limit | Same problem as fixed size: ignores meaning |
-| Paragraph | One chunk per paragraph (25 chunks, uneven) | Paragraphs usually hold one idea | A topic spanning paragraphs is split. A very long paragraph is one huge chunk |
-| Recursive | Tries a hierarchy of separators: headers, paragraphs, sentences, then characters | Respects structure, good default | You do not know how deep documents go at scale |
-| Header based | One chunk per section under H1 to H6 (19 chunks) | Matches how technical documents are written | Fails when files are PDFs or Word documents with no clean headers |
-| Sliding window | Fixed windows that overlap, usually 10 to 25% | Keeps continuity across the boundary | Does not guarantee nothing is lost. It is still a fixed cut |
-| Semantic | Compare consecutive sentences with embeddings. Start a new chunk when similarity falls below a threshold | Chunks follow topics | Compute heavy (a pair comparison per sentence). Sequential, so a later sentence is only compared with its neighbour |
-| LLM based | Ask an LLM to find the boundaries, or build a tree of sections | Cleanest, most meaningful chunks. Can also produce tags and metadata | Costs money and time. Documents change, so you must keep it fresh |
+| Group | Strategy | How it splits | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| **By size** | Fixed size | Every N characters | Trivial, predictable | Cuts mid-word and mid-idea, which hurts embeddings |
+| **By size** | Token based | Every N tokens | Chunks fit the model's context limit | Same problem: ignores meaning |
+| **By size** | Sliding window | Fixed windows that overlap by 10 to 25% | Keeps continuity across the cut | Still a fixed cut, so it does not guarantee nothing is lost |
+| **By structure** | Paragraph | One chunk per paragraph | A paragraph usually holds one idea | A topic spanning paragraphs is split, and a very long paragraph is one huge chunk |
+| **By structure** | Header based | One chunk per section under H1 to H6 | Matches how technical documents are written | Fails on PDFs and Word files with no clean headers |
+| **By structure** | Recursive | Tries separators in order: headers, paragraphs, sentences, characters | Respects structure, a good default | You do not know how deep documents go at scale |
+| **By structure** | Hierarchical (parent and child) | Small child chunks for search, a larger parent returned to the model | Precise search with full context | Needs parent IDs and more storage. See [3.3](#33-long-reports-and-very-long-documents) |
+| **By meaning** | Semantic | Embed sentences, start a new chunk when similarity to the neighbour drops | Chunks follow topics | Compute heavy, and each sentence is only compared with its neighbour |
+| **By meaning** | LLM based | An LLM finds the boundaries, or builds a tree of sections | Cleanest chunks, and can add tags and metadata | Costs money and time, and must be redone as documents change |
 
-**How semantic chunking works.** Embed each sentence. Keep adding sentences to the current chunk while the cosine similarity stays above a threshold. When it drops, close the chunk and start the next. There is no right threshold. Start high (0.85 to 0.9) and test on your own data.
+### 2.1 Quick chooser
 
-**How the splitters actually work.**
+```mermaid
+flowchart TD
+    D[Your documents] --> H{Clean headings or numbering?}
+    H -->|yes| HB[Header based or recursive]
+    H -->|no| P{Topics blend across paragraphs?}
+    P -->|yes| S[Semantic, or LLM based if the value justifies the cost]
+    P -->|no| R[Recursive with overlap]
+    HB --> L{Answers need surrounding context?}
+    R --> L
+    S --> L
+    L -->|yes| PC[Add parent and child]
+    L -->|no| T[Test on an offline eval set]
+    PC --> T
+```
 
-- **Fixed size with limits.** Split the text by line, then merge neighbouring lines while the result stays under an **upper limit** (for example 300 characters). A good design also has a **lower limit** (for example 150) so you do not leave tiny chunks. If two lines together exceed the upper limit, split the second line again by sentence (full stops, then commas) and keep merging.
-- **Overlap.** Each chunk should start with the tail of the previous one, so a sentence cut at the boundary appears in both. Without overlap, chunk 2 begins mid-thought.
-- **Recursive character splitter (LangChain).** Tries the biggest separators first (blank line, then newline, then space, then single characters). It splits, then merges parts up to the size limit, and only goes to a smaller separator for a part that is still too big. It does not give up easily. LangChain's version has **no minimum chunk size**, so if you need one, write it yourself. This is a reason the instructor leaned towards custom splitters.
-- **Semantic splitter.** Split into sentences, embed them, add a sentence to the current chunk while it is similar enough to the chunk so far and the size limit is not breached, otherwise start a new chunk. LangChain and LlamaIndex have versions. A hand-written one lets you change the logic.
-- **LlamaIndex** also offers sentence, token and semantic splitters, and is strong at parsing files.
+This is a starting point, not a verdict. Whatever you pick, test it (see [2.3](#23-how-to-choose)).
+
+### 2.2 How the splitters work
+
+**Fixed size, with limits.** Split the text by line, then merge neighbouring lines while the result stays under an **upper limit** (for example 300 characters). A good design also has a **lower limit** (for example 150) so you do not leave tiny chunks. If two lines together exceed the upper limit, split the second line again by sentence (full stops, then commas) and keep merging.
+
+**Overlap.** Each chunk starts with the tail of the previous one, so a sentence cut at the boundary appears in both. Without overlap, chunk 2 begins mid-thought. Overlap gives continuity at the cut. It does not stop information from being split.
+
+**Recursive character splitter (LangChain).**
+- Tries the biggest separators first: blank line, then newline, then space, then single characters.
+- Splits, then merges parts up to the size limit. It only goes to a smaller separator for a part that is still too big.
+- LangChain's version has **no minimum chunk size**. If you need one, write it yourself. This is a reason the instructor leaned towards custom splitters.
+
+**Semantic splitter.**
+1. Split into sentences and embed each one.
+2. Keep adding sentences to the current chunk while the cosine similarity stays above a threshold and the size limit is not breached.
+3. When it drops, close the chunk and start the next.
+
+There is no right threshold. Start high (0.85 to 0.9) and test on your own data. LangChain and LlamaIndex have versions, and a hand-written one lets you change the logic.
+
+**LlamaIndex** also offers sentence, token and semantic splitters, and is strong at parsing files.
 
 **Hierarchical (parent and child).** Split into small child chunks for precise search, but keep the larger parent section. Search the children, then give the model the parent so it sees the full context.
 
-**How to choose.** There is no single best strategy, and the session's own phrase, "no strategy survives production", means just that: something always breaks on real documents. Try several strategies on an offline eval set and keep the one with the best retrieval metrics (see [evals for RAG](../evals/rag-and-agent-evals.md)). Realistic starting points are recursive or header based, semantic, LLM based, and sliding window in some cases.
+### 2.3 How to choose
+
+There is no single best strategy. The session's own phrase, "no strategy survives production", means something always breaks on real documents. Try several strategies on an offline eval set and keep the one with the best retrieval metrics (see [evals for RAG](../evals/rag-and-agent-evals.md)). Realistic starting points are recursive or header based, semantic, LLM based, and sliding window in some cases. Document type matters more than the strategy name: see [section 3](#3-document-types).
 
 **Interview answer to "which chunking strategy?"** Start with why you chunk (limited context, one vector per idea). Name five to seven strategies. Say two or three are strong candidates for the document type, and that you will test them on an offline set and keep the best.
 
