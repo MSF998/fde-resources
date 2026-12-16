@@ -76,10 +76,77 @@ Pre-filtering runs **before** retrieval and post-filtering **after** it (both ar
 
 **Question this answers: what is an embedding, and how big should it be?**
 
-- A vector's **dimension** (64, 128, 512, 768, 1024) is its length. The numbers are not labelled categories ("finance", "sport"). They are a learned representation that only means something relative to the others.
-- Models differ in vocabulary, architecture, maximum sequence length, dimension count and training domain (general, medical, finance). A model trained on general web text can fail on a small domain-specific set. Query and documents must use the **same** model and dimension.
-- **Matryoshka (MRL)** models are trained so that the first 64, 256, 512 and so on dimensions are each a good embedding on their own, like nested dolls. It is **not** cutting off the tail of a normal vector, which loses information unevenly. The trade-off is simple: smaller dimension gives lower latency and storage and a small accuracy drop. Example from the class: 1024 dimensions at 92% accuracy and 2 s, 768 at 91.4% and 1.8 s. You decide whether the loss is acceptable. PCA is a different, after-the-fact method.
-- Embedding compute: a normal model embeds a whole document into one vector, because per-token vectors multiply storage and compute.
+Every semantic search in this note rests on one idea: turn text into numbers, so that a computer can measure how close two pieces of text are in **meaning**.
+
+#### What an embedding is
+
+An **embedding** is a list of numbers (a **vector**) that stands for a piece of text: a word, a sentence or a whole chunk. An **embedding model** produces it. Texts with similar meaning get vectors that are close together, and texts with different meaning get vectors that are far apart.
+
+A toy example with three numbers (real models use hundreds):
+
+| Text | Embedding (made-up) |
+| --- | --- |
+| "Apple stock rose 5%" | [0.12, 0.45, 0.88] |
+| "Shares of the tech company went up" | [0.15, 0.41, 0.84] |
+| "How to bake an apple pie" | [0.91, 0.07, 0.10] |
+
+The first two share no words but their numbers are close, so they are close in meaning. The third shares the word "apple" with the first but its numbers are far away. That is why embeddings find meaning where keyword search finds only matching letters.
+
+**What do the numbers mean?** Not categories. Dimension 1 is not "finance" and dimension 2 is not "sport". Each number is a learned value that only means something together with all the others. The instructor's picture: you are described by your age, city, job, hobbies and friends all at once, and no single fact is "you". In the same way, a vector is a point in a space with hundreds of axes (a **latent space**), and position in that space carries the meaning. Humans can only draw two or three axes, but the maths works the same in 768.
+
+#### How the vector is made (simplified)
+
+1. The text is split into **tokens** by the model's tokenizer.
+2. A transformer encoder (BERT-style, no decoder) reads all the tokens together, so each token's meaning is adjusted by its neighbours ("bank" in "river bank" differs from "bank" in "bank loan").
+3. The token outputs are combined (pooled) into **one vector for the whole text**. This is the standard bi-encoder setup. See [2.3](#23-bi-encoder-cross-encoder-and-late-interaction) for the alternative of keeping one vector per token. Step 3 and the pooling detail are my simplification of the standard design, not something the session spelled out.
+
+The rules that follow from this:
+- **Chunks and the query must use the same model**, so they sit in the same space. A 512-number vector from model A cannot be compared with a 768-number vector from model B, and two models with the same size still have different spaces.
+- **A vector is a lossy summary.** Squeezing 500 tokens into one point loses detail. This is one reason chunk size matters (see [chunking](./chunking-and-ingestion.md#1-why-chunk)).
+
+#### How closeness is measured
+
+The usual measure is **cosine similarity**: the angle between two vectors, from -1 to 1, where 1 means pointing the same way (same meaning). It ignores vector length and compares direction. Dot product and Euclidean distance are alternatives, and many models are trained for one of them, so use the one the model recommends. With normalised vectors, cosine and dot product give the same ranking.
+
+#### What differs between embedding models
+
+| Property | What it means | Why you care |
+| --- | --- | --- |
+| **Dimensions** | Length of the vector (64, 128, 512, 768, 1024, and more) | More can capture more nuance, but costs storage and search time |
+| **Maximum sequence length** | The most tokens the model reads at once | Text beyond it is cut off and never embedded. Chunks must fit (this truncation point is my addition) |
+| **Vocabulary and tokenizer** | Which words and word pieces the model knows | Affects rare words, other languages and codes |
+| **Training domain** | General web text, or medical, legal, finance, code | A general model can fail on a small, specialised data set |
+| **Architecture** | The encoder design and size | Affects quality, speed and cost |
+| **Languages** | Which languages it was trained on | A mostly English model can be weak on Hindi or Punjabi text |
+
+There are tens of thousands of embedding models on Hugging Face. **How to pick:** start with any decent model near the top of the MTEB leaderboard for your language and domain, then compare two or three on your own golden set (see [section 6](#6-tuning-it-the-experiment-grid)). Do not choose by leaderboard rank alone.
+
+#### How many dimensions?
+
+More dimensions means more storage and slower search. A rough size (my arithmetic, not from the session): each number takes 4 bytes, so a 768-dimension vector is about 3 KB. Ten million chunks is about 30 GB for the raw vectors, before any index overhead. At 256 dimensions the same corpus is about 10 GB. See the sizing in [cohort session 2](./applied-ai-02-tool-use-and-rag.md#system-design-rag-over-10-million-documents).
+
+**Matryoshka (MRL) models** are trained so that the first 64, 256, 512 and so on dimensions are each a good embedding on their own, like nested dolls. Smaller sizes are not an afterthought. Each size was optimised so it loses as little as possible. This is **not** cutting off the tail of an ordinary vector, which would drop information unevenly, because in a normal model no dimension is "more important" than another. PCA is a different method that reduces dimensions after the model is trained.
+
+The decision is a trade-off you measure. Class example:
+
+| Dimensions | Accuracy | Latency |
+| --- | --- | --- |
+| 1024 | 92% | 2 s |
+| 768 | 91.4% | 1.8 s |
+
+You decide whether 0.6 points of accuracy is worth the saving. Try smaller sizes until the accuracy dip hurts.
+
+**Why one vector per document, not per token?** A normal model gives one vector per text because per-token vectors multiply storage and compute (500 tokens means 500 vectors). Late interaction models do keep per-token vectors, which is why they are accurate but heavy. See 2.3.
+
+#### Common mistakes
+
+- Embedding the query with a different model from the chunks.
+- Assuming each dimension has a human meaning.
+- Ignoring the maximum sequence length, so the end of long chunks is silently lost.
+- Picking the biggest dimension size by default instead of testing a smaller one.
+- Expecting embeddings to match exact codes or IDs. They capture meaning, not spelling. Use [keyword search](#21-keyword-search-grep-and-bm25) for those.
+
+**Interview line:** "An embedding model maps text to a vector so that similar meaning means nearby points. I use the same model for chunks and queries, pick dimensions by measuring accuracy against latency and storage, and use Matryoshka models when I want to trade size for speed without retraining."
 
 ### 2.3 Bi-encoder, cross-encoder and late interaction
 
@@ -287,6 +354,7 @@ Demos were five to eight minutes each, individually or in groups. Hosting it (Ne
   - **Matryoshka.** A student called it slicing. He corrected that it is trained so each size is optimal. He also called plain dimension reduction "quantization". Quantization shrinks the number precision, not the dimension count. I kept only the MRL explanation.
   - **"Early interaction"** is again the cross-encoder, as noted above.
   - **Alpha vs RRF.** He described RRF as "a weight". RRF itself uses ranks. The weights belong to a weighted variant. I kept both ideas separate.
+  - **Expanded section 2.2 (embeddings).** The class explanation (dimensions are not categories, latent space, same model for both sides, MRL and the 1024 vs 768 example, one vector per document) is kept. I added the toy three-number example, the how-it-is-made steps, the similarity-measure comparison, the model-properties table, the storage arithmetic (4 bytes per number) and the common mistakes. These are standard knowledge, not from the session, and the toy numbers are made up.
   - **Added by me:** the three-way encoder comparison table (including the late-interaction formula), the metric definitions (hit at k, MRR), the per-source merge note, and the grid steps. The accuracy ordering is his, with his own caveat that it depends on the corpus.
   - **Left out:** token types, caching prices and rate limits (put in [RAG and agent evals](../evals/rag-and-agent-evals.md)), the quiz answers, the LLM Wiki homework detail (he gave no content), and a student's custom "semantic gravity" score, which he did not endorse.
 - **Left out:** career advice for a backend developer, the poll about building a toy vector database, logistics and reminders.
