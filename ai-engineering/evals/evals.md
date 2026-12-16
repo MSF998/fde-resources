@@ -171,25 +171,48 @@ Hallucination rate is roughly 1 minus faithfulness. Treat it as an approximation
 
 ### A golden dataset for RAG
 
-A golden dataset is a fixed set of question and expected-answer pairs. Each row should carry:
+**What it is.** A fixed list of questions, each with the answer you expect. You keep it, re-run it after every change, and watch the four RAGAS scores move. It is the "test set" for a RAG system.
 
-| Field | Needed? |
-| --- | --- |
-| ID | Yes |
-| Question | Yes |
-| Expected (reference) answer | Yes, used only by the evaluators and never shown to the RAG pipeline |
-| Source document | Ideally |
-| Tags (product, region, shard, category) | Useful for slicing results |
-| Expected document or chunk IDs | Optional |
-| Dataset version, source version | Useful for audit |
+**One row looks like this** (the question is from the session's fictional lender, BrightBridge. The expected answer and IDs are illustrative):
 
-Keep it as a CSV and load it with pandas (`to_dict`). For each row, run the pipeline to get the **bare minimum output**: the generated answer, the retrieved chunks and their document IDs. Add metadata if useful. Then call the scoring function with the question, the expected answer and that output.
+| Field | Example | Who uses it |
+| --- | --- | --- |
+| ID | `q-017` | You, to track the row |
+| Question | "Why does BrightBridge ask for bank statements?" | Sent to the pipeline |
+| Expected (reference) answer | "To verify income and spending so it can judge repayment ability." | **Only the evaluators.** The pipeline never sees it, otherwise it could just copy it |
+| Source document (optional) | `faqs.txt` | Tracing where the answer should come from |
+| Tags (optional) | product, region, category | Slicing results later ("recall is low for home loans") |
+| Expected chunk IDs (optional) | `faq-12` | Other metrics. None of the four RAGAS metrics use it |
+| Version (optional) | dataset v2 | Audit |
 
-**Run it in LangSmith, not in a notebook loop.** Locally you loop, score and plot with matplotlib. In LangSmith you upload the rows once as a dataset (create the dataset, then create one example per row with inputs, outputs and metadata), then call `aevaluate` with the pipeline as the target and the four metric functions as evaluators. LangSmith takes the question from the dataset, runs your pipeline, takes the reference answer from the dataset, passes all of it to each evaluator, and stores scores as feedback next to each run. An evaluator returns a key and a score. Use the async version when the pipeline is async. Create a **new project and a new API key** for the evaluation work, so old runs do not mix in.
+The minimum is **ID, question, expected answer**. Keep it as a CSV, and load it with pandas (`to_dict`) into a list of rows.
 
-**Reading a result:** a low context recall on one question (for example a cash-crunch question) tells you to inspect that question's retrieved chunks, not to change the whole pipeline.
+**What happens to each row**
 
-**Build the pipeline for portability.** The instructor wrote a custom retrieve, re-rank and generate pipeline with `@traceable` on each step instead of a LangChain chain, so the same code and the same evaluators move to the OpenAI Agents SDK, Google ADK or Langfuse. Name each run and give it a run type (retriever, LLM).
+```mermaid
+flowchart LR
+    R["Row: question and expected answer"] --> P[RAG pipeline]
+    P --> O["Output: generated answer, retrieved chunks, chunk IDs"]
+    R --> S[Scoring function]
+    O --> S
+    S --> M["Four scores: context recall, context precision, faithfulness, answer relevancy"]
+```
+
+1. Send only the **question** to the pipeline.
+2. Collect its **output**. The minimum is three things: the generated answer, the retrieved chunks, and their document IDs. You cannot score without the chunks, so return them from the pipeline, not just the answer.
+3. Give the scoring function the question, the expected answer and that output. It returns the four scores.
+4. Repeat for every row, then look at the scores per question. A low context recall on one question (say, a cash-crunch question) means: open that question's retrieved chunks and see what was missing. Do not rework the whole pipeline.
+
+**Doing it in LangSmith instead of a notebook loop.** The notebook loop works, but you end up plotting with matplotlib. LangSmith does the looping and stores everything in one place:
+
+1. **Upload once.** Create a dataset, then add one *example* per row: `inputs` = the question, `outputs` = the expected answer, plus metadata.
+2. **Run an experiment.** Call `aevaluate` with three things: the dataset, a **target** (a small function that runs your pipeline on one question and returns the output above), and the four metric functions as **evaluators**.
+3. LangSmith runs the target for each example. It hands the evaluators the question and expected answer (from the dataset) and the pipeline's output (from the run). Each evaluator returns a name and a score, such as `context_recall: 0.8`.
+4. Scores are stored as feedback beside each run, so you can chart and compare experiments.
+
+Use the async version (`aevaluate`) when the pipeline is async. Create a **new LangSmith project and API key** for this work so old runs do not mix in.
+
+**Build the pipeline for portability.** The instructor wrote a custom retrieve, re-rank and generate pipeline, with `@traceable` on each step, instead of a LangChain chain. The same code and the same evaluators then move to the OpenAI Agents SDK, Google ADK or Langfuse. Give each step a name and a run type (retriever, LLM).
 
 **Agents: evaluate the path as well as the answer.**
 
