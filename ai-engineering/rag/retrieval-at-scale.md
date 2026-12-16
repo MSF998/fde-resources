@@ -47,68 +47,80 @@ The last step before the model. Combine the shortlisted chunks into one block of
 Always monitor the budget. The prompt then goes to a chat template: system instructions, the rendered context, then the user's question.
 
 ## Exact versus approximate search: KNN and ANN
-*Question this answers: how does the vector database search millions of vectors quickly?* This is the foundation for step 5 of the latency answer below, so read it first.
 
-The search method inside the vector database.
+*Question this answers: why does search slow down as the corpus grows, and which fix goes where?* This is the foundation for step 5 of the latency answer below, so read it first.
 
-- **KNN (exact):** compare the query with every vector, sort, take the top k. It is the most accurate, because nothing is skipped, but it gets slow and costly as the corpus grows.
-- **ANN (approximate):** a smarter search that looks at a small fraction of the vectors and accepts a small drop in accuracy for a large gain in speed and memory. At ten million documents it can mean seconds versus tenths of seconds.
+**The story in one line:** exact search is correct but too slow and too big at scale. **IVF and HNSW fix "too slow". PQ fixes "too big".**
 
-| Index | How it works | Strength | Risk |
-| --- | --- | --- | --- |
-| HNSW (hierarchical navigable small world) | Builds layers of vectors, sparse at the top, dense at the bottom. Start at the top, jump to the nearest point, move down a layer, repeat | Very fast, strong recall | Uses a lot of memory. The nearest region can be missed |
-| IVF (inverted file index) | Cluster the vectors first. At query time find the nearest cluster centres (centroids) and search only those clusters | Fast, simple | If two clusters are close, the answer may sit in a cluster you skipped |
-| Product quantization (PQ) | Compress each vector into a shorter code | Smaller memory, faster | Lower accuracy |
+### Step 1: where this happens
 
-Tune the number of layers, clusters and clusters probed against your own recall and latency targets. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark: real recall depends on the settings.
+At ingestion, every chunk becomes a vector and is stored in the **vector database**. At query time the question becomes a vector too, and the database must find the stored vectors closest to it. HNSW, IVF and PQ are all choices about **how the database does that one job**. Your chunking, embedding model and LLM stay the same.
 
-### The three index types in plain words
+### Step 2: the simple way (KNN) and why it breaks
 
-All three answer the same question: how do I avoid comparing the query with every vector? They use different tricks. (The pictures and numbers below are my explanation, not from the session.)
+**KNN (exact search)** compares the question with **every** vector, sorts them and takes the top k. Nothing is skipped, so it is the most accurate.
 
-#### HNSW: a map with highways and local roads
+Take 100 million chunks with 768-number vectors (my arithmetic, 4 bytes per number):
 
-- **Name:** hierarchical navigable small world. Think "a layered graph".
-- **Picture:** travelling to a street in a distant city. You take a highway (few stops, big jumps) to the right region, then main roads, then local streets to the exact door. You never visit every street.
-- **How it works:** every vector is a point linked to a handful of its nearest neighbours. The points are stacked in layers. The top layer holds only a few points with long links, and the bottom layer holds all of them with short links. A query enters at the top, hops to whichever linked point is closest to the query, and when it cannot get closer drops one layer down and repeats. At the bottom it has landed next to the true neighbours.
-- **Settings you tune:** how many links each point has, and how wide the search is at build time and at query time. Wider means better recall and slower answers.
-- **Strength and risk:** very fast with good recall, which is why it is the common default. But the links are stored in memory on top of the vectors, so it needs a lot of RAM. And a greedy walk can stop at a point that is close but not the closest.
-
-#### IVF: a library with sections
-
-- **Name:** inverted file index.
-- **Picture:** a library sorted into sections (cooking, history, science). Given a question about volcanoes you go to the science and geography sections and ignore the rest.
-- **How it works:**
-  1. **Build:** group all vectors into clusters (say 1,000) so that similar vectors sit together. Each cluster has a centre point, the **centroid**.
-  2. **Query:** compare the query only with the 1,000 centroids, pick the few nearest (say 10), and search only the vectors in those clusters.
-- **Settings you tune:** how many clusters to make, and how many to check per query (often called nprobe). Checking more clusters means better recall and slower answers.
-- **Strength and risk:** simple, fast and cheaper on memory than HNSW. The risk is the boundary: if the query lies between two clusters, the best match may sit in a cluster you skipped.
-- **Example:** 10 million vectors in 1,000 clusters is about 10,000 per cluster. Checking 10 clusters means comparing about 100,000 vectors, a hundred times fewer than the full 10 million. (Illustrative numbers.)
-
-#### Product quantization (PQ): a compressed copy
-
-- **Picture:** storing a photo as a small thumbnail so a million photos fit on the disk. You lose detail but keep the gist.
-- **What it solves:** a different problem from the other two. HNSW and IVF decide **where to look**. PQ makes **each vector smaller**, so more fit in memory and each comparison is quicker.
-- **How it works:**
-  1. Cut each vector into pieces, for example a 768-number vector into 96 pieces of 8 numbers.
-  2. For each piece position, learn a small **codebook** of typical patterns (say 256).
-  3. Replace each piece with the number of its closest pattern (one byte).
-  4. The vector is now 96 bytes instead of about 3,000. Distances are estimated from the codes.
-- **Strength and risk:** about 30 times smaller (illustrative), so a corpus that needed many machines may fit in far fewer. The cost is accuracy, because the stored vector is only an approximation.
-- **Often combined:** IVF decides which clusters to look in, and PQ compresses the vectors inside them (written IVF-PQ). A common pattern for very large corpora.
-
-#### Which one to pick
-
-| Situation | Reasonable first choice |
+| Problem | What it looks like |
 | --- | --- |
-| Enough RAM, want speed and high recall | HNSW |
-| Large corpus, memory is tight | IVF, or IVF with PQ |
-| Huge corpus, cost is the main issue | PQ (compression) combined with IVF |
-| Not sure | Start with the vector database's default, measure recall and latency, then change one setting at a time |
+| **Too slow** | Every single question does 100 million comparisons |
+| **Too big** | The vectors alone are about 300 GB, and fast search wants them in RAM |
 
-This table is a rule of thumb of mine. Always confirm with recall and latency on your own data.
+For a few thousand chunks, neither matters, so **use exact search**. You need the next steps only when the corpus is large.
 
-**Interview line:** "Exact search is the accuracy ceiling but does not scale. ANN indexes like HNSW trade a point or two of recall for large speed and memory savings, and I tune them against recall and latency targets."
+### Step 3: fixing "too slow" (ANN)
+
+**ANN (approximate nearest neighbour)** looks at only a small fraction of the vectors. You give up a little accuracy (**recall**, the share of the true top results you still find) for a large gain in speed. At ten million documents it can mean tenths of seconds instead of seconds.
+
+An **index** is the structure built at ingestion that tells the database which vectors to skip. The two common ones skip in different ways.
+
+**IVF (inverted file index): skip whole groups.**
+- **Picture:** a library with sections. For a question about volcanoes you search the science shelves and ignore cooking.
+- **Build:** group similar vectors into clusters. Each cluster has a centre point (**centroid**).
+- **Query:** compare the question with the centres only, pick the nearest few clusters, search inside those.
+- **Example:** 100 million vectors in 10,000 clusters is about 10,000 each. Checking 20 clusters means about 200,000 comparisons plus 10,000 for the centres, instead of 100 million. (Illustrative.)
+- **Catch:** if the best match sits in a cluster you did not check, you miss it.
+
+**HNSW (hierarchical navigable small world): follow links.**
+- **Picture:** travelling to an address by highway, then main road, then local street. You never visit every street.
+- **Build:** link each vector to some of its near neighbours, in layers. The top layer has few points and long jumps. The bottom layer has all points and short steps.
+- **Query:** start at the top, keep moving to the linked point closest to the question, drop a layer when you cannot get closer.
+- **Catch:** the links take extra memory on top of the vectors. It makes search **faster, not smaller**.
+
+Both have a dial: search wider (more clusters, or more links explored) for better recall and slower answers.
+
+### Step 4: fixing "too big" (PQ)
+
+**Product quantization** does **not** decide which vectors to skip. It stores a **smaller copy** of each vector.
+
+- **Picture:** a thumbnail of a photo. Small, a bit blurry, still recognisable.
+- **How:** cut the 768 numbers into 96 pieces. For each piece, keep only the ID of the closest pattern from a list of 256 learned patterns. One ID is one byte.
+- **Result:** about 3,000 bytes become 96, so 300 GB becomes about 10 GB. (My arithmetic, not counting index overhead.)
+- **Catch:** distances are now estimates, so accuracy drops. A common repair is to fetch, say, the top 100 using the small copies and then **re-score those 100 with the full vectors** kept on disk.
+
+Because PQ solves a different problem, you **combine** it: **IVF-PQ** uses IVF to choose the clusters and PQ to shrink what is inside them.
+
+### Step 5: which one, when
+
+```mermaid
+flowchart TD
+    A{Is exact search already fast enough?} -->|Yes: small corpus| K[KNN, exact search]
+    A -->|No| B{Do the vectors and graph fit in RAM at a cost you accept?}
+    B -->|Yes| H[HNSW]
+    B -->|No| C[IVF with PQ, then re-score the shortlist]
+```
+
+| | IVF | HNSW | PQ |
+| --- | --- | --- | --- |
+| Solves | Too slow | Too slow | Too big |
+| How | Search a few clusters | Walk a layered graph | Compress each vector |
+| Memory | Low extra | High extra | Much lower |
+| Use it when | Large corpus, memory matters | You want speed and high recall and have RAM | Vectors no longer fit affordably |
+
+**In practice you mostly choose a setting, not write an algorithm.** For example, pgvector offers HNSW and IVF indexes, the FAISS library offers IVF-PQ, and managed services may choose for you. Start with the default, measure recall on your golden set and measure latency, then change one dial at a time. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark.
+
+**Interview line:** "Exact search is accurate but does not scale in time or memory. HNSW or IVF cut the number of comparisons, PQ cuts the memory per vector, and I tune them against recall and latency targets."
 
 ## Interview question: latency grew from 150 ms to 4 s as chunks went from 1M to 100M
 
@@ -280,7 +292,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
 
 ## Notes
 
-- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included. The plain-words section on HNSW, IVF and PQ, with its pictures, step lists and illustrative numbers, is my addition from standard knowledge.
+- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included. The five-step walkthrough of KNN, IVF, HNSW and PQ, with its pictures, arithmetic, flowchart, re-scoring step, product examples and illustrative numbers, is my addition from standard knowledge.
 - **Split from** the former single retrieval note. The search-method material stays in [retrieval](./retrieval.md).
 - **Corrections to what was said.**
   - A hot shard was explained as a node that most queries hit. It can also come from uneven data, so I listed the standard fixes.
