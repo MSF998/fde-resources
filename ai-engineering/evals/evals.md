@@ -2,7 +2,16 @@
 
 **Source:** Applied AI cohort session 5, and the FDE course basics (technical session 15)
 
-An eval turns "it seems fine" into a number you can track. This note covers what to measure, how to build the test set, how to score open-ended output (including LLM as judge), how to evaluate RAG and agents, where evals run, and the regression harness that ties it together. For attacks and safety see [adversarial testing](./adversarial-testing.md). For two full system designs see [worked designs](./worked-designs.md).
+An eval turns "it seems fine" into a number you can track. This note covers the ideas that apply with any tool: what to measure, how to build the test set, how to score open-ended output (including LLM as judge), how to choose rubrics, where evals run, and the regression harness that ties it together.
+
+**Where the rest lives**
+
+| Topic | Note |
+| --- | --- |
+| RAG and agent evals: the four RAGAS metrics, golden datasets, passive and inline scoring | [RAG and agent evals](./rag-and-agent-evals.md) |
+| Doing it in LangSmith: datasets, targets, evaluators, experiments, the online judge | [Evals in LangSmith](./langsmith-evals.md) |
+| Attacks and safety | [Adversarial testing](./adversarial-testing.md) |
+| Two full system designs | [Worked designs](./worked-designs.md) |
 
 ## The eval loop
 
@@ -135,135 +144,10 @@ A demo that works locally does not hold in production. One small prompt or model
 
 **Interview line:** "I group rubrics into intent, correctness, quality, risk and tool use. Each layer asks one question, and code handles what it can, with an LLM judge for the rest."
 
-## Evals for RAG and agents
 
-**RAG: evaluate retrieval and generation separately,** so you know which half is failing.
+## Offline and online evaluation
 
-| Part | What to measure | Example failure |
-| --- | --- | --- |
-| Retrieval | Hit rate (recall at k), MRR, context relevance | The right page never reaches the model |
-| Generation | Faithfulness (every claim supported by the retrieved text), answer relevance | The model adds a fact that is in no source |
-
-If retrieval is bad, fix chunking, embeddings or search. If retrieval is good and the answer is still wrong, fix the prompt or the model. See the [RAG notes](../rag/).
-
-### The four RAGAS metrics: what each one compares
-
-From the "Evals for enterprise RAG" session. Each metric is an LLM judge (answer relevancy also uses an embedding model) that compares **two or three things**. Knowing which inputs a metric needs tells you what your dataset must contain.
-
-| Metric | Needs | Compares | Low score means |
-| --- | --- | --- | --- |
-| Context recall | Question, expected answer, retrieved chunks | Expected answer against the chunks: is everything needed present? | The right chunk was not retrieved |
-| Context precision | Question, expected answer, retrieved chunks in rank order | Are the useful chunks ranked near the top? | Irrelevant chunks sit above relevant ones |
-| Faithfulness | Retrieved chunks, generated answer | Is each claim in the answer supported by the chunks? | The model added something not in the context (hallucination) |
-| Answer relevancy | Question, generated answer (plus embeddings) | Does the answer address the question? | The answer is off-topic or evasive |
-
-Context recall and precision judge **retrieval** and need the expected answer. Faithfulness and answer relevancy judge **generation** and do not. An "expected chunk IDs" field would be needed for some other metrics, but none of these four use it.
-
-**Predicting the damage.** The instructor corrupted one input at a time and asked the class which metric would fall:
-
-| What was changed | Metrics that fall |
-| --- | --- |
-| Answer replaced by "insufficient evidence", chunks replaced by an unrelated loan document | Context recall, context precision, answer relevancy and faithfulness all fall |
-| Irrelevant chunk placed above the real chunks | Context precision falls (recall does not, because the right chunks are still there) |
-| Real chunks kept, answer replaced by an unrelated one | Answer relevancy and faithfulness fall |
-
-Hallucination rate is roughly 1 minus faithfulness. Treat it as an approximation: it is only as good as the judge's claim extraction.
-
-### A golden dataset for RAG
-
-**What it is.** A fixed list of questions, each with the answer you expect. You keep it, re-run it after every change, and watch the four RAGAS scores move. It is the "test set" for a RAG system.
-
-**One row looks like this** (the question is from the session's fictional lender, BrightBridge. The expected answer and IDs are illustrative):
-
-| Field | Example | Who uses it |
-| --- | --- | --- |
-| ID | `q-017` | You, to track the row |
-| Question | "Why does BrightBridge ask for bank statements?" | Sent to the pipeline |
-| Expected (reference) answer | "To verify income and spending so it can judge repayment ability." | **Only the evaluators.** The pipeline never sees it, otherwise it could just copy it |
-| Source document (optional) | `faqs.txt` | Tracing where the answer should come from |
-| Tags (optional) | product, region, category | Slicing results later ("recall is low for home loans") |
-| Expected chunk IDs (optional) | `faq-12` | Other metrics. None of the four RAGAS metrics use it |
-| Version (optional) | dataset v2 | Audit |
-
-The minimum is **ID, question, expected answer**. Keep it as a CSV, and load it with pandas (`to_dict`) into a list of rows.
-
-**What happens to each row**
-
-```mermaid
-flowchart LR
-    R["Row: question and expected answer"] --> P[RAG pipeline]
-    P --> O["Output: generated answer, retrieved chunks, chunk IDs"]
-    R --> S[Scoring function]
-    O --> S
-    S --> M["Four scores: context recall, context precision, faithfulness, answer relevancy"]
-```
-
-1. Send only the **question** to the pipeline.
-2. Collect its **output**. The minimum is three things: the generated answer, the retrieved chunks, and their document IDs. You cannot score without the chunks, so return them from the pipeline, not just the answer.
-3. Give the scoring function the question, the expected answer and that output. It returns the four scores.
-4. Repeat for every row, then look at the scores per question. A low context recall on one question (say, a cash-crunch question) means: open that question's retrieved chunks and see what was missing. Do not rework the whole pipeline.
-
-**Doing it in LangSmith instead of a notebook loop.** The notebook loop works, but you end up plotting with matplotlib. LangSmith does the looping and stores everything in one place:
-
-1. **Upload once.** Create a dataset, then add one *example* per row: `inputs` = the question, `outputs` = the expected answer, plus metadata.
-2. **Run an experiment.** Call `aevaluate` with three things: the dataset, a **target** (a small function that runs your pipeline on one question and returns the output above), and the four metric functions as **evaluators**.
-3. LangSmith runs the target for each example. It hands the evaluators the question and expected answer (from the dataset) and the pipeline's output (from the run). Each evaluator returns a name and a score, such as `context_recall: 0.8`.
-4. Scores are stored as feedback beside each run, so you can chart and compare experiments.
-
-Use the async version (`aevaluate`) when the pipeline is async. Create a **new LangSmith project and API key** for this work so old runs do not mix in.
-
-**Build the pipeline for portability.** The instructor wrote a custom retrieve, re-rank and generate pipeline, with `@traceable` on each step, instead of a LangChain chain. The same code and the same evaluators then move to the OpenAI Agents SDK, Google ADK or Langfuse. Give each step a name and a run type (retriever, LLM).
-
-**Agents: evaluate the path as well as the answer.**
-
-| What | Check |
-| --- | --- |
-| Task success | Did it reach the goal |
-| Tool choice and order | Right tools, in the required order (see below) |
-| Arguments | Were the tool inputs correct |
-| Efficiency | Number of steps, tokens, cost, time |
-| Safety | Did it stay inside its limits |
-
-Agent traces from [observability](../observability/) are the raw material for these evals.
-
-## Running evals in LangSmith
-
-An **offline evaluation** runs your system over a saved dataset and scores the results, before release. In LangSmith it has four parts.
-
-```mermaid
-flowchart LR
-    D[(Dataset of example inputs)] --> T[Target: your chat function]
-    T --> O[Output as a dictionary]
-    O --> E[Evaluators: code or LLM]
-    E --> X[Experiment: scores per example and pass rate]
-```
-
-| Part | What it is |
-| --- | --- |
-| Dataset | The test inputs, stored in LangSmith. Create it once from a script, from your own data or from production traces |
-| Target | The function under test. It takes one example's inputs and returns a dictionary, such as `{"response": text}`. It is your real driver function (the one that calls the agent), not a raw message object |
-| Evaluators | Functions that take the output and return a score, plus an optional comment. You can pass several. Each becomes a column of feedback |
-| Experiment | One run over the whole dataset. LangSmith stores each input, output and score, and shows a pass rate |
-
-The call is one line: `client.evaluate(target, data=<dataset name>, evaluators=[...])`. LangSmith reads each example from the dataset, passes its inputs to the target, takes the output and hands it to each evaluator.
-
-**Example from the session:** a campaign message agent with two code evaluators, message format and length, and message uniqueness. The first test run used a mock target that returned canned responses, so the whole pipeline could be tried without an LLM. Result: 67% of outputs followed the length rule, so 33% broke it. Opening the experiment as a table showed which responses failed. In the real project the same target calls the agent for each input.
-
-**Layout that worked for the project**
-
-- A script that creates the dataset in LangSmith.
-- A module of evaluator functions.
-- An offline evaluation script that wires the target, the dataset name and the evaluators together.
-
-The evaluator functions are written in Python and passed to LangSmith. The session recommended this over building evaluators in the LangSmith web UI, because code is versioned and reproducible, and it is closer to production.
-
-**Why the output format matters:** the target must return a plain dictionary. If it returns the framework's message object, the evaluators will not find the field they expect.
-
-**Interview line:** "I keep a dataset in LangSmith, a target function that calls the real agent, and a set of code and LLM evaluators. Each run is an experiment, so I can compare pass rates before and after a change."
-
-### Online evaluation with an LLM judge
-
-Offline evaluation tests a saved set before release. **Online evaluation** scores live traffic, and is never run on all of it, only on a **sample**. The quiz gave the choices:
+**Offline** evaluation runs your system over a saved set before release. **Online** evaluation scores live traffic, and only a **sample** of it. The course quiz gave the choices:
 
 | Situation | Use |
 | --- | --- |
@@ -272,38 +156,7 @@ Offline evaluation tests a saved set before release. **Online evaluation** score
 | Every successful order confirmation must contain an order ID like `ORD` plus four digits | A deterministic regular expression check, not an LLM |
 | Did the agent understand the request and reply helpfully and appropriately? | An LLM judge |
 
-**Setting up an online LLM judge in LangSmith**
-
-1. Create an evaluator on the project and choose LLM as judge.
-2. **Filters:** run name (the main agent), status success (only score runs that produced text) and run type. Forgetting these filters is the common mistake.
-3. **Mapping:** the input and output fields from a sample trace. If the output does not appear where you expect, open the JSON view of the run and find the real field.
-4. **Prompt:** copy in your rubric and map the user request and the agent response into it.
-5. **Model:** an OpenAI model, or an OpenAI-compatible endpoint (for example OpenRouter by giving its URL and key).
-6. **Feedback configuration:** set the output format correctly (Boolean or score). A wrong format is a common reason the judge returns nothing useful.
-7. **Sampling rate:** the share of traffic to score. It controls cost, so always set it.
-8. Test it on a sample, save it, send a few requests through the app, and the scores appear on the monitoring charts and on each trace.
-
-**A tool-call evaluator.** Filter on run type `tool`, take the output's `tool_calls` as the thing being judged and the user input as context, and score two things: tool selection (right tools for the request) and tool efficiency (no unnecessary or repeated calls). A run with no tool call scored well because none was needed.
-
-#### Passive and inline online evaluation (for RAG)
-
-In production there is **no expected answer**, so only the metrics that do not need one apply (faithfulness, answer relevancy, and custom checks on the retrieved chunks).
-
-| Type | When it runs | Cost to the user | Use for |
-| --- | --- | --- | --- |
-| **Passive** | After the chain finishes. A function scores the question, answer and context, then writes the scores onto the same trace, using the trace's run ID | None. The user does not wait | Normal pipelines. The instructor's default recommendation |
-| **Inline** | During the run, before the next step. The score decides whether to continue, retry, reroute or abstain | Adds latency, because the user waits | Agentic RAG, where a low chunk-relevance score sends the agent back to retrieve again, and slow tasks where waiting is acceptable |
-
-Two ways to attach scoring in LangChain with LangSmith:
-
-1. **Listener on the root run:** wrap the pipeline so that a function runs when the whole chain ends. It computes the scores and writes each one as feedback on the run (feedback key, score, run ID). You do not call the function yourself.
-2. **Callback on each run:** a callback class with an end hook that fires after every run. It checks whether this run is the one it cares about (for example, its output contains the retrieval candidates, or its name is the retrieval step), applies custom logic such as "is the required document among the candidates", and attaches a score to that run. Filtering by run name is more robust than testing for a field in the output.
-
-The trace itself is also a run, so scores can be attached at trace level or to one step.
-
-**Latency, asked in the session.** Inline scoring does add latency. If scoring must not slow the answer, run it as a background task or stream it in parallel. Background tasks are fine at small scale, but at large scale they can fail and lose scores, so use streaming or queues with retries. Making each stage `async` does not let the next stage start early: it only lets independent calls inside a stage wait at the same time.
-
-Custom metrics and feedback loops beyond this were not covered. Regression testing is in its own section below. Release gates were announced for the next session.
+Tool steps for both are in [Evals in LangSmith](./langsmith-evals.md).
 
 ## Where to run evals
 
@@ -357,23 +210,17 @@ A fixed eval set, run on every PR, model change or prompt change (or daily), wit
 | What is a regression harness? | A fixed eval set plus scorer in CI that blocks prompt or model changes that break known behavior |
 | Why are BLEU and ROUGE rarely used for LLMs? | They count word overlap with a reference, and two good answers can share no words. Rubrics and judges replaced them |
 | Which rubric metrics can be plain code? | Length, uniqueness and most sensitive-data checks. Relevance, tone and groundedness need an LLM |
-| What is an offline evaluation in LangSmith? | Run a target function over a stored dataset, score each output with evaluators, and compare experiments |
-| What goes into `client.evaluate`? | The target function, the dataset name and a list of evaluators |
 | What are the layers of rubrics? | Intent, correctness, quality, risk and tool use, each with one question |
 | Offline or online evaluation? | Offline on a saved set before release, online on a sample of live traffic |
 | Which evaluator for an order ID format? | A deterministic regular expression, not an LLM |
 | Why is latency not a rubric? | It is a monitoring metric, not a judgement of the output |
-| What do you set when making an online judge? | Filters, field mapping, prompt, model, feedback format and a sampling rate |
 | What do precision and recall mean? | Precision: of what it flagged, how much was right. Recall: of what was there, how much it found |
-| Which RAGAS metrics need the expected answer? | Context recall and context precision. Faithfulness and answer relevancy do not |
-| A wrong chunk is ranked above the right ones. What falls? | Context precision, not recall |
-| What goes in a golden dataset row? | ID, question, expected answer, ideally source, tags, expected chunk IDs and a version |
-| Does the RAG pipeline see the reference answer? | No. Only the evaluators do |
-| Passive or inline online evaluation? | Passive scores after the chain and adds no latency. Inline scores mid-run and can route or retry, so it suits agentic RAG |
-| Can you compute context recall in production? | No, there is no expected answer. Use faithfulness, answer relevancy and custom retrieval checks |
+| Where do the RAGAS metrics, golden datasets and passive vs inline scoring live? | In [RAG and agent evals](./rag-and-agent-evals.md) |
+| How do I run an evaluation in LangSmith? | See [Evals in LangSmith](./langsmith-evals.md) |
 
 ## Related
 
+- [RAG and agent evals](./rag-and-agent-evals.md) and [Evals in LangSmith](./langsmith-evals.md): the two notes split out of this one.
 - [Adversarial testing and prompt injection](./adversarial-testing.md), the attack side of evals.
 - [Worked designs](./worked-designs.md): an agentic code reviewer and self-updating API docs.
 - [Observability](../observability/notes.md): traces, the five-layer model and diagnosing by layer, which feed new eval cases.
@@ -381,28 +228,14 @@ A fixed eval set, run on every PR, model change or prompt change (or daily), wit
 
 ## Notes
 
-- Merged and reorganised from the cohort session 5 note and the course basics note (technical session 15). The attack material and the two system designs moved to their own files.
-- Sections added beyond the source: common metrics by task, build the eval set, pairwise judging, the judge bias table and checking the judge, evals for RAG and agents, the diagrams and the Quick Q&A rows. Position, verbosity and self-preference bias, and the retrieval and generation metrics, are standard terms I added.
+- Merged and reorganised from the cohort session 5 note and the course basics note (technical session 15). The attack material and the two system designs moved to their own files. The RAG and agent material and the LangSmith material were later split into [their own notes](./rag-and-agent-evals.md), so this one holds only tool-independent ideas.
+- Sections added beyond the source: common metrics by task, build the eval set, pairwise judging, the judge bias table and checking the judge, the diagrams and the Quick Q&A rows. Position, verbosity and self-preference bias are standard terms I added.
 - The source called the default list length effect "egocentric bias". In judge literature that name means self-preference, so I renamed it. "Lost in the middle" is a context effect, listed in the same table for convenience.
-- "Cluster fit" was a bare label in the source, so I read it as fit to an expected group or category. Check that against the session recording.
-- Added from the build day: the rubric layers, and online evaluation with an LLM judge and a tool-call judge.
-  - The session described the layers loosely, calling the risk layer "layer 4" and tool use "layer 5". The numbering here follows that.
-  - The session's attempts to answer the quiz mixed up the monitoring layers by name. I used the order from the [observability note](../observability/notes.md).
-  - Left out: setup help for students, who could not find the API key, and the group chat.
-- Added from the Evaluation Basics with LangSmith session: old and modern scoring, which metrics need an LLM, and the LangSmith section.
+- "Cluster fit" was a bare label in the source, so I read it as fit to an expected group or category. It was first said to need an LLM, then a trained model was agreed to work, so the table lists both. Check against the session recording.
+- Old and modern scoring (from the Evaluation Basics session):
   - The session said word-overlap metrics and the classic data science metrics are "not going to be used with LLMs". That is too strong, so I said precision, recall and F1 still apply to labels and extracted values.
   - BLEU and ROUGE: the session gave a partial name for BLEU and could not recall the other. I added the full names from standard knowledge.
-  - "Cluster fit" was first said to need an LLM, then a trained model was agreed to work, so the table lists both.
-  - The 67% result, the mock target and the file layout are from the session. The call signature and the dictionary output are as described there. Check against the LangSmith docs for your installed version.
-  - Left out: quiz and attendance talk, setup of API keys and environment files, and a note about moving the code into the main codebase. The recording ends partway through the walk-through.
-- Added from the Evals for enterprise RAG session: the RAGAS metric table, the golden dataset fields, running it in LangSmith, and passive vs inline online evaluation.
-  - The "what falls" table is my summary of the instructor's live predictions. His run had a bug (a custom output failed with an index type error, and a fourth custom output was undefined), so not every prediction was checked on screen.
-  - The instructor said hallucination rate is "1 minus faithfulness". I kept it as "roughly", since it depends on the judge.
-  - His explanation of async was muddled: he first said a waiting stage lets others run, then corrected it. I kept the corrected version.
-  - His advice that background tasks fail at scale is his experience, not a measured fact.
-  - Mapping of metrics to inputs is from the session. The RAGAS library's own definitions (for example how answer relevancy is computed) are not stated, so check its docs.
-  - The quiz questions were not in the transcript. Release gates, the maths of the metrics and HNSW were announced for the next session.
-  - Left out: environment setup, Pinecone keys shared in the chat, and the open knowledge format question, which he answered as the same trade-off as long context (see [chunking and ingestion](../rag/chunking-and-ingestion.md#1-do-you-need-retrieval-at-all)).
+- Rubric layers (from the build day): the session described the layers loosely, calling the risk layer "layer 4" and tool use "layer 5", and the numbering here follows that. Its attempts at the quiz mixed up the monitoring layers by name, so I used the order from the [observability note](../observability/notes.md). Left out: setup help for students and the group chat.
 - The "Training vs test data" point in the source is now part of "Build the eval set", and the TPC-H comparison was replaced with a plain description.
 
 ---

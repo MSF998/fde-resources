@@ -134,7 +134,7 @@ Five scenarios exist in total. The rest were given as homework, with the exact c
 - Custom metrics from code (decorator or `observability.py`), such as repeated-tool rate and approval-send success: promised in the session, not yet covered
 - Alerts: skipped in the session
 - Decision-layer quality (was this tool call right?) needs evals: see [evals](../evals/evals.md#choosing-rubrics-four-layers-plus-tool-use)
-- Offline evaluation: in [evals](../evals/evals.md#running-evals-in-langsmith). Online evaluation and LLM judges: in [evals](../evals/evals.md#online-evaluation-with-an-llm-judge)
+- Offline evaluation: in [evals](../evals/langsmith-evals.md#offline-evaluation-dataset-target-evaluators). Online evaluation and LLM judges: in [evals](../evals/langsmith-evals.md#online-evaluation-with-an-llm-judge)
 - Langfuse and Arize Phoenix were named as alternatives with the same concepts, but not demonstrated
 
 ## Notes

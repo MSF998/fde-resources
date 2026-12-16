@@ -6,27 +6,38 @@ Measuring whether a system works: the first thing to define in an AI design and 
 
 | Open | What it covers |
 | --- | --- |
-| [Evals](./evals.md) | Similarity, old and modern metrics, rubrics, running evals in LangSmith, metrics, why evals, building an eval set, LLM as judge and its biases, evals for RAG and agents, where to run them, the regression harness |
+| [Evals](./evals.md) | Tool-independent ideas: similarity, old and modern metrics, rubrics, why evals, building an eval set, LLM as judge and its biases, choosing rubrics, offline vs online, where to run them, the regression harness |
+| [RAG and agent evals](./rag-and-agent-evals.md) | The four RAGAS metrics, golden datasets, agent evals, passive and inline online scoring |
+| [Evals in LangSmith](./langsmith-evals.md) | Datasets, targets, evaluators and experiments, running RAG evals with `aevaluate`, the online LLM judge, attaching scores to traces |
 | [Adversarial testing](./adversarial-testing.md) | Attack types, prompt injection, token smuggling, system prompt extraction, defences, generating attack cases |
 | [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
 
-Cohort session 5 is spread across these three files.
+Cohort session 5 is spread across the evals, adversarial testing and worked designs files.
 
 ## Jump to: evals
 
 - [Evaluation basics](./evals.md#evaluation-basics)
 - [Why evals](./evals.md#why-evals)
 - [Build the eval set](./evals.md#build-the-eval-set)
-- [Running evals in LangSmith](./evals.md#running-evals-in-langsmith)
-- [Online evaluation with an LLM judge](./evals.md#online-evaluation-with-an-llm-judge)
-- [Passive and inline online evaluation](./evals.md#passive-and-inline-online-evaluation-for-rag)
 - [LLM as judge](./evals.md#llm-as-judge)
 - [Choosing rubrics: four layers plus tool use](./evals.md#choosing-rubrics-four-layers-plus-tool-use)
-- [Evals for RAG and agents](./evals.md#evals-for-rag-and-agents)
-- [The four RAGAS metrics](./evals.md#the-four-ragas-metrics-what-each-one-compares)
-- [A golden dataset for RAG](./evals.md#a-golden-dataset-for-rag)
+- [Offline and online evaluation](./evals.md#offline-and-online-evaluation)
 - [Where to run evals](./evals.md#where-to-run-evals)
 - [Regression harness](./evals.md#regression-harness)
+
+## Jump to: RAG and agent evals
+
+- [The four RAGAS metrics](./rag-and-agent-evals.md#the-four-ragas-metrics-what-each-one-compares)
+- [A golden dataset for RAG](./rag-and-agent-evals.md#a-golden-dataset-for-rag)
+- [Agents: evaluate the path](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer)
+- [Passive and inline online evaluation](./rag-and-agent-evals.md#online-evaluation-for-rag-passive-and-inline)
+
+## Jump to: LangSmith
+
+- [Offline evaluation](./langsmith-evals.md#offline-evaluation-dataset-target-evaluators)
+- [Running RAG evals with aevaluate](./langsmith-evals.md#running-rag-evals-with-aevaluate)
+- [Online evaluation with an LLM judge](./langsmith-evals.md#online-evaluation-with-an-llm-judge)
+- [Attaching scores to traces](./langsmith-evals.md#attaching-scores-to-traces-in-code)
 
 ## Jump to: adversarial testing and worked designs
 

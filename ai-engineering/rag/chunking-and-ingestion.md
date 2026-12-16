@@ -58,7 +58,7 @@ Ordered from simplest to best. The example numbers are from the session's demo a
 
 **Hierarchical (parent and child).** Split into small child chunks for precise search, but keep the larger parent section. Search the children, then give the model the parent so it sees the full context.
 
-**How to choose.** There is no single best strategy, and the session's own phrase, "no strategy survives production", means just that: something always breaks on real documents. Try several strategies on an offline eval set and keep the one with the best retrieval metrics (see [evals for RAG](../evals/evals.md#evals-for-rag-and-agents)). Realistic starting points are recursive or header based, semantic, LLM based, and sliding window in some cases.
+**How to choose.** There is no single best strategy, and the session's own phrase, "no strategy survives production", means just that: something always breaks on real documents. Try several strategies on an offline eval set and keep the one with the best retrieval metrics (see [evals for RAG](../evals/rag-and-agent-evals.md)). Realistic starting points are recursive or header based, semantic, LLM based, and sliding window in some cases.
 
 **Interview answer to "which chunking strategy?"** Start with why you chunk (limited context, one vector per idea). Name five to seven strategies. Say two or three are strong candidates for the document type, and that you will test them on an offline set and keep the best.
 

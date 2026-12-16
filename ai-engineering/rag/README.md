@@ -47,7 +47,7 @@ Answer from memory, then open the notes.
 5. What is the difference between KNN and ANN, and what do HNSW, IVF and product quantization each trade away?
 6. Pre-filtering or post-filtering: which can return fewer than k results, and why?
 7. What is a hot shard, and how do you relieve it without skipping the LLM?
-8. How do you measure a RAG system? See [evals for RAG](../evals/evals.md#the-four-ragas-metrics-what-each-one-compares).
+8. How do you measure a RAG system? See [evals for RAG](../evals/rag-and-agent-evals.md#the-four-ragas-metrics-what-each-one-compares).
 
 ## Revising
 
@@ -55,7 +55,7 @@ Use the [revision sheet](./revision.md), then the interview questions at the end
 
 ## Related
 
-- [Evals](../evals/evals.md#evals-for-rag-and-agents): RAGAS metrics, golden datasets and online scoring for RAG.
+- [Evals](../evals/rag-and-agent-evals.md): RAGAS metrics, golden datasets and online scoring for RAG.
 - [Observability](../observability/notes.md): tracing the retrieve, re-rank and generate steps.
 
 ---
