@@ -94,6 +94,36 @@ Steps 1 to 3 **shrink the search space** (the biggest win). Steps 4 and 5 **make
 | 6 | **Do not cap the candidates** entering the re-ranker | Keep the cap off | He dislikes it, because a cap can cut off a good result. Fix the earlier steps instead |
 | 7 | **Hot shards and caching** | Covered in the next two sections | Stops one node becoming the bottleneck, and skips repeat work |
 
+### Three terms in plain words
+
+These are the steps people find hardest. Each has a picture, an example and what to remember.
+
+#### Partitioning (namespaces or tenants), step 2
+
+- **Picture:** a library with one huge room versus a library with labelled rooms (HR, Finance, Legal). To find a leave policy you walk into the HR room, not search every shelf.
+- **What it is:** the vector database keeps one index, but every chunk is stored under a **namespace** label, for example `india-2025-hr`. A query names its namespace and the database searches only that part. The word **tenant** means the same mechanism used for a customer, company or business unit.
+- **Example:** 100 million chunks are split into 400 namespaces of about 250,000 chunks each. An India HR question searches 250,000 vectors, not 100 million. (Illustrative numbers.)
+- **Namespace versus metadata filter:** a namespace is a hard wall chosen before the search, so the other rooms are never touched. A metadata filter (step 3) is a condition checked inside the room, such as `document_type = policy`. Use namespaces for the big, stable splits (country, tenant, year) and filters for finer conditions.
+- **Why it also matters for security:** a US employee's queries are only allowed to hit US namespaces, so a mistake in the prompt cannot leak India data.
+- **Remember:** the router (step 1) picks the namespace from the user's login and query. The partitions should follow the queries you really get.
+
+#### ANN index tuning, step 5
+
+- **Picture:** finding a book. Exact search reads every title in the library. Approximate search uses the signs on the shelves, which gets you to the right area very fast, but you might walk past a book that was filed oddly.
+- **What it is:** **ANN** (approximate nearest neighbour) is the search method inside the vector database. It skips most vectors and accepts that it may very occasionally miss the true best match. An index such as **HNSW** (a layered graph of vectors) or **IVF** (vectors grouped into clusters) makes this work. Full explanation in [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann).
+- **What "tuning" means:** these indexes have settings that trade speed against recall. In HNSW, for example, you choose how many neighbours each point links to and how wide the search goes at query time. In IVF you choose how many clusters exist and how many of them to check. Wider search means better recall and slower answers.
+- **Example:** you test on your golden set. Checking 5 clusters gives 88% recall in 30 ms. Checking 20 clusters gives 96% recall in 90 ms. You pick the setting that meets your recall target at the latency you can afford. (Illustrative numbers.)
+- **Remember:** the defaults are rarely tuned for your data, and the right setting changes as the corpus grows. The instructor promised the HNSW detail for a later session, so the exact parameters are not in these notes.
+
+#### Hot shards and caching, step 7
+
+- **Picture:** a supermarket where every customer queues at till 3 while tills 1, 2 and 4 are empty. That one busy till is the **hot shard**.
+- **Shard:** at 100 million chunks the index no longer fits on one machine, so it is cut into pieces (**shards**) on different machines. A query goes to the shards that hold its data.
+- **Why one becomes hot:** after filtering, the matching records often sit on a single shard. If a quarter of all questions are about the India travel policy, one shard gets 25% of the traffic while the others idle. That shard sets your slowest latency.
+- **Fixes:** give that shard more CPU, put the popular records on a dedicated shard on purpose, replicate it, or rebalance the data. Details in [the next section](#scaling-sharding-and-hot-shards).
+- **Caching:** store the result of a repeated question so the second time skips the search. In RAG you cache the **question and the retrieved chunks**, never the final answer, and the cache key must include the user, tenant and permissions so nobody gets someone else's data. Details in [caching safely](#caching-safely).
+- **Remember:** hot shards are a **traffic** problem (uneven load), and caching is the cheapest cure for repeated traffic. They sit together in step 7 for that reason.
+
 ### A worked example of steps 2 and 3 (partition sizes)
 
 Choose partitions from the queries you really get and from the partition sizes. Suppose you have 100 million chunks.
@@ -184,7 +214,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
   - **Post-filtering as a permission check.** The instructor presented post-filtering as the fix for a restricted document leaking. That works as a safety net, but permissions belong in pre-filtering and in the data layer. I kept both and said so.
   - **"Use CPUs, not GPUs."** A hot shard is a resource issue. Which is better depends on the engine (FAISS can use GPUs). I kept his preference as a preference.
   - **"Pinecone gives you log IDs for versioning."** I read this as Pinecone's ability to list record IDs, which helps you find old versions. The transcript was unsure of the name.
-  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
+  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the three-terms explainer with its analogies and illustrative numbers, the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
   - **Left out:** attendance and office-hours remarks, the US debt analogy used to explain HyDE, the A/B-testing jobs aside, and the discussion of the graph RAG interview, which he deferred.
 
 ---
