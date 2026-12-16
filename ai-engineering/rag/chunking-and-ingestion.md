@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical sessions on advanced RAG: chunking and evals, parsing and chunking, and the retrieval recap. Instructors Sameer Dubey and Rutvik Acharya.
 
+**Flow:** stage 2 of the [RAG flow](./README.md#the-flow). Comes after [notes](./notes.md), leads to [retrieval](./retrieval.md).
+
 Retrieval can only find what ingestion put in. This note covers the offline half of RAG: when to retrieve at all, how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#key-concepts).
 
 ## The ingestion pipeline
@@ -184,7 +186,7 @@ How to find the logical unit in a large corpus (say a 15,000-page policy collect
 
 **Contextual chunking (an Anthropic technique).** For each chunk, ask an LLM to read the whole document and the chunk and write one or two sentences saying where the chunk sits ("this part of the Q3 report covers logistics cost; other parts cover revenue"). Add that context to the chunk text **before** you embed it. In the published results it lifted retrieval accuracy a lot. Anthropic also built a **BM25 index** over the same contextualised text and combined it with the dense vectors (hybrid). Because the context is generated once per chunk, it is a one-time ingestion cost. This is the "chunk enrichment" the instructor promised for the next session. The five enrichment rules themselves were shared as notes and are not in the recording.
 
-**Netflix: use retrieval to pick the filters.** With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval.md#filtering-and-stale-documents).
+**Netflix: use retrieval to pick the filters.** With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#filtering-and-stale-documents).
 
 ## 5. Metadata
 
@@ -192,7 +194,7 @@ How to find the logical unit in a large corpus (say a 15,000-page policy collect
 - **Chunk level:** section heading, page number, position, summary or tags.
 - **How to create it:** with deterministic code (regular expressions), with an LLM, or both. Use the LLM in one place, not twice for the same field.
 - **Why it matters:** without metadata you cannot filter by quarter, version or permission, and you cannot chunk by structure. See [metadata filtering](./applied-ai-02-tool-use-and-rag.md#metadata-filtering-rbac-and-cross-encoders).
-- **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval.md#filtering-and-stale-documents).
+- **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval-at-scale.md#filtering-and-stale-documents).
 
 ## 6. The six-step loading blueprint
 

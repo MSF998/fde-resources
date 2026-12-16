@@ -37,7 +37,7 @@ flowchart LR
 6. **Sync.** It is incremental: if a file grows from 100 to 105 records, only the 5 new ones are processed. The user needs the right IAM policy to start a sync. Note it as a hands-on gotcha: read-only access was not enough in the demo.
 7. **Test.** Ask a question in the console. The details panel shows the retrieved chunks, how many were made, the query, the metadata (document ID, file name) and the raw JSON. Run the same question in different words, ask something that is not in the documents to check for hallucination, and check that citations are real.
 
-**Two deployment styles:** a fully managed store (S3 vectors, serverless, nothing to configure, quick start) or a **customer-managed** vector store, where you choose the chunking method, embedding model, vector store and transformation Lambda. The session also listed other store choices such as Postgres-based and a GraphRAG option.
+**Two deployment styles:** a fully managed store (S3 vectors, serverless, nothing to configure, quick start) or a **customer-managed** vector store, where you choose the chunking method, embedding model, vector store and transformation Lambda. The session also listed other store choices such as Postgres-based and a [GraphRAG](../../rag/graphrag.md) option.
 
 ## What to inspect when it answers badly
 

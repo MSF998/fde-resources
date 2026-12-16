@@ -1,5 +1,7 @@
 # RAG revision sheet
 
+**Flow:** stage 1 of the [RAG flow](./README.md#the-flow). Detailed notes: [chunking](./chunking-and-ingestion.md), [retrieval](./retrieval.md), [at scale](./retrieval-at-scale.md), [GraphRAG](./graphrag.md).
+
 From [my RAG notes](./notes.md) and [cohort session 2](./applied-ai-02-tool-use-and-rag.md). Read the key ideas, then answer each question before opening it.
 
 ## Key ideas
@@ -36,7 +38,7 @@ Most quality problems come from retrieval, not the LLM.
 | Self RAG | The model decides whether to retrieve, then checks relevance, support and usefulness |
 | Corrective RAG | Checks whether what was retrieved is useful before using it |
 | Hybrid RAG | Picks the method: none, keyword, semantic or grep |
-| Graph RAG | Retrieves over a knowledge graph (for example Neo4j) |
+| Graph RAG | Retrieves over a knowledge graph (for example Neo4j). See [GraphRAG](./graphrag.md) |
 
 **Extras**
 - **HyDE:** write a hypothetical answer and search with that.

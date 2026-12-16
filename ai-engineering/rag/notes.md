@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 16, and the Week 1 Tech session 2 (the example below)
 
+**Flow:** this is stage 1. Next: [chunking and ingestion](./chunking-and-ingestion.md), then [retrieval](./retrieval.md). See the [RAG flow](./README.md#the-flow).
+
 ## Going In
 
 - attention mechanisms: importance of cross dependency of words
@@ -35,7 +37,7 @@
   - hybrid RAG
     - decide
       - No RAG, keyword based search, semantic, regex (grep)
-  - graph RAG
+  - graph RAG (see [GraphRAG](./graphrag.md))
     - knowledge graph
       - graph representation of our data
       - neo4j
