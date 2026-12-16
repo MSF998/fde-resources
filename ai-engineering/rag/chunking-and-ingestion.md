@@ -2,9 +2,9 @@
 
 **Source:** FDE course, technical sessions on advanced RAG: chunking and evals, parsing and chunking, and the retrieval recap. Instructors Sameer Dubey and Rutvik Acharya.
 
-**Flow:** stage 2 of the [RAG flow](./README.md#the-flow). Comes after [notes](./notes.md), leads to [retrieval](./retrieval.md).
+**You are here:** stage 3 of 8 in the [RAG flow](./README.md#the-flow). Before this: [when to use RAG](./when-to-use-rag.md). Next: [retrieval](./retrieval.md).
 
-Retrieval can only find what ingestion put in. This note covers the offline half of RAG: when to retrieve at all, how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#3-building-blocks).
+Retrieval can only find what ingestion put in. This note covers the offline half of RAG: how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#3-building-blocks).
 
 ## The ingestion pipeline
 
@@ -19,80 +19,11 @@ flowchart LR
     O --> V[(Upsert into the vector DB index)]
 ```
 
-## 1. Do you need retrieval at all?
+## Before you chunk: do you need retrieval?
 
-Decide this before chunking anything. The session's quiz gave the pattern.
+Chunking only matters if you have decided to build RAG. That decision (RAG, keyword search, SQL, fine-tuning or long context) has its own note: [when to use RAG](./when-to-use-rag.md). Come back here once the answer is "yes, retrieve over documents".
 
-| Situation | Best approach | Why |
-| --- | --- | --- |
-| Answer from private, current documents, with evidence for every claim | RAG with citations | Retrieval is what lets you say where each fact came from |
-| Look up an exact item, such as "model XJ9 under 4,000" | Lexical (keyword) search | A model number cannot be embedded meaningfully. You want a Ctrl-F |
-| Different words for the same idea ("charging thingy" vs "USB-C power adapter") | Semantic search | It matches meaning, not spelling |
-| Answers are right but the tone keeps drifting, even with longer prompts | Fine-tuning | Tone and style are behaviour. RAG adds knowledge, not style |
-| A 600-page agreement defines a term on page 18, changes it on page 241 and adds an exception on page 577 | Long context | Missing any one page changes the answer, so bring all the connected parts |
-
-**Two terms in the table.**
-- **RAG with citations:** retrieval-augmented generation where the answer points back to the source of each claim (document, page or chunk). Because the chunks were retrieved, the system knows where they came from. A model answering from memory cannot give that receipt.
-- **Semantic search:** search by meaning, not matching letters. Text becomes embeddings and the closest vectors win, so "charging thingy" finds "USB-C power adapter". It is the wrong tool for an exact identifier like "XJ9", which has no meaning to embed. See [retrieval](./retrieval.md#the-retrieval-ladder).
-
-**Interview line:** "I pick the approach from the question: RAG for private cited knowledge, keyword search for exact identifiers, semantic search for paraphrases, fine-tuning for behaviour and long context when pages depend on each other."
-
-### The retrieval decision framework
-
-From the Sept 15 session. An FDE is expected to say **when not to build RAG**. Interviewers often ask a question where RAG is the wrong answer, and candidates start explaining re-ranking. Work down these steps in order, and give the same list to an agent as a system prompt so it can decide whether to call the retrieval tool, a web search or nothing.
-
-```mermaid
-flowchart TD
-    Q[Question arrives] --> A{Can the model answer from its own knowledge, with a low cost of being wrong?}
-    A -->|yes| N[Answer directly, no retrieval]
-    A -->|no| B{Which reason applies?}
-    B --> B1[High cost of a mistake]
-    B --> B2[News cycle: facts change often]
-    B --> B3[Internet gap: private data]
-    B --> B4[Receipt requirement: user needs sources]
-    B1 --> R[Use retrieval]
-    B2 --> R
-    B3 --> R
-    B4 --> R
-    R --> T{Which kind of retrieval?}
-    T -->|exact ID or error code| L[Lexical search, BM25]
-    T -->|filters on structured data| S[SQL or structured lookup]
-    T -->|user does not know the term| SE[Semantic search]
-    T -->|natural question over documents| RAG[RAG]
-```
-
-**Four reasons to retrieve** (the instructor's own labels):
-
-| Reason | Meaning |
-| --- | --- |
-| Cost of a mistake | Hallucination alone is not the point. If a wrong answer is expensive (a wrong medical or policy answer posted on LinkedIn), feed the model real sources |
-| News cycle | Facts changed this morning. This calls for retrieval, but not necessarily RAG: a news API or web search is often better |
-| Internet gap | The information is private to the company (annual reports, legal documents, policies). If it is public, a web search may be enough |
-| Receipt requirement | The user wants sources or quotes, so the model cannot answer from its training |
-
-**Which retrieval, once you have decided to retrieve:**
-
-| Pattern (the instructor's nickname) | Example | Use |
-| --- | --- | --- |
-| Barcode | A part number, error code or unique ID | Lexical search (Ctrl-F, Elasticsearch, BM25), not embeddings. An identifier has no meaning to embed. If you mix BM25 with semantic search you are doing hybrid search, which is a different design |
-| Price tag | "Shoes under 5,000 available in 24 hours" | Structured data with filters: SQL, JSON or a dictionary. RAG can imitate it with metadata filtering, but not as well |
-| Tip of the tongue | "That charger thingy" (the user does not know "AC adapter") | Semantic search. Modern embedding models split rare words into sub-word pieces, so they cope with slang |
-| Question format | "How do I reset my password?" over a policy | RAG |
-
-**If not retrieval, then what?**
-
-| Option | Use it when | The instructor's scenarios |
-| --- | --- | --- |
-| Fine-tuning | Behaviour is the problem | **Token tax:** every question retrieves 50 chunks or 200,000 words, so you pay for the same facts again and again. **Voice drift:** the answer starts to sound like the blunt policy documents in the context. **Instruction overload:** the documents hold 20 to 200 sequential rules and the model skips some. **New skill gap:** the model was never trained on the skill (his example was conversing in Vedic Sanskrit) |
-| Long context | The answer needs the whole document | **Summary problem:** "summarise all of these". **Connect the dots:** a fact on page 2 contradicts one on page 200. **Bad chunks:** Excel files and long tables, where a code interpreter is better than ingesting the data. **Vibe search:** "which emails have negative sentiment" needs the model to read each email, not match topics |
-
-Do not use fine-tuning to "own" facts that change. The instructor's own caveat: if documents change overnight, neither RAG nor fine-tuning fits. Use an API, web search or a file-system agent.
-
-**How long context is used in practice.** Organise the documents as a **knowledge graph**, or as a **folder tree**: one folder per document, sub-folders per heading, a `content.txt` at the leaf, and a **summary** at each level. An agent with a shell (bash or CMD, the "harness") reads the top summaries and descends only where the answer may be. This is what coding agents do, and it saved tokens in his own agents.
-
-**Interview line:** "Before RAG I ask four things: how costly is a wrong answer, does the information change, is it private, and do users need sources. Then I choose between lexical, structured, semantic or RAG, and I consider fine-tuning for behaviour and long context when the whole document matters."
-
-## 2. Why chunk
+## 1. Why chunk
 
 - **The context window is limited.** Stuffing whole PDFs into the prompt costs tokens and causes [context rot](../foundations/notes.md#the-context-window-and-context-rot), where quality drops as the input grows.
 - **One vector per big document is an average.** A query about one topic matches a document that is mostly about something else, and other documents about similar topics compete with it.
@@ -100,7 +31,7 @@ Do not use fine-tuning to "own" facts that change. The instructor's own caveat: 
 
 **Is chunking still needed?** The two instructors disagreed on emphasis. Rutvik called chunking a relic of small context windows and noted you can pass a whole document to an LLM and have it build a hierarchy or tree (the PageIndex idea). Sameer taught chunking in depth. Both are right: large context windows make whole-document approaches possible, but they cost more per query, suffer context rot and lose precision. Chunking stays the default, and tree-based indexes are an option when documents are long and structured.
 
-## 3. Chunking strategies
+## 2. Chunking strategies
 
 Ordered from simplest to best. The example numbers are from the session's demo article.
 
@@ -131,7 +62,7 @@ Ordered from simplest to best. The example numbers are from the session's demo a
 
 **Interview answer to "which chunking strategy?"** Start with why you chunk (limited context, one vector per idea). Name five to seven strategies. Say two or three are strong candidates for the document type, and that you will test them on an offline set and keep the best.
 
-## 4. Document types
+## 3. Document types
 
 No library splitter fixes these. The rule from the Sept 15 session: **keep what belongs together together, and record the structure in metadata.** "No chunking strategy survives production" is a saying in the field. Codes for splitters are everywhere. What you must learn is which structure each document has.
 
@@ -155,7 +86,7 @@ No library splitter fixes these. The rule from the Sept 15 session: **keep what 
 
 - Small table: keep it whole in one chunk, as CSV (`Region,Jan,Feb,Mar` then rows) or JSON. Chat models read these well. Do not store a screenshot of a table, because it is slow and the model may misread it.
 - Large table split by rows can only answer questions about the data's existence ("which months do we have?"). It cannot answer "total sales in Delhi in January", because the rows sit in different chunks and one missed chunk gives a wrong total.
-- So separate two kinds of question: **metadata questions** (RAG) and **data analysis questions** (SQL). Store the large table in a database. In the text chunk next to it put a **table ID and a plain description** of what the table holds and what analysis it supports. When that chunk is retrieved, an agent sees the table ID and calls a SQL tool. This is the same retrieve-then-act pattern as in [the retrieval decision framework](#the-retrieval-decision-framework).
+- So separate two kinds of question: **metadata questions** (RAG) and **data analysis questions** (SQL). Store the large table in a database. In the text chunk next to it put a **table ID and a plain description** of what the table holds and what analysis it supports. When that chunk is retrieved, an agent sees the table ID and calls a SQL tool. This is the same retrieve-then-act pattern as in [the retrieval decision framework](./when-to-use-rag.md).
 
 **Meeting transcripts in detail.**
 
@@ -176,7 +107,7 @@ No library splitter fixes these. The rule from the Sept 15 session: **keep what 
 
 **Other points.** Code is not a problem for modern embedding models. Tables and images need a parsing or OCR service first, such as LlamaParse, or a vision-based document model such as ColPali. Check the output yourself, and spend more time on parsing quality than on the chunking trick.
 
-## 4b. Rules for chunking, and contextual chunks
+## 3b. Rules for chunking, and contextual chunks
 
 When the data does not match any document type above, fall back on these rules.
 
@@ -192,7 +123,7 @@ How to find the logical unit in a large corpus (say a 15,000-page policy collect
 
 **Netflix: use retrieval to pick the filters.** With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#filtering-and-stale-documents).
 
-## 5. Metadata
+## 4. Metadata
 
 - **Document level:** title, source, type, date, version, owner, access group.
 - **Chunk level:** section heading, page number, position, summary or tags.
@@ -200,7 +131,7 @@ How to find the logical unit in a large corpus (say a 15,000-page policy collect
 - **Why it matters:** without metadata you cannot filter by quarter, version or permission, and you cannot chunk by structure. See [metadata filtering](./applied-ai-02-tool-use-and-rag.md#metadata-filtering-rbac-and-cross-encoders).
 - **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval-at-scale.md#filtering-and-stale-documents).
 
-## 6. The six-step loading blueprint
+## 5. The six-step loading blueprint
 
 A fixed sequence that works for any vector database. Do the same steps every time and your data stays organised.
 
@@ -262,8 +193,6 @@ The best order inside step 3: read one document, create **document-level metadat
 | What is the trade-off of LLM based chunking? | Better chunks, but cost and latency, and it must be redone as documents change |
 | How do you handle tables and images? | Extract them with a parsing or OCR service first, then embed the text |
 | What are the loading steps? | Connect, create the index, define documents, chunk, embed, organise and upsert |
-| Which search for an exact model number? | Lexical, because identifiers do not embed well |
-| Which approach for drifting tone? | Fine-tuning, not more retrieval |
 | How do you pick a chunking strategy? | Test candidates on an offline eval set and keep the best |
 
 ## Notes
@@ -281,14 +210,8 @@ The best order inside step 3: read one document, create **document-level metadat
   - The blueprint was announced as six steps but only five were described. The sixth is the upsert.
   - The recap lists the steps in a slightly different order (metadata and chunking before embedding). The order here follows the first session.
   - The "Netflix" case study was only shown briefly in the earlier sessions. The Sept 17 session explains it, and I wrote that version.
-- **Added from the Sept 15 session (a fuller recording of the chunking session):** the retrieval decision framework, the splitter mechanics, and the four document types.
-  - **Corrected or softened:**
-    - "Fine-tuning is owning your own house, you train the model to ingest all the information." Fine-tuning changes behaviour well, but it is an unreliable way to store facts. I kept it for token cost, tone, rules and skills, and added the caveat on changing facts. The instructor himself called this point controversial.
-    - "Embeddings understand slang through the word's etymology." The real mechanism is sub-word tokenisation (BPE or WordPiece), which splits a rare word into known pieces. I wrote that.
-    - "If the information is public, do not build a RAG" is stated strongly. A company may still index its own public pages for speed, control and citations. I kept it as "a web search may be enough".
-    - "No LLM survives 20 plus rules" is an exaggeration for the strongest models, but the failure of skipping rules is real.
-    - BM25 was called "sparse vectors". It is a lexical (sparse) method. Mixing it with semantic search is hybrid search.
-  - **Added by me:** the decision flowchart and the document-type table are my organisation of what he said. The nicknames (barcode, price tag, tip of the tongue) are his.
+- **Added from the Sept 15 session (a fuller recording of the chunking session):** the splitter mechanics and the four document types. (The retrieval decision framework moved to [when to use RAG](./when-to-use-rag.md).)
+  - **Added by me:** the document-type table is my organisation of what he said. The decision framework moved to [when to use RAG](./when-to-use-rag.md).
   - **Left out:** Google Drive and Pinecone setup, and the long exchanges about students' own projects, except the ticket design.
   - **Still missing from the recordings:** the five chunk enrichment rules (shared as notes) and the Microsoft chunking guidance link, which was shared but is not in the recording.
 - **Added from the Sept 17 session:** the table, transcript, code and ticket rows, FAQ edge cases, the five chunking rules, contextual chunking, the Netflix filter case, and the LlamaIndex parent and child blueprint.

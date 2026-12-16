@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort, session 2
 
+**You are here:** cohort deep dive in the [RAG flow](./README.md#the-flow). Best read after [retrieval at scale](./retrieval-at-scale.md).
+
 ## How tool use works
 
 The model never runs a tool. It outputs text saying which tool to call and with which arguments, and your code executes it.

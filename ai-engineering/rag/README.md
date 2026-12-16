@@ -4,38 +4,45 @@ Retrieval-augmented generation: answering from your own data.
 
 ## The flow
 
-Read in this order. Each note builds on the one before it.
+Read in this order. Each note builds on the one before it, and each note opens with a "You are here" line.
 
 ```mermaid
 flowchart TD
-    A["1. Foundations: what RAG is and why"] --> B["2. Build the index: chunking and ingestion"]
-    B --> C["3. Find the right chunks: retrieval"]
-    C --> D["4. Run it at scale: filtering, latency, caching, permissions"]
-    C --> E["5. When relationships matter: GraphRAG"]
-    D --> F["6. Measure it: evals"]
-    E --> F
-    F --> G["7. Run it managed: Bedrock knowledge bases"]
+    A["1. Foundations: what RAG is and why"] --> B["2. Decide: do you need RAG?"]
+    B --> C["3. Build the index: chunking and ingestion"]
+    C --> D["4. Find the right chunks: retrieval"]
+    D --> E["5. Run it at scale: filtering, latency, caching, permissions"]
+    D --> F["6. When relationships matter: GraphRAG"]
+    E --> G["7. Measure it: evals"]
+    F --> G
+    G --> H["8. Run it managed: Bedrock knowledge bases"]
 ```
 
 | Stage | Open | What it covers |
 | --- | --- | --- |
-| 1. Foundations | [Revision sheet](./revision.md) | Start here: key ideas and self-test with hidden answers |
 | 1. Foundations | [Notes](./notes.md) | What RAG is and why, the three stages, building blocks, a worked example, types of RAG |
-| 2. Build the index | [Chunking and ingestion](./chunking-and-ingestion.md) | Do you need retrieval, chunking strategies, document types, metadata, the six-step loading blueprint |
-| 3. Find the chunks | [Retrieval](./retrieval.md) | Pipeline overview, query enhancement, the retrieval ladder, BM25, encoders, embeddings, the experiment grid, re-ranking, KNN and ANN |
-| 4. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, the 150 ms to 4 s question, hot shards, safe caching, permissions |
-| 5. Relationships | [GraphRAG](./graphrag.md) | Knowledge graphs, communities, local and global search, when it pays off |
-| 6. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
-| 7. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
-| Cohort deep dive | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, 10 million document design |
+| 1. Foundations | [Revision sheet](./revision.md) | Key ideas and a self-test with hidden answers. Use it to revise, not to learn |
+| 2. Decide | [When to use RAG](./when-to-use-rag.md) | The four reasons to retrieve, which retrieval, and when to fine-tune or use long context instead |
+| 3. Build the index | [Chunking and ingestion](./chunking-and-ingestion.md) | Chunking strategies, document types, metadata, the loading blueprint |
+| 4. Find the chunks | [Retrieval](./retrieval.md) | Pipeline overview, query enhancement, the retrieval ladder, BM25, encoders, embeddings, the experiment grid, re-ranking, KNN and ANN |
+| 5. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, the 150 ms to 4 s question, hot shards, safe caching, permissions |
+| 6. Relationships | [GraphRAG](./graphrag.md) | Knowledge graphs, communities, local and global search, when it pays off |
+| 7. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
+| 8. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
+| Cohort deep dive | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, 10 million document design. Read after stage 5 |
 
 ## Jump to
 
+**Decide**
+- [The four reasons to retrieve](./when-to-use-rag.md#step-1-do-you-need-retrieval)
+- [Which retrieval?](./when-to-use-rag.md#step-2-which-retrieval)
+- [If not retrieval, then what?](./when-to-use-rag.md#step-3-if-not-retrieval-then-what)
+
 **Build the index**
-- [Do you need retrieval at all?](./chunking-and-ingestion.md#1-do-you-need-retrieval-at-all)
-- [Chunking strategies](./chunking-and-ingestion.md#3-chunking-strategies)
-- [Metadata](./chunking-and-ingestion.md#5-metadata)
-- [The six-step loading blueprint](./chunking-and-ingestion.md#6-the-six-step-loading-blueprint)
+- [Do you need retrieval at all?](./when-to-use-rag.md)
+- [Chunking strategies](./chunking-and-ingestion.md#2-chunking-strategies)
+- [Metadata](./chunking-and-ingestion.md#4-metadata)
+- [The six-step loading blueprint](./chunking-and-ingestion.md#5-the-six-step-loading-blueprint)
 
 **Find the chunks**
 - [The retrieval ladder](./retrieval.md#the-retrieval-ladder)
@@ -64,7 +71,7 @@ flowchart TD
 
 Answer from memory, then open the notes.
 
-1. When is retrieval the wrong tool, and what do you use instead?
+1. When is retrieval the wrong tool, and what do you use instead? See [when to use RAG](./when-to-use-rag.md).
 2. Name four chunking strategies and when each one fits. What does semantic chunking compare?
 3. What metadata would you store with a chunk, and why does a stale document version matter?
 4. Walk the ladder from grep to late interaction. Which stage reranks, and why is it only run on a short list?

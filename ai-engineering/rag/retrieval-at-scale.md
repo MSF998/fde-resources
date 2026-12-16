@@ -2,6 +2,8 @@
 
 **Source:** FDE course, Sept 19 enterprise retrieval session (pre and post filtering, partitioning, hot shards, caching, escalation) by Sameer Dubey, with the advanced RAG sessions by Rutvik Acharya.
 
+**You are here:** stage 5 of 8 in the [RAG flow](./README.md#the-flow). Before this: [retrieval](./retrieval.md). Next: [GraphRAG](./graphrag.md), then [evals](../evals/rag-and-agent-evals.md).
+
 The query-time half of RAG, part two: **how to keep retrieval fast, fresh and safe when the corpus is large and shared.** It follows [retrieval](./retrieval.md) (which search method) and precedes [GraphRAG](./graphrag.md).
 
 ```mermaid
@@ -30,7 +32,7 @@ flowchart LR
 - **What a post-filter checks:** duplicates, empty or malformed chunks, restricted documents, and each document's version against an authoritative document registry.
 - **The stale document problem.** A policy is updated and the new file is uploaded without deleting the old one. Both versions now answer queries. Fix it by storing a version or date in metadata, deleting the old version when it is replaced, or filtering to the latest version after retrieval. Some vector databases give you tools to list and manage record IDs (Pinecone does). Others, such as pgvector, need custom logic.
 - **When you want both versions:** a question like "compare the new policy with the old one" needs the older document. Keep both and tag each with its version.
-- **Why add metadata at all:** see [chunking and ingestion](./chunking-and-ingestion.md#5-metadata).
+- **Why add metadata at all:** see [chunking and ingestion](./chunking-and-ingestion.md#4-metadata).
 
 ## Prompt rendering and the token budget
 

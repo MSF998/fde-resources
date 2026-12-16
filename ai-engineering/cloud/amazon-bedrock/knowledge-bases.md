@@ -49,7 +49,7 @@ Same checks as any RAG system: was the right chunk retrieved, was there enough c
 
 ## Structured data
 
-For tables, a knowledge base can use a **structured data store** with a text-to-SQL path, so a question like "what is this employee's salary?" is answered by a query instead of by reading text chunks. In one customer case a CRM's notes, emails and transcripts went into an unstructured knowledge base and its relational data into a structured one, and a Bedrock agent chose between retrieval and SQL. This matches the "tables go to a database, an agent runs SQL" pattern in [chunking and ingestion](../../rag/chunking-and-ingestion.md#4-document-types).
+For tables, a knowledge base can use a **structured data store** with a text-to-SQL path, so a question like "what is this employee's salary?" is answered by a query instead of by reading text chunks. In one customer case a CRM's notes, emails and transcripts went into an unstructured knowledge base and its relational data into a structured one, and a Bedrock agent chose between retrieval and SQL. This matches the "tables go to a database, an agent runs SQL" pattern in [chunking and ingestion](../../rag/chunking-and-ingestion.md#3-document-types).
 
 ## DIY or managed: how to decide
 

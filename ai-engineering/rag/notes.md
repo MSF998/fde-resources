@@ -2,7 +2,7 @@
 
 **Source:** FDE course, technical session 16 and the Week 1 Tech session 2 (the leave-policy example). Types of RAG are expanded from the original papers, see Notes.
 
-**Flow:** stage 1 of the [RAG flow](./README.md#the-flow). Next: [chunking and ingestion](./chunking-and-ingestion.md), then [retrieval](./retrieval.md). For the drill sheet, see the [revision sheet](./revision.md).
+**You are here:** stage 1 of 8 in the [RAG flow](./README.md#the-flow). Next: [when to use RAG](./when-to-use-rag.md), then [chunking and ingestion](./chunking-and-ingestion.md).
 
 An LLM only knows what it was trained on and what is in its prompt. RAG (retrieval-augmented generation) fetches the relevant pieces of **your** data at question time and puts them in the prompt, so the model answers from them. This note builds the picture in order: the problem, the three stages, the building blocks, then the variants.
 
@@ -40,7 +40,7 @@ A chunk is one piece of a document, sized so that it carries one idea. The reaso
 - A single vector for a whole document loses detail, and a long input loses information.
 - A chunk that is too small lacks context. One that is too large mixes topics and dilutes the vector.
 
-Common strategies: page (one page, one chunk), delimiter (split on a chosen character), recursive character (try paragraph, then line, then space, then single character), and proposition (self-contained statements). Overlap between neighbouring chunks keeps ideas that straddle a boundary. The full treatment, with document types, metadata and the loading blueprint, is in [chunking and ingestion](./chunking-and-ingestion.md#3-chunking-strategies).
+Common strategies: page (one page, one chunk), delimiter (split on a chosen character), recursive character (try paragraph, then line, then space, then single character), and proposition (self-contained statements). Overlap between neighbouring chunks keeps ideas that straddle a boundary. The full treatment, with document types, metadata and the loading blueprint, is in [chunking and ingestion](./chunking-and-ingestion.md#2-chunking-strategies).
 
 ### Embeddings
 An **embedding model** turns text (a word, sentence or chunk) into a vector of numbers that captures its meaning, so texts with similar meaning sit close together. The model only produces vectors. A **vector database** stores them and searches them.

@@ -2,6 +2,8 @@
 
 **Source:** Primary: Edge et al., [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130) (Microsoft Research, 2024), and the [official GraphRAG documentation](https://microsoft.github.io/graphrag/). Course: Rutvik Acharya's short answer on graph RAG at the end of the Aug 31 session (the full GraphRAG session was deferred and never recorded in the files I have). Most of this note comes from the paper and docs, so see Notes for what is mine and what is the instructor's.
 
+**You are here:** stage 6 of 8 in the [RAG flow](./README.md#the-flow). Before this: [retrieval at scale](./retrieval-at-scale.md). Next: [evals for RAG](../evals/rag-and-agent-evals.md).
+
 Plain vector RAG finds **chunks that look like the question**. GraphRAG first builds a **map of the entities and relationships** in your documents, then retrieves by walking that map. This note comes after [retrieval](./retrieval.md) and [retrieval at scale](./retrieval-at-scale.md): learn normal retrieval first, because GraphRAG still needs it.
 
 ```mermaid

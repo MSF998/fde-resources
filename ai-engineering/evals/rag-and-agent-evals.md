@@ -228,7 +228,7 @@ How to attach these scores to a trace in LangChain and LangSmith is in [Evals in
   - He said "context relevancy is mostly done with embeddings of question and answer". That is not how the RAGAS context metrics work. I left it out.
   - His live demo scored his hand-written answers, not real model answers, and a first attempt failed on a missing field, so the demo shows the method, not a real result.
 - Left out of the Sept 22 material: the camera and attention remarks, the Sherlock Holmes and airport analogies, the quiz housekeeping, and a repeat of the whole retrieval pipeline recap (it is in [retrieval](../rag/retrieval.md#the-retrieval-pipeline-end-to-end)).
-- Left out: environment setup, Pinecone keys shared in the chat, and the open knowledge format question, which he answered as the same trade-off as long context (see [chunking and ingestion](../rag/chunking-and-ingestion.md#1-do-you-need-retrieval-at-all)).
+- Left out: environment setup, Pinecone keys shared in the chat, and the open knowledge format question, which he answered as the same trade-off as long context (see [when to use RAG](../rag/when-to-use-rag.md)).
 
 ---
 
