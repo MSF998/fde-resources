@@ -4,12 +4,6 @@
 
 I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Architect roles at top-tier firms. This repo is my ongoing learning log, organised by what I learn rather than where I learnt it.
 
-## Featured Projects
-
-| Project | Stack | Description |
-| --- | --- | --- |
-| [Personal Fitness Tracker AI Assistant](https://github.com/MSF998/fde-01-personal-fitness-tracker-ai-assistant) | Python, FastAPI, Uvicorn, Jinja2, HTML/CSS, JavaScript | An AI-assisted personal fitness tracker web app built with FastAPI and Jinja2 templates, backed by Python for the assistant logic. |
-
 ## Topics
 
 - [AI Engineering](./ai-engineering/) — prompting, RAG, agents, frameworks, evals, cloud
