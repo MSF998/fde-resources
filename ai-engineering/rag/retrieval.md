@@ -4,12 +4,12 @@
 
 **You are here:** stage 4 of 8 in the [RAG flow](./README.md#the-flow). Before this: [chunking and ingestion](./chunking-and-ingestion.md). Next: [retrieval at scale](./retrieval-at-scale.md).
 
-The query-time half of RAG, part one: **how to find the right chunks.** Filtering, latency, sharding, caching and permissions are in [retrieval at scale](./retrieval-at-scale.md). Relationship questions are in [GraphRAG](./graphrag.md). The basics of hybrid search, RRF, cross-encoders and HyDE are also in [cohort session 2](./applied-ai-02-tool-use-and-rag.md).
+The query-time half of RAG, part one: **how to find the right chunks.** Filtering, latency, ANN indexes, sharding, caching and permissions are in [retrieval at scale](./retrieval-at-scale.md). Relationship questions are in [GraphRAG](./graphrag.md). The basics of hybrid search, RRF, cross-encoders and HyDE are also in [cohort session 2](./applied-ai-02-tool-use-and-rag.md).
 
 **Read this first (five lines).**
 1. Keyword search (BM25) finds exact terms. Semantic search (embeddings) finds meaning. Hybrid uses both.
 2. A bi-encoder is fast and rough. A cross-encoder is slow and accurate, so use it only on a short list.
-3. Query enhancement fixes weak questions. Re-ranking fixes weak ordering. ANN indexes make search fast.
+3. Query enhancement fixes weak questions. Re-ranking fixes weak ordering. Making search fast at scale (ANN indexes) is in [retrieval at scale](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann).
 4. Nothing here has one right answer. Test every choice on a golden set.
 5. If the question needs facts joined across documents, see [GraphRAG](./graphrag.md).
 
@@ -18,9 +18,8 @@ flowchart LR
     A["1. The map"] --> B["2. How search works"]
     B --> C["3. Choosing a method"]
     C --> D["4. Making results better"]
-    D --> E["5. Making search fast"]
-    E --> F["6. Tuning it"]
-    F --> G["7. Beyond one search"]
+    D --> E["5. Tuning it"]
+    E --> F["6. Beyond one search"]
 ```
 
 ## 1. The map: the retrieval pipeline end to end
@@ -42,7 +41,7 @@ flowchart LR
 | --- | --- | --- |
 | Query enhancement | Fixes a short or vague query before search | [4.1](#41-query-enhancement-multi-query-expansion-and-hyde) |
 | Pre-filter | Shrinks the search space using metadata (country, product, tenant) | [Retrieval at scale](./retrieval-at-scale.md#filtering-and-stale-documents) |
-| Retrieve | Dense search, or hybrid dense plus sparse | [2](#2-how-search-works), [3](#3-choosing-a-method-the-retrieval-ladder), [5](#5-making-search-fast-knn-and-ann) |
+| Retrieve | Dense search, or hybrid dense plus sparse | [2](#2-how-search-works), [3](#3-choosing-a-method-the-retrieval-ladder), [KNN and ANN](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann) |
 | Post-filter | Removes what should not be shown: duplicates, empty chunks, old versions, restricted documents | [Retrieval at scale](./retrieval-at-scale.md#filtering-and-stale-documents) |
 | Re-rank | Gives the shortlist a second, more careful ordering | [4.2](#42-two-stage-search-and-re-ranking) |
 | Prompt rendering | Joins chunks and their metadata into one block, and checks the token budget | [Retrieval at scale](./retrieval-at-scale.md#prompt-rendering-and-the-token-budget) |
@@ -119,7 +118,7 @@ The usual measure is **cosine similarity**: the angle between two vectors, from 
 | **Architecture** | The encoder design and size | Affects quality, speed and cost |
 | **Languages** | Which languages it was trained on | A mostly English model can be weak on Hindi or Punjabi text |
 
-There are tens of thousands of embedding models on Hugging Face. **How to pick:** start with any decent model near the top of the MTEB leaderboard for your language and domain, then compare two or three on your own golden set (see [section 6](#6-tuning-it-the-experiment-grid)). Do not choose by leaderboard rank alone.
+There are tens of thousands of embedding models on Hugging Face. **How to pick:** start with any decent model near the top of the MTEB leaderboard for your language and domain, then compare two or three on your own golden set (see [section 5](#5-tuning-it-the-experiment-grid)). Do not choose by leaderboard rank alone.
 
 #### How many dimensions?
 
@@ -242,26 +241,7 @@ Why re-rank? It is a second chance: the candidate got through the first filter, 
 
 Parent 2 never appears because none of its children were shortlisted. Some teams re-rank only the pieces and stop. He prefers carrying the order back to the parents. To avoid re-chunking at query time, **store each parent already split into its pieces** (for example in Postgres), so a retrieved parent lets you fetch its pieces directly.
 
-## 5. Making search fast: KNN and ANN
-
-*Question this answers: how does the vector database search millions of vectors quickly?*
-
-The search method inside the vector database.
-
-- **KNN (exact):** compare the query with every vector, sort, take the top k. It is the most accurate, because nothing is skipped, but it gets slow and costly as the corpus grows.
-- **ANN (approximate):** a smarter search that looks at a small fraction of the vectors and accepts a small drop in accuracy for a large gain in speed and memory. At ten million documents it can mean seconds versus tenths of seconds.
-
-| Index | How it works | Strength | Risk |
-| --- | --- | --- | --- |
-| HNSW (hierarchical navigable small world) | Builds layers of vectors, sparse at the top, dense at the bottom. Start at the top, jump to the nearest point, move down a layer, repeat | Very fast, strong recall | Uses a lot of memory. The nearest region can be missed |
-| IVF (inverted file index) | Cluster the vectors first. At query time find the nearest cluster centres (centroids) and search only those clusters | Fast, simple | If two clusters are close, the answer may sit in a cluster you skipped |
-| Product quantization (PQ) | Compress each vector into a shorter code | Smaller memory, faster | Lower accuracy |
-
-Tune the number of layers, clusters and clusters probed against your own recall and latency targets. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark: real recall depends on the settings.
-
-**Interview line:** "Exact search is the accuracy ceiling but does not scale. ANN indexes like HNSW trade a point or two of recall for large speed and memory savings, and I tune them against recall and latency targets."
-
-## 6. Tuning it: the experiment grid
+## 5. Tuning it: the experiment grid
 
 *Question this answers: how do I pick settings, and know they work?* For how to score a whole RAG system see [RAG and agent evals](../evals/rag-and-agent-evals.md).
 
@@ -288,7 +268,7 @@ Optimise for hit at N from the start (N might be 1, 10 or 20), not as a last ste
 
 **Merging results from several sources.** If one source (for example the knowledge base) has all the right keywords, it can take every top-10 slot and crowd out the others. A fix he suggested: take the top results **per source** first, then merge them. Also, one pipeline tuned for every corpus risks regressions. Parameters tuned on one data set rarely transfer, so keep per-dataset configuration.
 
-## 7. Beyond one search: agentic search and multi-hop
+## 6. Beyond one search: agentic search and multi-hop
 
 *Question this answers: what if a single search is not enough?*
 
@@ -297,7 +277,7 @@ Optimise for hit at N from the start (N might be 1, 10 or 20), not as a last ste
 - His demo ran BM25 with a small local model and showed the reasoning chain, streamed answer and evidence. The assignment: build a RAG pipeline on that data set using the retrieval algorithms, and compare them with and without query classification.
 - **Graph RAG** (his short answer): build a knowledge graph of entities and relationships from the corpus, so retrieval can **walk** relationships instead of nearest-neighbour matching. Use it when documents hold real dependencies (reporting lines, organisations, billing links). Not for technical documentation where each page stands alone. You still need normal retrieval to choose where to start in a million documents, and its quality depends on how well the graph is built. The full topic was deferred, so see [GraphRAG](./graphrag.md) for the fuller note.
 
-## 8. Practice project: biomedical question answering
+## 7. Practice project: biomedical question answering
 
 An exercise from the course. A Hugging Face biomedical dataset with about 40,000 document rows and roughly 4,700 question and answer rows (the answered ones form your golden set). Build a chatbot that answers with citations. Five parts, graded equally:
 
@@ -318,7 +298,6 @@ Demos were five to eight minutes each, individually or in groups. Hosting it (Ne
 | What is hybrid search and what is wrong with default weights? | Lexical plus semantic merged with RRF. Equal weights are rarely right, so tune them on an eval set |
 | Bi-encoder vs cross-encoder? | Bi-encoder embeds separately and is fast. Cross-encoder scores the pair together and is accurate but slow, so use it on a short list |
 | What is late interaction? | One embedding per token, matched token to token. More accurate than a bi-encoder but heavy on storage and latency |
-| KNN vs ANN? | KNN compares with every vector. ANN checks a small part for speed, at a small accuracy cost |
 | How does HNSW work? | Layered graph: start at a sparse top layer and move to the nearest points, layer by layer |
 | How does IVF work? | Cluster the vectors, find the nearest centroids and search only those clusters |
 | Name the steps of a retrieval pipeline | Query enhancement, pre-filter, retrieve (dense or hybrid), post-filter, re-rank, prompt rendering within the token budget |
@@ -336,14 +315,14 @@ Demos were five to eight minutes each, individually or in groups. Hosting it (Ne
 ## Notes
 
 - **Reordered** into learning order (map, how search works, choosing, improving, speeding up, tuning, beyond one search). The long-context argument moved to [when to use RAG](./when-to-use-rag.md#why-not-just-use-a-bigger-context-window), and the short diagnosis was replaced by a link to the evals note.
+- **Moved out:** KNN and ANN now live in [retrieval at scale](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann), since they are about keeping search fast on a large corpus.
 - **Merged from** the advance session (retrieval options), the Aug 31 and Sept 4 fundamentals sessions, the advanced chunking and evals session (KNN and ANN, the practice project) and the query-enhancement and re-ranking parts of the Sept 19 session. The filtering, latency, sharding, caching and permissions parts moved to [retrieval at scale](./retrieval-at-scale.md).
 - **Corrections to what was said.**
   - The session listed bi-encoder, cross-encoder, "early interaction" and "late interaction" as four items. Early interaction is the cross-encoder, so there are three methods.
-  - "ANN accuracy is equal or lower than KNN" is right. The "95% to 90%" figure was loose, so I called it a ballpark.
   - A student asked whether HNSW and LLM tree-based chunking are the same. They are not: HNSW is a vector index for search, the tree is a way to create chunks.
 - **Added by me:** the ladder diagram, the re-ranking explanation beyond the transcript and the Q&A.
 - **Gaps in the sources.**
-  - The ANN parameter details (three HNSW variants, parameters) and the RRF mathematics were promised for later sessions and are not included.
+  - The RRF mathematics were promised for a later session and are not included. The ANN parameter details are noted in [retrieval at scale](./retrieval-at-scale.md#notes).
 - **Added from the Sept 19 session, with corrections:**
   - **"Expand the query with a rubric, not an LLM."** A rubric is the instructions you give the LLM, so the model is still doing the expansion. I wrote it that way.
   - **Hybrid by alpha.** The earlier text used RRF only. The session also showed a weighted score with alpha, and I added score normalisation.

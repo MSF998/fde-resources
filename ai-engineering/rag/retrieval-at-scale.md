@@ -9,7 +9,8 @@ The query-time half of RAG, part two: **how to keep retrieval fast, fresh and sa
 ```mermaid
 flowchart LR
     A[Filtering and stale documents] --> B[Prompt rendering and token budget]
-    B --> C[Latency question: 150 ms to 4 s]
+    B --> K[KNN and ANN]
+    K --> C[Latency question: 150 ms to 4 s]
     C --> D[Sharding and hot shards]
     D --> E[Caching safely]
     E --> F[Escalation and permissions]
@@ -44,6 +45,24 @@ The last step before the model. Combine the shortlisted chunks into one block of
 - (He mentioned another compression technique but could not recall its name.)
 
 Always monitor the budget. The prompt then goes to a chat template: system instructions, the rendered context, then the user's question.
+
+## Exact versus approximate search: KNN and ANN
+*Question this answers: how does the vector database search millions of vectors quickly?* This is the foundation for step 5 of the latency answer below, so read it first.
+
+The search method inside the vector database.
+
+- **KNN (exact):** compare the query with every vector, sort, take the top k. It is the most accurate, because nothing is skipped, but it gets slow and costly as the corpus grows.
+- **ANN (approximate):** a smarter search that looks at a small fraction of the vectors and accepts a small drop in accuracy for a large gain in speed and memory. At ten million documents it can mean seconds versus tenths of seconds.
+
+| Index | How it works | Strength | Risk |
+| --- | --- | --- | --- |
+| HNSW (hierarchical navigable small world) | Builds layers of vectors, sparse at the top, dense at the bottom. Start at the top, jump to the nearest point, move down a layer, repeat | Very fast, strong recall | Uses a lot of memory. The nearest region can be missed |
+| IVF (inverted file index) | Cluster the vectors first. At query time find the nearest cluster centres (centroids) and search only those clusters | Fast, simple | If two clusters are close, the answer may sit in a cluster you skipped |
+| Product quantization (PQ) | Compress each vector into a shorter code | Smaller memory, faster | Lower accuracy |
+
+Tune the number of layers, clusters and clusters probed against your own recall and latency targets. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark: real recall depends on the settings.
+
+**Interview line:** "Exact search is the accuracy ceiling but does not scale. ANN indexes like HNSW trade a point or two of recall for large speed and memory savings, and I tune them against recall and latency targets."
 
 ## Interview question: latency grew from 150 ms to 4 s as chunks went from 1M to 100M
 
@@ -90,7 +109,7 @@ Steps 1 to 3 **shrink the search space** (the biggest win). Steps 4 and 5 **make
 | 2 | **Partitioning (namespaces or tenants)** | Keep one large index but split it into namespaces such as India x 2025 x HR. A query searches only its namespace | A query touches one slice, not 100 million |
 | 3 | **Metadata filtering** | Inside the namespace, apply the filters the router chose (for example "policy documents on parental leave") | Shrinks the slice further |
 | 4 | **Hybrid retrieval, only after pre-filtering** | Take 20 dense and 20 sparse candidates and combine them, instead of 100 dense (see [what this means](#what-take-20-dense-and-20-sparse-instead-of-100-dense-means)) | Fewer candidates to merge and re-rank. On its own, hybrid does not fix latency, it only helps accuracy |
-| 5 | **ANN index tuning** | HNSW and IVF have parameters, and HNSW has several variants | Trades a little recall for a large speed gain. The detail was promised for a later session. See [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann) |
+| 5 | **ANN index tuning** | HNSW and IVF have parameters, and HNSW has several variants | Trades a little recall for a large speed gain. The detail was promised for a later session. See [KNN and ANN](#exact-versus-approximate-search-knn-and-ann) |
 | 6 | **Do not cap the candidates** entering the re-ranker | Keep the cap off | He dislikes it, because a cap can cut off a good result. Fix the earlier steps instead |
 | 7 | **Hot shards and caching** | Covered in the next two sections | Stops one node becoming the bottleneck, and skips repeat work |
 
@@ -110,7 +129,7 @@ These are the steps people find hardest. Each has a picture, an example and what
 #### ANN index tuning, step 5
 
 - **Picture:** finding a book. Exact search reads every title in the library. Approximate search uses the signs on the shelves, which gets you to the right area very fast, but you might walk past a book that was filed oddly.
-- **What it is:** **ANN** (approximate nearest neighbour) is the search method inside the vector database. It skips most vectors and accepts that it may very occasionally miss the true best match. An index such as **HNSW** (a layered graph of vectors) or **IVF** (vectors grouped into clusters) makes this work. Full explanation in [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann).
+- **What it is:** **ANN** (approximate nearest neighbour) is the search method inside the vector database. It skips most vectors and accepts that it may very occasionally miss the true best match. An index such as **HNSW** (a layered graph of vectors) or **IVF** (vectors grouped into clusters) makes this work. Full explanation in [KNN and ANN](#exact-versus-approximate-search-knn-and-ann).
 - **What "tuning" means:** these indexes have settings that trade speed against recall. In HNSW, for example, you choose how many neighbours each point links to and how wide the search goes at query time. In IVF you choose how many clusters exist and how many of them to check. Wider search means better recall and slower answers.
 - **Example:** you test on your golden set. Checking 5 clusters gives 88% recall in 30 ms. Checking 20 clusters gives 96% recall in 90 ms. You pick the setting that meets your recall target at the latency you can afford. (Illustrative numbers.)
 - **Remember:** the defaults are rarely tuned for your data, and the right setting changes as the corpus grows. The instructor promised the HNSW detail for a later session, so the exact parameters are not in these notes.
@@ -204,6 +223,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
 | Pre-filter or post-filter? | Pre-filter for permissions and narrowing. Post-filter for cleanup like old versions. Never rely on post-filtering for security |
 | How do you stop old policy versions appearing? | Version metadata, delete the old record on replacement, or filter to the latest. Keep both only if comparison is needed |
 | What is a hot shard and how do you handle it? | Most queries hit one shard. Add resources to it, shard the popular records onto it on purpose, replicate or rebalance, and cache chunks safely |
+| KNN vs ANN? | KNN compares with every vector. ANN checks a small part for speed, at a small accuracy cost |
 | Why still call the LLM for a cached question? | The answer depends on tenant, permission, version and country, and the model gives a natural reply |
 | What does pre-filtering do for scale? | Cuts the search space, for example from 10 million chunks to 80,000 for one product and country |
 | Why post-filter if you pre-filtered? | You cannot predict every condition. Post-filter drops duplicates, old versions and restricted chunks |
@@ -214,6 +234,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
 
 ## Notes
 
+- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included.
 - **Split from** the former single retrieval note. The search-method material stays in [retrieval](./retrieval.md).
 - **Corrections to what was said.**
   - A hot shard was explained as a node that most queries hit. It can also come from uneven data, so I listed the standard fixes.

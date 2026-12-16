@@ -24,8 +24,8 @@ flowchart TD
 | 1. Foundations | [Revision sheet](./revision.md) | Key ideas and a self-test with hidden answers. Use it to revise, not to learn |
 | 2. Decide | [When to use RAG](./when-to-use-rag.md) | The four reasons to retrieve, which retrieval, and when to fine-tune or use long context instead |
 | 3. Build the index | [Chunking and ingestion](./chunking-and-ingestion.md) | Chunking strategies, document types, metadata, the loading blueprint |
-| 4. Find the chunks | [Retrieval](./retrieval.md) | The pipeline map, how search works (BM25, embeddings, encoders), choosing a method, query enhancement and re-ranking, KNN and ANN, the experiment grid, agentic search |
-| 5. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, the 150 ms to 4 s question, hot shards, safe caching, permissions |
+| 4. Find the chunks | [Retrieval](./retrieval.md) | The pipeline map, how search works (BM25, embeddings, encoders), choosing a method, query enhancement and re-ranking, the experiment grid, agentic search |
+| 5. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, KNN and ANN, the 150 ms to 4 s question, hot shards, safe caching, permissions |
 | 6. Relationships | [GraphRAG](./graphrag.md) | Knowledge graphs, communities, local and global search, when it pays off |
 | 7. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
 | 8. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
@@ -47,8 +47,8 @@ flowchart TD
 **Find the chunks**
 - [The retrieval ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder)
 - [How search works: BM25, embeddings, encoders](./retrieval.md#2-how-search-works)
-- [Tuning: the experiment grid](./retrieval.md#6-tuning-it-the-experiment-grid)
-- [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann)
+- [Tuning: the experiment grid](./retrieval.md#5-tuning-it-the-experiment-grid)
+- [KNN and ANN](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann)
 
 **Run it at scale**
 - [Filtering and stale documents](./retrieval-at-scale.md#filtering-and-stale-documents)
