@@ -48,11 +48,12 @@ flowchart TD
 - [The retrieval ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder)
 - [How search works: BM25, embeddings, encoders](./retrieval.md#2-how-search-works)
 - [Tuning: the experiment grid](./retrieval.md#5-tuning-it-the-experiment-grid)
-- [KNN and ANN](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann)
+- [KNN and ANN](./retrieval-at-scale.md#3-search)
 
 **Run it at scale**
-- [Filtering and stale documents](./retrieval-at-scale.md#filtering-and-stale-documents)
-- [Sharding and hot shards](./retrieval-at-scale.md#scaling-sharding-and-hot-shards)
+- [Routing, partitioning and pre-filtering](./retrieval-at-scale.md#1-route-and-partition)
+- [Post-filtering, stale documents and permissions](./retrieval-at-scale.md#4-post-filter-and-guard)
+- [Sharding and hot shards](./retrieval-at-scale.md#sharding-and-hot-shards)
 - [Caching safely](./retrieval-at-scale.md#caching-safely)
 
 **Relationships**
@@ -78,7 +79,7 @@ Answer from memory, then open the notes.
 4. Walk the ladder from grep to late interaction. Which stage reranks, and why is it only run on a short list?
 5. What is the difference between KNN and ANN, and what do HNSW, IVF and product quantization each trade away?
 6. Pre-filtering or post-filtering: which can return fewer than k results, and why?
-7. What is a [hot shard](./retrieval-at-scale.md#scaling-sharding-and-hot-shards), and how do you relieve it without skipping the LLM?
+7. What is a [hot shard](./retrieval-at-scale.md#sharding-and-hot-shards), and how do you relieve it without skipping the LLM?
 8. A question needs facts from several documents, or a summary of the whole corpus. Why does vector RAG fail, and what does [GraphRAG](./graphrag.md#2-how-it-works) change?
 9. How do you measure a RAG system? See [evals for RAG](../evals/rag-and-agent-evals.md#the-four-ragas-metrics-what-each-one-compares).
 

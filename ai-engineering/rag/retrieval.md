@@ -9,7 +9,7 @@ The query-time half of RAG, part one: **how to find the right chunks.** Filterin
 **Read this first (five lines).**
 1. Keyword search (BM25) finds exact terms. Semantic search (embeddings) finds meaning. Hybrid uses both.
 2. A bi-encoder is fast and rough. A cross-encoder is slow and accurate, so use it only on a short list.
-3. Query enhancement fixes weak questions. Re-ranking fixes weak ordering. Making search fast at scale (ANN indexes) is in [retrieval at scale](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann).
+3. Query enhancement fixes weak questions. Re-ranking fixes weak ordering. Making search fast at scale (ANN indexes) is in [retrieval at scale](./retrieval-at-scale.md#3-search).
 4. Nothing here has one right answer. Test every choice on a golden set.
 5. If the question needs facts joined across documents, see [GraphRAG](./graphrag.md).
 
@@ -40,13 +40,13 @@ flowchart LR
 | Step | What it does | Covered in |
 | --- | --- | --- |
 | Query enhancement | Fixes a short or vague query before search | [4.1](#41-query-enhancement-multi-query-expansion-and-hyde) |
-| Pre-filter | Shrinks the search space using metadata (country, product, tenant) | [Retrieval at scale](./retrieval-at-scale.md#filtering-and-stale-documents) |
-| Retrieve | Dense search, or hybrid dense plus sparse | [2](#2-how-search-works), [3](#3-choosing-a-method-the-retrieval-ladder), [KNN and ANN](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann) |
-| Post-filter | Removes what should not be shown: duplicates, empty chunks, old versions, restricted documents | [Retrieval at scale](./retrieval-at-scale.md#filtering-and-stale-documents) |
+| Pre-filter | Shrinks the search space using metadata (country, product, tenant) | [Retrieval at scale](./retrieval-at-scale.md#2-pre-filter) |
+| Retrieve | Dense search, or hybrid dense plus sparse | [2](#2-how-search-works), [3](#3-choosing-a-method-the-retrieval-ladder), [KNN and ANN](./retrieval-at-scale.md#3-search) |
+| Post-filter | Removes what should not be shown: duplicates, empty chunks, old versions, restricted documents | [Retrieval at scale](./retrieval-at-scale.md#4-post-filter-and-guard) |
 | Re-rank | Gives the shortlist a second, more careful ordering | [4.2](#42-two-stage-search-and-re-ranking) |
-| Prompt rendering | Joins chunks and their metadata into one block, and checks the token budget | [Retrieval at scale](./retrieval-at-scale.md#prompt-rendering-and-the-token-budget) |
+| Prompt rendering | Joins chunks and their metadata into one block, and checks the token budget | [Retrieval at scale](./retrieval-at-scale.md#5-build-the-prompt) |
 
-Pre-filtering runs **before** retrieval and post-filtering **after** it (both are covered in [retrieval at scale](./retrieval-at-scale.md#filtering-and-stale-documents)). They are separate steps, not one combined step. A pipeline does not always need every step, but you should be able to say why you dropped one.
+Pre-filtering runs **before** retrieval and post-filtering **after** it (both are covered in [retrieval at scale](./retrieval-at-scale.md#2-pre-filter)). They are separate steps, not one combined step. A pipeline does not always need every step, but you should be able to say why you dropped one.
 
 **Practice advice he repeated:** build one simple pipeline, then change one thing in chunking and watch latency, cost and quality move. Chunking is learned by running it.
 
@@ -315,7 +315,7 @@ Demos were five to eight minutes each, individually or in groups. Hosting it (Ne
 ## Notes
 
 - **Reordered** into learning order (map, how search works, choosing, improving, speeding up, tuning, beyond one search). The long-context argument moved to [when to use RAG](./when-to-use-rag.md#why-not-just-use-a-bigger-context-window), and the short diagnosis was replaced by a link to the evals note.
-- **Moved out:** KNN and ANN now live in [retrieval at scale](./retrieval-at-scale.md#exact-versus-approximate-search-knn-and-ann), since they are about keeping search fast on a large corpus.
+- **Moved out:** KNN and ANN now live in [retrieval at scale](./retrieval-at-scale.md#3-search), since they are about keeping search fast on a large corpus.
 - **Merged from** the advance session (retrieval options), the Aug 31 and Sept 4 fundamentals sessions, the advanced chunking and evals session (KNN and ANN, the practice project) and the query-enhancement and re-ranking parts of the Sept 19 session. The filtering, latency, sharding, caching and permissions parts moved to [retrieval at scale](./retrieval-at-scale.md).
 - **Corrections to what was said.**
   - The session listed bi-encoder, cross-encoder, "early interaction" and "late interaction" as four items. Early interaction is the cross-encoder, so there are three methods.

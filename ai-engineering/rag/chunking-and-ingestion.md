@@ -195,7 +195,7 @@ In the published results it lifted retrieval accuracy a lot. Because the context
 
 ### Netflix: use retrieval to pick the filters
 
-With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#filtering-and-stale-documents).
+With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#2-pre-filter).
 
 ## 4. Metadata
 
@@ -203,7 +203,7 @@ With about a hundred filters (country, genre, release year and so on), Netflix e
 - **Chunk level:** section heading, page number, position, summary or tags.
 - **How to create it:** with deterministic code (regular expressions), with an LLM, or both. Use the LLM in one place, not twice for the same field.
 - **Why it matters:** without metadata you cannot filter by quarter, version or permission, and you cannot chunk by structure. See [metadata filtering](./applied-ai-02-tool-use-and-rag.md#metadata-filtering-rbac-and-cross-encoders).
-- **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval-at-scale.md#filtering-and-stale-documents).
+- **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval-at-scale.md#2-pre-filter).
 
 ## 5. The six-step loading blueprint
 

@@ -4,104 +4,123 @@
 
 **You are here:** stage 5 of 8 in the [RAG flow](./README.md#the-flow). Before this: [retrieval](./retrieval.md). Next: [GraphRAG](./graphrag.md), then [evals](../evals/rag-and-agent-evals.md).
 
-The query-time half of RAG, part two: **how to keep retrieval fast, fresh and safe when the corpus is large and shared.** It follows [retrieval](./retrieval.md) (which search method) and precedes [GraphRAG](./graphrag.md).
+## Why this note exists
+
+[Retrieval](./retrieval.md) taught how to find the right chunks. That is enough for a small demo. With millions of documents and many users, three new things go wrong:
+
+| Problem | What you see | Where it is fixed |
+| --- | --- | --- |
+| **Slow** | An answer that took 150 ms now takes 4 s | Stops 1, 2, 3 and 6 |
+| **Wrong** | An old policy version, or two versions at once, answers the question | Stop 4 |
+| **Leaky** | A user sees a document they must not see | Stops 1, 2 and 4 |
+
+## The path of one query
+
+Read the note as the journey of one question, for example "how many days of parental leave do I get?" Each box is a section below.
 
 ```mermaid
-flowchart LR
-    A[Filtering and stale documents] --> B[Prompt rendering and token budget]
-    B --> K[KNN and ANN]
-    K --> C[Latency question: 150 ms to 4 s]
-    C --> D[Sharding and hot shards]
-    D --> E[Caching safely]
-    E --> F[Escalation and permissions]
+flowchart TD
+    Q[Question] --> S1["1. Route and partition: who is asking, which namespace"]
+    S1 --> S2["2. Pre-filter: permission, version, date"]
+    S2 --> S3["3. Search: find the closest chunks"]
+    S3 --> S4["4. Post-filter and guard: old, duplicate, restricted"]
+    S4 --> S5["5. Build the prompt within the token budget"]
+    S5 --> LLM[LLM answers]
+    S6["6. Run it on many machines: shards and cache"] -.supports.-> S3
 ```
 
-## Filtering and stale documents
+Stop 7 is the classic interview question that uses all of the above.
 
-```mermaid
-flowchart LR
-    U[User and query] --> PF[Pre-filter: tenant, permission, version, date]
-    PF --> SR[Search: lexical, semantic, hybrid]
-    SR --> POF[Post-filter: drop old versions, low scores]
-    POF --> RR[Re-rank]
-    RR --> LLM[LLM with the top chunks]
-```
+## 1. Route and partition
 
-- **Pre-filtering** applies metadata conditions before or inside the search: tenant, permissions, document type, date. Use it for anything that must never be returned (permissions) and to narrow the candidates. **Why it matters for scale:** with 10 million chunks, a query about product X200 in India may only need the 80,000 chunks with that metadata. Without pre-filtering the search space is all 10 million.
-- **Post-filtering** removes results after search. It is simpler, but it can leave you with fewer than k results and it must never be the only permission check. His example: a harmless "what are the leave policies?" returns the CXO leave document or restricted ESOP terms, because pre-filtering was missing a condition. Post-filtering on a "senior management only" metadata tag catches it. The interview answer is **both**: pre-filter on identity and access, then post-filter as a safety net.
-- **Pre-filtering has limits.** You cannot enumerate every condition before searching, so some unwanted chunks get through. That is the reason for the post-filter.
-- **What a post-filter checks:** duplicates, empty or malformed chunks, restricted documents, and each document's version against an authoritative document registry.
-- **The stale document problem.** A policy is updated and the new file is uploaded without deleting the old one. Both versions now answer queries. Fix it by storing a version or date in metadata, deleting the old version when it is replaced, or filtering to the latest version after retrieval. Some vector databases give you tools to list and manage record IDs (Pinecone does). Others, such as pgvector, need custom logic.
-- **When you want both versions:** a question like "compare the new policy with the old one" needs the older document. Keep both and tag each with its version.
-- **Why add metadata at all:** see [chunking and ingestion](./chunking-and-ingestion.md#4-metadata).
+- **Why:** searching 100 million chunks for every question is slow, and a US employee must never search India's documents.
+- **What:** work out who is asking and which part of the data they need, then search only that part.
+- **Where:** first, before any search.
 
-## Prompt rendering and the token budget
+### Routing
 
-The last step before the model. Combine the shortlisted chunks into one block of text **with their metadata**, so the answer can cite links and sources. Then check the **token budget**. If chunks 1, 7 and 8 come to 11,000 tokens and the budget is 8,000, cut by:
+Work out who is asking (the **backend's** job, from the login, not an LLM's) and which filters apply (country, year, department, document type). Do it with **rules and regular expressions, not an LLM**, because an LLM adds latency. The frequent queries use known keywords anyway.
 
-- lowering top-k and dropping the weakest chunks
-- keeping the top three as they are and **summarising** the rest
-- compressing line by line, not summarising the whole text
-- (He mentioned another compression technique but could not recall its name.)
+### Partitioning (namespaces or tenants)
 
-Always monitor the budget. The prompt then goes to a chat template: system instructions, the rendered context, then the user's question.
+- **Picture:** one huge library room versus labelled rooms (HR, Finance, Legal). To find a leave policy you walk into the HR room.
+- **What it is:** the vector database keeps one index, but every chunk is stored under a **namespace** label, for example `india-2025-hr`. A query names its namespace and only that part is searched. **Tenant** is the same mechanism used for a customer, company or business unit.
+- **Example:** 100 million chunks split into 400 namespaces of about 250,000 each. An India HR question searches 250,000 vectors, not 100 million. (Illustrative.)
+- **Access:** a US employee's queries may only hit US namespaces, so a mistake in the prompt cannot leak India data. See [permissions](#permissions-and-escalation).
 
-## Exact versus approximate search: KNN and ANN
+**Choosing the partitions.** Use the queries you really get and the partition sizes. With 100 million chunks:
 
-*Question this answers: why does search slow down as the corpus grows, and which fix goes where?* This is the foundation for step 5 of the latency answer below, so read it first.
+| Partition plan | Result |
+| --- | --- |
+| Country x year | Say 13 million chunks in the biggest slice. Most queries still search millions of vectors |
+| Country x year x department | Splits into, say, a 12 million and a 1 million slice. The instructor's example: this is more useful, because queries are routed to the slice that matches their department |
+
+A finer split helps because the typical query lands in a **small** partition. Too fine leaves many tiny indexes to maintain. Check the sizes against your own data.
+
+## 2. Pre-filter
+
+- **Why:** to narrow the candidates further, and to remove what must never be returned.
+- **What:** metadata conditions applied before or inside the search: tenant, permissions, document type, date, version.
+- **Where:** inside the namespace, before or during the search.
+
+**Effect on scale:** with 10 million chunks, a question about product X200 in India may only need the 80,000 chunks with that metadata. Without pre-filtering the search space is all 10 million.
+
+**Namespace or metadata filter?** A namespace is a hard wall chosen before the search, so other rooms are never touched. A metadata filter is a condition checked inside the room, such as `document_type = policy`. Use namespaces for big, stable splits (country, tenant, year) and filters for finer conditions.
+
+**Limit:** you cannot list every condition in advance, so some unwanted chunks get through. That is why there is a [post-filter](#4-post-filter-and-guard). For why chunks carry metadata at all, see [chunking and ingestion](./chunking-and-ingestion.md#4-metadata).
+
+## 3. Search
+
+- **Why:** this is the step that finds the chunks, and the one that slows down and runs out of memory as data grows.
+- **What:** the vector database compares the question's vector with stored chunk vectors. Keyword search can run alongside it.
+- **Where:** after filtering. The choices here change only **how the database searches**. Chunking, embedding model and LLM stay the same.
 
 **The story in one line:** exact search is correct but too slow and too big at scale. **IVF and HNSW fix "too slow". PQ fixes "too big".**
 
-### Step 1: where this happens
+### 3.1 Exact search (KNN) and why it breaks
 
-At ingestion, every chunk becomes a vector and is stored in the **vector database**. At query time the question becomes a vector too, and the database must find the stored vectors closest to it. HNSW, IVF and PQ are all choices about **how the database does that one job**. Your chunking, embedding model and LLM stay the same.
-
-### Step 2: the simple way (KNN) and why it breaks
-
-**KNN (exact search)** compares the question with **every** vector, sorts them and takes the top k. Nothing is skipped, so it is the most accurate.
+**KNN** compares the question with **every** vector, sorts them and takes the top k. Nothing is skipped, so it is the most accurate.
 
 Take 100 million chunks with 768-number vectors (my arithmetic, 4 bytes per number):
 
 | Problem | What it looks like |
 | --- | --- |
-| **Too slow** | Every single question does 100 million comparisons |
+| **Too slow** | Every question does 100 million comparisons |
 | **Too big** | The vectors alone are about 300 GB, and fast search wants them in RAM |
 
-For a few thousand chunks, neither matters, so **use exact search**. You need the next steps only when the corpus is large.
+For a few thousand chunks neither matters, so **use exact search**. The rest of this stop is for large corpora.
 
-### Step 3: fixing "too slow" (ANN)
+### 3.2 Fixing "too slow": ANN, with IVF or HNSW
 
-**ANN (approximate nearest neighbour)** looks at only a small fraction of the vectors. You give up a little accuracy (**recall**, the share of the true top results you still find) for a large gain in speed. At ten million documents it can mean tenths of seconds instead of seconds.
-
-An **index** is the structure built at ingestion that tells the database which vectors to skip. The two common ones skip in different ways.
+**ANN (approximate nearest neighbour)** looks at only a small fraction of the vectors. You give up a little accuracy (**recall**, the share of the true top results you still find) for a large gain in speed. At ten million documents it can mean tenths of seconds instead of seconds. An **index** is the structure built at ingestion that says which vectors to skip.
 
 **IVF (inverted file index): skip whole groups.**
-- **Picture:** a library with sections. For a question about volcanoes you search the science shelves and ignore cooking.
-- **Build:** group similar vectors into clusters. Each cluster has a centre point (**centroid**).
-- **Query:** compare the question with the centres only, pick the nearest few clusters, search inside those.
-- **Example:** 100 million vectors in 10,000 clusters is about 10,000 each. Checking 20 clusters means about 200,000 comparisons plus 10,000 for the centres, instead of 100 million. (Illustrative.)
+- **Picture:** a library with sections. For a question about volcanoes you search science and ignore cooking.
+- **Build:** group similar vectors into clusters, each with a centre point (**centroid**).
+- **Query:** compare the question with the centres, pick the nearest few clusters, search inside those.
+- **Example:** 100 million vectors in 10,000 clusters is about 10,000 each. Checking 20 clusters means about 200,000 comparisons plus 10,000 for the centres. (Illustrative.)
 - **Catch:** if the best match sits in a cluster you did not check, you miss it.
 
 **HNSW (hierarchical navigable small world): follow links.**
-- **Picture:** travelling to an address by highway, then main road, then local street. You never visit every street.
-- **Build:** link each vector to some of its near neighbours, in layers. The top layer has few points and long jumps. The bottom layer has all points and short steps.
+- **Picture:** highway, then main road, then local street. You never visit every street.
+- **Build:** link each vector to some near neighbours, in layers. The top layer has few points and long jumps, the bottom has all points and short steps.
 - **Query:** start at the top, keep moving to the linked point closest to the question, drop a layer when you cannot get closer.
-- **Catch:** the links take extra memory on top of the vectors. It makes search **faster, not smaller**.
+- **Catch:** the links take extra memory. It makes search **faster, not smaller**.
 
-Both have a dial: search wider (more clusters, or more links explored) for better recall and slower answers.
+**Tuning.** Both have settings that trade speed against recall: in IVF how many clusters to check, in HNSW how many links each point has and how wide the search goes. Test on your golden set. For example, checking 5 clusters gives 88% recall in 30 ms and checking 20 gives 96% in 90 ms (illustrative), and you pick the one that meets your target. Defaults are rarely right for your data, and the right setting changes as the corpus grows. The instructor promised the HNSW parameters for a later session.
 
-### Step 4: fixing "too big" (PQ)
+### 3.3 Fixing "too big": product quantization (PQ)
 
-**Product quantization** does **not** decide which vectors to skip. It stores a **smaller copy** of each vector.
+PQ does **not** decide which vectors to skip. It stores a **smaller copy** of each vector.
 
 - **Picture:** a thumbnail of a photo. Small, a bit blurry, still recognisable.
-- **How:** cut the 768 numbers into 96 pieces. For each piece, keep only the ID of the closest pattern from a list of 256 learned patterns. One ID is one byte.
-- **Result:** about 3,000 bytes become 96, so 300 GB becomes about 10 GB. (My arithmetic, not counting index overhead.)
-- **Catch:** distances are now estimates, so accuracy drops. A common repair is to fetch, say, the top 100 using the small copies and then **re-score those 100 with the full vectors** kept on disk.
+- **How:** cut the 768 numbers into 96 pieces. For each piece keep only the ID of the closest pattern from a list of 256 learned patterns. One ID is one byte.
+- **Result:** about 3,000 bytes become 96, so 300 GB becomes about 10 GB. (My arithmetic, without index overhead.)
+- **Catch:** distances are now estimates. A common repair is to fetch the top 100 using the small copies, then **re-score those 100 with the full vectors** kept on disk.
 
-Because PQ solves a different problem, you **combine** it: **IVF-PQ** uses IVF to choose the clusters and PQ to shrink what is inside them.
+Because it solves a different problem, you **combine** it: **IVF-PQ** uses IVF to choose clusters and PQ to shrink what is inside them.
 
-### Step 5: which one, when
+### 3.4 Which one, when
 
 ```mermaid
 flowchart TD
@@ -118,161 +137,141 @@ flowchart TD
 | Memory | Low extra | High extra | Much lower |
 | Use it when | Large corpus, memory matters | You want speed and high recall and have RAM | Vectors no longer fit affordably |
 
-**In practice you mostly choose a setting, not write an algorithm.** For example, pgvector offers HNSW and IVF indexes, the FAISS library offers IVF-PQ, and managed services may choose for you. Start with the default, measure recall on your golden set and measure latency, then change one dial at a time. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark.
+In practice you mostly choose a setting, not write an algorithm. pgvector offers HNSW and IVF indexes, the FAISS library offers IVF-PQ, and managed services may choose for you. The session's rough figure was 85 to 90% or better of exact accuracy at a fraction of the cost, but treat that as a ballpark.
 
 **Interview line:** "Exact search is accurate but does not scale in time or memory. HNSW or IVF cut the number of comparisons, PQ cuts the memory per vector, and I tune them against recall and latency targets."
 
-## Interview question: latency grew from 150 ms to 4 s as chunks went from 1M to 100M
+### 3.5 Hybrid: 20 dense and 20 sparse instead of 100 dense
 
-### The question in plain words
+- **Dense search** is the vector search above (meaning match). **Sparse search** is keyword search such as BM25 (exact-term match).
+- **Before:** one dense search for the top 100 chunks.
+- **After:** two searches for the top 20 each. Merge the lists (for example with reciprocal rank fusion, see [the ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder)). Chunks in both appear once, so you have at most 40.
+- **Why it can be faster:** asking an ANN index for 20 results is cheaper than asking for 100, keyword search on an inverted index is cheap, and the merge and re-ranker then see 40 chunks, not 100.
+- **Why accuracy holds:** the two miss different things. A chunk one method ranks 30th, the other may rank 3rd. For "error 403 on the payments endpoint", dense returns general authorisation chunks and sparse returns chunks that literally contain "403".
+- **Caveats:** 20 and 100 are examples, so tune them. Hybrid does not fix latency by itself. It helps only after the pre-filter has shrunk the search space. The instructor gave the figures, and the explanation is mine.
 
-> "Your RAG system answered in 150 ms when it held 1 million chunks. The company grew, it now holds 100 million chunks, and answers take 4 seconds. What do you do?"
+## 4. Post-filter and guard
 
-Know the numbers first: the data grew **100 times**, and latency grew about **27 times** (150 ms to 4,000 ms). Latency did not grow in step with the data, which tells you the cost is not one thing. It is several things that all get worse together. (The 27 times is my arithmetic.)
+- **Why:** the pre-filter cannot predict everything, and a wrong chunk in the prompt becomes a wrong or leaked answer.
+- **What:** checks on the returned chunks, plus rules about what goes into the index at all.
+- **Where:** after search, before re-ranking and the prompt.
 
-### Why it gets slow (my explanation, not from the session)
+### Post-filter
 
-| What grows with the corpus | Effect |
-| --- | --- |
-| Vectors to compare | Each query has more candidates to score. Exact search grows in direct proportion, and even ANN gets slower and less accurate |
-| Memory | An index that fit in RAM on one machine may now spill to disk or span machines, and disk is far slower than RAM |
-| Candidates returned | To keep recall, teams raise top-k, which makes re-ranking and prompt building slower too |
-| Skewed traffic | Some nodes get most of the queries (hot shards) |
+It removes results after search: duplicates, empty or malformed chunks, restricted documents, and versions that do not match an authoritative document registry. It is simple, but it can leave you with fewer than k results and it must **never be the only permission check**.
 
-**The core idea of the answer: stop searching 100 million chunks for every query.** Each step below either shrinks the part of the corpus a query touches, or makes each search cheaper.
-
-### What not to say
-
-- "Add multi-query expansion" or "add a re-ranker": each adds an LLM call or a model pass, so latency gets **worse**.
-- "Just add pre-filtering": the right start, but it is one of seven steps, so it is not the whole answer. Many candidates fail by stopping there.
-
-### The answer, step by step
+His example: a harmless "what are the leave policies?" returns the CXO leave document or restricted ESOP terms, because a pre-filter condition was missing. Post-filtering on a "senior management only" tag catches it. The interview answer is **both**: pre-filter on identity and access, post-filter as a safety net.
 
 ```mermaid
-flowchart TD
-    Q[Query] --> R["1. Query router: who is asking, which filters apply"]
-    R --> NS["2. Partition: choose the namespace or tenant"]
-    NS --> MF["3. Metadata filter inside the namespace"]
-    MF --> HY["4. Hybrid search with small candidate sets"]
-    HY --> ANN["5. Tuned ANN index"]
-    ANN --> HS["7a. Hot shard management"]
-    HS --> CA["7b. Safe caching"]
+flowchart LR
+    U[User and query] --> PF[Pre-filter: tenant, permission, version, date]
+    PF --> SR[Search: lexical, semantic, hybrid]
+    SR --> POF[Post-filter: drop old versions, low scores]
+    POF --> RR[Re-rank]
+    RR --> LLM[LLM with the top chunks]
 ```
 
-Steps 1 to 3 **shrink the search space** (the biggest win). Steps 4 and 5 **make each search cheaper**. Steps 6 and 7 **protect what you gained**.
+### Stale documents
 
-| # | Step | What you do | Why it cuts latency |
-| --- | --- | --- | --- |
-| 1 | **Query routing** | Work out who is asking (the **backend's** job, from the login, not an LLM's) and which filters apply (country, year, department, document type). Use **rules and regular expressions, not an LLM**, because an LLM adds latency | Costs almost nothing, and everything after it depends on it. Frequent queries use known keywords anyway |
-| 2 | **Partitioning (namespaces or tenants)** | Keep one large index but split it into namespaces such as India x 2025 x HR. A query searches only its namespace | A query touches one slice, not 100 million |
-| 3 | **Metadata filtering** | Inside the namespace, apply the filters the router chose (for example "policy documents on parental leave") | Shrinks the slice further |
-| 4 | **Hybrid retrieval, only after pre-filtering** | Take 20 dense and 20 sparse candidates and combine them, instead of 100 dense (see [what this means](#what-take-20-dense-and-20-sparse-instead-of-100-dense-means)) | Fewer candidates to merge and re-rank. On its own, hybrid does not fix latency, it only helps accuracy |
-| 5 | **ANN index tuning** | HNSW and IVF have parameters, and HNSW has several variants | Trades a little recall for a large speed gain. The detail was promised for a later session. See [KNN and ANN](#exact-versus-approximate-search-knn-and-ann) |
-| 6 | **Do not cap the candidates** entering the re-ranker | Keep the cap off | He dislikes it, because a cap can cut off a good result. Fix the earlier steps instead |
-| 7 | **Hot shards and caching** | Covered in the next two sections | Stops one node becoming the bottleneck, and skips repeat work |
+- **Problem:** a policy is updated and the new file is uploaded without deleting the old one. Both versions now answer.
+- **Fix:** store a version or date in metadata, delete the old version when replaced, or filter to the latest. Some vector databases help you list and manage record IDs (Pinecone does). Others, such as pgvector, need custom logic.
+- **When you want both:** "compare the new policy with the old one" needs both. Keep them and tag each with its version.
 
-### Terms in plain words
+### Permissions and escalation
 
-These are the steps people find hardest. Each has a picture, an example and what to remember.
+A student's support pipeline auto-answered an account-balance question, because a document told the model where to check and an intent classifier missed some tickets.
 
-#### Partitioning (namespaces or tenants), step 2
+- **Do not put it in the index** if you want it escalated. The model answered because the chunk was there. If you must keep it, add an explicit "escalate to a human" step to the chunk (chunk enrichment).
+- **Put an agent or router in front** that decides whether to call RAG at all. Use a **rule or LLM router**, not a small intent classifier. At 86 to 87 percent accuracy it is wrong about 13 percent of the time, too often for escalation.
+- **Permissions are not a prompt.** Enforce them at namespace, tenant, principal (user or group) and metadata level. Do not rely on the model to withhold. Mask sensitive data before indexing.
+- **Inconsistent answers for the same ticket:** first fix the prompt with a rubric (score four or five parameters, then combine), instead of asking "escalate or not?" in one step. Then check whether retrieval returns different chunks across runs.
 
-- **Picture:** a library with one huge room versus a library with labelled rooms (HR, Finance, Legal). To find a leave policy you walk into the HR room, not search every shelf.
-- **What it is:** the vector database keeps one index, but every chunk is stored under a **namespace** label, for example `india-2025-hr`. A query names its namespace and the database searches only that part. The word **tenant** means the same mechanism used for a customer, company or business unit.
-- **Example:** 100 million chunks are split into 400 namespaces of about 250,000 chunks each. An India HR question searches 250,000 vectors, not 100 million. (Illustrative numbers.)
-- **Namespace versus metadata filter:** a namespace is a hard wall chosen before the search, so the other rooms are never touched. A metadata filter (step 3) is a condition checked inside the room, such as `document_type = policy`. Use namespaces for the big, stable splits (country, tenant, year) and filters for finer conditions.
-- **Why it also matters for security:** a US employee's queries are only allowed to hit US namespaces, so a mistake in the prompt cannot leak India data.
-- **Remember:** the router (step 1) picks the namespace from the user's login and query. The partitions should follow the queries you really get.
+## 5. Build the prompt
 
-#### ANN index tuning, step 5
+- **Why:** too much text costs money and time, and can exceed the budget.
+- **What:** join the shortlisted chunks **with their metadata**, so the answer can cite sources.
+- **Where:** the last step before the model.
 
-- **Picture:** finding a book. Exact search reads every title in the library. Approximate search uses the signs on the shelves, which gets you to the right area very fast, but you might walk past a book that was filed oddly.
-- **What it is:** **ANN** (approximate nearest neighbour) is the search method inside the vector database. It skips most vectors and accepts that it may very occasionally miss the true best match. An index such as **HNSW** (a layered graph of vectors) or **IVF** (vectors grouped into clusters) makes this work. Full explanation in [KNN and ANN](#exact-versus-approximate-search-knn-and-ann).
-- **What "tuning" means:** these indexes have settings that trade speed against recall. In HNSW, for example, you choose how many neighbours each point links to and how wide the search goes at query time. In IVF you choose how many clusters exist and how many of them to check. Wider search means better recall and slower answers.
-- **Example:** you test on your golden set. Checking 5 clusters gives 88% recall in 30 ms. Checking 20 clusters gives 96% recall in 90 ms. You pick the setting that meets your recall target at the latency you can afford. (Illustrative numbers.)
-- **Remember:** the defaults are rarely tuned for your data, and the right setting changes as the corpus grows. The instructor promised the HNSW detail for a later session, so the exact parameters are not in these notes.
+If chunks 1, 7 and 8 come to 11,000 tokens and the budget is 8,000, cut by:
 
-#### Hot shards and caching, step 7
+- lowering top-k and dropping the weakest chunks
+- keeping the top three as they are and **summarising** the rest
+- compressing line by line, not summarising the whole text
+- (He mentioned another compression technique but could not recall its name.)
 
-- **Picture:** a supermarket where every customer queues at till 3 while tills 1, 2 and 4 are empty. That one busy till is the **hot shard**.
-- **Shard:** at 100 million chunks the index no longer fits on one machine, so it is cut into pieces (**shards**) on different machines. A query goes to the shards that hold its data.
-- **Why one becomes hot:** after filtering, the matching records often sit on a single shard. If a quarter of all questions are about the India travel policy, one shard gets 25% of the traffic while the others idle. That shard sets your slowest latency.
-- **Fixes:** give that shard more CPU, put the popular records on a dedicated shard on purpose, replicate it, or rebalance the data. Details in [the next section](#scaling-sharding-and-hot-shards).
-- **Caching:** store the result of a repeated question so the second time skips the search. In RAG you cache the **question and the retrieved chunks**, never the final answer, and the cache key must include the user, tenant and permissions so nobody gets someone else's data. Details in [caching safely](#caching-safely).
-- **Remember:** hot shards are a **traffic** problem (uneven load), and caching is the cheapest cure for repeated traffic. They sit together in step 7 for that reason.
+Always monitor the budget. The prompt then goes to a chat template: system instructions, the rendered context, then the question.
 
-#### What "take 20 dense and 20 sparse instead of 100 dense" means
+## 6. Run it on many machines
 
-- **Dense search** is the vector search: it returns the chunks whose embeddings are closest to the query (meaning match).
-- **Sparse search** is keyword search such as BM25: it returns the chunks that share the query's words (exact-term match).
-- **Before:** one search, dense only, asked for the top 100 chunks.
-- **After:** two searches, each asked for only the top 20: 20 from dense and 20 from sparse. You merge the two lists (for example with reciprocal rank fusion, see [the ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder)) and keep the best few. After removing chunks that appear in both lists you have at most 40.
-- **Why it can be faster:** asking an ANN index for 20 results is cheaper than asking for 100, because it checks fewer candidates. The keyword search runs on an inverted index and is cheap. Then the merge and the re-ranker see 40 chunks, not 100.
-- **Why accuracy does not collapse:** the two methods fail in different ways (dense misses exact codes, sparse misses paraphrases). A chunk that one method ranks 30th, the other may rank 3rd, so the union of two short lists often holds the right chunk.
-- **Worked example:** the query is "error 403 on the payments endpoint". Dense top 20 brings chunks about authorisation problems in general. Sparse top 20 brings the chunks that literally contain "403". The merged list puts the chunks that mention 403 and payments near the top.
-- **Caveats:** the numbers 20 and 100 are an example, not a rule, so tune them on your golden set. Hybrid does not fix latency by itself. It only works as part of the plan, after the pre-filter has already shrunk the search space. This explanation is mine, and the instructor gave only the 20 and 100 figures.
+- **Why:** 100 million chunks do not fit on one server, and repeated questions waste work.
+- **What:** split the index across machines, and cache what you can safely reuse.
+- **Where:** around the search step.
 
-### A worked example of steps 2 and 3 (partition sizes)
+### Sharding and hot shards
 
-Choose partitions from the queries you really get and from the partition sizes. Suppose you have 100 million chunks.
+**Sharding** splits the vector index across nodes. Each shard holds part of the vectors. A query goes to the shards that hold its data.
 
-| Partition plan | Result |
-| --- | --- |
-| Country x year | Say 13 million chunks in the biggest slice. Most queries search a slice that still has millions of vectors |
-| Country x year x department | Splits into, say, a 12 million and a 1 million slice. The instructor's example: this is more useful than one 13 million country x year slice, because queries are routed to the slice that matches their department |
+A **hot shard** is one that receives most of the queries. It becomes the bottleneck while the others idle. Picture every supermarket customer queueing at till 3.
 
-The finer split is more useful because the typical query lands in a **small** partition. The sizes here are illustrative. Check them against your own data, because a partition that is too fine leaves you with many tiny indexes to maintain.
+- **Why it happens:** after filtering, the matching records often sit on one shard. If a quarter of questions are about the India travel policy, one shard gets 25% of the traffic.
+- **Give it more resources.** He prefers CPUs over GPUs for this, because GPUs add overhead, though a FAISS-style engine can use them. Splitting it into more nodes is extra overhead.
+- **Intentional sharding:** put the popular records (say the same 10,000) on a dedicated shard on purpose and give it extra resources. This flows out of pre-filtering.
+- **General fixes I would add:** replicate the hot shard, rebalance data, and choose a shard key so related documents do not all land together.
+- **Cache frequent questions**, below.
 
-**A tenant is also about access.** A US employee must not be allowed to read the India namespace. So partitioning gives you two things at once: speed and permission boundaries. See [permissions](#keeping-the-wrong-answer-out-escalation-and-permissions).
-
-### How to say it in an interview
-
-1. Name the problem: the data grew 100 times, so a single search over everything is the cost.
-2. Say you will shrink what each query searches: route, partition, filter.
-3. Make each search cheaper: small hybrid candidate sets, a tuned ANN index.
-4. Protect it: handle hot shards, cache chunks safely.
-5. Say what you would **not** do (more LLM calls, or a capped re-ranker), and that you would measure latency per step to see which one helps.
-
-**Interview line:** "I would stop searching the whole corpus. Route the query with rules, search only its namespace, filter by metadata, keep the hybrid candidate sets small, tune the ANN index, then handle hot shards and cache the retrieved chunks. I would not add an LLM step, because every extra call adds latency."
-
-## Scaling: sharding and hot shards
-
-A hundred million documents cannot sit on one server, so the vector index is split across nodes (**sharding**). Each shard holds part of the vectors.
-
-**A hot shard** happens when most queries land on the same shard. That node becomes the bottleneck, and the rest idle. It is a favourite scaling question in enterprise RAG interviews.
-
-Ideas discussed:
-
-- **Give the hot shard more resources.** Add CPUs to the shard that most queries hit. He prefers CPUs over GPUs for this, because GPUs add overhead, though a FAISS-style engine can use them. Splitting the shard into more nodes is extra overhead.
-- **Why would queries hit one shard if you search all of them?** Because after pre-filtering, the matching records live on one shard. If 25 percent of questions (for example the travel policy in India) are answered by the same 10,000 records, **put those records on a shard on purpose** and give it extra resources. This is **intentional sharding**. Everything flows out of pre-filtering.
-- **Cache frequent questions safely**, next section.
-
-Common general fixes I would add: replicate the hot shard, rebalance data across shards, and choose the shard key so related documents do not all land together. See also the [semantic cache section](./applied-ai-02-tool-use-and-rag.md#query-rewriting-hyde-and-semantic-caching) and the [10 million document design](./applied-ai-02-tool-use-and-rag.md#system-design-rag-over-10-million-documents).
+See also the [semantic cache section](./applied-ai-02-tool-use-and-rag.md#query-rewriting-hyde-and-semantic-caching) and the [10 million document design](./applied-ai-02-tool-use-and-rag.md#system-design-rag-over-10-million-documents).
 
 **Interview line:** "A hot shard is skewed traffic on one node. I give it more resources, shard the popular records onto it on purpose, replicate or rebalance, and cache the retrieved chunks with a permission-aware key, so the model still answers per user."
 
-## Caching safely
+### Caching safely
 
-A three-step interview trap, and the reason this is more than "add a cache":
+A cache skips the search for a repeated question. It is a three-step interview trap:
 
-1. "I would cache." Then: what if the user words the question differently (`What is the travel reimbursement policy` versus `What is our travel reimbursement policy`)? The hash changes and you miss.
-2. "I would map similar questions with an LLM." Then: an LLM adds the overhead you wanted to avoid, and a near match is not an exact match.
-3. **His answer: show the frequent questions as clickable widgets** (like the suggested questions in WhatsApp chats). The user clicks instead of typing, so the cached question is exactly the same text. You can also pre-create about ten paraphrases of an important question and hash each one to the same entry.
+1. "I would cache." But if the user words it differently (`What is the travel reimbursement policy` versus `What is our travel reimbursement policy`), the hash changes and you miss.
+2. "I would map similar questions with an LLM." But an LLM adds the overhead you wanted to avoid, and a near match is not an exact match.
+3. **His answer: show frequent questions as clickable widgets** (like suggested questions in WhatsApp). The user clicks, so the text is exactly the same. You can also pre-create about ten paraphrases of an important question and hash each to the same entry.
 
-**Match exactly, not approximately.** A hit must be an exact key match. Otherwise it is a miss and you run the pipeline.
+- **Match exactly.** A hit must be an exact key match. Otherwise run the pipeline.
+- **Cache the query and the retrieved chunks, not the final answer.** A cached answer about India would be served to a US employee. With cached chunks the model still answers naturally and the permission check still runs.
+- **Hash all of these into the key:** tenant ID, user ID, permission version, the resolved question, the validated filters and the corpus version. Change any one and the key changes, so nobody gets another tenant's chunks or chunks from an older corpus.
 
-**What to cache: the query and the retrieved chunks, not the final answer.** If you cache the answer, a US employee asking about India gets the cached India answer. Caching chunks lets the model still answer in a fresh, natural tone, and the permission check still runs. But even this is wrong if the key is only the question. **Hash all of these together:** tenant ID, user ID, permission version, the resolved question, the validated filters, and the corpus version. Change any of them and the key changes, so a user never gets another tenant's chunks, or chunks from an older corpus. A tenant ID is like a namespace ID.
+An alternative raised in class: detect intent and show a stored answer directly. It is cheaper, but fails when the answer depends on country or permission, so use it only for answers that are the same for everyone.
 
-An alternative raised in class: detect intent and show a stored answer directly. It is cheaper, but it fails when the answer depends on country or permission, so use it only for questions whose answer is the same for everyone.
+## 7. Put it together: latency grew from 150 ms to 4 s
 
-## Keeping the wrong answer out: escalation and permissions
+> "Your RAG system answered in 150 ms with 1 million chunks. It now holds 100 million, and answers take 4 seconds. What do you do?"
 
-A student's customer-support pipeline auto-answered an account-balance question because a document told the model where to check, and an intent classifier missed some tickets.
+The data grew **100 times** and latency about **27 times** (my arithmetic), so the cost is several things worsening together.
 
-- **Do not put it in the index** if you want it escalated. The model answered because the chunk was there. If you must keep such a document, add an explicit "escalate to a human" step to it (chunk enrichment).
-- **Put an agent or router in front** that decides whether to call RAG at all. Use a **rule or LLM router**, not a small trained intent classifier. A classifier at 86 to 87 percent accuracy is wrong about 13 percent of the time, which is too often for escalation.
-- **Permissions are not a prompt.** Enforce them at namespace, tenant, principal (user or group) and metadata level. Do not rely on the model to withhold. Mask sensitive data before it is indexed.
-- **Inconsistent answers for the same ticket** (answers flip between runs): first fix the prompt. Break the decision into a rubric (assess four or five parameters, score each, then combine the scores), instead of asking "escalate or not?" in one step. Then check whether retrieval returns different chunks across runs.
+| What grows with the corpus (my explanation) | Effect |
+| --- | --- |
+| Vectors to compare | Exact search grows in proportion, and even ANN gets slower and less accurate |
+| Memory | An index that fit in RAM now spills to disk or spans machines |
+| Candidates returned | Teams raise top-k to keep recall, which slows re-ranking and the prompt |
+| Skewed traffic | Some nodes get most of the queries |
+
+**Core idea: stop searching 100 million chunks for every question.**
+
+| # | Say this | Effect | Detail |
+| --- | --- | --- | --- |
+| 1 | Route the query with rules | Costs almost nothing, everything depends on it | [Stop 1](#1-route-and-partition) |
+| 2 | Partition into namespaces or tenants | A query touches one slice | [Stop 1](#partitioning-namespaces-or-tenants) |
+| 3 | Filter by metadata | Shrinks the slice further | [Stop 2](#2-pre-filter) |
+| 4 | Hybrid with small candidate sets, after filtering | Fewer candidates to merge and re-rank | [3.5](#35-hybrid-20-dense-and-20-sparse-instead-of-100-dense) |
+| 5 | Tune the ANN index | A little recall for a lot of speed | [3.2](#32-fixing-too-slow-ann-with-ivf-or-hnsw) |
+| 6 | Do **not** cap the candidates entering the re-ranker | He dislikes it, as it can cut off a good result. Fix the earlier steps instead | |
+| 7 | Handle hot shards and cache safely | No single bottleneck, no repeat work | [Stop 6](#6-run-it-on-many-machines) |
+
+Steps 1 to 3 shrink the search (the biggest win), 4 and 5 make each search cheaper, and 6 and 7 protect what you gained.
+
+**What not to say**
+
+- "Add multi-query expansion" or "add a re-ranker": each adds an LLM call or model pass, so latency gets **worse**.
+- "Just add pre-filtering": the right start, but not the whole answer. Many candidates fail by stopping there.
+
+Also say you would measure latency per step to see which change helps.
+
+**Interview line:** "I would stop searching the whole corpus. Route the query with rules, search only its namespace, filter by metadata, keep the hybrid candidate sets small, tune the ANN index, then handle hot shards and cache the retrieved chunks. I would not add an LLM step, because every extra call adds latency."
 
 ## Quick Q&A
 
@@ -285,27 +284,28 @@ A student's customer-support pipeline auto-answered an account-balance question 
 | Why still call the LLM for a cached question? | The answer depends on tenant, permission, version and country, and the model gives a natural reply |
 | What does pre-filtering do for scale? | Cuts the search space, for example from 10 million chunks to 80,000 for one product and country |
 | Why post-filter if you pre-filtered? | You cannot predict every condition. Post-filter drops duplicates, old versions and restricted chunks |
-| Latency rose from 150 ms to 4 s at 100M chunks. What changes? | Route the query by rules, partition into namespaces, filter by metadata, use hybrid only after filtering, tune the ANN index, manage hot shards, cache safely. More LLM calls make it worse |
+| Latency rose from 150 ms to 4 s at 100M chunks. What changes? | Route by rules, partition, filter by metadata, use hybrid only after filtering, tune the ANN index, manage hot shards, cache safely. More LLM calls make it worse |
 | What goes into a safe cache key? | Tenant, user, permission version, resolved question, validated filters and corpus version. Cache the chunks, not the answer |
 | Why not cache by similar question? | Similar is not exact, and matching with an LLM adds latency. Offer frequent questions as clickable widgets |
 | An account question gets auto-answered. Fix? | Keep that content out of the index, route first with an agent or rules, enforce permissions in the data layer, not the prompt |
 
 ## Notes
 
-- **KNN and ANN moved here** from the retrieval note, because ANN is about speed at scale and the latency answer depends on it. Corrections: "ANN accuracy is equal or lower than KNN" is right, and the "95% to 90%" figure was loose, so I called it a ballpark. The ANN parameter details (three HNSW variants, parameters) were promised for a later session and are not included. The five-step walkthrough of KNN, IVF, HNSW and PQ, with its pictures, arithmetic, flowchart, re-scoring step, product examples and illustrative numbers, is my addition from standard knowledge.
-- **Split from** the former single retrieval note. The search-method material stays in [retrieval](./retrieval.md).
+- **Restructured** to follow one query's path (route, pre-filter, search, post-filter, prompt, many machines), with the latency interview question last as a recap. Ideas that were explained two or three times (partitioning, ANN tuning, hot shards) are now explained once.
+- **Split from** the former single retrieval note. The search-method material stays in [retrieval](./retrieval.md). KNN and ANN later moved here, because they are about speed at scale.
 - **Corrections to what was said.**
   - A hot shard was explained as a node that most queries hit. It can also come from uneven data, so I listed the standard fixes.
+  - "ANN accuracy is equal or lower than KNN" is right. The "95% to 90%" figure was loose, so I called it a ballpark.
+  - **Cache the answer or the chunks?** An earlier version of this note said to serve a cached answer. The instructor was clear that you cache the query and the chunks, because the answer depends on who asks.
+  - **Post-filtering as a permission check.** The instructor presented it as the fix for a leaked document. It works as a safety net, but permissions belong in pre-filtering and the data layer. I kept both.
+  - **"Use CPUs, not GPUs."** Which is better depends on the engine (FAISS can use GPUs). I kept his preference as a preference.
+  - **"Pinecone gives you log IDs for versioning."** I read this as Pinecone's ability to list record IDs. The transcript was unsure of the name.
 - **Gaps in the sources.**
-  - A compression technique for the token budget was mentioned but not named in the session, so I did not name it.
+  - A compression technique for the token budget was mentioned but not named.
+  - The ANN parameter details (three HNSW variants) were promised for a later session.
   - The earlier recording of this session was partial. The full Sept 19 recording fills the gap.
-- **Added from the Sept 19 session, with corrections:**
-  - **Cache the answer or the chunks?** The earlier text here said to serve a cached answer. The instructor was clear that you cache the **query and the chunks**, never the final answer, because the answer depends on who asks. I corrected the earlier text.
-  - **Post-filtering as a permission check.** The instructor presented post-filtering as the fix for a restricted document leaking. That works as a safety net, but permissions belong in pre-filtering and in the data layer. I kept both and said so.
-  - **"Use CPUs, not GPUs."** A hot shard is a resource issue. Which is better depends on the engine (FAISS can use GPUs). I kept his preference as a preference.
-  - **"Pinecone gives you log IDs for versioning."** I read this as Pinecone's ability to list record IDs, which helps you find old versions. The transcript was unsure of the name.
-  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the plain-words explainer with its analogies and illustrative numbers, the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
-  - **Left out:** attendance and office-hours remarks, the US debt analogy used to explain HyDE, the A/B-testing jobs aside, and the discussion of the graph RAG interview, which he deferred.
+- **Added by me:** the diagrams, the why/what/where lines, the pictures and step lists for partitioning, IVF, HNSW, PQ, hybrid and hot shards, the arithmetic, the re-scoring step, the product examples, the illustrative numbers, the why-it-slows-down and what-not-to-say lists, the budget-cutting list order and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order, and so is the 12 million and 1 million versus 13 million example.
+- **Left out:** attendance and office-hours remarks, the US debt analogy used to explain HyDE, the A/B-testing jobs aside and the discussion of the graph RAG interview, which he deferred.
 
 ---
 
