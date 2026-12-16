@@ -47,26 +47,75 @@ Always monitor the budget. The prompt then goes to a chat template: system instr
 
 ## Interview question: latency grew from 150 ms to 4 s as chunks went from 1M to 100M
 
-A very common question, and many people fail it. "Add pre-filtering" is the right start but not enough, and "add multi-query expansion" or a reranker makes latency **worse**, since every extra LLM call or model pass adds time. His full answer, in order:
+### The question in plain words
+
+> "Your RAG system answered in 150 ms when it held 1 million chunks. The company grew, it now holds 100 million chunks, and answers take 4 seconds. What do you do?"
+
+Know the numbers first: the data grew **100 times**, and latency grew about **27 times** (150 ms to 4,000 ms). Latency did not grow in step with the data, which tells you the cost is not one thing. It is several things that all get worse together. (The 27 times is my arithmetic.)
+
+### Why it gets slow (my explanation, not from the session)
+
+| What grows with the corpus | Effect |
+| --- | --- |
+| Vectors to compare | Each query has more candidates to score. Exact search grows in direct proportion, and even ANN gets slower and less accurate |
+| Memory | An index that fit in RAM on one machine may now spill to disk or span machines, and disk is far slower than RAM |
+| Candidates returned | To keep recall, teams raise top-k, which makes re-ranking and prompt building slower too |
+| Skewed traffic | Some nodes get most of the queries (hot shards) |
+
+**The core idea of the answer: stop searching 100 million chunks for every query.** Each step below either shrinks the part of the corpus a query touches, or makes each search cheaper.
+
+### What not to say
+
+- "Add multi-query expansion" or "add a re-ranker": each adds an LLM call or a model pass, so latency gets **worse**.
+- "Just add pre-filtering": the right start, but it is one of seven steps, so it is not the whole answer. Many candidates fail by stopping there.
+
+### The answer, step by step
 
 ```mermaid
 flowchart TD
-    Q[Query] --> R["Query router: who is asking, which filters apply"]
-    R --> NS["Partition: choose the namespace or tenant"]
-    NS --> MF["Metadata filter inside the namespace"]
-    MF --> HY["Hybrid search with small candidate sets"]
-    HY --> ANN["Tuned ANN index"]
-    ANN --> HS["Hot shard management"]
-    HS --> CA["Safe caching"]
+    Q[Query] --> R["1. Query router: who is asking, which filters apply"]
+    R --> NS["2. Partition: choose the namespace or tenant"]
+    NS --> MF["3. Metadata filter inside the namespace"]
+    MF --> HY["4. Hybrid search with small candidate sets"]
+    HY --> ANN["5. Tuned ANN index"]
+    ANN --> HS["7a. Hot shard management"]
+    HS --> CA["7b. Safe caching"]
 ```
 
-1. **Query routing.** Work out who is asking (this is the **backend's** job from the login, not an LLM's), and which filters apply (country, year, department, document type). Do it with **rules and regular expressions, not an LLM**, because an LLM adds latency. The frequent queries use known keywords anyway.
-2. **Partitioning (namespaces, also called tenants).** Keep one large index but split it into namespaces such as India x 2025 x HR. A query searches only its namespace. Choose the partitions from the queries you really get and the partition sizes. If country x year x department gives a 12 million and a 1 million chunk split, it is more useful than a 13 million country x year partition. A **tenant** is also about **access**: a US employee must not be allowed to read the India namespace. See [permissions](#keeping-the-wrong-answer-out-escalation-and-permissions).
-3. **Metadata filtering** inside the namespace, chosen by the router (for example "policy documents on parental leave").
-4. **Hybrid retrieval, but only with pre-filtering.** Instead of 100 dense chunks, take 20 dense and 20 sparse and combine them. On its own, hybrid does not fix latency, it only helps accuracy.
-5. **ANN index settings.** HNSW and IVF have parameters, and HNSW has several variants. The detail was promised for a later session.
-6. **Do not** cap the candidates that enter the re-ranker. He dislikes it. It can cut off a good result.
-7. **Hot shards** and **caching**, below.
+Steps 1 to 3 **shrink the search space** (the biggest win). Steps 4 and 5 **make each search cheaper**. Steps 6 and 7 **protect what you gained**.
+
+| # | Step | What you do | Why it cuts latency |
+| --- | --- | --- | --- |
+| 1 | **Query routing** | Work out who is asking (the **backend's** job, from the login, not an LLM's) and which filters apply (country, year, department, document type). Use **rules and regular expressions, not an LLM**, because an LLM adds latency | Costs almost nothing, and everything after it depends on it. Frequent queries use known keywords anyway |
+| 2 | **Partitioning (namespaces or tenants)** | Keep one large index but split it into namespaces such as India x 2025 x HR. A query searches only its namespace | A query touches one slice, not 100 million |
+| 3 | **Metadata filtering** | Inside the namespace, apply the filters the router chose (for example "policy documents on parental leave") | Shrinks the slice further |
+| 4 | **Hybrid retrieval, only after pre-filtering** | Take 20 dense and 20 sparse candidates and combine them, instead of 100 dense | Fewer candidates to merge and re-rank. On its own, hybrid does not fix latency, it only helps accuracy |
+| 5 | **ANN index tuning** | HNSW and IVF have parameters, and HNSW has several variants | Trades a little recall for a large speed gain. The detail was promised for a later session. See [KNN and ANN](./retrieval.md#5-making-search-fast-knn-and-ann) |
+| 6 | **Do not cap the candidates** entering the re-ranker | Keep the cap off | He dislikes it, because a cap can cut off a good result. Fix the earlier steps instead |
+| 7 | **Hot shards and caching** | Covered in the next two sections | Stops one node becoming the bottleneck, and skips repeat work |
+
+### A worked example of steps 2 and 3 (partition sizes)
+
+Choose partitions from the queries you really get and from the partition sizes. Suppose you have 100 million chunks.
+
+| Partition plan | Result |
+| --- | --- |
+| Country x year | Say 13 million chunks in the biggest slice. Most queries search a slice that still has millions of vectors |
+| Country x year x department | Splits into, say, a 12 million and a 1 million slice. The instructor's example: this is more useful than one 13 million country x year slice, because queries are routed to the slice that matches their department |
+
+The finer split is more useful because the typical query lands in a **small** partition. The sizes here are illustrative. Check them against your own data, because a partition that is too fine leaves you with many tiny indexes to maintain.
+
+**A tenant is also about access.** A US employee must not be allowed to read the India namespace. So partitioning gives you two things at once: speed and permission boundaries. See [permissions](#keeping-the-wrong-answer-out-escalation-and-permissions).
+
+### How to say it in an interview
+
+1. Name the problem: the data grew 100 times, so a single search over everything is the cost.
+2. Say you will shrink what each query searches: route, partition, filter.
+3. Make each search cheaper: small hybrid candidate sets, a tuned ANN index.
+4. Protect it: handle hot shards, cache chunks safely.
+5. Say what you would **not** do (more LLM calls, or a capped re-ranker), and that you would measure latency per step to see which one helps.
+
+**Interview line:** "I would stop searching the whole corpus. Route the query with rules, search only its namespace, filter by metadata, keep the hybrid candidate sets small, tune the ANN index, then handle hot shards and cache the retrieved chunks. I would not add an LLM step, because every extra call adds latency."
 
 ## Scaling: sharding and hot shards
 
@@ -135,7 +184,7 @@ A student's customer-support pipeline auto-answered an account-balance question 
   - **Post-filtering as a permission check.** The instructor presented post-filtering as the fix for a restricted document leaking. That works as a safety net, but permissions belong in pre-filtering and in the data layer. I kept both and said so.
   - **"Use CPUs, not GPUs."** A hot shard is a resource issue. Which is better depends on the engine (FAISS can use GPUs). I kept his preference as a preference.
   - **"Pinecone gives you log IDs for versioning."** I read this as Pinecone's ability to list record IDs, which helps you find old versions. The transcript was unsure of the name.
-  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, arranged in his order.
+  - **Added by me:** the scaling diagram, the table of steps, the budget-cutting list order, and the extra Q&A rows. The 150 ms to 4 s answer is his, in his order. I added the plain-words restatement, the 100 times versus 27 times arithmetic, the why-it-slows-down table, the what-not-to-say list, the step table with its reasons and the illustrative partition sizes (the 13 million versus 12 million and 1 million example is his, the rest is mine).
   - **Left out:** attendance and office-hours remarks, the US debt analogy used to explain HyDE, the A/B-testing jobs aside, and the discussion of the graph RAG interview, which he deferred.
 
 ---
