@@ -31,6 +31,10 @@ Decide this before chunking anything. The session's quiz gave the pattern.
 | Answers are right but the tone keeps drifting, even with longer prompts | Fine-tuning | Tone and style are behaviour. RAG adds knowledge, not style |
 | A 600-page agreement defines a term on page 18, changes it on page 241 and adds an exception on page 577 | Long context | Missing any one page changes the answer, so bring all the connected parts |
 
+**Two terms in the table.**
+- **RAG with citations:** retrieval-augmented generation where the answer points back to the source of each claim (document, page or chunk). Because the chunks were retrieved, the system knows where they came from. A model answering from memory cannot give that receipt.
+- **Semantic search:** search by meaning, not matching letters. Text becomes embeddings and the closest vectors win, so "charging thingy" finds "USB-C power adapter". It is the wrong tool for an exact identifier like "XJ9", which has no meaning to embed. See [retrieval](./retrieval.md#the-retrieval-ladder).
+
 **Interview line:** "I pick the approach from the question: RAG for private cited knowledge, keyword search for exact identifiers, semantic search for paraphrases, fine-tuning for behaviour and long context when pages depend on each other."
 
 ### The retrieval decision framework
