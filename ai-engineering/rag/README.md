@@ -20,7 +20,7 @@ flowchart TD
 | Stage | Open | What it covers |
 | --- | --- | --- |
 | 1. Foundations | [Revision sheet](./revision.md) | Start here: key ideas and self-test with hidden answers |
-| 1. Foundations | [Notes](./notes.md) | Types of RAG, chunking, embeddings, retrieval basics, a worked example |
+| 1. Foundations | [Notes](./notes.md) | What RAG is and why, the three stages, building blocks, a worked example, types of RAG |
 | 2. Build the index | [Chunking and ingestion](./chunking-and-ingestion.md) | Do you need retrieval, chunking strategies, document types, metadata, the six-step loading blueprint |
 | 3. Find the chunks | [Retrieval](./retrieval.md) | Pipeline overview, query enhancement, the retrieval ladder, BM25, encoders, embeddings, the experiment grid, re-ranking, KNN and ANN |
 | 4. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, the 150 ms to 4 s question, hot shards, safe caching, permissions |

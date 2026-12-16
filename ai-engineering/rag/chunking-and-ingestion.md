@@ -4,7 +4,7 @@
 
 **Flow:** stage 2 of the [RAG flow](./README.md#the-flow). Comes after [notes](./notes.md), leads to [retrieval](./retrieval.md).
 
-Retrieval can only find what ingestion put in. This note covers the offline half of RAG: when to retrieve at all, how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#key-concepts).
+Retrieval can only find what ingestion put in. This note covers the offline half of RAG: when to retrieve at all, how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#3-building-blocks).
 
 ## The ingestion pipeline
 
