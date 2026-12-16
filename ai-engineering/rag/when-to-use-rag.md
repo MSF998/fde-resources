@@ -32,7 +32,7 @@ flowchart TD
 
 Two terms in the table:
 - **RAG with citations:** retrieval-augmented generation where the answer points back to the source of each claim (document, page or chunk). Because the chunks were retrieved, the system knows where they came from. A model answering from memory cannot give that receipt.
-- **Semantic search:** search by meaning, not matching letters. Text becomes embeddings and the closest vectors win, so "charging thingy" finds "USB-C power adapter". It is the wrong tool for an exact identifier like "XJ9", which has no meaning to embed. See [the retrieval ladder](./retrieval.md#the-retrieval-ladder).
+- **Semantic search:** search by meaning, not matching letters. Text becomes embeddings and the closest vectors win, so "charging thingy" finds "USB-C power adapter". It is the wrong tool for an exact identifier like "XJ9", which has no meaning to embed. See [the retrieval ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder).
 
 ## Step 1. Do you need retrieval?
 
@@ -46,6 +46,24 @@ Give the model real sources when one of these four reasons applies (the instruct
 | Receipt requirement | The user wants sources or quotes, so the model cannot answer from its training |
 
 If none applies and a wrong answer is cheap, answer directly.
+
+### Why not just use a bigger context window?
+
+From the Aug 31 session (Rutvik). A standard interview question: "why not put all 10,000 documents into a 1M to 2M token window?"
+
+| Reason | What it means |
+| --- | --- |
+| Noise and hallucination | Irrelevant text competes with the relevant text |
+| Lost in the middle | Models use the start and end of a long prompt better than the middle. Students called it the "dumb zone" at roughly 40 to 60% of the window |
+| Quality drops before the window is full | Even when it fits, accuracy degrades. Coding harnesses compress context well before the limit |
+| Cost and latency | You pay for every input token on every call, and a bigger prompt is slower |
+| Context poisoning | One wrong or stale passage can steer the whole answer |
+| Scale | Enterprises hold millions of documents, which no window holds |
+| Grounding | You need to say where an answer came from, and to protect IP, which "everything in the prompt" cannot do |
+
+Historic point: early models had 4k to 8k windows (late 2022 to early 2023), and RAG began as the workaround.
+
+**Alternatives he named** (not covered in depth): Karpathy's "LLM Wiki" (build summaries and relationships ahead of time, so the first search is not over raw documents, like a pre-built knowledge graph), and PageIndex (avoid chunking for long documents). His view: chunking is "a relic of the small-context-window age", so avoid it in the final stage. Retrieve a few chunks, then pass the whole parent document. Coding agents such as Claude Code and Codex retrieve with grep, so retrieval is wider than vector search.
 
 ## Step 2. Which retrieval?
 
@@ -67,7 +85,7 @@ Once you have decided to retrieve, match the question to a pattern (the nickname
 
 Do not use fine-tuning to "own" facts that change. If documents change overnight, neither RAG nor fine-tuning fits. Use an API, web search or a file-system agent.
 
-**How long context is used in practice.** Organise the documents as a **knowledge graph**, or as a **folder tree**: one folder per document, sub-folders per heading, a `content.txt` at the leaf, and a **summary** at each level. An agent with a shell (bash or CMD, the "harness") reads the top summaries and descends only where the answer may be. This is what coding agents do, and it saved tokens in his own agents. For the graph option see [GraphRAG](./graphrag.md). For why long context alone is not enough see [why retrieve](./retrieval.md#why-retrieve-when-context-windows-are-huge).
+**How long context is used in practice.** Organise the documents as a **knowledge graph**, or as a **folder tree**: one folder per document, sub-folders per heading, a `content.txt` at the leaf, and a **summary** at each level. An agent with a shell (bash or CMD, the "harness") reads the top summaries and descends only where the answer may be. This is what coding agents do, and it saved tokens in his own agents. For the graph option see [GraphRAG](./graphrag.md). For why long context alone is not enough see [why retrieve](./when-to-use-rag.md#why-not-just-use-a-bigger-context-window).
 
 **Interview line:** "Before RAG I ask four things: how costly is a wrong answer, does the information change, is it private, and do users need sources. Then I choose between lexical, structured, semantic or RAG, and I consider fine-tuning for behaviour and long context when the whole document matters."
 
@@ -81,6 +99,7 @@ Do not use fine-tuning to "own" facts that change. If documents change overnight
 | Which approach for drifting tone? | Fine-tuning, not more retrieval |
 | When does long context beat RAG? | Summaries, connecting facts across a whole document, tables and "vibe" questions that need every item read |
 | Why not fine-tune to store facts? | It is an unreliable way to store them, and they go stale |
+| Why not stuff everything into a 1M-token window? | Noise, lost in the middle, quality drop before the limit, cost, latency, poisoning, and no way to cite or protect sources |
 | What are the four reasons to retrieve? | Cost of a mistake, news cycle, internet gap, receipt requirement |
 
 ## Notes
@@ -92,6 +111,7 @@ Do not use fine-tuning to "own" facts that change. If documents change overnight
   - "If the information is public, do not build a RAG" is stated strongly. A company may still index its own public pages for speed, control and citations. I kept it as "a web search may be enough".
   - "No LLM survives 20 plus rules" is an exaggeration for the strongest models, but the failure of skipping rules is real.
   - BM25 was called "sparse vectors". It is a lexical (sparse) method. Mixing it with semantic search is hybrid search.
+- **Also moved here:** the long-context argument from the Aug 31 session (previously in the retrieval note), since it is a decision-stage question.
 - **Added by me:** the diagram's routing of fine-tuning and long context, the "at a glance" merge, the two term definitions and the Q&A. The nicknames (barcode, price tag, tip of the tongue) and the four reasons are the instructor's.
 - **Left out:** Google Drive and Pinecone setup, and the long exchanges about students' own projects.
 

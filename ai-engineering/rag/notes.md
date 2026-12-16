@@ -21,7 +21,7 @@ flowchart TD
 - **You cannot paste everything in.** A 7,000 page document does not fit the context window. If it did fit, quality would still drop: with very many tokens the model attends less well to all of them (called **context rot**), and every token costs money and time.
 - **Attention is why this matters.** In a transformer each token attends to every other token in the context, so more tokens means more to attend over and a weaker focus on the part that counts. The **context window** is the number of tokens the model can attend to at once.
 
-The fix is to put in only the few pages that matter. That is retrieval. See [foundations](../foundations/notes.md#7-context-engineering-rag-and-tool-calls) for context engineering, and [why retrieve at all](./retrieval.md#why-retrieve-when-context-windows-are-huge) for the long-context argument.
+The fix is to put in only the few pages that matter. That is retrieval. See [foundations](../foundations/notes.md#7-context-engineering-rag-and-tool-calls) for context engineering, and [why retrieve at all](./when-to-use-rag.md#why-not-just-use-a-bigger-context-window) for the long-context argument.
 
 ## 2. The three stages
 
@@ -46,10 +46,10 @@ Common strategies: page (one page, one chunk), delimiter (split on a chosen char
 An **embedding model** turns text (a word, sentence or chunk) into a vector of numbers that captures its meaning, so texts with similar meaning sit close together. The model only produces vectors. A **vector database** stores them and searches them.
 
 - Use the **same embedding model** for the chunks and for the question. Each model has its own vector space, so vectors from different models cannot be compared.
-- A single vector per chunk is a lossy summary of that chunk. The detail on dimensions and token-level alternatives is in [retrieval fundamentals](./retrieval.md#embeddings-dimensions-mrl-and-the-vector-space).
+- A single vector per chunk is a lossy summary of that chunk. The detail on dimensions and token-level alternatives is in [retrieval fundamentals](./retrieval.md#22-embeddings).
 
 ### Similarity
-The usual measure is **cosine similarity**: the angle between two vectors. A small angle means similar meaning. (Dot product and Euclidean distance are alternatives. Cosine is the common default.) Searching by it is covered in [retrieval](./retrieval.md#the-retrieval-ladder), including keyword search (BM25), hybrid search and re-ranking.
+The usual measure is **cosine similarity**: the angle between two vectors. A small angle means similar meaning. (Dot product and Euclidean distance are alternatives. Cosine is the common default.) Searching by it is covered in [retrieval](./retrieval.md#3-choosing-a-method-the-retrieval-ladder), including keyword search (BM25), hybrid search and re-ranking.
 
 ## 4. Worked example: company leave policy
 
@@ -81,7 +81,7 @@ Plain RAG always retrieves once and generates. The variants add a decision or a 
 | **Naive (basic) RAG** | Retrieve once, then generate | None |
 | **Self RAG** | The model decides **whether** to retrieve, then judges whether what it retrieved is relevant, whether its answer is supported by it, and whether the answer is useful | Before retrieval and after generation |
 | **Corrective RAG** | A grader scores the retrieved documents. If they are poor it discards them or searches elsewhere (for example the web) before generating | After retrieval, before generation |
-| **Hybrid RAG** | Picks the method per query: no retrieval, keyword search, semantic search, or grep | At routing, see [the retrieval ladder](./retrieval.md#the-retrieval-ladder) |
+| **Hybrid RAG** | Picks the method per query: no retrieval, keyword search, semantic search, or grep | At routing, see [the retrieval ladder](./retrieval.md#3-choosing-a-method-the-retrieval-ladder) |
 | **Graph RAG** | Retrieves over a knowledge graph of entities and relationships (for example in Neo4j), good for multi-hop and whole-corpus questions | At index time and query time, see [GraphRAG](./graphrag.md) |
 
 Pick by the failure you see, not by name. If the model answers when it should not retrieve, look at self RAG or a router. If it answers from the wrong chunks, add a retrieval grader. If answers need facts joined across documents, consider GraphRAG.
