@@ -64,64 +64,106 @@ Ordered from simplest to best. The example numbers are from the session's demo a
 
 ## 3. Document types
 
-No library splitter fixes these. The rule from the Sept 15 session: **keep what belongs together together, and record the structure in metadata.** "No chunking strategy survives production" is a saying in the field. Codes for splitters are everywhere. What you must learn is which structure each document has.
+No library splitter fixes these. The rule from the Sept 15 session: **keep what belongs together together, and record the structure in metadata.** "No chunking strategy survives production" is a saying in the field, and splitter code is everywhere. What you must learn is which structure each document has.
 
-| Document | What goes wrong with a blind splitter | What to do | Metadata to keep |
+**How to read this section:** the chooser table picks the approach in one line per document type. The subsections give the detail, one per type. The last subsection covers habits that apply to every type.
+
+### The chooser
+
+| Document | What a blind splitter breaks | Do this | Keep in metadata |
 | --- | --- | --- | --- |
-| Policies and contracts | Section 5.2 says "carry forward 15 days" in one chunk and "provided you completed a year" in the next. The first chunk alone gives a wrong answer | Keep each rule with its conditions in one chunk. Find boundaries from the numbering (5.2), or with a small cheap LLM if the format is messy | Section, clause, heading path |
-| Product manuals | "E03 water not draining" has causes, numbered steps and cautions. A split gives half the fix: grounded, but dangerous | **Layout-aware chunking:** one chunk per chapter and problem, with complete steps, warnings and the figures and tables they refer to | Manual, section, error code, page, figure |
-| FAQs | Merging several FAQs in a chunk mixes cancellation, refund and name change. Precision drops | **One FAQ, one chunk**, question plus answer. Never combine different topics | Topic, product, question |
-| Long reports | A 100-page annual report: "why did profit fall although revenue rose?" needs the revenue, logistics and cost paragraphs together. Miss one chunk and the answer is wrong | **Parent and child**: search small, return large (below) | Parent document ID |
-| Tables | A row split from its header, or a table in an image | Small table: one table per chunk, as CSV or JSON, never an image. Large table: do not embed it, store it in a database and let an agent query it with SQL (below) | Table ID, what the table is, what analysis it supports |
-| Meeting transcripts | Cutting every five minutes splits a topic and loses who said what | Chunk by **speaker and topic**, with timestamps as a weak signal. Use a topic model (a small trained classifier, or an LLM if the budget allows) | Speaker names, timestamps, meeting title, topic, participants, decisions, action items |
-| Source code | One function split in two, or a call separated from its definition | Chunk by function and class, one class in one place. An abstract syntax tree (AST) gives the tree of how files relate | File, class, function, signature |
-| Tickets and email threads | A long thread loses its start | One ticket, one chunk. If too long, split into 1.1 and 1.2, each with the title and a note of what the other holds (below) | Ticket ID, title, chunk ID |
+| Policies and contracts | A rule is cut from its condition | One chunk per rule, with its conditions | Section, clause, heading path |
+| Product manuals | A fix is cut in half | Layout-aware: one chunk per chapter and problem | Manual, section, error code, page, figure |
+| FAQs | Different topics get mixed | One FAQ, one chunk | Topic, product, question |
+| Long reports | The answer needs several paragraphs | Parent and child: search small, return large | Parent document ID |
+| Tables | A row loses its header | Small: whole, as CSV or JSON. Large: a database plus an agent | Table ID, what it is, what analysis it supports |
+| Meeting transcripts | A topic is split and speakers are lost | Chunk by speaker and topic | Speaker, timestamps, title, topic, decisions, action items |
+| Source code | A function is split in two | Chunk by function and class | File, class, function, signature |
+| Tickets and email threads | A long thread loses its start | One ticket, one chunk, or split in two with cross-pointers | Ticket ID, title, chunk ID |
 
-**FAQ edge cases.**
+### 3.1 Policies, contracts and manuals
 
-- A very long FAQ: split it into "question plus answer part 1" and "question plus answer part 2". Repeat the question in each. This is not parent and child. The question is only text attached to each chunk. In parent and child, the parent is a large block that has an ID but is not itself searched.
-- Very small FAQs: embed each, and merge neighbours whose similarity is above a threshold (he suggested about 0.6). Do this only when the order does not matter, which is normal for FAQs.
+- **Policies and contracts.** Section 5.2 says "carry forward 15 days" in one chunk and "provided you completed a year" in the next. The first chunk alone gives a wrong answer. **Fix:** keep each rule with its conditions in one chunk. Find the boundaries from the numbering (5.2), or with a small cheap LLM if the format is messy.
+- **Product manuals.** "E03 water not draining" has causes, numbered steps and cautions. A split gives half the fix: grounded, but dangerous. **Fix:** **layout-aware chunking**, one chunk per chapter and problem, with complete steps, warnings and the figures and tables they refer to.
+- **Parse with rules first, then an LLM.** Policies and manuals have numbering and headings, so about 90 percent of parsing can be done with deterministic code (regular expressions). Use an LLM only for the parts that fail, or when the document is unstructured from the start. The LLM cost is a **one-time ingestion cost**, like the storage you already pay for.
 
-**Tables in detail.**
+### 3.2 FAQs
 
-- Small table: keep it whole in one chunk, as CSV (`Region,Jan,Feb,Mar` then rows) or JSON. Chat models read these well. Do not store a screenshot of a table, because it is slow and the model may misread it.
-- Large table split by rows can only answer questions about the data's existence ("which months do we have?"). It cannot answer "total sales in Delhi in January", because the rows sit in different chunks and one missed chunk gives a wrong total.
-- So separate two kinds of question: **metadata questions** (RAG) and **data analysis questions** (SQL). Store the large table in a database. In the text chunk next to it put a **table ID and a plain description** of what the table holds and what analysis it supports. When that chunk is retrieved, an agent sees the table ID and calls a SQL tool. This is the same retrieve-then-act pattern as in [the retrieval decision framework](./when-to-use-rag.md).
+- **Problem:** merging several FAQs into one chunk mixes cancellation, refund and name change, and precision drops.
+- **Fix:** **one FAQ, one chunk**, question plus answer. Never combine different topics.
+- **A very long FAQ:** split it into "question plus answer part 1" and "question plus answer part 2". Repeat the question in each. This is not parent and child. The question is only text attached to each chunk. In parent and child, the parent is a large block that has an ID but is not itself searched.
+- **Very small FAQs:** embed each, and merge neighbours whose similarity is above a threshold (he suggested about 0.6). Do this only when the order does not matter, which is normal for FAQs.
 
-**Meeting transcripts in detail.**
+### 3.3 Long reports and very long documents
 
-- The class's ideas, all valid: split by speaker, topic-based chunks, summarise per speaker, tag by the meeting's agenda, link back to earlier topics when a topic is revisited.
-- The instructor's refinement: you do not need a separate RAG per intent. One index with **rich metadata** (speaker, timestamps, title, topic, participants, decisions, action items) serves all of them.
-- Chunk as long as the same speaker or speakers stay on the same topic. A fixed time window leaves information out, so timestamps are the weakest signal. If a topic runs very long, use parent and child.
-- Use case he stressed: ask "who was given which tasks" across many meetings. It needs the speaker and action-item metadata.
+- **Problem:** in a 100-page annual report, "why did profit fall although revenue rose?" needs the revenue, logistics and cost paragraphs together. Miss one chunk and the answer is wrong.
+- **Search small, return large.** Split a long section into small **child** chunks and store them as vectors. Also store the **parent** (the whole section, with its tables and charts) and put the parent's ID in each child's metadata. Search finds a child, but you pass the parent to the LLM. Use this phrase in interviews. It is not quite a knowledge graph. It is one or two levels, with no deeper links.
+- **Sub-parents with summaries.** The instructor handled very long Jira tickets by splitting the ticket into sub-parents, like episodes of a long film. Each child points to its sub-parent, and each sub-parent also stores a **short dated summary of its neighbours**. If the match falls in sub-parent 2, the answer can say "something also happened after 12 January, should I pull that out?", and the user can ask for exactly that sub-parent.
 
-**Tickets and long email threads.** Keep one ticket as one chunk. When a ticket is too long, split it in two (1.1 and 1.2). Put the title in both, and at the end of each add one line about what the other chunk contains and its **chunk ID**, for example "the Redis conversation is in chunk 1.2". The LLM answers from 1.1 and then asks "there is more in 1.2, should I fetch it?". This works in multi-turn chat. Fetching without asking is also valid.
+### 3.4 Tables
 
-**Parse with rules first, then an LLM.** Policies and manuals have numbering and headings, so about 90 percent of parsing can be done with deterministic code (regular expressions). Use an LLM only for the parts that fail, or when the document is unstructured from the start. The LLM cost is a **one-time ingestion cost**, like the storage you already pay for.
+- **Problem:** a row split from its header, or a table that is an image.
+- **Small table:** keep it whole in one chunk, as CSV (`Region,Jan,Feb,Mar` then rows) or JSON. Chat models read these well. Do not store a screenshot of a table, because it is slow and the model may misread it.
+- **Large table split by rows** can only answer questions about the data's existence ("which months do we have?"). It cannot answer "total sales in Delhi in January", because the rows sit in different chunks and one missed chunk gives a wrong total.
+- **So separate two kinds of question:** **metadata questions** (RAG) and **data analysis questions** (SQL). Store the large table in a database. In the text chunk next to it put a **table ID and a plain description** of what the table holds and what analysis it supports. When that chunk is retrieved, an agent sees the table ID and calls a SQL tool. This is the same retrieve-then-act pattern as in [when to use RAG](./when-to-use-rag.md).
 
-**Search small, return large.** Split a long section into small **child** chunks and store them as vectors. Also store the **parent** (the whole section, with its tables and charts) and put the parent's ID in each child's metadata. Search finds a child, but you pass the parent to the LLM. Use this phrase in interviews. It is not quite a knowledge graph. It is one or two levels, with no deeper links.
+### 3.5 Meeting transcripts
 
-**Very long documents: sub-parents with summaries.** The instructor handled very long Jira tickets by splitting the ticket into sub-parents, like episodes of a long film. Each child points to its sub-parent, and each sub-parent also stores a **short dated summary of its neighbours**. If the match falls in sub-parent 2, the answer can say "something also happened after 12 January, should I pull that out?", and the user can ask for exactly that sub-parent.
+- **Problem:** cutting every five minutes splits a topic and loses who said what.
+- **Fix:** chunk by **speaker and topic**, with timestamps as a weak signal. Use a topic model (a small trained classifier, or an LLM if the budget allows).
+- **The class's ideas, all valid:** split by speaker, topic-based chunks, summarise per speaker, tag by the meeting's agenda, link back to earlier topics when a topic is revisited.
+- **The instructor's refinement:** you do not need a separate RAG per intent. One index with **rich metadata** (speaker, timestamps, title, topic, participants, decisions, action items) serves all of them.
+- **Chunk size rule:** as long as the same speaker or speakers stay on the same topic. A fixed time window leaves information out, so timestamps are the weakest signal. If a topic runs very long, use parent and child.
+- **Use case he stressed:** ask "who was given which tasks" across many meetings. It needs the speaker and action-item metadata.
 
-**Chunking happens at ingestion, not at query time.** If documents change faster than about once a day, RAG is the wrong tool. A nightly refresh of tickets is fine, news is not. For a new ticket that must be acted on at once, add it to the index and retrieve from past tickets and guidelines, as one team did with an MCP server used from coding agents.
+### 3.6 Source code
 
-**Other points.** Code is not a problem for modern embedding models. Tables and images need a parsing or OCR service first, such as LlamaParse, or a vision-based document model such as ColPali. Check the output yourself, and spend more time on parsing quality than on the chunking trick.
+- **Problem:** one function split in two, or a call separated from its definition.
+- **Fix:** chunk by function and class, one class in one place. An abstract syntax tree (AST) gives the tree of how files relate.
+- Code is not a problem for modern embedding models. The work is in keeping each unit whole.
+
+### 3.7 Tickets and email threads
+
+- **Problem:** a long thread loses its start.
+- **Fix:** keep one ticket as one chunk. When a ticket is too long, split it in two (1.1 and 1.2). Put the title in both, and at the end of each add one line about what the other chunk contains and its **chunk ID**, for example "the Redis conversation is in chunk 1.2".
+- **How it is used:** the LLM answers from 1.1 and then asks "there is more in 1.2, should I fetch it?". This works in multi-turn chat. Fetching without asking is also valid.
+- For a very long ticket, see sub-parents in [3.3](#33-long-reports-and-very-long-documents).
+
+### 3.8 Habits that apply to every type
+
+- **Chunking happens at ingestion, not at query time.** If documents change faster than about once a day, RAG is the wrong tool. A nightly refresh of tickets is fine, news is not. For a new ticket that must be acted on at once, add it to the index and retrieve from past tickets and guidelines, as one team did with an MCP server used from coding agents.
+- **Tables and images need parsing first.** Use a parsing or OCR service such as LlamaParse, or a vision-based document model such as ColPali. Check the output yourself, and spend more time on parsing quality than on the chunking trick.
 
 ## 3b. Rules for chunking, and contextual chunks
 
-When the data does not match any document type above, fall back on these rules.
+When the data does not match any document type above, fall back on these five rules, then use the two techniques below.
 
-1. **Meaning before measurement.** Chunk size does not decide whether RAG succeeds. Capture the meaning first with the right method, then check the size. If a parent is too large, reduce it afterwards by summarising with a cheaper model or storing it as a knowledge graph or structured memory. Never start from "chunk size 1000".
-2. **Small enough to find, large enough to understand.** The chunk "profits fell because logistics cost rose" is easy to find, but it lacks the year, the amount and the reason, so the LLM cannot answer. Add the surrounding facts.
-3. **Structure before overlap.** Divide by heading, then paragraph, then sentence, then token limit. Overlap helps continuity, but with good structure you may not need it.
-4. **Never destroy a relationship.** Keep together a rule and its condition, a procedure and its warning, a table value and its headers, a statement and its speaker, a function and its signature. If you must split, link the parts back (parent and child).
-5. **Chunking is an experiment.** Compare variants with an A/B test on your retrieval eval set. Do not trust a method because it was well engineered. See [evals](../evals/rag-and-agent-evals.md).
+### The five rules
 
-How to find the logical unit in a large corpus (say a 15,000-page policy collection): read part of it two or three times and decide what one answerable unit is (a policy, a sub-policy, a rule). His exercise: photograph 10 pages of any book, ask an LLM to write questions from them, and see what size of chunk answers each.
+| # | Rule | What it means | Example |
+| --- | --- | --- | --- |
+| 1 | **Meaning before measurement** | Chunk size does not decide whether RAG succeeds. Capture the meaning first with the right method, then check the size | Never start from "chunk size 1000". If a parent is too large, reduce it afterwards by summarising with a cheaper model or storing it as a knowledge graph or structured memory |
+| 2 | **Small enough to find, large enough to understand** | A tiny chunk is easy to match but cannot answer | "Profits fell because logistics cost rose" lacks the year, the amount and the reason. Add the surrounding facts |
+| 3 | **Structure before overlap** | Divide by heading, then paragraph, then sentence, then token limit. Overlap helps continuity, but with good structure you may not need it | A policy split at its section headings needs no overlap |
+| 4 | **Never destroy a relationship** | Keep related parts together. If you must split, link them back (parent and child) | A rule and its condition, a procedure and its warning, a table value and its headers, a statement and its speaker, a function and its signature |
+| 5 | **Chunking is an experiment** | Compare variants with an A/B test on your retrieval eval set. Do not trust a method because it was well engineered | See [evals](../evals/rag-and-agent-evals.md) |
 
-**Contextual chunking (an Anthropic technique).** For each chunk, ask an LLM to read the whole document and the chunk and write one or two sentences saying where the chunk sits ("this part of the Q3 report covers logistics cost; other parts cover revenue"). Add that context to the chunk text **before** you embed it. In the published results it lifted retrieval accuracy a lot. Anthropic also built a **BM25 index** over the same contextualised text and combined it with the dense vectors (hybrid). Because the context is generated once per chunk, it is a one-time ingestion cost. This is the "chunk enrichment" the instructor promised for the next session. The five enrichment rules themselves were shared as notes and are not in the recording.
+### Finding the logical unit
 
-**Netflix: use retrieval to pick the filters.** With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#filtering-and-stale-documents).
+In a large corpus (say a 15,000-page policy collection), read part of it two or three times and decide what one answerable unit is (a policy, a sub-policy, a rule). His exercise: photograph 10 pages of any book, ask an LLM to write questions from them, and see what size of chunk answers each.
+
+### Contextual chunking (an Anthropic technique)
+
+1. For each chunk, give an LLM the whole document and the chunk.
+2. Ask it to write one or two sentences saying where the chunk sits ("this part of the Q3 report covers logistics cost; other parts cover revenue").
+3. Add that context to the chunk text **before** you embed it.
+4. Optionally build a **BM25 index** over the same contextualised text and combine it with the dense vectors (hybrid). Anthropic did this.
+
+In the published results it lifted retrieval accuracy a lot. Because the context is generated once per chunk, it is a one-time ingestion cost. This is the "chunk enrichment" the instructor promised for the next session. The five enrichment rules themselves were shared as notes and are not in the recording.
+
+### Netflix: use retrieval to pick the filters
+
+With about a hundred filters (country, genre, release year and so on), Netflix embedded each **filter's name and description**, and separately each **allowed value** of each filter. For "American rom-coms from the 90s", the system retrieves the matching filter names and values, then applies them. It does not match the whole query against the movies. The lesson: RAG can be used to decide which structured filter to apply. See [retrieval: filters](./retrieval-at-scale.md#filtering-and-stale-documents).
 
 ## 4. Metadata
 
