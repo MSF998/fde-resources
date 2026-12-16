@@ -10,7 +10,8 @@ Retrieval-augmented generation: answering from your own data.
 | [Notes](./notes.md) | Types of RAG, chunking, embeddings, retrieval |
 | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, system design |
 | [Chunking and ingestion](./chunking-and-ingestion.md) | Do you need retrieval, chunking strategies, document types, metadata, the six-step loading blueprint |
-| [Retrieval](./retrieval.md) | The retrieval ladder, two-stage search, KNN and ANN, filtering, stale documents, sharding, a practice project |
+| [Retrieval](./retrieval.md) | The retrieval ladder, why retrieve, BM25 internals, bi-encoder vs cross-encoder, embeddings and MRL, the experiment grid, two-stage search, KNN and ANN, filtering, stale documents, sharding, a practice project |
+| [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
 
 ## Jump to: chunking, ingestion and retrieval
 
@@ -19,6 +20,7 @@ Retrieval-augmented generation: answering from your own data.
 - [Metadata](./chunking-and-ingestion.md#5-metadata)
 - [The six-step loading blueprint](./chunking-and-ingestion.md#6-the-six-step-loading-blueprint)
 - [The retrieval ladder](./retrieval.md#the-retrieval-ladder)
+- [Why retrieve, BM25, encoders and the experiment grid](./retrieval.md#retrieval-fundamentals-why-retrieve-how-bm25-scores-how-the-encoders-differ)
 - [KNN and ANN](./retrieval.md#knn-and-ann)
 - [Filtering and stale documents](./retrieval.md#filtering-and-stale-documents)
 - [Sharding and hot shards](./retrieval.md#scaling-sharding-and-hot-shards)
