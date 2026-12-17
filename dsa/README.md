@@ -27,4 +27,4 @@ Answer from memory, then open the notes.
 
 ---
 
-[Up one level](../README.md) · [Home](../../README.md)
+[Home](../README.md)
