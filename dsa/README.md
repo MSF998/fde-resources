@@ -6,16 +6,13 @@ For building and for interviews.
 
 | Open | What it covers |
 | --- | --- |
-| [Notes](./dsa-notes.md) | Big O, interview method, data structures, arrays, hash tables |
+| [Big O](./01-big-o.md) | Time and space complexity, the four rules |
+| [Coding interviews](./02-interviews.md) | [Cheat sheet](./02-interviews.md#interview-cheat-sheet), worked problem |
+| [Data structures: the basics](./03-data-structures.md) | What they are, how computers store data, operations |
+| [Arrays](./04-arrays.md) | Operations, [identifying the pattern](./04-arrays.md#how-to-identify-the-pattern), [the patterns](./04-arrays.md#the-patterns) |
+| [Hash tables](./05-hash-tables.md) | Hashing, collisions, [hash map patterns](./05-hash-tables.md#hash-map-patterns) |
 
-## Jump to: section
-
-- [1. Big O](./dsa-notes.md#1-big-o)
-- [2. Interview cheat sheet](./dsa-notes.md#2-interview-cheat-sheet)
-- [3. Solving problems in coding interviews](./dsa-notes.md#3-solving-problems-in-coding-interviews)
-- [4. Data structures: the basics](./dsa-notes.md#4-data-structures-the-basics)
-- [5. Arrays](./dsa-notes.md#5-arrays)
-- [6. Hash tables](./dsa-notes.md#6-hash-tables)
+Each new topic gets its own file.
 
 ## Check yourself
 

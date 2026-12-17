@@ -23,7 +23,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/frameworks/model-context-protocol/) |
 | System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Arpit Bhayani Masterclass](./system-design/arpit-bhayani-masterclass/) · [Design documents](./system-design/design-docs/) |
 | Programming | [Python](./programming/python/) · [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) |
-| DSA | [Notes](./dsa/dsa-notes.md) · [Interview cheat sheet](./dsa/dsa-notes.md#2-interview-cheat-sheet) |
+| DSA | [Big O](./dsa/01-big-o.md) · [Arrays](./dsa/04-arrays.md) · [Hash tables](./dsa/05-hash-tables.md) · [Interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
 | Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) |
 | Projects | [Freight and logistics](./projects/06-freight-logistics-ops/) · [Slice Matic](./projects/slice-matic-discussion/) |
@@ -32,7 +32,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 Open a topic, then a folder. Every folder's README lists what is inside, and most end with questions to answer from memory.
 
-**Revise:** [RAG revision sheet](./ai-engineering/rag/revision.md) · [System design interview Q&A](./system-design/zero-to-mastery/part-1-notes.md#interview-qa) · [Applied AI interview questions](./ai-engineering/applied-ai-cohort.md) · [DSA interview cheat sheet](./dsa/dsa-notes.md#2-interview-cheat-sheet)
+**Revise:** [RAG revision sheet](./ai-engineering/rag/revision.md) · [System design interview Q&A](./system-design/zero-to-mastery/part-1-notes.md#interview-qa) · [Applied AI interview questions](./ai-engineering/applied-ai-cohort.md) · [DSA interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet)
 
 ## Progress
 
