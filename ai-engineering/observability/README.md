@@ -8,6 +8,7 @@ Seeing what an AI app is doing in production, and running it reliably and afford
 | --- | --- |
 | [Notes](./notes.md) | OpenTelemetry, traces and spans, five layer monitoring, diagnosing by layer, the default LangSmith dashboard and its limits, building derived charts, a practice project |
 | [AgentCore Observability](./agent-core-observability.md) | CloudWatch and OpenTelemetry example |
+| [Deploy an agent with AgentCore](../cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | Get something deployed first, plus the log, span, trace and metric vocabulary |
 | [Cohort session 6](./applied-ai-06-productionization-and-gotchas.md) | Degradation, prompt caching, cost, production gotchas |
 
 ## Jump to: notes

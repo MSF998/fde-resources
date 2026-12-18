@@ -222,7 +222,7 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 
 ## See a whole system built up
 
-[Production architecture in layers](./production-architecture-layers.md) adds authentication, limits, router, guardrails, ingestion, tools, memory and observability one layer at a time.
+[Production architecture in layers](./production-architecture-layers.md) adds authentication, limits, router, guardrails, ingestion, tools, memory and observability one layer at a time. [Production concepts at scale](./production-concepts-at-scale.md) covers what changes with a real database: agentic RAG, table cards, a semantic layer, caching and intent routing.
 
 ## Practise on worked designs
 

@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 11
 
+**Hands-on:** [Deploy an agent with AgentCore](./deploy-an-agent-with-agentcore.md)
+
 ## Key Concepts
 
 - Building an Agentic System

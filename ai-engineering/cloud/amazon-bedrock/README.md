@@ -14,6 +14,7 @@ AWS services for choosing models and running agents.
 | [Identity](./agent-core-identity.md) | OAuth flows, inbound and outbound auth |
 | [Memory](./agent-core-memory.md) | Short and long term memory |
 | [Tools](./agent-core-tools.md) | Browser tool |
+| [Deploy an agent](./deploy-an-agent-with-agentcore.md) | Hands-on path from a local agent to a running runtime, setup traps, and the OpenTelemetry vocabulary |
 
 ## Check yourself
 
@@ -29,6 +30,7 @@ Answer from memory, then open the notes.
 ## Related
 
 - [AgentCore Observability](../../observability/agent-core-observability.md)
+- [Deploying an AI service on Cloud Run](../deployment-and-cicd.md)
 
 ---
 

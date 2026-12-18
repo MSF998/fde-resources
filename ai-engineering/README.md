@@ -11,7 +11,8 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 | Frameworks | [all](./frameworks/): [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [choosing a framework](./frameworks/choosing-a-framework.md), [Strands](./frameworks/strands-agents-sdk/), [MCP](./frameworks/model-context-protocol/) |
 | Evals | [evals](./evals/) |
 | Observability | [observability](./observability/) |
-| Cloud | [Amazon Bedrock and AgentCore](./cloud/amazon-bedrock/) |
+| Cloud | [Amazon Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) |
+| Production | [architecture in layers](./production-architecture-layers.md), [concepts at scale](./production-concepts-at-scale.md) |
 
 The [Applied AI cohort](./applied-ai-cohort.md) notes are spread across these topics; that page lists them in order.
 

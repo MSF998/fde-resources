@@ -59,7 +59,8 @@ flowchart LR
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md) |
-| 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/) |
+| 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) |
+| 5. Components | What changes at real scale? | [Production architecture in layers](./production-architecture-layers.md), [production concepts at scale](./production-concepts-at-scale.md) |
 | 7. Failures | What goes wrong and how do I limit it? | [Adversarial evals and prompt injection](./evals/adversarial-testing.md), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |
 | 8. Evals and monitoring | How do I know a change did not break it before release? | [Regression harness](./evals/evals.md#regression-harness) |
 | 8. Evals and monitoring | How do I see it in production? | [Observability](./observability/) |
@@ -74,6 +75,7 @@ flowchart LR
 | Gateway | [Gateway](./cloud/amazon-bedrock/agent-core-gateway.md) |
 | Identity | [Identity](./cloud/amazon-bedrock/agent-core-identity.md) |
 | Tools | [Tools](./cloud/amazon-bedrock/agent-core-tools.md) |
+| Deploying | [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
 | Observability | [AgentCore observability](./observability/agent-core-observability.md) |
 | Choosing a model | [Model selection](./cloud/amazon-bedrock/model-selection.md) |
 
