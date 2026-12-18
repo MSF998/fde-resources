@@ -4,51 +4,68 @@ Start at [how to approach AI system design](./ai-system-design.md). It is the tr
 
 ## The tree
 
+This is the same tree as on the [AI Engineering README](./README.md#the-tree), which also lists every note. Blue boxes are concepts, green are things to build, orange are things that run in production.
+
 ```mermaid
 flowchart LR
-    ROOT[AI system design] --> S2[2. Define good]
-    ROOT --> S3[3. Pick the shape]
-    ROOT --> S4[4. Data and context]
-    ROOT --> S5[5. Components]
-    ROOT --> S7[7. Failures]
-    ROOT --> S8[8. Evals and monitoring]
+    ROOT([AI system design: the trunk])
+    ROOT --> F
+    ROOT --> E
+    ROOT --> R
+    ROOT --> A
+    ROOT --> P
+    ROOT --> FW
+    ROOT --> C
+    ROOT --> PR
+    ROOT --> O
+    ROOT --> D
 
-    S2 --> EV[Evaluation]
-    S8 --> EV
-    S8 --> OB[Observability]
-    ROOT --> DL[Delivery to a client]
+    subgraph F["Foundations (before the trunk)"]
+        F1[LLMs and limits]
+        F2[Transformers]
+    end
+    subgraph P["Prompting (step 5)"]
+        P1[Writing prompts]
+        P2[Managing prompts]
+    end
+    subgraph R["RAG (steps 3 and 4)"]
+        R1[When to use RAG] --> R2[Chunking and ingestion] --> R3[Retrieval] --> R4[Retrieval at scale]
+        R3 --> R5[GraphRAG]
+    end
+    subgraph A["Agents (step 3)"]
+        A1[What an agent is] --> A2[Loops] --> A3[Robust] --> A4[Memory] --> A5[Several agents] --> A6[Applied projects]
+        A3 --> A7[Harness engineering]
+    end
+    subgraph FW["Frameworks (step 5)"]
+        FW1[LangChain] --> FW2[LangGraph]
+        FW3[MCP]
+        FW4[Strands]
+        FW5[Choosing and masterclass]
+    end
+    subgraph C["Cloud (step 5)"]
+        C1[Bedrock and AgentCore] --> C2[Deploy and CI/CD]
+    end
+    subgraph PR["Production at scale (step 5)"]
+        PR1[Architecture in layers] --> PR2[Concepts at scale]
+    end
+    subgraph E["Evals and safety (steps 2, 7, 8)"]
+        E1[Evals] --> E2[RAG and agent evals] --> E3[LangSmith evals]
+        E1 --> E4[Adversarial testing]
+        E5[Worked designs]
+    end
+    subgraph O["Observability (step 8)"]
+        O1[Traces and metrics] --> O2[AgentCore observability]
+    end
+    subgraph D["Delivery (after the build)"]
+        D1[Project delivery]
+    end
 
-    S3 --> RAG[RAG]
-    S3 --> AG[Agents]
-    AG --> MEM[Memory]
-    AG --> MA[Multi-agent]
-    AG --> HE[Harness engineering]
-    AG --> PAT[Agentic patterns]
-    AG --> APP[Applied projects: sales and recovery agents]
-
-    S4 --> RAG
-    S4 --> MEM
-
-    S5 --> PR[Prompting]
-    S5 --> TOOL[Tools and MCP]
-    S5 --> FW[Frameworks]
-    FW --> LC[LangChain]
-    FW --> LG[LangGraph]
-    FW --> ST[Strands]
-    FW --> CH[Choosing a framework and masterclass]
-    S5 --> CL[Cloud]
-    CL --> BR[Bedrock model selection]
-    CL --> DEP[Deploying and CI/CD]
-    S5 --> SC[Production layers and scale]
-    CL --> AC[AgentCore]
-    AC --> ACR[Runtime]
-    AC --> ACM[Memory]
-    AC --> ACG[Gateway]
-    AC --> ACI[Identity]
-    AC --> ACT[Tools]
-
-    S7 --> SAFE[Safety and guardrails]
-    S7 --> PR
+    classDef learn fill:#e8f1fb,stroke:#3b7dd8
+    classDef build fill:#e9f7ec,stroke:#2e9e4f
+    classDef run fill:#fdf2e3,stroke:#d98a1f
+    class F1,F2,P1,P2,R1,R2,R3,R4,R5,A1,A2,A3,A4,A5 learn
+    class A6,A7,FW1,FW2,FW3,FW4,FW5,E5 build
+    class C1,C2,PR1,PR2,E1,E2,E3,E4,O1,O2,D1 run
 ```
 
 ## The branches in order
