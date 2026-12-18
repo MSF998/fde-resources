@@ -1,6 +1,6 @@
 # Arrays
 
-Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, strings and arrays, review). Lessons 003, 011 had no transcript. The course codes in JavaScript, so the code here does too. Code added beyond the lessons is marked.
+Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, strings and arrays, review). Lessons 003, 011 had no transcript. The course codes in JavaScript; the code here is Python. Code added beyond the lessons is marked.
 
 **What an array is**
 
@@ -38,40 +38,33 @@ Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, stri
 
 *Code added beyond the course lessons.*
 
-```js
-class MyArray {
-  constructor() {
-    this.length = 0;
-    this.data = {};
-  }
+```python
+class MyArray:
+    def __init__(self):
+        self.length = 0
+        self.data = {}
 
-  get(index) {
-    return this.data[index];                 // O(1)
-  }
+    def get(self, index):
+        return self.data[index]                  # O(1)
 
-  push(item) {
-    this.data[this.length] = item;           // O(1)
-    this.length++;
-    return this.length;
-  }
+    def push(self, item):
+        self.data[self.length] = item            # O(1)
+        self.length += 1
+        return self.length
 
-  pop() {
-    const last = this.data[this.length - 1]; // O(1)
-    delete this.data[this.length - 1];
-    this.length--;
-    return last;
-  }
+    def pop(self):
+        last = self.data[self.length - 1]        # O(1)
+        del self.data[self.length - 1]
+        self.length -= 1
+        return last
 
-  delete(index) {
-    const item = this.data[index];
-    for (let i = index; i < this.length - 1; i++) {
-      this.data[i] = this.data[i + 1];       // shift left: this loop is the O(n)
-    }
-    delete this.data[this.length - 1];       // drop the stale last slot
-    this.length--;
-    return item;
-  }
-}
+    def delete(self, index):
+        item = self.data[index]
+        for i in range(index, self.length - 1):
+            self.data[i] = self.data[i + 1]      # shift left: this loop is the O(n)
+        del self.data[self.length - 1]           # drop the stale last slot
+        self.length -= 1
+        return item
 ```
 
 Example: `delete(1)` on `['a','b','c','d']` shifts `c` and `d` left, drops the stale last slot and leaves `['a','c','d']`. Test deleting the first item (most shifting), the last (none) and the only item.

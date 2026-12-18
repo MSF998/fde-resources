@@ -1,108 +1,93 @@
 # Sliding window
 
-*Added beyond the course lessons.*
+*Added beyond the course lessons. Python only.*
 
-Keep a stretch of neighbouring items and update it as it moves, instead of recomputing each stretch. Recomputing every window is O(n x k). Sliding is O(n).
+Keep a stretch of neighbouring items and update it as it moves, instead of recomputing each stretch: O(n) instead of O(n x k). The templates handle the window mechanics (start, grow, shrink, record). You fill in the marked lines of core logic.
 
-## When to use it
+**Use it when:** "subarray", "substring", "consecutive", "of size k", "longest", "shortest", "at most", and the answer is **contiguous** (a subsequence can skip items, so it does not fit). Confirm with: "growing moves the window one way and shrinking moves it back".
 
-- Clue words: "subarray", "substring", "consecutive", "of size k", "longest", "shortest", "at most".
-- The answer is **contiguous**. A subsequence can skip items, so this does not fit.
-- Confirm with: "growing moves the window one way (towards breaking the rule, or towards meeting it) and shrinking moves it back".
-- Does not fit when shrinking does not reliably undo growing, for example a sum rule with negative numbers. Use [prefix sums with a map](../05-hash-tables.md#hash-map-patterns) instead.
+**Does not fit** a sum rule with negative numbers, because shrinking no longer lowers the sum. Use [prefix sums with a map](../05-hash-tables.md#hash-map-patterns).
 
-## Template: fixed size k
+## Cheat sheet
 
-Add the item entering, subtract the item leaving.
+| Shape | Start | Each step | Shrink | Record | Stop |
+| --- | --- | --- | --- | --- | --- |
+| Fixed size k | Sum the first k items | Add `nums[i]`, subtract `nums[i - k]` | Never (the size is fixed) | After every step | `i` reaches the end |
+| Variable, longest | `left = 0`, `for right in range(...)` | Add `nums[right]` to the window state | `while` the window is **invalid** | After shrinking, window is valid | `right` reaches the end |
+| Variable, shortest | Same | Same | `while` the window is **valid** | Inside the shrink loop, before moving `left` | `right` reaches the end |
 
-```js
-function maxSumOfK(nums, k) {
-  let sum = 0;
-  for (let i = 0; i < k; i++) sum += nums[i];   // first window
-  let best = sum;
-  for (let i = k; i < nums.length; i++) {
-    sum += nums[i] - nums[i - k];               // enter i, leave i-k
-    best = Math.max(best, sum);
-  }
-  return best;
-}
+## The rules that stop most bugs
+
+1. **`right` only moves forward in the `for` loop. `left` only moves forward in the `while`.** That is why it is O(n): each item enters once and leaves once.
+2. **Shrink with `while`, not `if`.** One new item can force several removals.
+3. **"Longest" records after the shrink. "Shortest" records inside the shrink.** This is the difference most people forget.
+4. **Window size is `right - left + 1`.**
+5. **When you shrink, remove `nums[left]`,** not `nums[right]`.
+6. **Check size edge cases:** `k > len(nums)`, an empty input, and "no valid window" (return 0, `-1` or `None` as the question says).
+
+## Template 1: fixed size k
+
+```python
+def solve(nums, k):
+    window = sum(nums[:k])                      # first window
+    best = window
+    for i in range(k, len(nums)):
+        window += nums[i] - nums[i - k]         # core logic: what enters, what leaves
+        best = max(best, window)
+    return best
 ```
 
-Trace: `[2,1,5,1,3,2]`, k=3. The windows sum to 8, 7, 9, 6. Best is 9.
+Trace: `[2,1,5,1,3,2]`, k=3. The windows sum to 8, 7, 9, 6. Best is 9. Check `len(nums) >= k` first.
 
-## Template: variable size
+## Template 2: variable size, longest valid window
 
-Grow the right end every step. While the window breaks the rule, shrink the left end. Record the best valid window.
-
-```js
-// Longest substring without repeating characters (LeetCode 3)
-function lengthOfLongestSubstring(s) {
-  const inWindow = new Set();
-  let left = 0;
-  let best = 0;
-  for (let right = 0; right < s.length; right++) {
-    while (inWindow.has(s[right])) {       // rule broken: shrink
-      inWindow.delete(s[left]);
-      left++;
-    }
-    inWindow.add(s[right]);
-    best = Math.max(best, right - left + 1);
-  }
-  return best;
-}
+```python
+def solve(s):
+    in_window = set()                           # window state
+    left = 0
+    best = 0
+    for right, ch in enumerate(s):
+        while ch in in_window:                  # core logic: window is invalid
+            in_window.remove(s[left])
+            left += 1
+        in_window.add(ch)
+        best = max(best, right - left + 1)      # window is valid here
+    return best
 ```
 
-Trace: `abcabcbb`.
+Trace: `abcabcbb`. The window grows to `abc` (3). At the next `a` it drops `a` and becomes `bca`, then `cab`, then `abc`, all length 3. Later windows are shorter. The answer is 3.
 
-| right | Char | Window after | Length |
-| --- | --- | --- | --- |
-| 0 | a | `a` | 1 |
-| 1 | b | `ab` | 2 |
-| 2 | c | `abc` | 3 |
-| 3 | a | drop a, window `bca` | 3 |
-| 4 | b | drop b, window `cab` | 3 |
-| 5 | c | drop c, window `abc` | 3 |
-| 6 | b | drop a, b, window `cb` | 2 |
-| 7 | b | drop c, b, window `b` | 1 |
+## Template 3: variable size, shortest valid window
 
-The answer is 3.
-
-```js
-// Shortest subarray with sum >= target, all numbers positive (LeetCode 209)
-function minSubArrayLen(target, nums) {
-  let left = 0;
-  let sum = 0;
-  let best = Infinity;
-  for (let right = 0; right < nums.length; right++) {
-    sum += nums[right];
-    while (sum >= target) {                // rule met: record, then shrink
-      best = Math.min(best, right - left + 1);
-      sum -= nums[left++];
-    }
-  }
-  return best === Infinity ? 0 : best;
-}
+```python
+def solve(target, nums):
+    left = 0
+    total = 0
+    best = float("inf")
+    for right, x in enumerate(nums):
+        total += x
+        while total >= target:                  # core logic: window is valid
+            best = min(best, right - left + 1)  # record before shrinking
+            total -= nums[left]
+            left += 1
+    return 0 if best == float("inf") else best
 ```
 
-Notice the two templates differ in *where* the record goes. For "longest", record after the window is valid. For "shortest", record inside the loop while it is valid.
-
-## Why it is O(n)
-
-The `while` inside the `for` looks like O(n^2), but `left` only ever moves forward. Each item enters once and leaves once, so the total moves are at most 2n.
+Only valid for non-negative numbers.
 
 ## Variants
 
-- **Count-based windows:** keep a map of letter counts and a counter for how many conditions are met (Permutation in String, Minimum Window Substring).
-- **Allowed number of changes:** the window is valid while `windowSize - mostCommonCount <= k` (Longest Repeating Character Replacement), or while the number of zeros is at most k (Max Consecutive Ones III).
-- **Window of a max or min:** needs a deque to keep the largest item at the front (Sliding Window Maximum, hard).
+- **Counts in the window:** keep a `dict` or `collections.Counter` of letter counts, plus a counter for how many conditions are met (Permutation in String, Minimum Window Substring).
+- **At most k bad items:** the window is valid while `bad_count <= k` (Max Consecutive Ones III), or while `window_size - most_common_count <= k` (Longest Repeating Character Replacement).
+- **Max or min of the window:** needs a `collections.deque` to keep the best item at the front (Sliding Window Maximum, hard).
 
 ## Common mistakes
 
-- Using `if` where the shrink needs a `while`, so the window stays invalid.
-- Recording the best answer at the wrong moment (before shrinking vs after).
-- Off-by-one on window size: it is `right - left + 1`.
+- `if` where the shrink needs a `while`, so the window stays invalid.
+- Recording at the wrong moment (longest vs shortest, see rule 3).
+- Off-by-one on window size.
 - Applying the pattern to negative numbers with a sum rule.
-- Not clearing the right thing when shrinking (deleting `s[right]` instead of `s[left]`).
+- Removing `s[right]` instead of `s[left]` when shrinking.
 
 ## Interview line
 
@@ -110,15 +95,15 @@ The `while` inside the `for` looks like O(n^2), but `left` only ever moves forwa
 
 ## LeetCode ladder
 
-| Level | Problem | What it practises |
+| Level | Problem | Template |
 | --- | --- | --- |
-| Easy | [643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) | Fixed size |
-| Medium | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Variable size with a set |
-| Medium | [209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) | Variable size, shortest, sum rule |
-| Medium | [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/) | At most k bad items |
-| Medium | [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | Window valid while changes <= k |
-| Medium | [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Fixed size with counts |
-| Hard | [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Counts and a "met" counter |
+| Easy | [643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) | 1 |
+| Medium | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | 2 |
+| Medium | [209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/) | 3 |
+| Medium | [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/) | 2, at most k bad items |
+| Medium | [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | 2 with counts |
+| Medium | [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/) | 1 with counts |
+| Hard | [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | 3 with counts and a "met" counter |
 
 ---
 
