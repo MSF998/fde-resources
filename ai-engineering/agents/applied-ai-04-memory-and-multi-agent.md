@@ -2,22 +2,40 @@
 
 **Source:** Applied AI cohort, session 4
 
+**You are here:** stages 4 and 5 of 6 in the [agents flow](./README.md#the-flow). Before this: [building agents](./applied-ai-03-building-agents.md) (stages 2 and 3). Next: [harness engineering](./harness-engineering/) (stage 6).
+
 **Read first:** [Building agents](./applied-ai-03-building-agents.md). See the [learning path](../learning-tree.md#the-learning-path).
 
-Memory types, managing the context window, evolving memory, then multi-agent patterns (orchestrator and specialist, critic and refiner, mixture of agents, deadlock) and a design for an incident auto-remediation system.
+Memory types, managing the context window and evolving memory (part 1), then multi-agent patterns: orchestrator and specialist, critic and refiner, mixture of agents, deadlock (part 2). The incident auto-remediation design now lives in [worked designs](../evals/worked-designs.md#system-design-incident-auto-remediation).
 
-## Memory types
+```mermaid
+flowchart LR
+    A["Part 1: Memory (stage 4)"] --> B["Part 2: Several agents (stage 5)"]
+    A --> A1[Memory types]
+    A --> A2[Managing the context window]
+    A --> A3[Compression, retention and writing]
+    A --> A4[Evolving memory]
+    B --> B1[Multi-agent systems]
+    B --> B2[Orchestrator and specialist]
+    B --> B3[Critic, mixture, deadlock]
+```
+
+## Part 1: Memory (stage 4)
+
+*Question this part answers: what should an agent remember, where, and how do I stop the context from overflowing?*
+
+### Memory types
 
 Memory is the hottest topic, and it looks easy because it resembles CRUD plus retrieval. The hard part is deciding what to store, what to retrieve and when.
 
 | Type | What it is | Typical store |
 | --- | --- | --- |
-| In-context (working) memory | Everything in the context window: system prompt, tool definitions, messages, file contents, reasoning. No retrieval needed. | The prompt itself |
-| External key-value | Named facts: user config, preferences, rate limit for a customer, key decisions. You need deterministic keys or tool schemas to fetch them. | Redis, DynamoDB, Postgres |
-| Vector memory | Semantic lookup over verbose text (incidents, past chats) by embedding similarity. | Vector DB, pgvector, Elasticsearch |
-| Episodic | Key facts and events extracted from conversations ("used to like pizza, now likes burgers"), tied to when they happened. | Key-value, Postgres, graph DB |
-| Semantic | Themes aggregated from many episodes (5 hotel chats that all ask for a pool means the user prefers a pool). | Same stores, a stronger signal than one episode |
-| Procedural | What the agent did and which actions worked, to improve itself. Good behavior gets reinforced. | Logs, a memory store |
+| In-context (working) memory | Everything in the context window: system prompt, tool definitions, messages, file contents, reasoning. No retrieval needed | The prompt itself |
+| External key-value | Named facts: user config, preferences, rate limit for a customer, key decisions. You need deterministic keys or tool schemas to fetch them | Redis, DynamoDB, Postgres |
+| Vector memory | Semantic lookup over verbose text (incidents, past chats) by embedding similarity | Vector DB, pgvector, Elasticsearch |
+| Episodic | Key facts and events extracted from conversations ("used to like pizza, now likes burgers"), tied to when they happened | Key-value, Postgres, graph DB |
+| Semantic | Themes aggregated from many episodes (5 hotel chats that all ask for a pool means the user prefers a pool) | Same stores, a stronger signal than one episode |
+| Procedural | What the agent did and which actions worked, to improve itself. Good behavior gets reinforced | Logs, a memory store |
 
 - Do not push everything to a vector DB. Choose the lookup that fits: a key for a known fact, BM25 for keywords, cosine similarity for meaning, a graph query for relations.
 - Large contexts cost money (every call resends them), suffer from lost in the middle, and break prompt caching if you edit the history.
@@ -25,9 +43,17 @@ Memory is the hottest topic, and it looks easy because it resembles CRUD plus re
 
 **Interview line:** "I pick the memory store per use case: keys for named facts, vectors for fuzzy recall, episodic extraction for decisions and events. I do not default to a vector DB."
 
-## Managing the context window
+### Managing the context window
 
 What fills the context: system prompt, tool definitions, user messages, model replies, file contents, and intermediate reasoning. There is no one right strategy.
+
+| Strategy | What it does | Use when | Risk |
+| --- | --- | --- | --- |
+| **Eviction** | Drop content you no longer need | The workflow is deterministic | Step 15 may need step 3's output. Hurts prompt caching |
+| **Summarization (compaction)** | Compress older messages into a summary | General default: chat support, long research | Lossy, slower (an LLM call), and the prompt matters |
+| **External storage** | Move content to disk or a database and retrieve it when needed | Facts must not be lost | Needs a retrieval step |
+
+The table is my summary of the details below.
 
 - **Eviction:** drop content you no longer need, such as reasoning once a decision is made, verbose tool output after it is used, or a refactored file. The risk is that step 15 may need step 3's output, and removing old messages hurts prompt caching. Safe when the workflow is deterministic. One real agent has 15 steps and only needs step 5's output after that, so the rest was dropped to save cost. A sliding window should never evict the system prompt or the original task. Keep the system prompt in its own array and concatenate it with the messages on each call.
 - **Summarization (compaction):** compress older messages into a summary. It is general purpose and usually safer than eviction, but lossy, slower (an LLM call), and the prompt matters. Good for chat support and long research sessions. In Claude, /compact runs it, and you can add your own instruction after it.
@@ -45,7 +71,7 @@ What fills the context: system prompt, tool definitions, user messages, model re
 
 **Interview line:** "I choose eviction when the workflow is deterministic, summarization with a task-specific prompt as the general default, and external retrieval when facts must not be lost. I add recall evals to catch regressions."
 
-## Memory compression, weighted retention and writing
+### Memory compression, weighted retention and writing
 
 - **Structured summaries:** ask for a fixed output, for example decisions, open items, key numbers. This suits meeting notes or Jira tickets (create tickets only after human review). Hierarchical consolidation: extract per chunk (for example every 10 minutes), then merge at the end.
 - **Weighted retention:** mimic human forgetting for preferences. Score decays exponentially with time (e to the minus x) and below a small threshold (for example 0.001) the memory is forgotten. A user who said "I like Java" and later "I like Go" should get Go. Frequently accessed memories decay slower (LFU-style), and critical events (marriage, a baby) or "remember this" never decay. Facts such as "New Delhi is the capital of India" do not decay, only preferences do. The instructor's untested idea: a PageRank-like weight for linked memories.
@@ -55,7 +81,7 @@ What fills the context: system prompt, tool definitions, user messages, model re
 
 **Interview line:** "I only persist memories that change future behavior, give them canonical keys and provenance, and decay preferences over time while keeping facts and critical events."
 
-## Evolving memory demo
+### Evolving memory demo
 
 An LLM reads each user message and outputs operations (ADD, UPSERT, DELETE) on a memory graph of subject, relation, object triples. Examples: "I am an engineer in Bangalore" creates two facts. "I moved to Bangalore" upserts a location. "Principal engineer at Razorpay" upserts the job. "I code in Python" then "I use Rust" correctly adds both.
 
@@ -67,7 +93,15 @@ An LLM reads each user message and outputs operations (ADD, UPSERT, DELETE) on a
 
 **Interview line:** "Memory extraction is an LLM that emits add, upsert and delete operations on a constrained schema, run asynchronously on batches with a cheap model, and evaluated, because it makes mistakes."
 
-## Multi-agent systems
+**Next:** part 2, what changes when several agents share the work.
+
+## Part 2: Several agents (stage 5)
+
+*Question this part answers: when is one agent not enough, and how do agents work together without going wrong?*
+
+Before reading further, the pattern names (workflow, parallel, loop, review and critique) are explained in [agentic patterns](./agentic-patterns.md#5-agent-design-patterns). The protocols agents use to talk (A2A, AG-UI, MCP) are in [Agentic AI](./notes.md#2-agentic-protocols).
+
+### Multi-agent systems
 
 Treat agents like microservices: each has one job, its own tools, context, and even its own model. The cost is complexity, tokens and a handoff problem.
 
@@ -77,7 +111,7 @@ Treat agents like microservices: each has one job, its own tools, context, and e
 
 **Interview line:** "I split into agents for parallelism, specialization or tool isolation, and I treat each as a microservice that returns one final result."
 
-## Orchestrator and specialist pattern
+### Orchestrator and specialist pattern
 
 An orchestrator plans and splits the task, hands sub-tasks to specialist agents, collects their outputs into its own context, and decides what next. Examples: ticket triage (payment agent, refund agent) and incident triage (metrics, logs and code agents run in parallel).
 
@@ -93,7 +127,7 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 
 **Interview line:** "An orchestrator emits a structured plan, sub-agents run in parallel with their own contexts, and I gather results. If the flow is known I put it in a workflow engine, not in an LLM loop."
 
-## Critic and refiner, mixture of agents, deadlock
+### Critic and refiner, mixture of agents, deadlock
 
 - **Critic and refiner:** one agent critiques the output (factual accuracy via web search, format, query performance), another fixes it. Each can be a full loop. Use where correctness matters more than speed, since it costs tokens and time. The same idea as the fact-checking system from session 1. People tend to ignore AI code review comments if the critic does not add value.
 - **Mixture of agents:** run the same task on several agents or models (for example three deep-research agents), then a synthesizer merges the best parts. Expensive. Evals tell you whether it is worth it.
@@ -101,62 +135,35 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 
 **Interview line:** "I cap every loop and add cycle detection or a supervisor for any agents that can delegate to each other, and use critic loops only where correctness justifies the cost."
 
-## System design: incident auto-remediation
+**Next:** [harness engineering](./harness-engineering/), the system around all of this. To see a multi-agent design in full, read [incident auto-remediation](../evals/worked-designs.md#system-design-incident-auto-remediation).
 
-**Goal:** when an alert fires, produce a triage for the on-call engineer before they open their laptop, then help them fix it. It augments the existing workflow (PagerDuty, Slack, Jira) instead of replacing it.
-
-**Requirements:**
-
-- 5,000 alerts per day, time to first action (P99): 90 seconds for P1, 5 minutes for P2, 15 minutes for P3.
-- Functional: receive alerts (with priority), an incident lifecycle state machine (for example AI triage, needs human approval, out of outage), triage, remediation actions, verification.
-
-**Capacity math:**
-
-- 5,000 per day is about 0.06 per second on average (the class first said 0.006, which is a slip). Cascading failures make peaks spike, so the raw peak is about 50, which groups down to about 3 unique incidents, times 10 for safety gives about 30 worst case. For sizing they used 10 concurrent incidents.
-- Latency: 90 seconds for P1 means about 30 seconds per run, so at most about 5 sequential LLM calls per agent. With 3 agents in parallel that is 15 calls per incident, and 10 incidents give about 150 LLM calls at peak. This is your LLM rate limit.
-- Servers: 90 s × 10 per second is 900 incidents in the window. One incident per core and 4 cores per machine gives 225 servers, which dedupe and short-circuiting reduce to about 80 to 100. The work is I/O bound (LLM calls), but keep dedicated CPU, memory and context headroom, because it must not fail during a crisis. Storage is negligible.
-
-**Architecture:**
-
-1. Alerts arrive by webhook (PagerDuty, ZenDuty, incident.io) and a ticket is created.
-2. **Dedup and grouping** by service plus condition within a time window, so related alerts do not each run an agent. Same-service grouping is safe. Do not suppress across services, because a wrong suppression is worse than extra work.
-3. Kafka, with topics per priority. Executors consume per priority, and an autoscaler scales them on queue length.
-4. **Executors** run multi-agent reasoning in parallel with max steps and a time limit. Tools: metrics (Grafana), logs, deployment history, **feature-flag audit history** (a flag flipped today can cause an old deployment's bug), code, runbook index (a RAG vector DB, because runbooks are many and may not match), and similar past incidents (memory).
-5. Postgres holds incident state and memory, including a reasoning trail for debugging.
-6. Output goes where the on-call already works (Jira comment, Slack thread, PagerDuty note).
-
-**Triage quality:** short and scannable, with the same format each time (what happened, likely cause, commands to run, links as citations). Link runbooks and sources, which also create a feedback loop for stale docs. Use past incidents as guidance with some weight, not a script. Do not dump the full agent reasoning on a tired on-call engineer.
-
-**Phase 2 (after the first triage):**
-
-- A chat interface backed by the same state, so the on-call can ask follow-ups (a standard RAG app).
-- A background critic keeps analyzing code, subsystems and dependencies, critiques the on-call's actions and can help create or edit a PR. Run it only if it adds value, and stop it when it hits diminishing returns or breaches the SLA twice.
-- **Actions:** the AI does not act on its own during an outage. A "run" button calls an MCP command executor (Kubernetes, AWS, feature flags) after human approval. Tool arguments such as instance count can be edited before running (the human fixes the LLM's mistake). Flag each tool as reversible or irreversible and roll out autonomy gradually. Log every command centrally, which also feeds post-mortems.
-- **Post-mortem generation** from the correspondence, memory and command log. For long threads, summarize incrementally (10 comments at a time into a growing document).
-
-**Resilience:** the incident system must not go down with the thing it monitors. Use at least two LLM providers (or one model through two clouds, like Bedrock), separate accounts or keys with reserved rate limits, and different prompts per model from a prompt registry. A very large provider dependency is acceptable only if a human can fix the incident anyway. Monitor your own queue depth, since a backlog breaches the SLA.
-
-**Interview line:** "I size from alerts per second down to LLM calls per second, dedupe before agents run, put priority queues in front of autoscaled executors, keep humans on irreversible actions, and design for LLM provider failure."
-
-## Next session preview
-
-Evals (including prompt injection that looks random), a code reviewer system, and a self-updating AI documentation system that detects doc drift against the API. Later: a natural language workflow engine, then production scenarios.
-
-## Interview questions
+## Quick Q&A
 
 | Question | Short answer |
 | --- | --- |
-| What types of agent memory are there? | In-context, external key-value, vector, episodic, semantic (aggregated episodes) and procedural (learned behavior). |
-| Eviction vs summarization? | Eviction is cheap but risky without a deterministic workflow. Summarization is general but lossy and costs a call. |
-| How do you stop a summary from losing key details? | A task-specific summary prompt, and a recall eval for critical facts. |
-| How do you decide what to store in memory? | Only what changes future behavior. Avoid noise that lowers retrieval precision. |
-| How do you handle preferences that change? | Upsert single-valued relations, decay preferences over time, keep facts and critical events. |
-| Why not call an LLM for every message to extract memory? | Cost. Batch it, use a cheaper model or NER, and run it asynchronously. |
-| Why multi-agent? | Parallelism, specialization, tool isolation and ownership. Like microservices. |
-| Agents vs skills? | Skills within one agent if tools are shared. Agents when you need isolation or access control. |
-| How do agents hand off across machines? | Shared state in a database with polling workers, or Temporal, Airflow or n8n. A2A is immature. |
-| LLM orchestration or a workflow engine? | The LLM for intelligence, the engine for orchestration when the flow is known, for predictability and cost. |
-| What is a deadlock in agents and how do you fix it? | Agents delegate to each other forever. Cap iterations, convergence rules, or a supervisor with cycle detection. |
-| When use critic and refiner or mixture of agents? | When correctness justifies the extra tokens and latency, and evals show a gain. |
-| How do you size an LLM-based incident system? | Alerts per second, grouped peaks, sequential calls per agent within the SLA, parallel agents, giving calls per second and server count. |
-| How do you keep it safe during an outage? | Human approval for actions, reversible vs irreversible flags, a central command log, a multi-provider fallback. |
+| What types of agent memory are there? | In-context, external key-value, vector, episodic, semantic (aggregated episodes) and procedural (learned behavior) |
+| Eviction vs summarization? | Eviction is cheap but risky without a deterministic workflow. Summarization is general but lossy and costs a call |
+| How do you stop a summary from losing key details? | A task-specific summary prompt, and a recall eval for critical facts |
+| How do you decide what to store in memory? | Only what changes future behavior. Avoid noise that lowers retrieval precision |
+| How do you handle preferences that change? | Upsert single-valued relations, decay preferences over time, keep facts and critical events |
+| Why not call an LLM for every message to extract memory? | Cost. Batch it, use a cheaper model or NER, and run it asynchronously |
+| Why multi-agent? | Parallelism, specialization, tool isolation and ownership. Like microservices |
+| Agents vs skills? | Skills within one agent if tools are shared. Agents when you need isolation or access control |
+| How do agents hand off across machines? | Shared state in a database with polling workers, or Temporal, Airflow or n8n. A2A is immature |
+| LLM orchestration or a workflow engine? | The LLM for intelligence, the engine for orchestration when the flow is known, for predictability and cost |
+| What is a deadlock in agents and how do you fix it? | Agents delegate to each other forever. Cap iterations, convergence rules, or a supervisor with cycle detection |
+| When use critic and refiner or mixture of agents? | When correctness justifies the extra tokens and latency, and evals show a gain |
+
+The two incident-system questions (sizing, and staying safe in an outage) moved with the design to [worked designs](../evals/worked-designs.md#quick-qa).
+
+## Notes
+
+- **Restructured** into two parts to match the agents flow: memory (stage 4) and several agents (stage 5). The content is the session's. Headings keep their names, so existing links still work.
+- **Moved out:** the incident auto-remediation design now lives in [worked designs](../evals/worked-designs.md#system-design-incident-auto-remediation), with a flow diagram I added.
+- **Left out:** the "Next session preview" paragraph, which only listed the topics of later sessions (evals, a code reviewer, self-updating docs). They have their own notes.
+- **Added by me:** the stage map, the context-strategy table (a summary of the bullets below it) and the pointers to agentic patterns and protocols.
+- **Gap:** the A2A handoff was called immature in the session. I did not check the current state of the protocol.
+
+---
+
+[Agents](./README.md) · [Home](../../README.md)
