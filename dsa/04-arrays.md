@@ -36,7 +36,7 @@ Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, stri
 - `delete(index)`: save the item, shift everything after it left by one in a loop (`data[i] = data[i+1]`), then delete the last slot and subtract 1 from `length`. The loop is exactly why delete is O(n). Forgetting to delete the last slot leaves a stale duplicate.
 - Lesson point: data structures are things you can build yourself, often on top of other structures.
 
-*Code and trace added beyond the course lessons.*
+*Code added beyond the course lessons.*
 
 ```js
 class MyArray {
@@ -74,17 +74,7 @@ class MyArray {
 }
 ```
 
-Trace of `delete(1)` on `['a','b','c','d']` (length 4):
-
-| Step | data | length |
-| --- | --- | --- |
-| Start | `{0:a, 1:b, 2:c, 3:d}` | 4 |
-| i=1: `data[1] = data[2]` | `{0:a, 1:c, 2:c, 3:d}` | 4 |
-| i=2: `data[2] = data[3]` | `{0:a, 1:c, 2:d, 3:d}` | 4 |
-| Delete last slot | `{0:a, 1:c, 2:d}` | 4 |
-| `length--` | `{0:a, 1:c, 2:d}` | 3 |
-
-Test it: delete the first item (most shifting), the last item (no shifting) and the only item (empty after).
+Example: `delete(1)` on `['a','b','c','d']` shifts `c` and `d` left, drops the stale last slot and leaves `['a','c','d']`. Test deleting the first item (most shifting), the last (none) and the only item.
 
 **Strings are arrays of characters**
 
@@ -97,7 +87,7 @@ Test it: delete the first item (most shifting), the last item (no shifting) and 
 - Version 2: split into characters, reverse with the built-in, join.
 - Interview point: many solutions are fine; explain trade-offs. Built-ins are shorter but know what they cost (O(n)).
 
-*Code and the in-place version added beyond the course lessons.*
+*Code added beyond the course lessons.*
 
 ```js
 // Version 1: loop backwards into a new array
@@ -109,26 +99,10 @@ function reverse(str) {
   }
   return backwards.join("");
 }
-
-// Version 2: built-ins (still O(n) time and space under the hood)
-const reverse2 = (str) => str.split("").reverse().join("");
 ```
 
 - JavaScript strings cannot be changed in place, so any string version needs O(n) extra space.
-- If the question gives you an array of characters and says "in place" or "O(1) extra space" (LeetCode 344), swap from both ends. This is the [two pointers](./patterns/two-pointers.md) pattern.
-
-```js
-function reverseInPlace(chars) {
-  let left = 0;
-  let right = chars.length - 1;
-  while (left < right) {
-    [chars[left], chars[right]] = [chars[right], chars[left]];
-    left++;
-    right--;
-  }
-}
-```
-
+- If the question gives you an array of characters and says "in place" or "O(1) extra space" (LeetCode 344), swap from both ends (`left` and `right` move inwards). This is the [two pointers](./patterns/two-pointers.md) pattern.
 - Edge cases to say out loud: empty string, one character, an even length and an odd length (the middle item stays put), spaces and repeated letters.
 
 **Exercise 2: merge two sorted arrays** (e.g. `[0,3,4,31]` + `[4,6,30]` gives `[0,3,4,4,6,30,31]`)
@@ -139,7 +113,7 @@ function reverseInPlace(chars) {
 - Complexity: O(a + b) time, O(a + b) space for the new array. (Not stated in the lesson. Sorting the concatenation would be O(n log n) and ignores the sorted input.)
 - Interview points: test as you go, print values, and say out loud that you would extract `should_take_first_item`-style helper functions for readability even if you don't have time to code it.
 
-*Code and trace added beyond the course lessons.*
+*Code added beyond the course lessons.*
 
 ```js
 function mergeSortedArrays(a, b) {
@@ -161,21 +135,8 @@ function mergeSortedArrays(a, b) {
 }
 ```
 
-Trace for `a = [0,3,4,31]`, `b = [4,6,30]`:
-
-| i | j | Compare | Take | merged |
-| --- | --- | --- | --- | --- |
-| 0 | 0 | 0 vs 4 | 0 (a) | `[0]` |
-| 1 | 0 | 3 vs 4 | 3 (a) | `[0,3]` |
-| 2 | 0 | 4 vs 4 | 4 (a, tie goes to a) | `[0,3,4]` |
-| 3 | 0 | 31 vs 4 | 4 (b) | `[0,3,4,4]` |
-| 3 | 1 | 31 vs 6 | 6 (b) | `[0,3,4,4,6]` |
-| 3 | 2 | 31 vs 30 | 30 (b) | `[0,3,4,4,6,30]` |
-| 3 | 3 | b is used up | 31 (a) | `[0,3,4,4,6,30,31]` |
-
-- Taking `a` on a tie keeps equal items in their original order (a stable merge).
-- Test: both empty, one empty, all of `a` smaller than `b`, all of `b` smaller than `a`, equal arrays, different lengths.
-- Follow-up: merging into an array that already has room for both (LeetCode 88) means filling from the back, which needs no extra space. See [two pointers](./patterns/two-pointers.md#variants).
+- Taking `a` on a tie keeps equal items in their original order. Test: both empty, one empty, different lengths.
+- Follow-up: merging into an array that already has room (LeetCode 88) fills from the back, see [two pointers](./patterns/two-pointers.md#variants).
 
 **Arrays review: when to use**
 
@@ -198,9 +159,7 @@ Trace for `a = [0,3,4,31]`, `b = [4,6,30]`:
 | Why handle empty arrays first? | Returns early and avoids comparing missing items |
 | When is an array a poor choice? | Frequent inserts or deletes at the front or middle |
 
-## Patterns
-
-Once the fundamentals are solid, array questions fall into a few reusable shapes. They have their own folder: [Array patterns](./patterns/README.md) shows how to identify which one a question needs, then one note each for [two pointers](./patterns/two-pointers.md), [sliding window](./patterns/sliding-window.md), [prefix sums](./patterns/prefix-sums.md) and [binary search](./patterns/binary-search.md), with the LeetCode problems for each.
+**Next:** [array patterns](./patterns/README.md) (identifying the pattern, two pointers, sliding window, prefix sums, binary search).
 
 ---
 
