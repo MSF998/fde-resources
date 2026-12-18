@@ -88,21 +88,35 @@ flowchart LR
 
 ## The learning path
 
-The tree above is a **map**: it shows which topics connect. It does not say which note you must read before another. This path adds that. Go down the layers in order. Inside a layer, read the notes in the order listed.
+The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Inside a layer, read the notes in the order listed, and read the evals note beside it.
 
-Each layer ends with a check. If you can answer it, move on.
+```mermaid
+flowchart LR
+    T[Trunk: system design] --> L0[0 Foundations]
+    L0 --> L1[1 Prompting]
+    L1 --> L2[2 RAG]
+    L2 --> L3[3 Agents]
+    L3 --> L4[4 Frameworks]
+    L4 --> L5[5 Production]
+    L5 --> L6[6 Cloud and deploy]
+    L6 --> L7[7 Delivery]
+```
 
-| Layer | Learn | Evals to read alongside | Done when you can |
-| --- | --- | --- | --- |
-| Trunk | [AI system design](./ai-system-design.md) | none | Name the steps and say which branch each step sends you to |
-| 0 | [Foundations](./foundations/) | none | Explain what an LLM is, what the context window and context rot are, and why RAG and agents exist |
-| 1 | [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it |
-| 2 | [RAG](./rag/), stages 1 to 8 in the folder README | The RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question |
-| 3 | [Agents](./agents/), then [memory](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4) and [several agents](./agents/applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5), then the applied projects: [sales agent](./agents/applied-project-sales-agent.md) and [recovery agent](./agents/applied-project-recovery-agent.md) | The agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, say when memory or several agents are justified, and scope a small agent project with tools, memory and a PRD |
-| 4 | Frameworks: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/), plus [MCP](./frameworks/model-context-protocol/), then [choosing a framework](./frameworks/choosing-a-framework.md) and the [masterclass](./frameworks/framework-masterclass.md) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, connect a tool through MCP, and pick between LangGraph, CrewAI and AutoGen for a team |
-| 5 | Production: [harness engineering](./agents/harness-engineering/), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [architecture in layers](./production-architecture-layers.md), [concepts at scale](./production-concepts-at-scale.md), [observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces |
-| 6 | [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD |
-| 7 | [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals as the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence |
+Each layer ends with a check and a small build. If you can answer the check and finish the build, move on.
+
+| Layer | Read in this order | Evals beside it | Done when you can | Build to prove it |
+| --- | --- | --- | --- | --- |
+| Trunk | 1. [AI system design](./ai-system-design.md) | none | Name the steps and say which branch each sends you to | Sketch the steps for a system you know |
+| 0 | 1. [Foundations](./foundations/) | none | Explain what an LLM is, the context window, context rot, and why RAG and agents exist | Explain it aloud in two minutes |
+| 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
+| 2 | 1. [RAG](./rag/), stages 1 to 8 in its README. 2. [RAG revision sheet](./rag/revision.md) | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
+| 3 | 1. [Agents](./agents/) stages 1 to 3. 2. [Memory](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4). 3. [Several agents](./agents/applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5). 4. Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md) | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, say when memory or several agents are justified, and scope a small agent project | The test-each-tool-first exercise from the sales agent |
+| 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, connect a tool through MCP, and pick between LangGraph, CrewAI and AutoGen for a team | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md) |
+| 5 | 1. [Harness engineering](./agents/harness-engineering/). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
+| 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./cloud/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
+| 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
+
+**Worked designs, for practice at any point after layer 3:** [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md).
 
 ### Why evals is spread across layers
 
