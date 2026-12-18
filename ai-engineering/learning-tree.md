@@ -110,13 +110,37 @@ Each layer ends with a check and a small build. If you can answer the check and 
 | 0 | 1. [Foundations](./foundations/) | none | Explain what an LLM is, the context window, context rot, and why RAG and agents exist | Explain it aloud in two minutes |
 | 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
 | 2 | 1. [RAG](./rag/), stages 1 to 8 in its README. 2. [RAG revision sheet](./rag/revision.md) | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
-| 3 | 1. [Agents](./agents/) stages 1 to 3. 2. [Memory](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4). 3. [Several agents](./agents/applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5). 4. Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md) | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, say when memory or several agents are justified, and scope a small agent project | The test-each-tool-first exercise from the sales agent |
+| 3 | 1. [Agents](./agents/) stages 1 to 3. 2. [Memory](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4). 3. [Several agents](./agents/applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5). 4. Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md) | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md). [Split into six steps below](#layer-3-in-detail-agents) | Explain the agent loop, pick a pattern, say when memory or several agents are justified, and scope a small agent project | The test-each-tool-first exercise from the sales agent |
 | 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, connect a tool through MCP, and pick between LangGraph, CrewAI and AutoGen for a team | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md) |
 | 5 | 1. [Harness engineering](./agents/harness-engineering/). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
 | 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./cloud/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
 | 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
 
 **Worked designs, for practice at any point after layer 3:** [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md).
+
+### Layer 3 in detail: agents
+
+Layer 3 is the biggest, so it is split into four steps. Do them in order. Each step has its own check, and the build at the end uses everything before it.
+
+```mermaid
+flowchart LR
+    A[3.1 What an agent is] --> B[3.2 One agent runs]
+    B --> C[3.3 Make it robust]
+    C --> D[3.4 Memory]
+    D --> E[3.5 Several agents]
+    E --> F[3.6 Applied projects]
+```
+
+| Step | Read | Done when you can | Why it comes here |
+| --- | --- | --- | --- |
+| 3.1 What an agent is | [Agentic AI](./agents/notes.md#1-what-an-agent-is), then [agentic patterns](./agents/agentic-patterns.md) (spectrum, where my use case fits, work backwards) | Name an agent's three parts, say what AG-UI, A2A and MCP each connect, and decide whether a use case needs an agent at all | You must know if you need one before building one |
+| 3.2 One agent runs | [Session 3, part 1](./agents/applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2): OTA, Ralph, ReAct, plan and execute | Choose a loop for a task and say what stops it | Every later topic assumes the loop |
+| 3.3 Make it robust | [Session 3, part 2](./agents/applied-ai-03-building-agents.md#part-2-make-it-robust-stage-3): checkpoint and resume, idempotency, human in the loop | Explain how an agent survives a crash, and name four ways to add a human | Tool use has side effects, so recovery comes before memory |
+| 3.4 Memory | [Session 4, part 1](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4): memory types, context window, eviction, summarization | Pick eviction, summarization or external storage for a given case | One agent first, then more context for it |
+| 3.5 Several agents | [Session 4, part 2](./agents/applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5): orchestrator, critic, deadlock | Say when one agent is enough, and stop two agents deadlocking | Needs a working single agent and memory |
+| 3.6 Applied projects | 1. [Sales agent](./agents/applied-project-sales-agent.md): discovery, tools, Redis memory, tool loop. 2. [Recovery agent](./agents/applied-project-recovery-agent.md): PRD.md, architecture.md, phases | Scope a small agent project, test each tool alone, and write a PRD with a definition of done | Puts 3.1 to 3.5 into one build. Read the sales agent first, since it is plain tool calling |
+
+Read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) after 3.3, and again after 3.6. Harness engineering is the next layer, not this one, because it needs a working agent to debug.
 
 ### Why evals is spread across layers
 
