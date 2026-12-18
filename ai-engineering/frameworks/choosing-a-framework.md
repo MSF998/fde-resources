@@ -2,6 +2,8 @@
 
 **Source:** Cohort session on subgraphs and multi-framework agents (2026-10-13). Instructor Vinay Kumar. Short version also in [agents with LangGraph](./langgraph/agents-with-langgraph.md#which-framework).
 
+**Deeper:** [framework masterclass](./framework-masterclass.md) builds the same pipeline in all three.
+
 **Read first:** [LangGraph](./langgraph/), [Agents](../agents/).
 
 *Question this note answers: which framework should I pick, and can agents built in different frameworks work together?*

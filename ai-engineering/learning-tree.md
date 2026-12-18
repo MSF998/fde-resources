@@ -59,7 +59,7 @@ flowchart LR
 | 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/applied-ai-04-memory-and-multi-agent.md) |
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
-| 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md) |
+| 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md) |
 | 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) |
 | 5. Components | What changes at real scale? | [Production architecture in layers](./production-architecture-layers.md), [production concepts at scale](./production-concepts-at-scale.md) |
 | 7. Failures | What goes wrong and how do I limit it? | [Adversarial evals and prompt injection](./evals/adversarial-testing.md), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/harness-engineering/) |

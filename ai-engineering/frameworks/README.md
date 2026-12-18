@@ -11,6 +11,7 @@ Libraries and protocols for building LLM apps.
 | [LangChain](./langchain/) | Messages and history, tool calling, Pydantic, production failure modes |
 | [LangGraph](./langgraph/) | Stateful agents as graphs: state, routing, business workflows, agents, subgraphs |
 | [Choosing a framework](./choosing-a-framework.md) | LangGraph versus CrewAI and AutoGen, and A2A |
+| [Framework masterclass](./framework-masterclass.md) | The same pipeline built three ways: subgraphs, supervisor, crew, group chat |
 | [Strands Agents SDK](./strands-agents-sdk/) | Multi-agent patterns |
 | [Model Context Protocol](./model-context-protocol/) | Standard tool and context access, in a five-stage flow with example code |
 
