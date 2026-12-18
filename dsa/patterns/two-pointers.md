@@ -1,6 +1,6 @@
 # Two pointers
 
-*Added beyond the course lessons, apart from the merge exercise in [Arrays](../04-arrays.md).*
+*Added beyond the course lessons.*
 
 Keep two indexes and move them by a rule, instead of checking every pair. Brute force on pairs is O(n^2). Two pointers is O(n) time and O(1) extra space.
 
@@ -90,7 +90,7 @@ function merge(nums1, m, nums2, n) {
 }
 ```
 
-- **Sorted-merge on the same idea:** the merge exercise in [Arrays](../04-arrays.md#exercise-2-merge-two-sorted-arrays) is this pattern with a new output array.
+- **Merge into a new array:** one pointer per sorted array, take the smaller item each step, and take from the other array once one runs out. O(a + b) time and space.
 - **Fix one, two-pointer the rest** (3Sum): sort, loop over the first item, then run opposite-end pointers on the remainder. O(n^2) instead of O(n^3). Skip repeated values to avoid duplicate answers.
 - **Move the limiting side** (Container With Most Water): the area is limited by the shorter side, so moving the taller side can never help. Move the shorter one.
 - **Three-way partition** (Sort Colors): `low`, `mid` and `high` pointers sort 0s, 1s and 2s in one pass.
@@ -111,7 +111,7 @@ function merge(nums1, m, nums2, n) {
 
 | Level | Problem | What it practises |
 | --- | --- | --- |
-| Easy | [344. Reverse String](https://leetcode.com/problems/reverse-string/) | Opposite ends, in place (the arrays exercise, O(1) space) |
+| Easy | [344. Reverse String](https://leetcode.com/problems/reverse-string/) | Opposite ends, in place, O(1) space |
 | Easy | [125. Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Opposite ends with skipping |
 | Easy | [283. Move Zeroes](https://leetcode.com/problems/move-zeroes/) | Read and write |
 | Easy | [26. Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) | Read and write on sorted input |

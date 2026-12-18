@@ -1,6 +1,6 @@
 # Arrays
 
-Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, strings and arrays, reverse a string, merge sorted arrays, review). Lessons 003, 011 had no transcript. The course codes in JavaScript, so the code here does too. Code, traces and the in-place variants are added beyond the lessons and marked.
+Source: 10 lessons (Arrays intro, static vs dynamic, implementing an array, strings and arrays, review). Lessons 003, 011 had no transcript. The course codes in JavaScript, so the code here does too. Code added beyond the lessons is marked.
 
 **What an array is**
 
@@ -80,64 +80,6 @@ Example: `delete(1)` on `['a','b','c','d']` shifts `c` and `d` left, drops the s
 
 - Treat string questions as array questions: convert to an array of characters (or index with `s[i]`), loop or use a built-in, then join back to a string.
 
-**Exercise 1: reverse a string**
-
-- Check input first: not a string, missing, or length < 2 means nothing to do (return it).
-- Version 1: loop `i` from `length-1` down to 0, append `s[i]` to a new array, then join it. O(n) time, O(n) space.
-- Version 2: split into characters, reverse with the built-in, join.
-- Interview point: many solutions are fine; explain trade-offs. Built-ins are shorter but know what they cost (O(n)).
-
-*Code added beyond the course lessons.*
-
-```js
-// Version 1: loop backwards into a new array
-function reverse(str) {
-  if (typeof str !== "string" || str.length < 2) return str;
-  const backwards = [];
-  for (let i = str.length - 1; i >= 0; i--) {
-    backwards.push(str[i]);
-  }
-  return backwards.join("");
-}
-```
-
-- JavaScript strings cannot be changed in place, so any string version needs O(n) extra space.
-- If the question gives you an array of characters and says "in place" or "O(1) extra space" (LeetCode 344), swap from both ends (`left` and `right` move inwards). This is the [two pointers](./patterns/two-pointers.md) pattern.
-- Edge cases to say out loud: empty string, one character, an even length and an odd length (the middle item stays put), spaces and repeated letters.
-
-**Exercise 2: merge two sorted arrays** (e.g. `[0,3,4,31]` + `[4,6,30]` gives `[0,3,4,4,6,30,31]`)
-
-- Edge cases first: if one array is empty, return the other.
-- Two-pointer idea: keep the current item and index of each array. While either has items, compare the two current items, append the smaller to `merged`, advance that array's pointer.
-- Gotcha: one array runs out before the other, so check for that before comparing. Take from the first array if the second is used up, or if the first still has an item and it is smaller; otherwise take from the second.
-- Complexity: O(a + b) time, O(a + b) space for the new array. (Not stated in the lesson. Sorting the concatenation would be O(n log n) and ignores the sorted input.)
-- Interview points: test as you go, print values, and say out loud that you would extract `should_take_first_item`-style helper functions for readability even if you don't have time to code it.
-
-*Code added beyond the course lessons.*
-
-```js
-function mergeSortedArrays(a, b) {
-  if (a.length === 0) return b;
-  if (b.length === 0) return a;
-
-  const merged = [];
-  let i = 0;
-  let j = 0;
-  while (i < a.length || j < b.length) {
-    const takeFirst = j >= b.length || (i < a.length && a[i] <= b[j]);
-    if (takeFirst) {
-      merged.push(a[i++]);
-    } else {
-      merged.push(b[j++]);
-    }
-  }
-  return merged;
-}
-```
-
-- Taking `a` on a tie keeps equal items in their original order. Test: both empty, one empty, different lengths.
-- Follow-up: merging into an array that already has room (LeetCode 88) fills from the back, see [two pointers](./patterns/two-pointers.md#variants).
-
 **Arrays review: when to use**
 
 - Good: fast lookups by index, fast adds and removes at the end, ordered, cache-friendly (items sit next to each other in memory), good for sorted data.
@@ -154,9 +96,6 @@ function mergeSortedArrays(a, b) {
 | Why is adding at the start O(n)? | Every existing item's index moves up by one |
 | Why can append be O(n)? | A full dynamic array is copied into a bigger block; amortized it is O(1) |
 | Static vs dynamic array? | Static has a fixed size set up front; dynamic resizes itself by copying |
-| Reverse a string? | Convert to array, reverse (loop or built-in), join; O(n). In place on a character array: two pointers, O(1) space |
-| Merge two sorted arrays? | Two pointers, take the smaller each step; O(a+b) time and space |
-| Why handle empty arrays first? | Returns early and avoids comparing missing items |
 | When is an array a poor choice? | Frequent inserts or deletes at the front or middle |
 
 **Next:** [array patterns](./patterns/README.md) (identifying the pattern, two pointers, sliding window, prefix sums, binary search).
