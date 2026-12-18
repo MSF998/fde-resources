@@ -25,7 +25,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | Programming | [Python](./programming/python/) · [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) |
 | DSA | [Big O](./dsa/01-big-o.md) · [Arrays](./dsa/04-arrays.md) · [Hash tables](./dsa/05-hash-tables.md) · [Interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
-| Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) |
+| Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [Delivery](./consulting/delivery/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) |
 | Projects | [Freight and logistics](./projects/06-freight-logistics-ops/) · [Slice Matic](./projects/slice-matic-discussion/) |
 
 ## How to Revise
