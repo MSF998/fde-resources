@@ -4,8 +4,6 @@ The system around the model. The notes are one flow, so read them in this order.
 
 **You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
 
-**Read first:** [Agent loops](../agent-loops.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
 ## The flow
 
 ```mermaid
@@ -49,12 +47,6 @@ Answer from memory, then open the notes.
 7. What stops an agent loop, and what do you do with a tool error?
 8. When do you run agents in parallel, and when is several agents overkill?
 9. How do a trace and a span differ, and how do you safely move to a cheaper model?
-
-## Related
-
-- [Agents](../README.md) for the loops, memory and multi-agent patterns the harness runs
-- [MCP](../../frameworks/model-context-protocol/) for the tool protocol
-- [Observability](../../observability/) and [evals](../../evals/) for tracing and judging
 
 ---
 

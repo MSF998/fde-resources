@@ -5,8 +5,6 @@
 How to build an agent project with an AI coding agent without losing control. The running example is a recovery agent for a fictional travel API (called Travesky here, spelled differently in the transcript): when a booking is cancelled, the agent contacts the employee and helps rebook. The lesson is the method, not the travel domain.
 
 **You are here:** stage 8 of 8 in the [agents flow](./README.md#the-flow), project 2 of 2. Previous: [the sales assistant agent](./applied-project-sales-agent.md).
-**Read first:** [tool calling](../frameworks/langchain/tool-calling.md) and [harness engineering](./harness-engineering/notes.md).
-
 ```mermaid
 flowchart LR
     A[Business PRD and high and low level design] --> B[PRD.md for the coding agent]
@@ -98,6 +96,10 @@ Needs a high level and a low level design first (components come from the low le
 ## 5. Changing frameworks
 
 Moving from LangChain to another framework is not trivial. Add an abstraction layer and an example of it (generate it with AI, put it in `examples/abstraction`, update the index), then tell the agent to copy that. Spec-driven kits with fixed templates do not allow this flexibility, but they are fine if you accept the templates.
+
+## Next
+
+This is the last stage. Go back to the [agents flow](./README.md#the-flow) to review, or use the check-yourself list there.
 
 ## Quick Q&A
 

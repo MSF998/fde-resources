@@ -4,8 +4,6 @@
 
 **You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 3 of 3 in the [harness flow](./README.md#the-flow). Before this: [Claude Code as a harness](./claude-code.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
 
-**Read first:** [Harness engineering](./notes.md), [how one agent runs](../agent-loops.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
 *Question this note answers: what is the smallest working agent loop, which tools does a general coding agent need, and how do I add more than one agent?*
 
 ```mermaid
@@ -98,7 +96,7 @@ def run_agent(goal, tools, max_steps=8):
 
 **Limits on checking the tool choice.** A student's design: a runtime check that compares the tool called, its arguments and the schema against what you expect, and scores tool selection accuracy. The instructor agreed and added: capture wrong calls with hooks, or have a **reflection sub-agent** review a tool call before the run continues. He reported moving tool-call accuracy from about 85 to 90 percent to close to 100 with this (his own cases). The price is latency and tokens, so use it where accuracy matters.
 
-**Memory.** The session deliberately left memory out of the loop and promised it next time. It noted three kinds: session-only, learned from past failures, and personal preferences. Models tend to **over-index** on stored memories, so handle what gets stored outside the model's own judgement. See [memory](../agent-memory.md).
+**Memory.** The session deliberately left memory out of the loop and promised it next time. It noted three kinds: session-only, learned from past failures, and personal preferences. Models tend to **over-index** on stored memories, so handle what gets stored outside the model's own judgement. See memory.
 
 ## 4. General tools
 
@@ -191,11 +189,15 @@ A trace of the one-tool run showed the model, the interaction, the thinking toke
 
 **Close the loop.** Compare **what you intended** with **what actually happened**, then adjust. For example, if the agent keeps "checking this and that" after the work is done and adds a dollar per session, tell it the task is complete once a named check passes, and stop.
 
-**Model changes need evidence.** Every model version has its own post-training, so you cannot just swap one for another. Keep about **100 cases of ideal behaviour**, then run a different model (say a cheaper one) against them. If it behaves the same, move to the cheaper one. See [evals](../../evals/evals.md).
+**Model changes need evidence.** Every model version has its own post-training, so you cannot just swap one for another. Keep about **100 cases of ideal behaviour**, then run a different model (say a cheaper one) against them. If it behaves the same, move to the cheaper one. See evals.
 
 **Overbuilding.** Coding agents tend to write too many unit tests, which can miss what matters. The behaviour comes from post-training, so read the intermediate steps and not only the answer.
 
 **Interview line:** "An agent loop calls the model with the goal and the tools, runs any tool the model asks for in my own code, feeds the result back, and stops when no tool is requested or a step cap is hit. I catch errors, return them to the model, and check the claims with hooks."
+
+## Next
+
+**Next: [stage 8, the sales agent project](../applied-project-sales-agent.md).** You now know what a harness is and how to build one. Stage 8 puts it all into a real project.
 
 ## Quick Q&A
 

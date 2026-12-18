@@ -4,8 +4,6 @@
 
 **You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 1 of 3 in the [harness flow](./README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [Claude Code as a harness](./claude-code.md).
 
-**Read first:** [Agent loops](../agent-loops.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
 *Question this note answers: what surrounds the model in a real agent, why is the model alone not enough, and how do I find which part is at fault?*
 
 ```mermaid
@@ -28,12 +26,12 @@ The harness is also where the job is. As an FDE or AI engineer, much of the work
 
 | Part of the harness | What it does | Where it is covered |
 | --- | --- | --- |
-| System prompt | Sets the persona, rules and output | [Prompting](../../prompting/) |
-| Tool definitions | What the agent can do | [MCP](../../frameworks/model-context-protocol/) |
-| Memory | What it remembers and what stays in the context | [Memory](../agent-memory.md) |
-| Routing logic | Which agent or step runs next | [Several agents](../multi-agent-systems.md) |
-| Output validation | Checks before anything is acted on | [Make it reliable](../../prompting/applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3) |
-| Feedback loop | Results and errors go back to the model | [Agent loops](../agent-loops.md) |
+| System prompt | Sets the persona, rules and output | Prompting |
+| Tool definitions | What the agent can do | MCP |
+| Memory | What it remembers and what stays in the context | Memory |
+| Routing logic | Which agent or step runs next | Several agents |
+| Output validation | Checks before anything is acted on | Make it reliable |
+| Feedback loop | Results and errors go back to the model | Agent loops |
 
 The later session regrouped the same ideas into six areas (section 3). Both lists describe the same thing, from the inside (parts) and from the behaviour (what goes wrong).
 
@@ -132,7 +130,7 @@ If you cannot say which area failed, you cannot fix it. The instructor's exercis
 | Failures are found only by users | **Evals and observability**: no data on what it did, or evals that do not match real use |
 | One flaky call wipes out a long run | **Constraints and recovery**: checkpoints and retries |
 
-Another quiz case: a 10 step job fails at step 9 because of a brief network error. A sound harness retries and resumes from a checkpoint, not from step 1. See [checkpoint and resume](../making-agents-robust.md#checkpoint-and-resume).
+Another quiz case: a 10 step job fails at step 9 because of a brief network error. A sound harness retries and resumes from a checkpoint, not from step 1.
 
 ## 5. Seeing what the harness did
 
@@ -145,7 +143,7 @@ You cannot fix an agent you cannot see. The session introduced the vocabulary:
 | **Span** | One step inside a trace |
 | **Metrics** | Logs, traces and spans aggregated and turned into charts |
 
-A trace holds spans. A metric summarises many traces. For how to use them, including the five-layer way to diagnose a bad run, see [observability](../../observability/notes.md#diagnose-by-layer).
+A trace holds spans. A metric summarises many traces.
 
 **Agent observability differs from ordinary observability.** You still need latency and token counts. You also need a **record of what the agent decided**: what the orchestrator did, which tool it chose, what the tool returned, and what was handed to a sub-agent. Agent evals are built on that record. Tools named for storing traces so they can be queried: LangSmith, Weights and Biases, Phoenix.
 
@@ -154,9 +152,13 @@ Two kinds of agent eval, as the instructor framed them:
 1. **Behaviour:** did it take sensible steps, in a sensible number of attempts and tokens?
 2. **Output:** given this input, did it produce what you wanted? Gather about 500 examples, as with RAG.
 
-**AgentCore** (the managed AWS service) creates its own virtual environment for the agent. The one link the course gave is in [resources](./resources.md). For the AgentCore pieces see [AgentCore](../../cloud/amazon-bedrock/agent-core.md) and [AgentCore observability](../../observability/agent-core-observability.md).
+**AgentCore** (the managed AWS service) creates its own virtual environment for the agent. The one link the course gave is in [resources](./resources.md).
 
 **Interview line:** "The model is one part of an agent. The harness is context, tools, orchestration, memory, evals and constraints around it. When something fails I match the symptom to one of those six areas, then confirm it in the traces."
+
+## Next
+
+**Next: [Claude Code as a harness](./claude-code.md)** (part 2 of 3). It maps each of the six areas to a real harness.
 
 ## Quick Q&A
 

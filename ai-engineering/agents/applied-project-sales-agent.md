@@ -2,11 +2,9 @@
 
 **Source:** Applied AI build session, 2025-07-25 (discovery framing, then a hands-on build)
 
-A worked project in two halves. First, how a forward deployed engineer (FDE) discovers what to build for a chief sales officer. Second, how to build it: test the tools, add Redis memory, wire a tool-calling chain. It is the practical follow-up to [tool calling](../frameworks/langchain/tool-calling.md) and [production failure modes](../frameworks/langchain/production-failure-modes.md).
+A worked project in two halves. First, how a forward deployed engineer (FDE) discovers what to build for a chief sales officer. Second, how to build it: test the tools, add Redis memory, wire a tool-calling chain. It is the practical follow-up to tool calling and production failure modes.
 
 **You are here:** stage 8 of 8 in the [agents flow](./README.md#the-flow), project 1 of 2. Before this: [the harness](./harness-engineering/). Next: [the travel recovery agent](./applied-project-recovery-agent.md).
-**Read first:** [tool calling](../frameworks/langchain/tool-calling.md) and [agentic patterns](./when-to-use-an-agent.md#3-the-work-backwards-method).
-
 ```mermaid
 flowchart LR
     A[1. Discover: which admin tasks hurt] --> B[2. Two-layer check: data and integration]
@@ -71,7 +69,7 @@ Task 1 was only to copy the functions into a notebook, wrap each as a tool, and 
 | Get approver | discount | who must approve |
 | Send email | recipient, subject, body | sends mail |
 
-Each tool gets a Pydantic input schema (see [Pydantic and structured output](../frameworks/langchain/pydantic-and-structured-output.md)). Tools chain: the lead result gives the account ID, which the contacts tool needs.
+Each tool gets a Pydantic input schema. Tools chain: the lead result gives the account ID, which the contacts tool needs.
 
 **Safety:** the email tool was pointed at the instructor's own address, not the customer's. Do the same, and do not give an agent mailbox access with your real account.
 
@@ -104,6 +102,10 @@ The saved history showed the model calling get lead, then get contacts, and so o
 | Table missing in one notebook | Database not created or path differed | Re-upload the data and policy folders and check the paths |
 
 **Design note from the instructor:** putting the lead ID into the prompt is not ideal. It was done for the demo.
+
+## Next
+
+**Next: [the travel recovery agent](./applied-project-recovery-agent.md).** The second project, with a PRD.md and an architecture.md.
 
 ## Quick Q&A
 

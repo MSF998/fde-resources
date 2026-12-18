@@ -4,8 +4,6 @@
 
 **You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 2 of 3 in the [harness flow](./README.md#the-flow). Before this: [what a harness is](./notes.md). Next: [build an agent loop](./build-an-agent-loop.md).
 
-**Read first:** [Harness engineering](./notes.md) (the six areas), [Model Context Protocol](../../frameworks/model-context-protocol/). See the [learning path](../../learning-tree.md#the-learning-path).
-
 *Question this note answers: what are the working parts of a real, popular harness, and which of the six areas does each one serve?*
 
 ```mermaid
@@ -66,7 +64,7 @@ The class also asked how to keep the context from bloating across many data sour
 
 **Built-in tools.** The harness ships read, grep, glob, edit, write, bash and search. You can modify or add to them. A tool can be anything, such as grep with a semantic layer on top.
 
-**MCP servers** bring external data in. The instructor's examples: a health dashboard fed by a wearable, Jira (people dislike its interface, so an agent works with it through MCP), and a bank or trading interface. Authenticate once and the agent uses the server's tools. See [MCP](../../frameworks/model-context-protocol/).
+**MCP servers** bring external data in. The instructor's examples: a health dashboard fed by a wearable, Jira (people dislike its interface, so an agent works with it through MCP), and a bank or trading interface. Authenticate once and the agent uses the server's tools. See MCP.
 
 **Hooks** are **deterministic** scripts that run at a set point. Claude Code's defaults include a **pre-tool-use** hook (before a tool runs) and a **post-tool-use** hook (after it). Use them to:
 
@@ -93,7 +91,7 @@ The **agent loop** controls the exchange between you, the model and the tools. I
 4. sends the result back,
 5. repeats until the work is done.
 
-This matches the quiz answer: look at the context, decide, use a tool, check the result, repeat. The [next note](./build-an-agent-loop.md) builds it by hand. For the named variants (observe, think, act; Ralph; ReAct; plan and execute) see [how one agent runs](../agent-loops.md).
+This matches the quiz answer: look at the context, decide, use a tool, check the result, repeat. The [next note](./build-an-agent-loop.md) builds it by hand.
 
 **Session versus model call.** A **session** holds many **model calls**. Each call sends the context (history, tools, request) to the model and gets one response. Within a warm cache, resending is cheap. After it expires, the whole history goes again.
 
@@ -133,6 +131,10 @@ Reading the traces afterwards shows which tools ran, how much context each used 
 - **Where it runs.** The class asked whether the tools run inside the model or locally. They run in the harness, in a sandbox or on the machine you grant.
 
 **Interview line:** "Claude Code is a harness: an agent loop with a system prompt and CLAUDE.md for context, built-in tools and MCP for action, hooks and permissions for control, and sub-agents with their own context windows. Each is one of the six areas."
+
+## Next
+
+**Next: [build an agent loop](./build-an-agent-loop.md)** (part 3 of 3). It builds the loop by hand.
 
 ## Quick Q&A
 
