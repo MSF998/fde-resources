@@ -9,7 +9,8 @@ For building and for interviews.
 | [Big O](./01-big-o.md) | Time and space complexity, the four rules |
 | [Coding interviews](./02-interviews.md) | [Cheat sheet](./02-interviews.md#interview-cheat-sheet), worked problem |
 | [Data structures: the basics](./03-data-structures.md) | What they are, how computers store data, operations |
-| [Arrays](./04-arrays.md) | Operations, [identifying the pattern](./04-arrays.md#how-to-identify-the-pattern), [the patterns](./04-arrays.md#the-patterns) |
+| [Arrays](./04-arrays.md) | Operations, implementing an array, reverse a string, merge sorted arrays |
+| [Array patterns](./patterns/README.md) | [Identifying the pattern](./patterns/README.md#how-to-identify-the-pattern), [two pointers](./patterns/two-pointers.md), [sliding window](./patterns/sliding-window.md), [prefix sums](./patterns/prefix-sums.md), [binary search](./patterns/binary-search.md) |
 | [Hash tables](./05-hash-tables.md) | Hashing, collisions, [hash map patterns](./05-hash-tables.md#hash-map-patterns) |
 
 Each new topic gets its own file.

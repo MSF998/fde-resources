@@ -138,4 +138,4 @@ The common thread: remember what you have seen so you do not have to search for 
 
 ---
 
-[Previous](./04-arrays.md) · [Index](./README.md)
+[Previous](./patterns/binary-search.md) · [Index](./README.md)
