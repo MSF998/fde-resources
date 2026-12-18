@@ -16,6 +16,7 @@ flowchart LR
     S2 --> EV[Evaluation]
     S8 --> EV
     S8 --> OB[Observability]
+    ROOT --> DL[Delivery to a client]
 
     S3 --> RAG[RAG]
     S3 --> AG[Agents]
@@ -23,6 +24,7 @@ flowchart LR
     AG --> MA[Multi-agent]
     AG --> HE[Harness engineering]
     AG --> PAT[Agentic patterns]
+    AG --> APP[Applied projects: sales and recovery agents]
 
     S4 --> RAG
     S4 --> MEM
@@ -33,8 +35,11 @@ flowchart LR
     FW --> LC[LangChain]
     FW --> LG[LangGraph]
     FW --> ST[Strands]
+    FW --> CH[Choosing a framework and masterclass]
     S5 --> CL[Cloud]
     CL --> BR[Bedrock model selection]
+    CL --> DEP[Deploying and CI/CD]
+    S5 --> SC[Production layers and scale]
     CL --> AC[AgentCore]
     AC --> ACR[Runtime]
     AC --> ACM[Memory]
@@ -93,10 +98,11 @@ Each layer ends with a check. If you can answer it, move on.
 | 0 | [Foundations](./foundations/) | none | Explain what an LLM is, what the context window and context rot are, and why RAG and agents exist |
 | 1 | [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it |
 | 2 | [RAG](./rag/), stages 1 to 8 in the folder README | The RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question |
-| 3 | [Agents](./agents/), then [memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md) | The agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, and say when memory or several agents are justified |
-| 4 | Frameworks: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/), plus [MCP](./frameworks/model-context-protocol/) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, and connect a tool through MCP |
-| 5 | Production: [harness engineering](./agents/harness-engineering/), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces |
-| 6 | [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/) | none | Say where it runs: model choice, runtime, memory, gateway and identity |
+| 3 | [Agents](./agents/), then [memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md), then the applied projects: [sales agent](./agents/applied-project-sales-agent.md) and [recovery agent](./agents/applied-project-recovery-agent.md) | The agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, say when memory or several agents are justified, and scope a small agent project with tools, memory and a PRD |
+| 4 | Frameworks: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/), plus [MCP](./frameworks/model-context-protocol/), then [choosing a framework](./frameworks/choosing-a-framework.md) and the [masterclass](./frameworks/framework-masterclass.md) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, connect a tool through MCP, and pick between LangGraph, CrewAI and AutoGen for a team |
+| 5 | Production: [harness engineering](./agents/harness-engineering/), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [architecture in layers](./production-architecture-layers.md), [concepts at scale](./production-concepts-at-scale.md), [observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces |
+| 6 | [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD |
+| 7 | [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals as the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence |
 
 ### Why evals is spread across layers
 
