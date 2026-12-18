@@ -8,12 +8,11 @@
 
 **Before you start:** you only need to know that an LLM takes text in and gives text out. Everything else is explained here.
 
-What an agent is, the three parts it is built from, and the protocols that let it talk to people, to other agents and to tools.
+What an agent is, the three parts it is built from, and the protocols that let it talk to people, to other agents and to tools. How an MCP server is built comes later in the course.
 
 ```mermaid
 flowchart LR
     A["1. What an agent is"] --> B["2. Agentic protocols"]
-    B --> C["3. MCP components"]
 ```
 
 ## 1. What an agent is
@@ -51,18 +50,6 @@ The diagram is my summary of the table above.
 
 **How mature are they?** In the cohort session on multi-agent systems, A2A handoff was described as not yet mature (buggy, and the hype had died down), so teams often hand off through a shared database or a workflow engine instead. This comes up again in stage 6. I did not check the current state of A2A.
 
-## 3. MCP components
-
-MCP is the one most projects use first. A server exposes three kinds of component:
-
-| Component | What it is |
-| --- | --- |
-| **Tools** | Functions with a name, a description and a JSON schema for their arguments. The model decides when to call one |
-| **Resources** | Read-only data the server makes available, such as files or records |
-| **Prompt templates** | Reusable prompts with slots the user fills in, offered by the server |
-
-The MCP session later defined all three: a tool can change things, a resource is read-only, and a prompt template wraps a short user query with the system role and rules.
-
 **Interview line:** "An agent is an LLM, a framework that runs its loop, and protocols for how it talks. AG-UI connects it to people, A2A to other agents and MCP to tools and data."
 
 ## Next
@@ -77,12 +64,11 @@ The MCP session later defined all three: a tool can change things, a resource is
 | What are an agent's main parts? | The LLM, an agentic framework and agentic protocols |
 | What is an agentic protocol? | A standard for how systems, agents and components interact |
 | AG-UI, A2A and MCP: what is each for? | AG-UI between human and agent, A2A between agents, MCP between an agent and its tools and data |
-| What does an MCP server expose? | Tools, resources and prompt templates |
-| What is a tool in MCP? | A function with a name, a description and a JSON schema for its arguments |
 
 ## Notes
 
 - **Restructured** from a nested outline into prose and tables, as the first note in the agents flow. The session's content is all kept.
+- **Moved out:** the section on MCP's three components (tools, resources, prompt templates). The MCP note covers it in full.
 - **Added by me:** the stage line, the three-part table, the protocol table and diagram, the A2A maturity pointer, the interview line and the Q&A.
 - **Added in the link review:** the "Agent or not?" paragraph. It is a common definition, not from the session. This note has no links to other sections on purpose, only the next stage, so the flow reads in one line.
 - **Gap:** the session gave no detail on AG-UI or A2A beyond one line each, so there is none here.

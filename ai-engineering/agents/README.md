@@ -19,7 +19,7 @@ flowchart TD
 
 | Stage | Open | What it covers |
 | --- | --- | --- |
-| 1. What an agent is | [What an agent is](./what-is-an-agent.md) | The three parts (model, framework, protocols), AG-UI, A2A and MCP, what an MCP server exposes |
+| 1. What an agent is | [What an agent is](./what-is-an-agent.md) | The three parts (model, framework, protocols), AG-UI, A2A and MCP |
 | 2. Decide | [When to use an agent](./when-to-use-an-agent.md) | The agency spectrum, where your use case fits, working backwards, the design process, design patterns |
 | 3. One agent runs | [Agent loops](./agent-loops.md) | OTA, Ralph, ReAct, plan and execute, and how to choose |
 | 4. Keep it alive | [Making agents robust](./making-agents-robust.md) | File system as context, checkpoint and resume, idempotency, human in the loop |
@@ -44,7 +44,7 @@ Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage
 ## Jump to
 
 **1. What an agent is**
-- [What an agent is](./what-is-an-agent.md#1-what-an-agent-is), [agentic protocols](./what-is-an-agent.md#2-agentic-protocols), [MCP components](./what-is-an-agent.md#3-mcp-components)
+- [What an agent is](./what-is-an-agent.md#1-what-an-agent-is), [agentic protocols](./what-is-an-agent.md#2-agentic-protocols)
 
 **2. Decide**
 - [The agency spectrum](./when-to-use-an-agent.md#1-the-agency-spectrum), [where my use case fits](./when-to-use-an-agent.md#2-where-does-my-use-case-fit), [work backwards](./when-to-use-an-agent.md#3-the-work-backwards-method), [design patterns](./when-to-use-an-agent.md#5-agent-design-patterns)
