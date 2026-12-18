@@ -20,3 +20,7 @@ Frustration: 3
 - Operational Friction (OFFr)
   - "How much system level friction makes GenAI brittle and costly
   - System & Governance
+
+---
+
+[Governance and ROI](./README.md) · [Home](../../README.md)

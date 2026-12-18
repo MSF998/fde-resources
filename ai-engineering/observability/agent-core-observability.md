@@ -23,3 +23,7 @@ def handle_request(query):
 
     # Agent logic
 ```
+
+---
+
+[Observability](./README.md) · [Home](../../README.md)

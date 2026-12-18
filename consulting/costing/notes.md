@@ -75,3 +75,7 @@
 - Establish my domain competency at the very beginning
 - math behind the commercial model should be in my fingertips
 - always have a plan B & C
+
+---
+
+[Costing and Pricing](./README.md) · [Home](../../README.md)

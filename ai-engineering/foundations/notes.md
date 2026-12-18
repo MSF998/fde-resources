@@ -287,3 +287,7 @@ How to decide is what the rest of the course teaches. See [how to approach AI sy
   - Gemma running on phones is attributed to its small size and quantization, not to a special architecture.
 - Added by me: the map, the interview lines, the fine-tuning explanation, the strawberry token explanation, the mixture of experts line, and the Quick Q&A rows from "How does an LLM write an answer?" down.
 - **Not covered yet:** tokenisation and embeddings in depth, MCP, how images and video are generated from numbers, and how fine-tuning works in practice.
+
+---
+
+[Foundations](./README.md) · [Home](../../README.md)

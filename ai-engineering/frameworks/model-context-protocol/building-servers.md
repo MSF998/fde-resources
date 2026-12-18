@@ -174,3 +174,7 @@ The server file's **path inside the client must match where the file really is**
   - The weather server's exact code is not in the repo, so section 3 describes it.
   - The `mcp dev` command and the Inspector's port come from the session. They depend on the installed versions.
 - **Left out:** the time spent on folder creation, the failed first run of the client and server demo and its fix, the breakout rooms, and the feedback poll.
+
+---
+
+[Model Context Protocol](./README.md) · [Home](../../../README.md)

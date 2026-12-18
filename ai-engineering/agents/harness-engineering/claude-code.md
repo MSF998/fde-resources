@@ -160,3 +160,7 @@ Reading the traces afterwards shows which tools ran, how much context each used 
   - That Claude Code is not open source while Codex, OpenCode and Pi are.
   - The claim that a very busy CLAUDE.md hurts the latest models.
 - **Left out:** the planning for a fine-tuning presentation, the interview-session discussion and the topic wish list, the tool used to draw the diagram, and the questions about prompt injection in shared markdown files beyond the one line that organisations are cautious about downloaded skill files.
+
+---
+
+[Harness Engineering](./README.md) · [Home](../../../README.md)

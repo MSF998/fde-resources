@@ -205,3 +205,7 @@ The instructor's table (dates as he gave them): SQL, 1970s, one database; REST, 
 ## Self-study outline
 
 MCP is a protocol that standardises tool calls and context handling with different models. Components: tools (functions with a name, description and JSON schema for arguments), resources, prompt templates.
+
+---
+
+[Model Context Protocol](./README.md) · [Home](../../../README.md)

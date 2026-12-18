@@ -99,3 +99,7 @@ if __name__ == "__main__":
   - All mcp servers need to be available at port 8000
   - security is implemented using OAuth from cognito
   - run on agent core runtime
+
+---
+
+[Amazon Bedrock and AgentCore](./README.md) · [Home](../../../README.md)

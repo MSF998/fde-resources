@@ -18,3 +18,7 @@
 
     - patterns
     -  nova act -> browser tool
+
+---
+
+[Amazon Bedrock and AgentCore](./README.md) · [Home](../../../README.md)

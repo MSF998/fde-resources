@@ -303,3 +303,7 @@ Homework: another case study with personas, done in pairs, to practise the perso
 - The instructor said "the problem will be told by champion and user" and "implication comes from your map". The one-line definitions above compress those statements.
 - Left out: breakout room logistics, poll mechanics, LMS and recording chatter, the instructor's personal advice on career, patience and the AI consulting start-up he is building (kept only the point that FDE roles are splitting into BD/PM, data, and agent engineering).
 - Added beyond the source: the Interview line in section 2 and the Quick Q&A phrasing. The "How to run discovery" section at the top is my synthesis of the session, ordered as a playbook. The step order, the per-conversation checklist and the mistakes table are my arrangement of what the instructor said, not his slide.
+
+---
+
+[Discovery and Problem Definition](./README.md) · [Home](../../README.md)

@@ -197,3 +197,7 @@ The vector storage alone dominates the design.
 | When is semantic caching a bad idea? | When answers change, differ per user, or the threshold is not tuned. Tune the threshold on hit rate against accuracy. |
 | How would you size a RAG system? | Compute raw, chunk, vector and index storage. Vectors (chunks × dimensions × bytes × overhead) dominate. |
 | How do you keep the index in sync? | Event-driven ingestion (S3 events to a queue), a per-document status, whole-document replacement, retries and a dead-letter queue. |
+
+---
+
+[RAG](./README.md) · [Home](../../README.md)

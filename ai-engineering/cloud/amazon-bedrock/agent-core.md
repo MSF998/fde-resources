@@ -84,3 +84,7 @@
   - intercepts every action and validates if the action is allowed
   - policy enforcement
   - custom evaluation
+
+---
+
+[Amazon Bedrock and AgentCore](./README.md) · [Home](../../../README.md)

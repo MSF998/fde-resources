@@ -201,4 +201,6 @@ Also from the session: emotions are data points, and never be political with the
 
 ---
 
-[Index](./README.md)
+---
+
+[Client Psychology](./README.md) · [Home](../../README.md)

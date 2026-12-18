@@ -44,3 +44,7 @@
       - embedding & indexing
 
 - serverless
+
+---
+
+[Amazon Bedrock and AgentCore](./README.md) · [Home](../../../README.md)

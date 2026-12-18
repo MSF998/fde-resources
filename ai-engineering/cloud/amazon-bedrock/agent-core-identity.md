@@ -20,3 +20,7 @@
 - outbound auth
     - agent access to the resources
     - is the agent allowed to access to resource on behalf of the user
+
+---
+
+[Amazon Bedrock and AgentCore](./README.md) · [Home](../../../README.md)

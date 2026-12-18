@@ -115,3 +115,7 @@ Send change events to a queue, re-ingest the whole document, mark it live only w
 
 Vectors: chunks × dimensions × bytes, plus overhead. About 700 GB of RAM for 10 million small documents.
 </details>
+
+---
+
+[RAG](./README.md) · [Home](../../README.md)

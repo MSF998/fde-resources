@@ -128,3 +128,7 @@ A user writes a plain text instruction (for example "every hour, sum all payment
 | How do you stop a negotiation agent from over-promising? | Backend caps, separate say vs commit, max turns, walk-away criteria, evals. |
 | How do you protect a shared database from agents? | Pooling, read replicas, per-agent roles, quotas, and a circuit breaker. |
 | How do you stop a scheduling agent leaking calendar details? | Return only free or busy from the retrieval layer, so sensitive fields never enter the context. |
+
+---
+
+[Observability](./README.md) · [Home](../../README.md)
