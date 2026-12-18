@@ -2,7 +2,7 @@
 
 **Source:** Self-study, plus office hours (2026-10-12 and 2026-10-26) and cohort session 1 on LangGraph with business schemas (2026-09-29)
 
-**You are here:** stages 1 to 3 of 5 in the [LangGraph flow](./README.md#the-flow). Next: [business workflows](./business-workflows.md), then [agents with LangGraph](./agents-with-langgraph.md).
+**You are here:** stages 1 to 3 of 6 in the [LangGraph flow](./README.md#the-flow). Next: [business workflows](./business-workflows.md), then [agents with LangGraph](./agents-with-langgraph.md).
 
 **Read first:** [LangChain](../langchain/), [Agentic AI](../../agents/notes.md). See the [learning path](../../learning-tree.md#the-learning-path).
 

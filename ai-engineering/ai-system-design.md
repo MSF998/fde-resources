@@ -220,6 +220,10 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 
 **Common traps:** jumping to an agent, no way to measure quality, ignoring cost until the end, trusting the prompt to enforce security, and forgetting that retrieved text can contain instructions.
 
+## See a whole system built up
+
+[Production architecture in layers](./production-architecture-layers.md) adds authentication, limits, router, guardrails, ingestion, tools, memory and observability one layer at a time.
+
 ## Practise on worked designs
 
 | Design | What it teaches |

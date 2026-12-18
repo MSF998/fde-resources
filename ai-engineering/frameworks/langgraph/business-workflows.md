@@ -2,7 +2,7 @@
 
 **Source:** Cohort session on LangGraph with business schemas (2026-09-29), recap in the 2026-10-01 session
 
-**You are here:** stage 4 of 5 in the [LangGraph flow](./README.md#the-flow). Before this: [graph, state and routing](./notes.md). Next: [agents with LangGraph](./agents-with-langgraph.md).
+**You are here:** stage 4 of 6 in the [LangGraph flow](./README.md#the-flow). Before this: [graph, state and routing](./notes.md). Next: [agents with LangGraph](./agents-with-langgraph.md).
 
 **Read first:** [Graph, state and routing](./notes.md). See the [learning path](../../learning-tree.md#the-learning-path).
 

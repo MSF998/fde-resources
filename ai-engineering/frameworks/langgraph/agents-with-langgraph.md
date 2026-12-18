@@ -2,7 +2,7 @@
 
 **Source:** Office hours (2026-10-26) and cohort session 2 on building agents with LangGraph (2026-10-01)
 
-**You are here:** stage 5 of 5 in the [LangGraph flow](./README.md#the-flow). Before this: [business workflows](./business-workflows.md).
+**You are here:** stage 5 of 6 in the [LangGraph flow](./README.md#the-flow). Before this: [business workflows](./business-workflows.md). Next: [subgraphs and project layout](./subgraphs-and-project-layout.md).
 
 **Read first:** [Graph, state and routing](./notes.md), [Tool calling](../langchain/tools.md). See the [learning path](../../learning-tree.md#the-learning-path).
 

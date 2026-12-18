@@ -91,6 +91,27 @@ Do not push straight to production. People who do so are often the ones who regr
 
 **What counts as a test, and when.** Unit and sanity tests (are the LLM keys defined, do the key packages import, does the API start) run before or while building the image. Deployed system tests, load tests and regression tests run in staging against the running service. Evals fit here too: see [regression harness](../evals/evals.md#regression-harness).
 
+## Why Docker helps you scale
+
+**Source:** Cohort session (2026-10-13), a side discussion.
+
+A laptop you set up by hand (install the OS, Python, the database, copy the data, set passwords, start the server) is hard to repeat ten times. A **Dockerfile** is the written recipe: start `FROM` a base image (an OS, or an OS plus Python or PyTorch), then copy files and run the install steps. If any step fails, the image does not build, so every copy is the same.
+
+```mermaid
+flowchart LR
+    C["Clients"] --> LB["Load balancer"]
+    LB --> A["Server A<br/>same image"]
+    LB --> B["Server B<br/>same image"]
+    LB --> D["Server C<br/>same image"]
+```
+
+- **Scale out:** run several copies of the same image and put a **load balancer** in front. Clients talk to the balancer, not to one machine.
+- **Autoscaling and its trap:** the instructor scaled on CPU use. It was a poor signal, because launching a new instance took three or four minutes, and a burst of users could hang the fifth person. Pick a better signal, or keep spare capacity.
+- **Orchestrator:** when you run several kinds of service, you need something to start, kill and replace containers and connect them. That is **Kubernetes**, which one participant called the current standard. It restarts a failed container and scales the count up and down.
+- **Alternative:** a bootstrap or user-data script that sets up each new server also works. Docker is not the only way, but it is the repeatable one.
+
+**Two of my corrections.** A Dockerfile builds an **image**, and the platform runs **containers** from it. The session blurred "Docker launches the hardware" with what an autoscaler or orchestrator does. The image only describes the software.
+
 ## Gotchas
 
 - **Mac and ARM:** an image built on an Apple Silicon Mac is for ARM. Cloud Run needs a Linux x86-64 image, so the deploy fails. Build with `docker buildx build --platform linux/amd64`. It is slow the first time.

@@ -8,7 +8,7 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 | Prompting | [prompting](./prompting/) |
 | RAG | [rag](./rag/), [revision sheet](./rag/revision.md) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
-| Frameworks | [all](./frameworks/): [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [MCP](./frameworks/model-context-protocol/) |
+| Frameworks | [all](./frameworks/): [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [choosing a framework](./frameworks/choosing-a-framework.md), [Strands](./frameworks/strands-agents-sdk/), [MCP](./frameworks/model-context-protocol/) |
 | Evals | [evals](./evals/) |
 | Observability | [observability](./observability/) |
 | Cloud | [Amazon Bedrock and AgentCore](./cloud/amazon-bedrock/) |
