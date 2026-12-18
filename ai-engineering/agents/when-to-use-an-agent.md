@@ -93,6 +93,10 @@ For how these play out in practice (orchestrator and specialist, critic and refi
 
 **Interview line:** "I start from the use case: how predictable it is, how much oversight I can give, and the cost, latency and risk. I pick the least agency that works, a single agent first, and add a workflow, parallel or review pattern only when the task needs it."
 
+## Next
+
+**Next: [stage 3, agent loops](./agent-loops.md).** You have decided you need an agent. The next note shows what runs inside one.
+
 ## Quick Q&A
 
 | Question | Short answer |

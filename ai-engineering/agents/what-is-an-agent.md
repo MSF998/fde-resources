@@ -4,9 +4,9 @@
 
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 14
 
-**You are here:** stage 1 of 8 in the [agents flow](./README.md#the-flow). Next: [when to use an agent](./when-to-use-an-agent.md), whether your use case needs one at all.
+**You are here:** stage 1 of 8 in the [agents flow](./README.md#the-flow). This is the start. **Next: [stage 2, when to use an agent](./when-to-use-an-agent.md).**
 
-**Read first:** [Foundations](../foundations/), [Prompting](../prompting/), and [how a model calls tools](../frameworks/langchain/tool-calling.md#1-the-key-idea-the-model-does-not-call-functions). See the [learning path](../learning-tree.md#the-learning-path).
+**Before you start:** you only need to know that an LLM takes text in and gives text out. Everything else is explained here.
 
 What an agent is, the three parts it is built from, and the protocols that let it talk to people, to other agents and to tools.
 
@@ -18,17 +18,17 @@ flowchart LR
 
 ## 1. What an agent is
 
-An **AI agent** is an autonomous software entity powered by LLMs that processes natural language requests. It decides what to do next instead of following a fixed script. The loop it runs, and the patterns for it, are in [building agents](./agent-loops.md#the-agent-as-a-loop).
+An **AI agent** is an autonomous software entity powered by LLMs that processes natural language requests. It decides what to do next instead of following a fixed script. The loop it runs is covered in stage 3.
 
-**Agent or not?** A single model call, or a fixed chain of steps you wrote, is not an agent, because the code decides what happens next. It becomes agentic as the model gets more say. The levels are on the [agency spectrum](./when-to-use-an-agent.md#1-the-agency-spectrum), and [where my use case fits](./when-to-use-an-agent.md#2-where-does-my-use-case-fit) helps you decide whether you need one. The system around the model (tools, memory, guardrails) is the [harness](./harness-engineering/notes.md#1-what-a-harness-is).
+**Agent or not?** A single model call, or a fixed chain of steps you wrote, is not an agent, because the code decides what happens next. It becomes agentic as the model gets more say. The levels of freedom, and how to decide whether you need an agent at all, are the next note (stage 2). The system around the model (tools, memory, guardrails) is called the harness, covered in stage 7.
 
 It is built from three parts:
 
-| Part | What it is | Where to learn it |
+| Part | What it is | Examples |
 | --- | --- | --- |
-| **LLM** | The model that reasons and decides | [Foundations](../foundations/notes.md), [prompting](../prompting/) |
-| **Agentic framework** | The library that runs the loop, the tools and the state | [LangChain](../frameworks/langchain/), [LangGraph](../frameworks/langgraph/), [Strands](../frameworks/strands-agents-sdk/). To choose, see [choosing a framework](../frameworks/choosing-a-framework.md) |
-| **Agentic protocols** | The rules for how the agent talks to people, other agents and tools | Section 2 below, then [MCP](../frameworks/model-context-protocol/notes.md) |
+| **LLM** | The model that reasons and decides | Any chat model |
+| **Agentic framework** | The library that runs the loop, the tools and the state | LangChain, LangGraph, Strands |
+| **Agentic protocols** | The rules for how the agent talks to people, other agents and tools | Section 2 below |
 
 ## 2. Agentic protocols
 
@@ -37,8 +37,8 @@ It is built from three parts:
 | Protocol | It connects | What it does |
 | --- | --- | --- |
 | **AG-UI** | A human and an agent | Standardises how human instructions are handled and how UI updates are streamed back |
-| **A2A** (agent to agent) | An agent and another agent | Lets agents communicate to collaborate. The session compared it to TCP/IP. For mixed teams, see [A2A in choosing a framework](../frameworks/choosing-a-framework.md#2-mixed-teams-a2a) |
-| **MCP** (Model Context Protocol) | An agent and its tools and data | Standardises tool calls and context handling across different models. See [why MCP](../frameworks/model-context-protocol/notes.md#1-why-mcp-not-raw-apis) |
+| **A2A** (agent to agent) | An agent and another agent | Lets agents communicate to collaborate. The session compared it to TCP/IP |
+| **MCP** (Model Context Protocol) | An agent and its tools and data | Standardises tool calls and context handling across different models |
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 
 The diagram is my summary of the table above.
 
-**How mature are they?** In the cohort session on multi-agent systems, A2A handoff was described as not yet mature (buggy, and the hype had died down), so teams often hand off through a shared database or a workflow engine instead. See [session 4](./multi-agent-systems.md#orchestrator-and-specialist-pattern). I did not check the current state of A2A.
+**How mature are they?** In the cohort session on multi-agent systems, A2A handoff was described as not yet mature (buggy, and the hype had died down), so teams often hand off through a shared database or a workflow engine instead. This comes up again in stage 6. I did not check the current state of A2A.
 
 ## 3. MCP components
 
@@ -61,18 +61,13 @@ MCP is the one most projects use first. A server exposes three kinds of componen
 | **Resources** | Read-only data the server makes available, such as files or records |
 | **Prompt templates** | Reusable prompts with slots the user fills in, offered by the server |
 
-The MCP session later defined all three: a tool can change things, a resource is read-only, and a prompt template wraps a short user query with the system role and rules. The full detail is in [tools, resources, prompts](../frameworks/model-context-protocol/notes.md#3-tools-resources-prompts) and [host, client, server](../frameworks/model-context-protocol/notes.md#2-host-client-server). To build one, see [building a server](../frameworks/model-context-protocol/building-servers.md) and the [enterprise server](../frameworks/model-context-protocol/enterprise-servers.md).
+The MCP session later defined all three: a tool can change things, a resource is read-only, and a prompt template wraps a short user query with the system role and rules.
 
 **Interview line:** "An agent is an LLM, a framework that runs its loop, and protocols for how it talks. AG-UI connects it to people, A2A to other agents and MCP to tools and data."
 
-## Where next
+## Next
 
-| If you want to | Open |
-| --- | --- |
-| Decide whether you need an agent, and how much freedom to give it | [Agentic patterns](./when-to-use-an-agent.md) (next in the flow) |
-| See how one agent loops | [Agent loops](./agent-loops.md) |
-| Give it tools in code | [Tool calling](../frameworks/langchain/tool-calling.md) |
-| Build a whole project | [Sales agent](./applied-project-sales-agent.md) |
+**Next: [stage 2, when to use an agent](./when-to-use-an-agent.md).** Now you know what an agent is. The next note helps you decide whether your use case needs one, and how much freedom to give it.
 
 ## Quick Q&A
 
@@ -89,7 +84,7 @@ The MCP session later defined all three: a tool can change things, a resource is
 
 - **Restructured** from a nested outline into prose and tables, as the first note in the agents flow. The session's content is all kept.
 - **Added by me:** the stage line, the three-part table, the protocol table and diagram, the A2A maturity pointer, the interview line and the Q&A.
-- **Added in the link review:** the "Agent or not?" paragraph, the deeper links in the tables and the "Where next" table. The agent-or-not definition is a common one, not from the session.
+- **Added in the link review:** the "Agent or not?" paragraph. It is a common definition, not from the session. This note has no links to other sections on purpose, only the next stage, so the flow reads in one line.
 - **Gap:** the session gave no detail on AG-UI or A2A beyond one line each, so there is none here.
 
 ---
