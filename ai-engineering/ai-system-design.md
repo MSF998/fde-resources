@@ -47,8 +47,8 @@ Move down the table only when the row above fails your evals.
 | One model call | The input holds everything needed | Little |
 | Model call with retrieval (RAG) | Answers depend on your documents | An ingestion pipeline and a search store |
 | Fixed workflow of calls and tools | The steps are known in advance | More latency and calls |
-| [Agent](./agents/applied-ai-03-building-agents.md#what-an-agent-is) (model chooses the steps) | The path cannot be written in advance | Unpredictable cost, harder to test |
-| [Multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md#multi-agent-systems) | Separate contexts or parallel specialists clearly help | Coordination and much higher cost |
+| [Agent](./agents/agent-loops.md#the-agent-as-a-loop) (model chooses the steps) | The path cannot be written in advance | Unpredictable cost, harder to test |
+| [Multi-agent](./agents/multi-agent-systems.md#multi-agent-systems) | Separate contexts or parallel specialists clearly help | Coordination and much higher cost |
 
 ```mermaid
 flowchart TD
@@ -75,7 +75,7 @@ The model only knows its training data and what you put in front of it.
 - **Sources:** what goes in, who owns it, how it is updated and deleted.
 - **Retrieval:** chunking, keyword plus vector ([hybrid search](./rag/applied-ai-02-tool-use-and-rag.md#hybrid-search-and-reciprocal-rank-fusion)), re-ranking.
 - **Access control:** filter by permission at retrieval, so restricted data never reaches the model.
-- **Memory:** what persists across turns and sessions, and how you [keep the context small](./agents/applied-ai-04-memory-and-multi-agent.md#managing-the-context-window).
+- **Memory:** what persists across turns and sessions, and how you [keep the context small](./agents/agent-memory.md#managing-the-context-window).
 - **Freshness:** decide how stale an answer may be. Re-index on change (events) or on a schedule, store a version or timestamp with each chunk, and delete chunks when the source is deleted, or the model will quote a document that no longer exists.
 - **Many customers (multi-tenant):** put the tenant id on every chunk and every cache key, and filter on it at query time. One shared index with filters is cheapest. A separate index per tenant isolates better and costs more, so use it when contracts or regulation demand it. Never share a cache or memory across tenants.
 
@@ -109,9 +109,9 @@ For every component that calls a model, decide:
 | Context | What goes in, what stays out, what can be cached? |
 | Output | Structured format? How is it validated? |
 | Tools | Which actions, with [what schema](./rag/applied-ai-02-tool-use-and-rag.md#tool-schema-design)? Reversible or not? |
-| State | Can it [checkpoint and resume](./agents/applied-ai-03-building-agents.md#checkpoint-and-resume)? |
+| State | Can it [checkpoint and resume](./agents/making-agents-robust.md#checkpoint-and-resume)? |
 | Sync or async | Stream to a waiting user, or queue it? |
-| Guardrails and humans | What is checked before and after? Who [approves](./agents/applied-ai-03-building-agents.md#human-in-the-loop-hitl)? |
+| Guardrails and humans | What is checked before and after? Who [approves](./agents/making-agents-robust.md#human-in-the-loop-hitl)? |
 
 ## 6. Do the numbers
 

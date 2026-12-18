@@ -2,9 +2,9 @@
 
 **Source:** Cohort session "Agent loop and multi-agent with Gemini" (2026-12-07)
 
-**You are here:** stage 6 of 6 in the [agents flow](../README.md#the-flow), part 3 of 3 in the [harness flow](./README.md#the-flow). Before this: [Claude Code as a harness](./claude-code.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 3 of 3 in the [harness flow](./README.md#the-flow). Before this: [Claude Code as a harness](./claude-code.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
 
-**Read first:** [Harness engineering](./notes.md), [how one agent runs](../applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Harness engineering](./notes.md), [how one agent runs](../agent-loops.md). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what is the smallest working agent loop, which tools does a general coding agent need, and how do I add more than one agent?*
 
@@ -98,7 +98,7 @@ def run_agent(goal, tools, max_steps=8):
 
 **Limits on checking the tool choice.** A student's design: a runtime check that compares the tool called, its arguments and the schema against what you expect, and scores tool selection accuracy. The instructor agreed and added: capture wrong calls with hooks, or have a **reflection sub-agent** review a tool call before the run continues. He reported moving tool-call accuracy from about 85 to 90 percent to close to 100 with this (his own cases). The price is latency and tokens, so use it where accuracy matters.
 
-**Memory.** The session deliberately left memory out of the loop and promised it next time. It noted three kinds: session-only, learned from past failures, and personal preferences. Models tend to **over-index** on stored memories, so handle what gets stored outside the model's own judgement. See [memory](../applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4).
+**Memory.** The session deliberately left memory out of the loop and promised it next time. It noted three kinds: session-only, learned from past failures, and personal preferences. Models tend to **over-index** on stored memories, so handle what gets stored outside the model's own judgement. See [memory](../agent-memory.md).
 
 ## 4. General tools
 

@@ -2,9 +2,9 @@
 
 The system around the model. The notes are one flow, so read them in this order.
 
-**You are here:** stage 6 of 6 in the [agents flow](../README.md#the-flow). Before this: [several agents](../applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
 
-**Read first:** [Building agents](../applied-ai-03-building-agents.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agent loops](../agent-loops.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
 
 ## The flow
 

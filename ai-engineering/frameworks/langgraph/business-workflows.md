@@ -94,7 +94,7 @@ The question: if the graph fails halfway, do we ask the user for everything agai
 - **Key it by a user or session ID.** When the user returns tomorrow, load their saved state and resume.
 - **Validate and handle errors inside the node.** Retry, `try`/`except` and null checks are your code, not LangGraph's.
 
-> **Added by me:** LangGraph has a built-in way to save the state after every step, called a **checkpointer**, with a thread ID that plays the role of the session ID. The sessions did the saving by hand to show the idea. The general pattern of checkpoint and resume is in [Make it robust](../../agents/applied-ai-03-building-agents.md#part-2-make-it-robust-stage-3).
+> **Added by me:** LangGraph has a built-in way to save the state after every step, called a **checkpointer**, with a thread ID that plays the role of the session ID. The sessions did the saving by hand to show the idea. The general pattern of checkpoint and resume is in [Make it robust](../../agents/making-agents-robust.md).
 
 ### Plan for change requests
 

@@ -1,10 +1,10 @@
-# Agentic AI
+# What an agent is: parts and protocols
 
 **Source:** FDE course, technical session 14
 
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 14
 
-**You are here:** stage 1 of 6 in the [agents flow](./README.md#the-flow), part one. Next: [agentic patterns](./agentic-patterns.md) (where a use case fits), then [building agents](./applied-ai-03-building-agents.md).
+**You are here:** stage 1 of 8 in the [agents flow](./README.md#the-flow). Next: [when to use an agent](./when-to-use-an-agent.md), whether your use case needs one at all.
 
 **Read first:** [Foundations](../foundations/), [Prompting](../prompting/), and [how a model calls tools](../frameworks/langchain/tool-calling.md#1-the-key-idea-the-model-does-not-call-functions). See the [learning path](../learning-tree.md#the-learning-path).
 
@@ -18,9 +18,9 @@ flowchart LR
 
 ## 1. What an agent is
 
-An **AI agent** is an autonomous software entity powered by LLMs that processes natural language requests. It decides what to do next instead of following a fixed script. The loop it runs, and the patterns for it, are in [building agents](./applied-ai-03-building-agents.md#what-an-agent-is).
+An **AI agent** is an autonomous software entity powered by LLMs that processes natural language requests. It decides what to do next instead of following a fixed script. The loop it runs, and the patterns for it, are in [building agents](./agent-loops.md#the-agent-as-a-loop).
 
-**Agent or not?** A single model call, or a fixed chain of steps you wrote, is not an agent, because the code decides what happens next. It becomes agentic as the model gets more say. The levels are on the [agency spectrum](./agentic-patterns.md#1-the-agency-spectrum), and [where my use case fits](./agentic-patterns.md#2-where-does-my-use-case-fit) helps you decide whether you need one. The system around the model (tools, memory, guardrails) is the [harness](./harness-engineering/notes.md#1-what-a-harness-is).
+**Agent or not?** A single model call, or a fixed chain of steps you wrote, is not an agent, because the code decides what happens next. It becomes agentic as the model gets more say. The levels are on the [agency spectrum](./when-to-use-an-agent.md#1-the-agency-spectrum), and [where my use case fits](./when-to-use-an-agent.md#2-where-does-my-use-case-fit) helps you decide whether you need one. The system around the model (tools, memory, guardrails) is the [harness](./harness-engineering/notes.md#1-what-a-harness-is).
 
 It is built from three parts:
 
@@ -49,7 +49,7 @@ flowchart LR
 
 The diagram is my summary of the table above.
 
-**How mature are they?** In the cohort session on multi-agent systems, A2A handoff was described as not yet mature (buggy, and the hype had died down), so teams often hand off through a shared database or a workflow engine instead. See [session 4](./applied-ai-04-memory-and-multi-agent.md#orchestrator-and-specialist-pattern). I did not check the current state of A2A.
+**How mature are they?** In the cohort session on multi-agent systems, A2A handoff was described as not yet mature (buggy, and the hype had died down), so teams often hand off through a shared database or a workflow engine instead. See [session 4](./multi-agent-systems.md#orchestrator-and-specialist-pattern). I did not check the current state of A2A.
 
 ## 3. MCP components
 
@@ -69,8 +69,8 @@ The MCP session later defined all three: a tool can change things, a resource is
 
 | If you want to | Open |
 | --- | --- |
-| Decide whether you need an agent, and how much freedom to give it | [Agentic patterns](./agentic-patterns.md) (next in the flow) |
-| See how one agent loops | [Building agents, part 1](./applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2) |
+| Decide whether you need an agent, and how much freedom to give it | [Agentic patterns](./when-to-use-an-agent.md) (next in the flow) |
+| See how one agent loops | [Agent loops](./agent-loops.md) |
 | Give it tools in code | [Tool calling](../frameworks/langchain/tool-calling.md) |
 | Build a whole project | [Sales agent](./applied-project-sales-agent.md) |
 

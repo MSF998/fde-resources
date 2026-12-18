@@ -64,7 +64,7 @@ Memory is the same idea, done by hand first. The session did it manually so the 
 
 **Type hints do not check anything.** The state used `list[Union[HumanMessage, AIMessage]]`. The instructor showed that Python still lets a float into a `list[Union[str, int]]`, so the hint documents intent only. To enforce it you need validation code or Pydantic.
 
-For long conversations the history grows without limit. Ways to cut it are in [managing the context window](../../agents/applied-ai-04-memory-and-multi-agent.md#managing-the-context-window).
+For long conversations the history grows without limit. Ways to cut it are in [managing the context window](../../agents/agent-memory.md#managing-the-context-window).
 
 ## 4. Add tools and the agent loop
 
@@ -145,7 +145,7 @@ The questions asked after the session:
 | **Can agents from different frameworks talk?** | Yes, through the **A2A** protocol: one agent is the server and the other the client |
 | **Self-host or use a cloud agent service?** | It depends on cost and volume. A job that runs once in two months does not justify building and hosting a container for scaling |
 
-**Protocols versus patterns.** A student called MCP a "design pattern". The instructor's rule: a **design pattern** is an idea; a **framework** is the idea implemented in a language. MCP is more exactly a **protocol**, a published standard with libraries. See [agentic protocols](../../agents/notes.md#2-agentic-protocols).
+**Protocols versus patterns.** A student called MCP a "design pattern". The instructor's rule: a **design pattern** is an idea; a **framework** is the idea implemented in a language. MCP is more exactly a **protocol**, a published standard with libraries. See [agentic protocols](../../agents/what-is-an-agent.md#2-agentic-protocols).
 
 **Interview line:** "I build the agent as an agent node, a router and a tool node. The router checks the last message for tool calls, the tool node runs them, and the edge always returns to the model. Memory is a reducer on the messages, and RAG is a retriever exposed as a tool."
 

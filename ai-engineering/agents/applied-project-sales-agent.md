@@ -4,8 +4,8 @@
 
 A worked project in two halves. First, how a forward deployed engineer (FDE) discovers what to build for a chief sales officer. Second, how to build it: test the tools, add Redis memory, wire a tool-calling chain. It is the practical follow-up to [tool calling](../frameworks/langchain/tool-calling.md) and [production failure modes](../frameworks/langchain/production-failure-modes.md).
 
-**You are here:** applied project 1 of 2. Next: [the travel recovery agent](./applied-project-recovery-agent.md).
-**Read first:** [tool calling](../frameworks/langchain/tool-calling.md) and [agentic patterns](./agentic-patterns.md#3-the-work-backwards-method).
+**You are here:** stage 8 of 8 in the [agents flow](./README.md#the-flow), project 1 of 2. Before this: [the harness](./harness-engineering/). Next: [the travel recovery agent](./applied-project-recovery-agent.md).
+**Read first:** [tool calling](../frameworks/langchain/tool-calling.md) and [agentic patterns](./when-to-use-an-agent.md#3-the-work-backwards-method).
 
 ```mermaid
 flowchart LR

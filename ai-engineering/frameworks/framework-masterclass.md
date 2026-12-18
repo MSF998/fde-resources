@@ -5,7 +5,7 @@
 *Question this note answers: what does the same task look like in each framework, and what do I gain or lose with each?*
 
 **You are here:** a stand-alone deep dive. Before it: [subgraphs and project layout](./langgraph/subgraphs-and-project-layout.md). After it: [choosing a framework](./choosing-a-framework.md) for the interview version.
-**Read first:** [LangGraph notes](./langgraph/README.md) and [agentic patterns](../agents/agentic-patterns.md).
+**Read first:** [LangGraph notes](./langgraph/README.md) and [agentic patterns](../agents/when-to-use-an-agent.md).
 
 ```mermaid
 flowchart TD

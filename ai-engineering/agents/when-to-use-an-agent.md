@@ -1,10 +1,10 @@
-# Agentic Patterns
+# When to use an agent: spectrum, fit and design patterns
 
 **Source:** FDE course, technical session 14
 
-**You are here:** stage 1 of 6 in the [agents flow](./README.md#the-flow), part two. Before this: [Agentic AI](./notes.md). Next: [building agents](./applied-ai-03-building-agents.md), the loops one agent runs.
+**You are here:** stage 2 of 8 in the [agents flow](./README.md#the-flow). Before this: [what an agent is](./what-is-an-agent.md). Next: [agent loops](./agent-loops.md), how one agent runs.
 
-**Read first:** [Agentic AI](./notes.md). See the [learning path](../learning-tree.md#the-learning-path).
+**Read first:** [What an agent is](./what-is-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
 
 *Question this note answers: does my use case need an agent at all, and if so, which pattern?*
 
@@ -50,7 +50,7 @@ Start from what the use case must do, and work back to the design. It identifies
 | **Open-endedness** | Is it open-ended, with dynamic decisions? | Yes: **multi-agent** |
 | **Budget** | How much can each run cost? | Limits tokens, calls and agents |
 | **Latency and performance** | Can the use case tolerate delay, or does it need fast answers? | Fast answers rule out long loops |
-| **Risk** | Are the decisions high stakes? | Add a **human in the loop** for human judgement. See [HITL](./applied-ai-03-building-agents.md#human-in-the-loop-hitl) |
+| **Risk** | Are the decisions high stakes? | Add a **human in the loop** for human judgement. See [HITL](./making-agents-robust.md#human-in-the-loop-hitl) |
 
 ## 4. The design process
 
@@ -89,7 +89,7 @@ flowchart TD
 
 The chooser diagram is my summary of the table. It is a starting point, not a rule.
 
-For how these play out in practice (orchestrator and specialist, critic and refiner, mixture of agents, deadlock), see [session 4, part 2](./applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5). Critic and refiner is the same idea as review and critique.
+For how these play out in practice (orchestrator and specialist, critic and refiner, mixture of agents, deadlock), see [several agents](./multi-agent-systems.md). Critic and refiner is the same idea as review and critique.
 
 **Interview line:** "I start from the use case: how predictable it is, how much oversight I can give, and the cost, latency and risk. I pick the least agency that works, a single agent first, and add a workflow, parallel or review pattern only when the task needs it."
 

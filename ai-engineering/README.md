@@ -58,10 +58,10 @@ flowchart LR
 | My question | Go to |
 | --- | --- |
 | Where do I start on a new system? | [AI system design](./ai-system-design.md) |
-| Do I need RAG, or an agent, or neither? | [When to use RAG](./rag/when-to-use-rag.md), [agentic patterns](./agents/agentic-patterns.md#2-where-does-my-use-case-fit) |
+| Do I need RAG, or an agent, or neither? | [When to use RAG](./rag/when-to-use-rag.md), [when to use an agent](./agents/when-to-use-an-agent.md#2-where-does-my-use-case-fit) |
 | The answers are wrong or made up | [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md) |
 | Retrieval returns the wrong chunks | [Chunking](./rag/chunking-and-ingestion.md), [retrieval](./rag/retrieval.md) |
-| My agent loops, forgets, or fails halfway | [Loops and robustness](./agents/applied-ai-03-building-agents.md), [memory](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4), [harness: debug by symptom](./agents/harness-engineering/notes.md#4-debug-by-symptom) |
+| My agent loops, forgets, or fails halfway | [Loops](./agents/agent-loops.md), [robustness](./agents/making-agents-robust.md), [memory](./agents/agent-memory.md), [harness: debug by symptom](./agents/harness-engineering/notes.md#4-debug-by-symptom) |
 | Which framework should we use? | [Choosing a framework](./frameworks/choosing-a-framework.md) |
 | A tool call goes wrong | [Tool calling](./frameworks/langchain/tool-calling.md), [production failure modes](./frameworks/langchain/production-failure-modes.md) |
 | It works in a demo, what breaks at scale? | [Concepts at scale](./production-concepts-at-scale.md), [architecture in layers](./production-architecture-layers.md) |
@@ -89,11 +89,11 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - 4. [Retrieval at scale](./rag/retrieval-at-scale.md), [GraphRAG](./rag/graphrag.md)
   - [Session 2: tool use and RAG](./rag/applied-ai-02-tool-use-and-rag.md), [revision sheet](./rag/revision.md)
 - **Agents** ([folder](./agents/))
-  - 1. [Agentic AI](./agents/notes.md), [agentic patterns](./agents/agentic-patterns.md)
-  - 2 and 3. [Session 3: loops and robustness](./agents/applied-ai-03-building-agents.md)
-  - 4 and 5. [Session 4: memory and several agents](./agents/applied-ai-04-memory-and-multi-agent.md)
-  - 6. Harness: [overview](./agents/harness-engineering/notes.md), [Claude Code](./agents/harness-engineering/claude-code.md), [build an agent loop](./agents/harness-engineering/build-an-agent-loop.md), [resources](./agents/harness-engineering/resources.md)
-  - Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md)
+  - 1. [What an agent is](./agents/what-is-an-agent.md), 2. [when to use an agent](./agents/when-to-use-an-agent.md)
+  - 3. [Agent loops](./agents/agent-loops.md), 4. [making agents robust](./agents/making-agents-robust.md)
+  - 5. [Agent memory](./agents/agent-memory.md), 6. [several agents](./agents/multi-agent-systems.md)
+  - 7. Harness: [overview](./agents/harness-engineering/notes.md), [Claude Code](./agents/harness-engineering/claude-code.md), [build an agent loop](./agents/harness-engineering/build-an-agent-loop.md), [resources](./agents/harness-engineering/resources.md)
+  - 8. Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md)
 - **Frameworks** ([folder](./frameworks/))
   - LangChain ([folder](./frameworks/langchain/)): 1. [core abstractions](./frameworks/langchain/core-abstractions.md), 2. [tool calling](./frameworks/langchain/tool-calling.md), 3. [Pydantic and structured output](./frameworks/langchain/pydantic-and-structured-output.md), 4. [production failure modes](./frameworks/langchain/production-failure-modes.md). Code reference: [tools](./frameworks/langchain/tools.md), [notes](./frameworks/langchain/notes.md)
   - LangGraph ([folder](./frameworks/langgraph/)): [graph, state and routing](./frameworks/langgraph/notes.md), [building an agent](./frameworks/langgraph/agents-with-langgraph.md), [business workflows](./frameworks/langgraph/business-workflows.md), [subgraphs and project layout](./frameworks/langgraph/subgraphs-and-project-layout.md)

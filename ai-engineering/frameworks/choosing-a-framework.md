@@ -26,7 +26,7 @@ The same research, write and review problem was built in all three. Solving one 
 
 ## 2. Mixed teams: A2A
 
-If another team wrote an agent in CrewAI and yours is in LangGraph, they can still work together. The **agent to agent (A2A) protocol** lets one agent act as a server and another as a client, whatever the framework behind each. That is the point of the protocol. See [agentic protocols](../agents/notes.md#2-agentic-protocols).
+If another team wrote an agent in CrewAI and yours is in LangGraph, they can still work together. The **agent to agent (A2A) protocol** lets one agent act as a server and another as a client, whatever the framework behind each. That is the point of the protocol. See [agentic protocols](../agents/what-is-an-agent.md#2-agentic-protocols).
 
 ## 3. What to say in an interview
 

@@ -56,11 +56,11 @@ Add an **ingestion pipeline** that keeps the knowledge base fresh. When a policy
 
 ## 5. Tools and human control
 
-Tools reach dynamic data and take actions. Because actions can be risky, add **human in the loop** (a person approves before it happens) and **human on the loop** (a person watches and can step in). An agent loop ends when the task is finished, or when it needs a human. See [agents](./agents/notes.md).
+Tools reach dynamic data and take actions. Because actions can be risky, add **human in the loop** (a person approves before it happens) and **human on the loop** (a person watches and can step in). An agent loop ends when the task is finished, or when it needs a human. See [agents](./agents/what-is-an-agent.md).
 
 ## 6. Memory
 
-Add the memory types from [the memory notes](./agents/applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4). The model reads and writes them through tools. Memory is kept per user, so the token count and the stored facts are per user too.
+Add the memory types from [the memory notes](./agents/agent-memory.md). The model reads and writes them through tools. Memory is kept per user, so the token count and the stored facts are per user too.
 
 ## 7. Observability and evals
 

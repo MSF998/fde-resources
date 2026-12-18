@@ -2,7 +2,7 @@
 
 **Source:** Cohort session "Build your own agent harness 2" (2026-11-23)
 
-**You are here:** stage 6 of 6 in the [agents flow](../README.md#the-flow), part 2 of 3 in the [harness flow](./README.md#the-flow). Before this: [what a harness is](./notes.md). Next: [build an agent loop](./build-an-agent-loop.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 2 of 3 in the [harness flow](./README.md#the-flow). Before this: [what a harness is](./notes.md). Next: [build an agent loop](./build-an-agent-loop.md).
 
 **Read first:** [Harness engineering](./notes.md) (the six areas), [Model Context Protocol](../../frameworks/model-context-protocol/). See the [learning path](../../learning-tree.md#the-learning-path).
 
@@ -93,7 +93,7 @@ The **agent loop** controls the exchange between you, the model and the tools. I
 4. sends the result back,
 5. repeats until the work is done.
 
-This matches the quiz answer: look at the context, decide, use a tool, check the result, repeat. The [next note](./build-an-agent-loop.md) builds it by hand. For the named variants (observe, think, act; Ralph; ReAct; plan and execute) see [how one agent runs](../applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2).
+This matches the quiz answer: look at the context, decide, use a tool, check the result, repeat. The [next note](./build-an-agent-loop.md) builds it by hand. For the named variants (observe, think, act; Ralph; ReAct; plan and execute) see [how one agent runs](../agent-loops.md).
 
 **Session versus model call.** A **session** holds many **model calls**. Each call sends the context (history, tools, request) to the model and gets one response. Within a warm cache, resending is cheap. After it expires, the whole history goes again.
 

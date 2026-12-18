@@ -2,7 +2,7 @@
 
 From one model call to a tool-using chain you could ship. The notes are one flow, so read them in this order.
 
-**Read first:** [Agentic AI](../../agents/notes.md), [Prompting](../../prompting/). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agentic AI](../../agents/what-is-an-agent.md), [Prompting](../../prompting/). See the [learning path](../../learning-tree.md#the-learning-path).
 
 ## The flow
 

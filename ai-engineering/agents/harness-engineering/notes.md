@@ -2,9 +2,9 @@
 
 **Source:** FDE course, technical session 10 (2026-07-29), and the cohort session "Build your own agent harness 1" (2026-11-16)
 
-**You are here:** stage 6 of 6 in the [agents flow](../README.md#the-flow), part 1 of 3 in the [harness flow](./README.md#the-flow). Before this: [several agents](../applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5). Next: [Claude Code as a harness](./claude-code.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 1 of 3 in the [harness flow](./README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [Claude Code as a harness](./claude-code.md).
 
-**Read first:** [Building agents](../applied-ai-03-building-agents.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agent loops](../agent-loops.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what surrounds the model in a real agent, why is the model alone not enough, and how do I find which part is at fault?*
 
@@ -30,10 +30,10 @@ The harness is also where the job is. As an FDE or AI engineer, much of the work
 | --- | --- | --- |
 | System prompt | Sets the persona, rules and output | [Prompting](../../prompting/) |
 | Tool definitions | What the agent can do | [MCP](../../frameworks/model-context-protocol/) |
-| Memory | What it remembers and what stays in the context | [Memory](../applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4) |
-| Routing logic | Which agent or step runs next | [Several agents](../applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5) |
+| Memory | What it remembers and what stays in the context | [Memory](../agent-memory.md) |
+| Routing logic | Which agent or step runs next | [Several agents](../multi-agent-systems.md) |
 | Output validation | Checks before anything is acted on | [Make it reliable](../../prompting/applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3) |
-| Feedback loop | Results and errors go back to the model | [Agent loops](../applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2) |
+| Feedback loop | Results and errors go back to the model | [Agent loops](../agent-loops.md) |
 
 The later session regrouped the same ideas into six areas (section 3). Both lists describe the same thing, from the inside (parts) and from the behaviour (what goes wrong).
 
@@ -132,7 +132,7 @@ If you cannot say which area failed, you cannot fix it. The instructor's exercis
 | Failures are found only by users | **Evals and observability**: no data on what it did, or evals that do not match real use |
 | One flaky call wipes out a long run | **Constraints and recovery**: checkpoints and retries |
 
-Another quiz case: a 10 step job fails at step 9 because of a brief network error. A sound harness retries and resumes from a checkpoint, not from step 1. See [checkpoint and resume](../applied-ai-03-building-agents.md#checkpoint-and-resume).
+Another quiz case: a 10 step job fails at step 9 because of a brief network error. A sound harness retries and resumes from a checkpoint, not from step 1. See [checkpoint and resume](../making-agents-robust.md#checkpoint-and-resume).
 
 ## 5. Seeing what the harness did
 

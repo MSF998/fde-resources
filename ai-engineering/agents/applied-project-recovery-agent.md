@@ -4,7 +4,7 @@
 
 How to build an agent project with an AI coding agent without losing control. The running example is a recovery agent for a fictional travel API (called Travesky here, spelled differently in the transcript): when a booking is cancelled, the agent contacts the employee and helps rebook. The lesson is the method, not the travel domain.
 
-**You are here:** applied project 2 of 2. Previous: [the sales assistant agent](./applied-project-sales-agent.md).
+**You are here:** stage 8 of 8 in the [agents flow](./README.md#the-flow), project 2 of 2. Previous: [the sales assistant agent](./applied-project-sales-agent.md).
 **Read first:** [tool calling](../frameworks/langchain/tool-calling.md) and [harness engineering](./harness-engineering/notes.md).
 
 ```mermaid

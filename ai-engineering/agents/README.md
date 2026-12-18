@@ -1,66 +1,83 @@
 # Agents
 
-What agents are, how they loop, remember and work together. The notes form one flow, so read them in this order.
+What an agent is, how it runs, how it stays safe, how it remembers, how several work together, and how to build one. Eight stages, one note each. Read them in this order.
 
 ## The flow
 
+Each note opens with a "You are here" line that says the stage number, what comes before and what comes next.
+
 ```mermaid
-flowchart LR
-    S1["1. What and where: what an agent is, does my use case need one"] --> S2["2. One agent's loops: OTA, Ralph, ReAct, plan and execute"]
-    S2 --> S3["3. Make it robust: checkpoints, human in the loop"]
-    S3 --> S4["4. Memory: what it remembers"]
-    S4 --> S5["5. Several agents: orchestrator, critic, deadlock"]
-    S5 --> S6["6. The harness: the system around the model"]
+flowchart TD
+    A["1. What an agent is: parts and protocols"] --> B["2. Decide: do you need an agent, and how much freedom?"]
+    B --> C["3. One agent runs: loops"]
+    C --> D["4. Keep it alive: checkpoints, human in the loop"]
+    D --> E["5. Remember: memory and the context window"]
+    E --> F["6. Several agents: orchestrator, critic, deadlock"]
+    F --> G["7. Look inside: the harness"]
+    G --> H["8. Build it: two worked projects"]
 ```
 
-| Stage | Question it answers | Open | Done when you can |
-| --- | --- | --- | --- |
-| 1. What and where | What is an agent, and does my use case need one? | [Agentic AI](./notes.md), [Agentic patterns](./agentic-patterns.md) | Name an agent's three parts, say what AG-UI, A2A and MCP each connect, and pick a level on the agency spectrum |
-| 2. One agent's loops | How does one agent run? | [Session 3, part 1](./applied-ai-03-building-agents.md#part-1-how-one-agent-runs-stage-2) | Choose between OTA, Ralph, ReAct and plan and execute for a task |
-| 3. Make it robust | What if it crashes or a step is risky? | [Session 3, part 2](./applied-ai-03-building-agents.md#part-2-make-it-robust-stage-3) | Explain checkpoint and resume with idempotency, and four ways to add a human |
-| 4. Memory | What should it remember, and how do I keep the context small? | [Session 4, part 1](./applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4) | Name the memory types, and pick eviction, summarization or external storage |
-| 5. Several agents | When is one agent not enough? | [Session 4, part 2](./applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5) | Describe an orchestrator and specialists, and stop a deadlock |
-| 6. The harness | What surrounds the model, how do I find what failed, and how do I build one? | [Harness engineering](./harness-engineering/) (three parts) | Name the six areas of a harness, match a symptom to an area, and write a basic agent loop |
+| Stage | Open | What it covers |
+| --- | --- | --- |
+| 1. What an agent is | [What an agent is](./what-is-an-agent.md) | The three parts (model, framework, protocols), AG-UI, A2A and MCP, what an MCP server exposes |
+| 2. Decide | [When to use an agent](./when-to-use-an-agent.md) | The agency spectrum, where your use case fits, working backwards, the design process, design patterns |
+| 3. One agent runs | [Agent loops](./agent-loops.md) | OTA, Ralph, ReAct, plan and execute, and how to choose |
+| 4. Keep it alive | [Making agents robust](./making-agents-robust.md) | File system as context, checkpoint and resume, idempotency, human in the loop |
+| 5. Remember | [Agent memory](./agent-memory.md) | Memory types, eviction, summarization, external storage, writing and decaying memory |
+| 6. Several agents | [Several agents](./multi-agent-systems.md) | When to split, orchestrator and specialist, critic, mixture of agents, deadlock |
+| 7. Look inside | [Harness engineering](./harness-engineering/) | What surrounds the model, the six areas, debug by symptom, Claude Code, build a loop (three parts) |
+| 8. Build it | [Sales agent](./applied-project-sales-agent.md), [recovery agent](./applied-project-recovery-agent.md) | Discovery, tools, Redis memory, tool loop. PRD.md and architecture.md for an AI coding agent |
 
-After the flow, two applied projects put it to work: [a sales assistant agent](./applied-project-sales-agent.md) (discovery, tool testing, Redis memory, tool loop) and [a travel recovery agent](./applied-project-recovery-agent.md) (PRD.md and architecture.md for an AI coding agent).
+Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage 8 uses everything before it, so do the sales agent first. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md). They are good practice after stage 6.
 
-Sessions 3 and 4 are single files with two parts each, so you move between them. Each part ends with a "Next" line that tells you where to go. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md).
+## Where am I?
+
+| If you can already... | Start at |
+| --- | --- |
+| Say what an agent is and name its parts | Stage 2 |
+| Choose a loop for a task | Stage 4 |
+| Explain how an agent survives a crash | Stage 5 |
+| Pick a memory strategy | Stage 6 |
+| Decide between one agent and many | Stage 7 |
+| Name the six areas of a harness | Stage 8 |
 
 ## Jump to
 
-**Stage 1: What and where**
-- [What an agent is](./notes.md#1-what-an-agent-is), [agentic protocols](./notes.md#2-agentic-protocols), [MCP components](./notes.md#3-mcp-components)
-- [The agency spectrum](./agentic-patterns.md#1-the-agency-spectrum), [where my use case fits](./agentic-patterns.md#2-where-does-my-use-case-fit), [work backwards](./agentic-patterns.md#3-the-work-backwards-method), [design patterns](./agentic-patterns.md#5-agent-design-patterns)
+**1. What an agent is**
+- [What an agent is](./what-is-an-agent.md#1-what-an-agent-is), [agentic protocols](./what-is-an-agent.md#2-agentic-protocols), [MCP components](./what-is-an-agent.md#3-mcp-components)
 
-**Stage 2: One agent's loops**
-- [What an agent is (the loop)](./applied-ai-03-building-agents.md#what-an-agent-is), [the four loops at a glance](./applied-ai-03-building-agents.md#the-four-loops-at-a-glance)
-- [OTA](./applied-ai-03-building-agents.md#observe-think-act-ota-loop), [Ralph](./applied-ai-03-building-agents.md#ralph-loop), [OTA vs Ralph](./applied-ai-03-building-agents.md#ota-vs-ralph-how-to-choose), [ReAct](./applied-ai-03-building-agents.md#react-reason-and-act), [plan and execute](./applied-ai-03-building-agents.md#plan-and-execute)
+**2. Decide**
+- [The agency spectrum](./when-to-use-an-agent.md#1-the-agency-spectrum), [where my use case fits](./when-to-use-an-agent.md#2-where-does-my-use-case-fit), [work backwards](./when-to-use-an-agent.md#3-the-work-backwards-method), [design patterns](./when-to-use-an-agent.md#5-agent-design-patterns)
 
-**Stage 3: Make it robust**
-- [File system as context](./applied-ai-03-building-agents.md#file-system-as-context)
-- [Checkpoint and resume](./applied-ai-03-building-agents.md#checkpoint-and-resume)
-- [Human in the loop (HITL)](./applied-ai-03-building-agents.md#human-in-the-loop-hitl)
+**3. One agent runs**
+- [The four loops at a glance](./agent-loops.md#the-four-loops-at-a-glance)
+- [OTA](./agent-loops.md#observe-think-act-ota-loop), [Ralph](./agent-loops.md#ralph-loop), [OTA vs Ralph](./agent-loops.md#ota-vs-ralph-how-to-choose), [ReAct](./agent-loops.md#react-reason-and-act), [plan and execute](./agent-loops.md#plan-and-execute)
 
-**Stage 4: Memory**
-- [Memory types](./applied-ai-04-memory-and-multi-agent.md#memory-types)
-- [Managing the context window](./applied-ai-04-memory-and-multi-agent.md#managing-the-context-window)
-- [Compression, weighted retention and writing](./applied-ai-04-memory-and-multi-agent.md#memory-compression-weighted-retention-and-writing)
-- [Evolving memory demo](./applied-ai-04-memory-and-multi-agent.md#evolving-memory-demo)
+**4. Keep it alive**
+- [File system as context](./making-agents-robust.md#file-system-as-context)
+- [Checkpoint and resume](./making-agents-robust.md#checkpoint-and-resume)
+- [Human in the loop (HITL)](./making-agents-robust.md#human-in-the-loop-hitl)
 
-**Stage 5: Several agents**
-- [Multi-agent systems](./applied-ai-04-memory-and-multi-agent.md#multi-agent-systems)
-- [Orchestrator and specialist](./applied-ai-04-memory-and-multi-agent.md#orchestrator-and-specialist-pattern)
-- [Critic and refiner, mixture of agents, deadlock](./applied-ai-04-memory-and-multi-agent.md#critic-and-refiner-mixture-of-agents-deadlock)
+**5. Remember**
+- [Memory types](./agent-memory.md#memory-types)
+- [Managing the context window](./agent-memory.md#managing-the-context-window)
+- [Compression, weighted retention and writing](./agent-memory.md#memory-compression-weighted-retention-and-writing)
+- [Evolving memory demo](./agent-memory.md#evolving-memory-demo)
 
-**Stage 6: The harness**
+**6. Several agents**
+- [Multi-agent systems](./multi-agent-systems.md#multi-agent-systems)
+- [Orchestrator and specialist](./multi-agent-systems.md#orchestrator-and-specialist-pattern)
+- [Critic and refiner, mixture of agents, deadlock](./multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock)
+
+**7. Look inside**
 - [What a harness is](./harness-engineering/notes.md#1-what-a-harness-is), [the six areas](./harness-engineering/notes.md#3-the-six-areas), [debug by symptom](./harness-engineering/notes.md#4-debug-by-symptom), [seeing what it did](./harness-engineering/notes.md#5-seeing-what-the-harness-did)
 - [Claude Code as a harness](./harness-engineering/claude-code.md), [build an agent loop](./harness-engineering/build-an-agent-loop.md)
 
-**Applied projects**
+**8. Build it**
 - [Discovery](./applied-project-sales-agent.md#1-discovery-finding-the-problem), [two-layer check](./applied-project-sales-agent.md#2-the-two-layer-check-before-you-build), [Redis memory per lead](./applied-project-sales-agent.md#5-memory-one-thread-per-lead)
 - [Two mindsets](./applied-project-recovery-agent.md#1-two-mindsets), [PRD.md](./applied-project-recovery-agent.md#2-prdmd-for-an-ai-coding-agent), [architecture.md](./applied-project-recovery-agent.md#3-architecturemd)
 
-**Quick Q&A:** [Agentic AI](./notes.md#quick-qa), [patterns](./agentic-patterns.md#quick-qa), [session 3](./applied-ai-03-building-agents.md#quick-qa), [session 4](./applied-ai-04-memory-and-multi-agent.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
+**Quick Q&A:** [what an agent is](./what-is-an-agent.md#quick-qa), [when to use](./when-to-use-an-agent.md#quick-qa), [loops](./agent-loops.md#quick-qa), [robust](./making-agents-robust.md#quick-qa), [memory](./agent-memory.md#quick-qa), [several agents](./multi-agent-systems.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
 
 ## Check yourself
 
@@ -75,12 +92,13 @@ Answer from memory, then open the notes.
 7. What does an orchestrator do, and how do you stop two agents from deadlocking?
 8. What is a harness, what are its six areas, and how does a trace differ from a span?
 9. What stops an agent loop, and when are several agents overkill?
+10. For a new project, what do you test first, and what goes in the PRD?
 
 ## Related
 
-- [Frameworks](../frameworks/)
-- [AgentCore](../cloud/amazon-bedrock/)
-- [Observability](../observability/)
+- [Frameworks](../frameworks/): LangChain, LangGraph and others that run these loops
+- [AgentCore](../cloud/amazon-bedrock/): where agents run on AWS
+- [Observability](../observability/): seeing what an agent did
 
 ---
 

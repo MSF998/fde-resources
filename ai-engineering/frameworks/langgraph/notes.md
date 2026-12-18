@@ -4,7 +4,7 @@
 
 **You are here:** stages 1 to 3 of 6 in the [LangGraph flow](./README.md#the-flow). Next: [business workflows](./business-workflows.md), then [agents with LangGraph](./agents-with-langgraph.md).
 
-**Read first:** [LangChain](../langchain/), [Agentic AI](../../agents/notes.md). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [LangChain](../langchain/), [Agentic AI](../../agents/what-is-an-agent.md). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: how do I model a workflow as a graph that LangGraph can run?*
 

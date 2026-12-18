@@ -1,30 +1,21 @@
-# Session 4: Memory and multi-agent systems
+# Agent memory and the context window
 
-**Source:** Applied AI cohort, session 4
+**Source:** Applied AI cohort, session 4 (part 1)
 
-**You are here:** stages 4 and 5 of 6 in the [agents flow](./README.md#the-flow). Before this: [building agents](./applied-ai-03-building-agents.md) (stages 2 and 3). Next: [harness engineering](./harness-engineering/) (stage 6).
+**You are here:** stage 5 of 8 in the [agents flow](./README.md#the-flow). Before this: [making agents robust](./making-agents-robust.md). Next: [several agents](./multi-agent-systems.md).
 
-**Read first:** [Building agents](./applied-ai-03-building-agents.md). See the [learning path](../learning-tree.md#the-learning-path).
+**Read first:** [Agent loops](./agent-loops.md). See the [learning path](../learning-tree.md#the-learning-path).
 
-Memory types, managing the context window and evolving memory (part 1), then multi-agent patterns: orchestrator and specialist, critic and refiner, mixture of agents, deadlock (part 2). The incident auto-remediation design now lives in [worked designs](../evals/worked-designs.md#system-design-incident-auto-remediation).
+*Question this note answers: what should an agent remember, where, and how do I stop the context from overflowing?*
 
 ```mermaid
 flowchart LR
-    A["Part 1: Memory (stage 4)"] --> B["Part 2: Several agents (stage 5)"]
-    A --> A1[Memory types]
-    A --> A2[Managing the context window]
-    A --> A3[Compression, retention and writing]
-    A --> A4[Evolving memory]
-    B --> B1[Multi-agent systems]
-    B --> B2[Orchestrator and specialist]
-    B --> B3[Critic, mixture, deadlock]
+    A[Memory types] --> B[Managing the context window]
+    B --> C[Compression, retention and writing]
+    C --> D[Evolving memory demo]
 ```
 
-## Part 1: Memory (stage 4)
-
-*Question this part answers: what should an agent remember, where, and how do I stop the context from overflowing?*
-
-### Memory types
+## Memory types
 
 Memory is the hottest topic, and it looks easy because it resembles CRUD plus retrieval. The hard part is deciding what to store, what to retrieve and when.
 
@@ -43,7 +34,7 @@ Memory is the hottest topic, and it looks easy because it resembles CRUD plus re
 
 **Interview line:** "I pick the memory store per use case: keys for named facts, vectors for fuzzy recall, episodic extraction for decisions and events. I do not default to a vector DB."
 
-### Managing the context window
+## Managing the context window
 
 What fills the context: system prompt, tool definitions, user messages, model replies, file contents, and intermediate reasoning. There is no one right strategy.
 
@@ -71,7 +62,7 @@ The table is my summary of the details below.
 
 **Interview line:** "I choose eviction when the workflow is deterministic, summarization with a task-specific prompt as the general default, and external retrieval when facts must not be lost. I add recall evals to catch regressions."
 
-### Memory compression, weighted retention and writing
+## Memory compression, weighted retention and writing
 
 - **Structured summaries:** ask for a fixed output, for example decisions, open items, key numbers. This suits meeting notes or Jira tickets (create tickets only after human review). Hierarchical consolidation: extract per chunk (for example every 10 minutes), then merge at the end.
 - **Weighted retention:** mimic human forgetting for preferences. Score decays exponentially with time (e to the minus x) and below a small threshold (for example 0.001) the memory is forgotten. A user who said "I like Java" and later "I like Go" should get Go. Frequently accessed memories decay slower (LFU-style), and critical events (marriage, a baby) or "remember this" never decay. Facts such as "New Delhi is the capital of India" do not decay, only preferences do. The instructor's untested idea: a PageRank-like weight for linked memories.
@@ -81,7 +72,7 @@ The table is my summary of the details below.
 
 **Interview line:** "I only persist memories that change future behavior, give them canonical keys and provenance, and decay preferences over time while keeping facts and critical events."
 
-### Evolving memory demo
+## Evolving memory demo
 
 An LLM reads each user message and outputs operations (ADD, UPSERT, DELETE) on a memory graph of subject, relation, object triples. Examples: "I am an engineer in Bangalore" creates two facts. "I moved to Bangalore" upserts a location. "Principal engineer at Razorpay" upserts the job. "I code in Python" then "I use Rust" correctly adds both.
 
@@ -93,49 +84,7 @@ An LLM reads each user message and outputs operations (ADD, UPSERT, DELETE) on a
 
 **Interview line:** "Memory extraction is an LLM that emits add, upsert and delete operations on a constrained schema, run asynchronously on batches with a cheap model, and evaluated, because it makes mistakes."
 
-**Next:** part 2, what changes when several agents share the work.
-
-## Part 2: Several agents (stage 5)
-
-*Question this part answers: when is one agent not enough, and how do agents work together without going wrong?*
-
-Before reading further, the pattern names (workflow, parallel, loop, review and critique) are explained in [agentic patterns](./agentic-patterns.md#5-agent-design-patterns). The protocols agents use to talk (A2A, AG-UI, MCP) are in [Agentic AI](./notes.md#2-agentic-protocols).
-
-### Multi-agent systems
-
-Treat agents like microservices: each has one job, its own tools, context, and even its own model. The cost is complexity, tokens and a handoff problem.
-
-- **Use multi-agent when** the task splits into independent parallel sub-tasks, different models suit different parts (planning on Opus, execution on Sonnet, multilingual on another), you want tool isolation (a metrics agent has no log tools) or clear responsibilities (refund, shipping, Go reviewer, Java reviewer).
-- **Agents vs skills:** skills inside one agent work if the agents share tools. Use separate agents when you need role-based access control or isolation. Skills need an agent SDK that runs the loop for you.
-- **Handoff** is not a tool call to an external system. The orchestrator starts a sub-agent that runs its own agentic loop (a Python subprocess, a goroutine, or a separate worker) and returns only its final output. The orchestrator should not peek at the sub-agent's internals.
-
-**Interview line:** "I split into agents for parallelism, specialization or tool isolation, and I treat each as a microservice that returns one final result."
-
-### Orchestrator and specialist pattern
-
-An orchestrator plans and splits the task, hands sub-tasks to specialist agents, collects their outputs into its own context, and decides what next. Examples: ticket triage (payment agent, refund agent) and incident triage (metrics, logs and code agents run in parallel).
-
-**Demo (deep research on why Pluto stopped being a planet):**
-
-- A planner agent returns a Pydantic schema: 2 to 3 sub-tasks, each with a title, description and agent type (web search or self-knowledge), complementary and non-overlapping.
-- Each sub-task runs through the same function with different system instructions. asyncio.gather runs them in parallel (scatter and gather, like WaitGroup.wait or joining threads).
-- A critic agent reviews the reports for gaps and conflicts, then a synthesizer writes the final report.
-
-**Across machines:** write sub-tasks to a shared database and have workers poll for tasks, or use a durable engine (Temporal, Airflow DAGs, n8n, Agno, DBOS). A2A handoff was not yet mature (buggy, hype died down). Waiting for all sub-tasks should be a plain polling loop in code, not an LLM tool call that burns tokens.
-
-**Deterministic vs agentic orchestration:** use the LLM for intelligence, not orchestration. If you know the flow, code it in a workflow engine. A flow that is deterministic (identify the language, then pick one of a fixed set of agents) is fine, but an agent that spawns 10 or 1,000 others has no predictable SLO. Start with skills and an agent SDK in the MVP, then convert stable parts to deterministic workflows when cost and scale demand it. Agent SDK runs can be much slower and costlier.
-
-**Interview line:** "An orchestrator emits a structured plan, sub-agents run in parallel with their own contexts, and I gather results. If the flow is known I put it in a workflow engine, not in an LLM loop."
-
-### Critic and refiner, mixture of agents, deadlock
-
-- **Critic and refiner:** one agent critiques the output (factual accuracy via web search, format, query performance), another fixes it. Each can be a full loop. Use where correctness matters more than speed, since it costs tokens and time. The same idea as the fact-checking system from session 1. People tend to ignore AI code review comments if the critic does not add value.
-- **Mixture of agents:** run the same task on several agents or models (for example three deep-research agents), then a synthesizer merges the best parts. Expensive. Evals tell you whether it is worth it.
-- **Deadlock:** agent A hands off to B and B hands back to A forever. Example: the refund agent says "if damaged, confirm fault with shipping", and the shipping agent says "if refund requested, confirm approval with refund agent first". Different teams own each prompt. Fixes: cap iterations, set convergence criteria (block a third repeat, or default to a decision), or run a supervisor that polls the delegation table and detects cycles deterministically or by asking an LLM. Make prompts unambiguous.
-
-**Interview line:** "I cap every loop and add cycle detection or a supervisor for any agents that can delegate to each other, and use critic loops only where correctness justifies the cost."
-
-**Next:** [harness engineering](./harness-engineering/), the system around all of this. To see a multi-agent design in full, read [incident auto-remediation](../evals/worked-designs.md#system-design-incident-auto-remediation).
+**Next:** [several agents](./multi-agent-systems.md): what changes when more than one agent shares the work.
 
 ## Quick Q&A
 
@@ -147,23 +96,12 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 | How do you decide what to store in memory? | Only what changes future behavior. Avoid noise that lowers retrieval precision |
 | How do you handle preferences that change? | Upsert single-valued relations, decay preferences over time, keep facts and critical events |
 | Why not call an LLM for every message to extract memory? | Cost. Batch it, use a cheaper model or NER, and run it asynchronously |
-| Why multi-agent? | Parallelism, specialization, tool isolation and ownership. Like microservices |
-| Agents vs skills? | Skills within one agent if tools are shared. Agents when you need isolation or access control |
-| How do agents hand off across machines? | Shared state in a database with polling workers, or Temporal, Airflow or n8n. A2A is immature |
-| LLM orchestration or a workflow engine? | The LLM for intelligence, the engine for orchestration when the flow is known, for predictability and cost |
-| What is a deadlock in agents and how do you fix it? | Agents delegate to each other forever. Cap iterations, convergence rules, or a supervisor with cycle detection |
-| When use critic and refiner or mixture of agents? | When correctness justifies the extra tokens and latency, and evals show a gain |
-
-The two incident-system questions (sizing, and staying safe in an outage) moved with the design to [worked designs](../evals/worked-designs.md#quick-qa).
 
 ## Notes
 
-- **Restructured** into two parts to match the agents flow: memory (stage 4) and several agents (stage 5). The content is the session's. Headings keep their names, so existing links still work.
-- **Moved out:** the incident auto-remediation design now lives in [worked designs](../evals/worked-designs.md#system-design-incident-auto-remediation), with a flow diagram I added.
-- **Left out:** the "Next session preview" paragraph, which only listed the topics of later sessions (evals, a code reviewer, self-updating docs). They have their own notes.
-- **Added by me:** the stage map, the context-strategy table (a summary of the bullets below it) and the pointers to agentic patterns and protocols.
-- **Gap:** the A2A handoff was called immature in the session. I did not check the current state of the protocol.
+- **Split out** of the old "Session 4: memory and multi-agent" note. This is the first half (memory). Headings keep their names.
+- **Added by me:** the context-strategy table (a summary of the bullets below it).
 
 ---
 
-[Agents](./README.md) · [Home](../../README.md)
+[Agents](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)

@@ -4,7 +4,7 @@
 
 **You are here:** stages 1 to 3 of 5 in the [MCP flow](./README.md#the-flow). Next: [building a server and client](./building-servers.md).
 
-**Read first:** [Agentic AI](../../agents/notes.md) (what a tool is for an agent) and [LangChain](../langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agentic AI](../../agents/what-is-an-agent.md) (what a tool is for an agent) and [LangChain](../langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what is MCP, why use it instead of calling APIs directly, who talks to whom, and what can a server offer?*
 
