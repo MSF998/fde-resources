@@ -97,12 +97,14 @@ flowchart LR
     T[Trunk: system design] --> L0[0 Foundations]
     L0 --> L1[1 Prompting]
     L1 --> L2[2 RAG]
-    L2 --> L3[3 Agents: 3.1 to 3.6]
+    L2 --> L3[3 Agents: stages 1 to 6]
     L3 --> L4[4 Frameworks]
     L4 --> L5[5 Production]
     L5 --> L6[6 Cloud and deploy]
     L6 --> L7[7 Delivery]
 ```
+
+The [agents folder](./agents/README.md#the-flow) has eight stages. They are spread across the path, because later stages need other layers first: stages 1 to 6 are layer 3, stage 8 (build it) comes after the frameworks in layer 4, and stage 7 (the harness) is part of layer 5.
 
 Each layer ends with a check and a small build. If you can answer the check and finish the build, move on.
 
@@ -112,14 +114,13 @@ Each layer ends with a check and a small build. If you can answer the check and 
 | 0 | 1. [Foundations](./foundations/) | none | Explain what an LLM is, the context window, context rot, and why RAG and agents exist | Explain it aloud in two minutes |
 | 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
 | 2 | 1. [RAG](./rag/), stages 1 to 8 in its README. 2. [RAG revision sheet](./rag/revision.md) | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
-| 3.1 | [What an agent is](./agents/what-is-an-agent.md#1-what-an-agent-is), then [when to use an agent](./agents/when-to-use-an-agent.md) (stages 1 and 2) | none | Name an agent's three parts, say what AG-UI, A2A and MCP connect, and decide whether a use case needs an agent | Place one use case on the agency spectrum |
+| 3.1 | [What an agent is](./agents/what-is-an-agent.md#1-what-an-agent-is), then [when to use an agent](./agents/when-to-use-an-agent.md) (agents stages 1 and 2) | none | Name an agent's three parts, say what AG-UI, A2A and MCP connect, and decide whether a use case needs an agent | Place one use case on the agency spectrum |
 | 3.2 | [Agent loops](./agents/agent-loops.md) (stage 3): OTA, Ralph, ReAct, plan and execute | none | Choose a loop for a task and say what stops it | Write the loop for one task in plain steps |
 | 3.3 | [Making agents robust](./agents/making-agents-robust.md) (stage 4): checkpoint, idempotency, human in the loop | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain how an agent survives a crash, and name four ways to add a human | Mark which steps must be idempotent |
-| 3.4 | [Agent memory](./agents/agent-memory.md) (stage 5): types, context window, eviction, summarization | none | Pick eviction, summarization or external storage for a case | Choose a memory type for the sales agent |
+| 3.4 | [Agent memory](./agents/agent-memory.md) (stage 5): types, context window, eviction, summarization | none | Pick eviction, summarization or external storage for a case | Choose a memory type for a support agent |
 | 3.5 | [Several agents](./agents/multi-agent-systems.md) (stage 6): orchestrator, critic, deadlock | none | Say when one agent is enough, and stop two agents deadlocking | Argue for one agent or many on one case |
-| 3.6 | Applied projects (stage 8): [sales agent](./agents/applied-project-sales-agent.md) first, then [recovery agent](./agents/applied-project-recovery-agent.md) | Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Scope a small agent project, test each tool alone, and write a PRD with a definition of done | The test-each-tool-first exercise from the sales agent |
-| 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, connect a tool through MCP, and pick between LangGraph, CrewAI and AutoGen for a team | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md) |
-| 5 | 1. [Harness engineering](./agents/harness-engineering/). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
+| 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md). 5. Build it (agents stage 8): [sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md) | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and AutoGen, and scope a small agent project with a PRD and a definition of done | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent |
+| 5 | 1. [Harness engineering](./agents/harness-engineering/) (agents stage 7). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
 | 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./cloud/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
 | 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
 
