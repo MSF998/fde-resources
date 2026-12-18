@@ -290,4 +290,4 @@ How to decide is what the rest of the course teaches. See [how to approach AI sy
 
 ---
 
-[Foundations](./README.md) · [Home](../../README.md)
+[Foundations](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)
