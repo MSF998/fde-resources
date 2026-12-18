@@ -4,8 +4,6 @@
 
 **You are here:** stage 5 of 8 in the [agents flow](./README.md#the-flow). Before this: [making agents robust](./making-agents-robust.md). Next: [several agents](./multi-agent-systems.md).
 
-**Read first:** [Agent loops](./agent-loops.md). See the [learning path](../learning-tree.md#the-learning-path).
-
 *Question this note answers: what should an agent remember, where, and how do I stop the context from overflowing?*
 
 ```mermaid
@@ -84,7 +82,7 @@ An LLM reads each user message and outputs operations (ADD, UPSERT, DELETE) on a
 
 **Interview line:** "Memory extraction is an LLM that emits add, upsert and delete operations on a constrained schema, run asynchronously on batches with a cheap model, and evaluated, because it makes mistakes."
 
-**Next:** [several agents](./multi-agent-systems.md): what changes when more than one agent shares the work.
+**Next: [stage 6, several agents](./multi-agent-systems.md).** It covers what changes when more than one agent shares the work.
 
 ## Quick Q&A
 

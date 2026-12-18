@@ -4,8 +4,6 @@
 
 **You are here:** stage 6 of 8 in the [agents flow](./README.md#the-flow). Before this: [agent memory](./agent-memory.md). Next: [harness engineering](./harness-engineering/).
 
-**Read first:** [Agent loops](./agent-loops.md), [agent memory](./agent-memory.md). See the [learning path](../learning-tree.md#the-learning-path).
-
 *Question this note answers: when is one agent not enough, and how do agents work together without going wrong?*
 
 ```mermaid
@@ -16,7 +14,7 @@ flowchart LR
     B --> E[Deadlock]
 ```
 
-Before reading further, the pattern names (workflow, parallel, loop, review and critique) are explained in [agentic patterns](./when-to-use-an-agent.md#5-agent-design-patterns). The protocols agents use to talk (A2A, AG-UI, MCP) are in [Agentic AI](./what-is-an-agent.md#2-agentic-protocols).
+The pattern names (workflow, parallel, loop, review and critique) came in stage 2, and the protocols agents use to talk (A2A, AG-UI, MCP) in stage 1.
 
 ## Multi-agent systems
 
@@ -52,7 +50,7 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 
 **Interview line:** "I cap every loop and add cycle detection or a supervisor for any agents that can delegate to each other, and use critic loops only where correctness justifies the cost."
 
-**Next:** [harness engineering](./harness-engineering/), the system around all of this. To see a multi-agent design in full, read [incident auto-remediation](../evals/worked-designs.md#system-design-incident-auto-remediation).
+**Next: [stage 7, harness engineering](./harness-engineering/).** It covers the system around all of this.
 
 ## Quick Q&A
 
@@ -65,12 +63,10 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 | What is a deadlock in agents and how do you fix it? | Agents delegate to each other forever. Cap iterations, convergence rules, or a supervisor with cycle detection |
 | When use critic and refiner or mixture of agents? | When correctness justifies the extra tokens and latency, and evals show a gain |
 
-The two incident-system questions (sizing, and staying safe in an outage) moved with the design to [worked designs](../evals/worked-designs.md#quick-qa).
-
 ## Notes
 
 - **Split out** of the old "Session 4: memory and multi-agent" note. This is the second half. Headings keep their names.
-- **Moved out:** the incident auto-remediation design lives in [worked designs](../evals/worked-designs.md#system-design-incident-auto-remediation).
+- **Moved out:** the incident auto-remediation design lives in the worked designs note, which is not part of this flow.
 - **Added by me:** the diagram above and the pointers to agentic patterns and protocols.
 - **Gap:** the A2A handoff was called immature in the session. I did not check the current state of the protocol.
 

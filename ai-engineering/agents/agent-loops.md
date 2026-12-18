@@ -4,8 +4,6 @@
 
 **You are here:** stage 3 of 8 in the [agents flow](./README.md#the-flow). Before this: [when to use an agent](./when-to-use-an-agent.md). Next: [making agents robust](./making-agents-robust.md).
 
-**Read first:** [What an agent is](./what-is-an-agent.md), [Prompting](../prompting/). See the [learning path](../learning-tree.md#the-learning-path).
-
 *Question this note answers: what does the loop inside an agent look like, and which loop do I pick?*
 
 ```mermaid
@@ -23,7 +21,7 @@ An agent is multiple LLM calls in a while loop until the task is finished. It us
 
 - Claude Agent SDK and the Anti-gravity SDK already wrap these loops (Claude Code and Gemini CLI use them). Writing your own loop works with any model and uses far fewer tokens.
 - Measured in the class: the same task took about 12 to 13 seconds in a hand-written loop and 2 to 2.5 minutes in the Agent SDK, because the SDK does a lot more.
-- Most real agents are loops inside loops. The "harness" people talk about is exactly that. See [harness engineering](./harness-engineering/).
+- Most real agents are loops inside loops. The "harness" people talk about is exactly that. This is covered in stage 7.
 
 **Interview line:** "An agent is an LLM in a loop with tools and an exit condition. I choose the loop pattern for the task, cap the iterations, and decide what goes back into the context."
 
@@ -113,7 +111,7 @@ Break the task into sub-tasks first, then execute them one by one. A human can r
 
 **Interview line:** "I plan first when the task splits cleanly and run an OTA or ReAct loop inside each step. For open-ended problems I go straight to ReAct."
 
-**Next:** [making agents robust](./making-agents-robust.md): what keeps the loop alive and safe.
+**Next: [stage 4, making agents robust](./making-agents-robust.md).** It covers what keeps the loop alive and safe.
 
 ## Quick Q&A
 

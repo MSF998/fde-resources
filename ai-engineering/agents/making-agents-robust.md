@@ -4,8 +4,6 @@
 
 **You are here:** stage 4 of 8 in the [agents flow](./README.md#the-flow). Before this: [agent loops](./agent-loops.md). Next: [agent memory](./agent-memory.md).
 
-**Read first:** [Agent loops](./agent-loops.md). See the [learning path](../learning-tree.md#the-learning-path).
-
 *Question this note answers: what happens when the run crashes, the context fills up, or a step is risky?*
 
 ```mermaid
@@ -66,7 +64,7 @@ Do not trust the LLM blindly when stakes are high. Frameworks that give you dura
 
 **Interview line:** "I use HITL for high-stakes steps through approval gates, queues or a request-human-input tool, and back it with deterministic validation, because system prompts alone are not guardrails."
 
-**Next:** [agent memory](./agent-memory.md), then [several agents](./multi-agent-systems.md). To see these loops in a full design, read [paper to code](../evals/worked-designs.md#system-design-paper-to-code).
+**Next: [stage 5, agent memory](./agent-memory.md).** It covers what an agent remembers and how to keep the context from overflowing.
 
 ## Quick Q&A
 
@@ -75,15 +73,13 @@ Do not trust the LLM blindly when stakes are high. Frameworks that give you dura
 | Why checkpoint and resume? | Crashes and deploys happen mid-run. Save cost and avoid repeating side effects, using idempotency keys |
 | What do you save in a checkpoint? | The full message history, plus metadata like model config, task definition and file timestamps |
 | How do you implement HITL? | Blocking input, polling, approval queues, tool interception, or a human-input tool |
-| How do you run LLM-generated code safely? | Sandbox it in Docker or a subprocess, with a restricted executor tool instead of full bash. See [paper to code](../evals/worked-designs.md#system-design-paper-to-code) |
+| How do you run LLM-generated code safely? | Sandbox it in Docker or a subprocess, with a restricted executor tool instead of full bash. |
 | Are system prompts guardrails? | No. Add input validation and deterministic checks in code |
-
-The question on controlling tokens in a paper-to-code agent moved with the design to [worked designs](../evals/worked-designs.md#quick-qa).
 
 ## Notes
 
 - **Split out** of the old "Session 3: building agents" note. This is the second half (robustness). Headings keep their names.
-- **Moved out:** the paper-to-code system design lives in [worked designs](../evals/worked-designs.md#system-design-paper-to-code).
+- **Moved out:** the paper-to-code system design lives in the worked designs note, which is not part of this flow.
 - **Added by me:** the problem-and-fix table and the diagram above it. They summarise the session and add no new claims.
 
 ---
