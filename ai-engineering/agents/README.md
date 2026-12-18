@@ -22,6 +22,8 @@ flowchart LR
 | 5. Several agents | When is one agent not enough? | [Session 4, part 2](./applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5) | Describe an orchestrator and specialists, and stop a deadlock |
 | 6. The harness | What surrounds the model, how do I find what failed, and how do I build one? | [Harness engineering](./harness-engineering/) (three parts) | Name the six areas of a harness, match a symptom to an area, and write a basic agent loop |
 
+After the flow, two applied projects put it to work: [a sales assistant agent](./applied-project-sales-agent.md) (discovery, tool testing, Redis memory, tool loop) and [a travel recovery agent](./applied-project-recovery-agent.md) (PRD.md and architecture.md for an AI coding agent).
+
 Sessions 3 and 4 are single files with two parts each, so you move between them. Each part ends with a "Next" line that tells you where to go. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md).
 
 ## Jump to
@@ -54,7 +56,11 @@ Sessions 3 and 4 are single files with two parts each, so you move between them.
 - [What a harness is](./harness-engineering/notes.md#1-what-a-harness-is), [the six areas](./harness-engineering/notes.md#3-the-six-areas), [debug by symptom](./harness-engineering/notes.md#4-debug-by-symptom), [seeing what it did](./harness-engineering/notes.md#5-seeing-what-the-harness-did)
 - [Claude Code as a harness](./harness-engineering/claude-code.md), [build an agent loop](./harness-engineering/build-an-agent-loop.md)
 
-**Quick Q&A:** [Agentic AI](./notes.md#quick-qa), [patterns](./agentic-patterns.md#quick-qa), [session 3](./applied-ai-03-building-agents.md#quick-qa), [session 4](./applied-ai-04-memory-and-multi-agent.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa)
+**Applied projects**
+- [Discovery](./applied-project-sales-agent.md#1-discovery-finding-the-problem), [two-layer check](./applied-project-sales-agent.md#2-the-two-layer-check-before-you-build), [Redis memory per lead](./applied-project-sales-agent.md#5-memory-one-thread-per-lead)
+- [Two mindsets](./applied-project-recovery-agent.md#1-two-mindsets), [PRD.md](./applied-project-recovery-agent.md#2-prdmd-for-an-ai-coding-agent), [architecture.md](./applied-project-recovery-agent.md#3-architecturemd)
+
+**Quick Q&A:** [Agentic AI](./notes.md#quick-qa), [patterns](./agentic-patterns.md#quick-qa), [session 3](./applied-ai-03-building-agents.md#quick-qa), [session 4](./applied-ai-04-memory-and-multi-agent.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
 
 ## Check yourself
 

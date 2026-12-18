@@ -55,6 +55,7 @@ flowchart LR
 | 3. Pick the shape | Does it need documents? | [RAG](./rag/) |
 | 3. Pick the shape | Does the model choose the steps? | [Agents](./agents/), [agentic patterns](./agents/agentic-patterns.md) |
 | 3. Pick the shape | Do I need several agents? | [Memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md) |
+| 3. Pick the shape | How do I scope and build a real agent project? | [Sales agent](./agents/applied-project-sales-agent.md), [recovery agent with PRD.md and architecture.md](./agents/applied-project-recovery-agent.md) |
 | 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/applied-ai-04-memory-and-multi-agent.md) |
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
