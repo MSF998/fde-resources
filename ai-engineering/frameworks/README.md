@@ -8,7 +8,7 @@ Libraries and protocols for building LLM apps.
 
 | Open | What it covers |
 | --- | --- |
-| [LangChain](./langchain/) | Prompt templates, Pydantic, tool calling |
+| [LangChain](./langchain/) | Messages and history, tool calling, Pydantic, production failure modes |
 | [LangGraph](./langgraph/) | Stateful agents as graphs: state, routing, business workflows, agents, subgraphs |
 | [Choosing a framework](./choosing-a-framework.md) | LangGraph versus CrewAI and AutoGen, and A2A |
 | [Strands Agents SDK](./strands-agents-sdk/) | Multi-agent patterns |

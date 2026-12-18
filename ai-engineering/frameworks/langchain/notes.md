@@ -1,4 +1,6 @@
-# Langchain & Pydantic
+# Pydantic and structured output: code reference
+
+Raw code from the session. For the explanation read [Pydantic and structured output](./pydantic-and-structured-output.md) first.
 
 **Source:** FDE course, technical session 09
 

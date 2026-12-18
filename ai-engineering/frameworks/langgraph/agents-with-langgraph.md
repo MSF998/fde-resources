@@ -4,7 +4,7 @@
 
 **You are here:** stage 5 of 6 in the [LangGraph flow](./README.md#the-flow). Before this: [business workflows](./business-workflows.md). Next: [subgraphs and project layout](./subgraphs-and-project-layout.md).
 
-**Read first:** [Graph, state and routing](./notes.md), [Tool calling](../langchain/tools.md). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Graph, state and routing](./notes.md), [Tool calling](../langchain/tool-calling.md). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: how do I add a model, memory, tools and knowledge to a graph so it becomes an agent?*
 

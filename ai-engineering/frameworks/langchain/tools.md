@@ -1,4 +1,6 @@
-# Langchain
+# Tool calling: code reference
+
+Raw code from the session. For the explanation read [Tool calling](./tool-calling.md) first.
 
 **Source:** FDE course, technical session 09
 
