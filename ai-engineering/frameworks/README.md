@@ -11,7 +11,7 @@ Libraries and protocols for building LLM apps.
 | [LangChain](./langchain/) | Prompt templates, Pydantic, tool calling |
 | [LangGraph](./langgraph/) | Stateful agents as graphs: state, routing, business workflows, agents |
 | [Strands Agents SDK](./strands-agents-sdk/) | Multi-agent patterns |
-| [Model Context Protocol](./model-context-protocol/) | Standard tool and context access, with example code |
+| [Model Context Protocol](./model-context-protocol/) | Standard tool and context access, in a five-stage flow with example code |
 
 ---
 

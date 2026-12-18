@@ -56,10 +56,10 @@ MCP is the one most projects use first. A server exposes three kinds of componen
 | Component | What it is |
 | --- | --- |
 | **Tools** | Functions with a name, a description and a JSON schema for their arguments. The model decides when to call one |
-| **Resources** | Data the server makes available for the model to read, such as files or records (my one-line definition) |
-| **Prompt templates** | Reusable prompts the server offers (my one-line definition) |
+| **Resources** | Read-only data the server makes available, such as files or records |
+| **Prompt templates** | Reusable prompts with slots the user fills in, offered by the server |
 
-The session listed all three but defined only tools. The definitions of resources and prompt templates are standard MCP descriptions that I added. For the full notes and a small server and client, see [Model Context Protocol](../frameworks/model-context-protocol/).
+The MCP session later defined all three: a tool can change things, a resource is read-only, and a prompt template wraps a short user query with the system role and rules. For the full notes, a server and client build, and an enterprise example, see [Model Context Protocol](../frameworks/model-context-protocol/).
 
 **Interview line:** "An agent is an LLM, a framework that runs its loop, and protocols for how it talks. AG-UI connects it to people, A2A to other agents and MCP to tools and data."
 
@@ -77,7 +77,7 @@ The session listed all three but defined only tools. The definitions of resource
 ## Notes
 
 - **Restructured** from a nested outline into prose and tables, as the first note in the agents flow. The session's content is all kept.
-- **Added by me:** the stage line, the three-part table, the protocol table and diagram, the A2A maturity pointer, the one-line definitions of MCP resources and prompt templates (flagged above), the interview line and the Q&A.
+- **Added by me:** the stage line, the three-part table, the protocol table and diagram, the A2A maturity pointer, the interview line and the Q&A.
 - **Gap:** the session gave no detail on AG-UI or A2A beyond one line each, so there is none here.
 
 ---

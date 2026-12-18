@@ -1,11 +1,207 @@
-# MCP
+# MCP: why, architecture and what a server exposes
 
-**Source:** Self-study
+**Source:** Cohort session "MCP from scratch" (2026-11-21), with a short self-study outline kept at the end
 
-## Overview
+**You are here:** stages 1 to 3 of 5 in the [MCP flow](./README.md#the-flow). Next: [building a server and client](./building-servers.md).
 
-- MCP: a protocol that standardizes tool calls and context handling with different models.
-  - Components
-    - tools - functions with a name, description, and JSON schema for arguments
-    - resources
-    - prompt templates
+**Read first:** [Agentic AI](../../agents/notes.md) (what a tool is for an agent) and [LangChain](../langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
+
+*Question this note answers: what is MCP, why use it instead of calling APIs directly, who talks to whom, and what can a server offer?*
+
+```mermaid
+flowchart LR
+    A["1. Why MCP, not raw APIs"] --> B["2. Host, client, server"]
+    B --> C["3. Tools, resources, prompts"]
+    C --> D["4. Build one (next note)"]
+    D --> E["5. Enterprise server (last note)"]
+```
+
+## 1. Why MCP, not raw APIs
+
+**MCP** (Model Context Protocol) is a standard way for a service to **advertise what it can do**, so that any agent can discover it, understand it and use it, without a custom integration for each pair.
+
+### The problem with plain APIs
+
+A normal API comes with a **contract document**: the endpoint, the HTTP methods (GET, POST, PUT, PATCH, DELETE), the parameters, the request body, the response and error shapes, the authentication, rate limits, retries, pagination and versioning. Usually it is an OpenAPI file. The client developer reads it and writes code against it.
+
+| Pain | What happens |
+| --- | --- |
+| Every API is different | Each has its own authentication, endpoint style, input and output format and error handling, so each needs its own integration code |
+| **M x N** connections | M agents or apps times N services means M x N custom integrations |
+| The contract goes stale | You mail the document, change the API two weeks later, and the client still codes against the old version until someone tells them |
+| Wrong shape for an LLM | An agent works from names and descriptions in text, not from a developer reading a spec |
+
+MCP changes this to **M + N**: each service builds one MCP server, each app builds one MCP client, and any client talks to any server.
+
+### What you gain
+
+- **One protocol for every service.** The provider writes the server once. Building it is the **provider's** job (the instructor's example: a food-delivery company builds an MCP server because it wants other apps to use it).
+- **No separate contract document.** The tool's name, description and typed arguments are the documentation, and the client reads them **live** from the server. Change the code and the next `list tools` call returns the new description.
+- **Discovery at run time.** The client asks the server what it has, so a provider update reaches every agent.
+
+### Tools are utilities, not one API call each
+
+The mindset shift the instructor stressed: do **not** wrap one API per tool. Combine several API calls into one **business-level utility**, and expose that.
+
+| In the API era | As an MCP tool |
+| --- | --- |
+| search flight, book flight, search hotel, book hotel | `plan_complete_trip` |
+| search product, get details, check inventory | `complete_purchase_assistant` |
+| get patient detail, get history, get medication, get lab report | `patient_clinical_summary` |
+
+Inside, the tool still calls those APIs. The LLM reads the user's natural-language request, fills the tool's parameters, and the server does the multi-step work. A single-API tool is allowed, but you lose most of the benefit.
+
+### The picture in the instructor's words
+
+| Analogy | What it explains |
+| --- | --- |
+| **Translator** | One shared language between many different services |
+| **USB-C port** | One plug shape for many devices |
+| **Restaurant menu** | The server advertises tools, resources and prompts (the menu). The client reads it, then orders. Reading the menu is **discovery** |
+| **Phone call** | The client **dials** (starts the connection), the server picks up, they trade capabilities, they talk freely, and the client normally **hangs up** (see section 2) |
+
+**Interview line:** "A plain API needs a separate contract and custom code per service, so M clients and N services need M times N integrations. MCP is one protocol where the server advertises its tools, so it is M plus N, and the description is read live instead of from a document."
+
+## 2. Host, client, server
+
+### The three roles
+
+| Role | What it is | Example |
+| --- | --- | --- |
+| **Host** | The application the user talks to. It holds the LLM and one or more MCP clients | Claude Desktop, VS Code, Cursor, a travel chat page |
+| **Client** | A connector that lives **inside the host**. Each client holds one connection to **one** server | A Slack client, a Salesforce client, a vector-database client |
+| **Server** | The program that exposes tools, resources and prompts for a service | A Figma server, a Slack server, your own |
+
+The host knows **what to do**. The client knows **how to talk to a server**. Many clients can call one server, or one client can call one server: your architecture decides.
+
+```mermaid
+flowchart LR
+    subgraph H["Host (chat app)"]
+        L["LLM"]
+        C1["Client A"]
+        C2["Client B"]
+    end
+    C1 <-->|MCP| S1["Server: Slack"]
+    C2 <-->|MCP| S2["Server: Salesforce"]
+    S1 --> T1["API"]
+    S2 --> T2["Database"]
+    S2 --> T3["Another MCP server"]
+```
+
+A server's tool can be a **local function**, an **API call**, or **another MCP server**. That makes MCP **recursive**: a server can call a server, which calls a server, with no stated limit.
+
+### Two layers
+
+| Layer | Job |
+| --- | --- |
+| **Data layer** | The messages between client and server. It uses **JSON-RPC 2.0**, a plain format for "call this method with these arguments, here is the result". Covers the handshake, the three primitives, and client features such as **elicitation** (the server asks the user for more information through the client) |
+| **Transport layer** | Establishes the connection, handles message framing and authorisation |
+
+### Two transports
+
+| Transport | Use when | Notes |
+| --- | --- | --- |
+| **STDIO** | Client and server are on the **same machine** | The client starts the server as a subprocess and they exchange messages over its input and output streams |
+| **Streamable HTTP** | Server is **remote** | Ordinary HTTP requests, with Server-Sent Events (SSE) for server-to-client streaming |
+
+### The connection lifecycle (the phone call)
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: initialize (my protocol version and capabilities)
+    S-->>C: my protocol version and capabilities
+    C->>S: initialized, connection is live
+    loop while connected
+        C->>S: list tools, call tool, read resource, get prompt
+        S-->>C: result
+        S-->>C: optional notification, unasked
+    end
+    C->>S: disconnect
+```
+
+1. **Dial.** The client sends an initialize request with its protocol version and capabilities. The server answers with its own. If the versions are incompatible, they cannot talk.
+2. **Talk.** The client lists and calls tools, reads resources and fetches prompts. The server can also **push** a notification without being asked.
+3. **Hang up.** Normally the **client** ends it. The server rarely does, since it is meant to be always available. A connection can still end because the transport drops, or the server shuts down.
+
+How shutdown works in detail, as the session described it:
+
+- **STDIO:** the client closes the streams, then waits, then sends SIGTERM, then SIGKILL as a last resort.
+- **Remote:** each request has its own response stream, and the client closing a stream means **cancel**. A long-lived subscription stream ends when the client cancels, the connection drops, or the server tears it down (for example a shutdown). The example given was a server whose capacity was sized too low and whose scaling did not trigger, so clients hit dead connections.
+
+### Discover, understand, use
+
+The client does three things in order: **discover** (ask for the tool list), **understand** (read each tool's description and argument schema), **use** (call the tool). In practice one `list tools` response carries both the names and the descriptions, so the first two steps arrive together (see Notes).
+
+### Authorisation
+
+The server only serves clients that are **authorised**, in the same way a Canva connection in a chat app gives you your own Canva account and nobody else's. The session promised the full authentication walkthrough for the next day and only briefly showed it (see the [enterprise note](./enterprise-servers.md#5-what-the-session-left-open)).
+
+**Interview line:** "A host contains one or more MCP clients, and each client keeps one connection to one server. They talk JSON-RPC, over STDIO when both are on one machine and over streamable HTTP when the server is remote. The client starts the session with an initialize handshake and normally ends it."
+
+## 3. Tools, resources, prompts
+
+A server can expose three kinds of thing.
+
+| Primitive | What it is | Can change things? | Example |
+| --- | --- | --- | --- |
+| **Tool** | A function the model can call | **Yes**: create, read, update, delete | `add(a, b)`, `search_flight`, `send_message` |
+| **Resource** | Read-only data the app can read | **No, read only** | A file, an image, an API response, a "server is alive" message, supported states |
+| **Prompt** | A reusable **prompt template** with slots the user fills in | n/a | "You are a weather analyst. Brief me on alerts for {state}. Use the get_alerts tool..." |
+
+### Which one when
+
+- Needs to **do** something or compute something: a **tool**. If it must change anything, it has to be a tool.
+- Needs to **show** something that already exists, with no side effects: a **resource**. What the function does inside is up to you (read a database, read a PDF), as long as it stays read-only.
+- Users should not have to write a long, careful prompt every time: a **prompt template**.
+
+### Why prompts exist
+
+Users are lazy and cannot be expected to write a complete prompt. Take an HR portal that must produce a performance report. The HR person should give only a short query. The server holds the template with the system role ("you are an expert performance reviewer"), the rules ("do not exaggerate"), and which tools to use, then drops the user's parameter into it. This also works as a small **guardrail**, since the instructions come from the server rather than from the user.
+
+### What a tool definition contains
+
+A tool has three parts: a **name**, a **description**, and a **JSON schema for its arguments** (the typed input). The description matters most, because the LLM picks the tool by reading it. In the SDK you write the tool as a normal function with a docstring and type hints, and the SDK builds the definition. The [example server](./example/server.py) writes the schema by hand.
+
+### Using an SDK
+
+An SDK does the repetitive work: **tool registration**, discovery and metadata, invocation and routing, exposing tools to the client, and dispatching incoming calls. The same reason you use any SDK. Python, TypeScript and other SDKs exist, and LangChain, LangGraph and LlamaIndex have their own **MCP adapters** (see [LangGraph with MCP tools](../langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop)).
+
+### Where MCP sits in the history of how programs talk
+
+The instructor's table (dates as he gave them): SQL, 1970s, one database; REST, around 2000, one stateless web service; gRPC, 2015, persistent bidirectional streaming; MCP, any compatible server, with stateful or stateless sessions.
+
+## Quick Q&A
+
+| Question | Answer |
+| --- | --- |
+| What is MCP? | A protocol where a server advertises tools, resources and prompts so any agent can discover and use them |
+| Why not just call the API? | Every API needs its own contract and integration (M x N). MCP is one protocol (M + N) with live, self-describing tools |
+| Host, client, server? | Host is the app with the LLM, client is a connector inside it that holds one server connection, server exposes the capabilities |
+| Which transport when? | STDIO on one machine, streamable HTTP for a remote server |
+| What format are the messages? | JSON-RPC 2.0 |
+| Tool versus resource? | A tool can change things (create, read, update, delete). A resource is read-only |
+| Why have prompt templates? | Users should send a short query, and the server wraps it with the system role and rules |
+| Who ends the connection? | Normally the client. The transport can drop, and the server can shut down |
+| Can a tool call another MCP server? | Yes, so MCP can be recursive |
+| What makes a good tool? | A business-level utility that combines several API calls, not one tool per endpoint |
+
+## Notes
+
+- **Corrected:**
+  - The session said a tool "stores only the documentation, not the code, so the context does not explode". More accurately, the server sends each tool's **name, description and schema** in the tool list, and a host normally puts **all** of those definitions into the model's context. That is exactly why a very large tool list bloats context. The code stays on the server and runs only when the tool is called.
+  - The session described discovery and understanding as two calls (tool list, then tool documentation). One `list tools` response normally carries both.
+  - It called the remote transport "HTTP plus SSE, a bidirectional stream". SSE is a one-way stream from server to client. The current remote transport is called **streamable HTTP**, and the older separate HTTP and SSE transport is superseded. I wrote it as streamable HTTP.
+  - The session called a connection "stateful" in one place and said MCP is "ultimately stateless" in another. A session has an initialize handshake, so it is stateful by design, and some servers can be run without session state. I kept "stateful session" and did not repeat the contradiction.
+  - The session said STDIO needs a port. It does not: STDIO uses the process's input and output streams. The port in the demo (6274) belonged to the Inspector web page, and a student made this point, which the instructor said he would check. See the [building note](./building-servers.md#4-inspect-it-with-the-mcp-inspector).
+- **Added by me:** the problems table, the "which one when" list, the lifecycle sequence diagram, the host and client diagram, the two Q&A rows on tool design and lifecycle, the interview lines, and the one-line definitions of the data and transport layers beyond what was said.
+- **Not verified:**
+  - The instructor said agent traffic is 40 to 50 percent of web traffic now and would pass 90 percent by 2030. I have not checked it and left it out of the body.
+  - He said deleting through MCP is "generally not allowed because of past incidents". That is a design habit he described, not a rule of the protocol.
+  - The dates in the history table are his.
+- **Left out:** the course logistics, the live demo of a travel-planner chat, the discussion of job openings and the feedback poll.
+
+## Self-study outline
+
+MCP is a protocol that standardises tool calls and context handling with different models. Components: tools (functions with a name, description and JSON schema for arguments), resources, prompt templates.
