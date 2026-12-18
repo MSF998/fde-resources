@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 14
 
+**Read first:** [Foundations](../foundations/), [Prompting](../prompting/), [tool use](../rag/applied-ai-02-tool-use-and-rag.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 14
 
 ## Key Concepts

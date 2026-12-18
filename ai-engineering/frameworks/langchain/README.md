@@ -2,6 +2,8 @@
 
 LangChain with Pydantic and tool calling.
 
+**Read first:** [Agentic AI](../../agents/notes.md), [Prompting](../../prompting/). See the [learning path](../../learning-tree.md#the-learning-path).
+
 ## Index
 
 | Open | What it covers |

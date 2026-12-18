@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort session 5
 
+**Read first:** [Evals](./evals.md), [Building agents](../agents/applied-ai-03-building-agents.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 Red teaming your own agent: test cases built to break it. The point is not to prove the model is safe, since it cannot be. It is to find where it can be tricked and to put the real guard somewhere the model cannot talk its way past. This is the attack side of [evals](./evals.md).
 
 ## Attack types

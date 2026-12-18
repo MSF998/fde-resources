@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 14
 
+**Read first:** [Agentic AI](./notes.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 ## Key Concepts
 
 - Agents Spectrum: We need to decide where does our usecase fit

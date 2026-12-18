@@ -77,14 +77,41 @@ flowchart LR
 | Observability | [AgentCore observability](./observability/agent-core-observability.md) |
 | Choosing a model | [Model selection](./cloud/amazon-bedrock/model-selection.md) |
 
-## Suggested order
+## The learning path
 
-1. Trunk: [AI system design](./ai-system-design.md).
-2. [Prompting](./prompting/), then [RAG](./rag/), because most designs start there.
-3. [Agents](./agents/), then [memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md).
-4. A framework: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/) for stateful flows.
-5. [Evaluation](./evals/) and [observability](./observability/), which you should already be doing alongside the steps above.
-6. [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/) to run it for real.
+The tree above is a **map**: it shows which topics connect. It does not say which note you must read before another. This path adds that. Go down the layers in order. Inside a layer, read the notes in the order listed.
+
+Each layer ends with a check. If you can answer it, move on.
+
+| Layer | Learn | Evals to read alongside | Done when you can |
+| --- | --- | --- | --- |
+| Trunk | [AI system design](./ai-system-design.md) | none | Name the steps and say which branch each step sends you to |
+| 0 | [Foundations](./foundations/) | none | Explain what an LLM is, what the context window and context rot are, and why RAG and agents exist |
+| 1 | [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it |
+| 2 | [RAG](./rag/), stages 1 to 8 in the folder README | The RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question |
+| 3 | [Agents](./agents/), then [memory and multi-agent](./agents/applied-ai-04-memory-and-multi-agent.md) | The agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Explain the agent loop, pick a pattern, and say when memory or several agents are justified |
+| 4 | Frameworks: [LangChain](./frameworks/langchain/), then [LangGraph](./frameworks/langgraph/), plus [MCP](./frameworks/model-context-protocol/) | [Evals in LangSmith](./evals/langsmith-evals.md) | Build a flow, make it stateful, and connect a tool through MCP |
+| 5 | Production: [harness engineering](./agents/harness-engineering/), [productionization](./observability/applied-ai-06-productionization-and-gotchas.md), [observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces |
+| 6 | [Cloud: Bedrock and AgentCore](./cloud/amazon-bedrock/) | none | Say where it runs: model choice, runtime, memory, gateway and identity |
+
+### Why evals is spread across layers
+
+Evals is not one block you read at once. It has three layers, and each needs different background:
+
+| Evals note | Needs first |
+| --- | --- |
+| [Evals](./evals/evals.md) | Foundations only. Read it early, with prompting |
+| [RAG and agent evals](./evals/rag-and-agent-evals.md) | RAG for the first half, agents for the second half |
+| [Adversarial testing](./evals/adversarial-testing.md) and [Evals in LangSmith](./evals/langsmith-evals.md) | Agents and tools, then a framework |
+
+Each of these notes now has a **Read first** line at the top that says what to read before it.
+
+### How to use it
+
+1. Read the trunk once.
+2. Go down the layers. Do not skip a layer, but do not wait to finish everything before touching evals: read each layer's evals note after the layer it belongs to.
+3. When you are in a note and a term is new, follow its **Read first** line back up.
+4. If you are building something specific, jump to its layer and read the layers above it as short refreshers.
 
 The order is my suggestion. Change it to match what you are building.
 

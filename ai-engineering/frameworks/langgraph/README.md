@@ -2,6 +2,8 @@
 
 Building stateful agents as graphs.
 
+**Read first:** [LangChain](../langchain/), [Agents](../../agents/). See the [learning path](../../learning-tree.md#the-learning-path).
+
 ## Index
 
 | Open | What it covers |

@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 13
 
+**Read first:** [Observability](./notes.md), [AgentCore](../cloud/amazon-bedrock/agent-core.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 ## Key Concepts
 - Agentcore observability is built on top of cloud watch
 - supports OTEL compatible

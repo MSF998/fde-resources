@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort session 5, and the FDE course basics (technical session 15)
 
+**Read first:** [Foundations](../foundations/). See the [learning path](../learning-tree.md#the-learning-path).
+
 An eval turns "it seems fine" into a number you can track. This note covers the ideas that apply with any tool: what to measure, how to build the test set, how to score open-ended output (including LLM as judge), how to choose rubrics, where evals run, and the regression harness that ties it together.
 
 **Where the rest lives**

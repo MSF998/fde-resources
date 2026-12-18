@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort, session 3
 
+**Read first:** [Agentic AI](./notes.md), [Prompting](../prompting/). See the [learning path](../learning-tree.md#the-learning-path).
+
 Single agent patterns: observe-think-act, Ralph, ReAct, plan and execute, file system as context, checkpoint and resume, human in the loop, and a paper-to-code system.
 
 ## What an agent is

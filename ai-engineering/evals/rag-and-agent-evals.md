@@ -2,6 +2,8 @@
 
 **Source:** FDE course, "Evals for enterprise RAG" session (two recordings, including the fuller Sept 22 one, which is filed under a wrong name about knowledge graphs), Rutvik Acharya's Sept 4 advanced RAG evals demo, plus the build-day notes on tool judges
 
+**Read first:** [Evals](./evals.md), for the RAG half, [RAG](../rag/) (retrieval at least), for the agent half, [Agents](../agents/). See the [learning path](../learning-tree.md#the-learning-path).
+
 How to score a RAG system and an agent. The concepts of rubrics, judges and regression are in [Evals](./evals.md). Running these in LangSmith is in [Evals in LangSmith](./langsmith-evals.md).
 
 ## RAG: retrieval and generation separately

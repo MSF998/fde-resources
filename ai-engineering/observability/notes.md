@@ -2,6 +2,8 @@
 
 **Source:** FDE course, technical session 13
 
+**Read first:** [Agentic AI](../agents/notes.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 13
 
 ## Key Concepts

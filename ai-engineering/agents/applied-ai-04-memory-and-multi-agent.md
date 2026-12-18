@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort, session 4
 
+**Read first:** [Building agents](./applied-ai-03-building-agents.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 Memory types, managing the context window, evolving memory, then multi-agent patterns (orchestrator and specialist, critic and refiner, mixture of agents, deadlock) and a design for an incident auto-remediation system.
 
 ## Memory types

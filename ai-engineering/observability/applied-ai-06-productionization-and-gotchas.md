@@ -2,6 +2,8 @@
 
 **Source:** Applied AI cohort, session 6
 
+**Read first:** [Agents](../agents/), [Evals](../evals/evals.md). See the [learning path](../learning-tree.md#the-learning-path).
+
 Graceful degradation, prompt caching, observability and cost attribution, the design of a natural language workflow engine (Razorpay's Agent Studio), and four open brainstorms on what breaks in production.
 
 ## Graceful degradation

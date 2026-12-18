@@ -2,6 +2,8 @@
 
 The system around the model.
 
+**Read first:** [Building agents](../applied-ai-03-building-agents.md), [Evals](../../evals/evals.md). See the [learning path](../../learning-tree.md#the-learning-path).
+
 ## Index
 
 | Open | What it covers |

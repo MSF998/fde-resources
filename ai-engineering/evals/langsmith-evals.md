@@ -2,6 +2,8 @@
 
 **Source:** FDE course, "Evaluation Basics with LangSmith", the build day, and "Evals for enterprise RAG"
 
+**Read first:** [Evals](./evals.md), [RAG and agent evals](./rag-and-agent-evals.md), [LangChain](../frameworks/langchain/). See the [learning path](../learning-tree.md#the-learning-path).
+
 The tool mechanics: datasets, targets, evaluators, experiments, the online judge, and attaching scores to traces. Read [Evals](./evals.md) first for what to measure, and [RAG and agent evals](./rag-and-agent-evals.md) for the RAG metrics. Tracing itself is in [observability](../observability/notes.md). The same ideas carry over to Langfuse and Arize Phoenix, which the instructor planned to show later.
 
 ## Offline evaluation: dataset, target, evaluators

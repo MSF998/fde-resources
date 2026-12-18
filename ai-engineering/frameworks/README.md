@@ -2,6 +2,8 @@
 
 Libraries and protocols for building LLM apps.
 
+**Read first:** [Agents](../agents/). See the [learning path](../learning-tree.md#the-learning-path).
+
 ## Index
 
 | Open | What it covers |
