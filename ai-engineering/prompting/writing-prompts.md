@@ -230,7 +230,7 @@ For example, "every morning" would be:
 ## Where next
 
 - **Make the output reliable:** [part 2 of the cohort note](./applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3) (structured outputs, injection, hallucination).
-- **The system around the prompt:** [harness engineering](../agents/harness-engineering/), the discipline of designing the environment, tools and feedback loops that govern autonomous AI agents. Its parts are the system prompt, tool definitions, memory, routing logic, output validation and the feedback loop.
+- **The system around the prompt:** [harness engineering](../agents/harness-engineering/), the discipline of designing the environment, tools and feedback loops that govern autonomous AI agents. Its parts are the system prompt, tool definitions, memory, routing logic, output validation and the feedback loop, regrouped later into six areas: context, tools, orchestration, memory, evals and observability, and constraints and recovery.
 
 **Interview line:** "I pick the style by what the output is for: tags or markdown for people, a JSON schema for code, keywords for image models. I start small, curate what goes in, write for the model's preferred format and re-run my evals whenever the model changes."
 

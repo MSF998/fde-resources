@@ -20,7 +20,7 @@ flowchart LR
 | 3. Make it robust | What if it crashes or a step is risky? | [Session 3, part 2](./applied-ai-03-building-agents.md#part-2-make-it-robust-stage-3) | Explain checkpoint and resume with idempotency, and four ways to add a human |
 | 4. Memory | What should it remember, and how do I keep the context small? | [Session 4, part 1](./applied-ai-04-memory-and-multi-agent.md#part-1-memory-stage-4) | Name the memory types, and pick eviction, summarization or external storage |
 | 5. Several agents | When is one agent not enough? | [Session 4, part 2](./applied-ai-04-memory-and-multi-agent.md#part-2-several-agents-stage-5) | Describe an orchestrator and specialists, and stop a deadlock |
-| 6. The harness | What surrounds the model, and how do I see what it did? | [Harness engineering](./harness-engineering/) | List the parts of a harness, and tell a trace from a span |
+| 6. The harness | What surrounds the model, how do I find what failed, and how do I build one? | [Harness engineering](./harness-engineering/) (three parts) | Name the six areas of a harness, match a symptom to an area, and write a basic agent loop |
 
 Sessions 3 and 4 are single files with two parts each, so you move between them. Each part ends with a "Next" line that tells you where to go. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md).
 
@@ -51,10 +51,10 @@ Sessions 3 and 4 are single files with two parts each, so you move between them.
 - [Critic and refiner, mixture of agents, deadlock](./applied-ai-04-memory-and-multi-agent.md#critic-and-refiner-mixture-of-agents-deadlock)
 
 **Stage 6: The harness**
-- [What a harness is](./harness-engineering/notes.md#1-what-a-harness-is)
-- [Seeing what the harness did](./harness-engineering/notes.md#2-seeing-what-the-harness-did)
+- [What a harness is](./harness-engineering/notes.md#1-what-a-harness-is), [the six areas](./harness-engineering/notes.md#3-the-six-areas), [debug by symptom](./harness-engineering/notes.md#4-debug-by-symptom), [seeing what it did](./harness-engineering/notes.md#5-seeing-what-the-harness-did)
+- [Claude Code as a harness](./harness-engineering/claude-code.md), [build an agent loop](./harness-engineering/build-an-agent-loop.md)
 
-**Quick Q&A:** [Agentic AI](./notes.md#quick-qa), [patterns](./agentic-patterns.md#quick-qa), [session 3](./applied-ai-03-building-agents.md#quick-qa), [session 4](./applied-ai-04-memory-and-multi-agent.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa)
+**Quick Q&A:** [Agentic AI](./notes.md#quick-qa), [patterns](./agentic-patterns.md#quick-qa), [session 3](./applied-ai-03-building-agents.md#quick-qa), [session 4](./applied-ai-04-memory-and-multi-agent.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa)
 
 ## Check yourself
 
@@ -67,7 +67,8 @@ Answer from memory, then open the notes.
 5. How do you make an agent survive a crash, and what must be idempotent?
 6. What are the main types of agent memory, and how do eviction, summarization and external storage differ?
 7. What does an orchestrator do, and how do you stop two agents from deadlocking?
-8. What is a harness, and how does a trace differ from a span?
+8. What is a harness, what are its six areas, and how does a trace differ from a span?
+9. What stops an agent loop, and when are several agents overkill?
 
 ## Related
 
