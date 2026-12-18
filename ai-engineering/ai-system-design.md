@@ -225,7 +225,7 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 | Design | What it teaches |
 | --- | --- |
 | [RAG over 10 million documents](./rag/applied-ai-02-tool-use-and-rag.md#system-design-rag-over-10-million-documents) | Sizing, retrieval, ingestion |
-| [Fact-checking agent](./prompting/applied-ai-01-prompting-llms-reliably.md#worked-system-design-fact-checking-agent) | Async processing, voting, idempotency |
+| [Fact-checking agent](./evals/worked-designs.md#system-design-fact-checking-agent) | Async processing, voting, idempotency |
 | [Agentic code reviewer](./evals/worked-designs.md#system-design-agentic-code-reviewer) | Context building, ordering, capacity |
 | [Incident auto-remediation](./agents/applied-ai-04-memory-and-multi-agent.md#system-design-incident-auto-remediation) | Priorities, human approval, resilience |
 | [Natural language workflow engine](./observability/applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio) | Checkpointing, tool connectors, cost |

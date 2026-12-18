@@ -4,32 +4,74 @@
 
 **Date:** 2026-04-25 | **Track:** Technical | **Session:** 02
 
+**You are here:** stage 2 of 5 in the [prompting flow](./README.md#the-flow). Before this: [part 1 of the cohort note](./applied-ai-01-prompting-llms-reliably.md#part-1-think-stage-1) (why a harness, prompt anatomy). Next: [part 2, make it reliable](./applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3), then [managing prompts](./managing-prompts.md).
+
+**Read first:** [part 1 of the cohort note](./applied-ai-01-prompting-llms-reliably.md#part-1-think-stage-1). See the [learning path](../learning-tree.md#the-learning-path).
+
 How to write a prompt: habits to keep, the main prompt styles, and what a production system prompt looks like. For keeping prompts in files and versioning them, see [managing prompts](./managing-prompts.md).
+
+```mermaid
+flowchart LR
+    A[1. Habits] --> B[2. Choose a style]
+    B --> C[3. 7 tag]
+    B --> D[4. Markdown]
+    B --> E[5. Keyword]
+    B --> F[6. JSON style]
+    C --> G[7. A real system prompt]
+    D --> G
+    F --> G
+```
 
 ## 1. Habits to remember
 
-- Longer prompts are fine
-- Build model specific prompts
-  - Claude prefers XML
-  - GPT prefers markdown
-- Keep updating prompts when models update
-- LLMs degrade when overwhelmed with irrelevant tokens
-  - Curate
-- Hallucinations increase with noise
-- Start small
-- Keep your prompts specific
+| Habit | Why | What to do |
+| --- | --- | --- |
+| Longer prompts are fine | A short prompt leaves the model to guess | Add detail that removes a guess. Every line should earn its place (see "Curate" below) |
+| Build model-specific prompts | Models prefer different formats | Claude prefers XML. GPT prefers markdown |
+| Keep updating prompts when models update | A new model can behave differently | Re-run your evals on every model change. See [part 3 of the cohort note](./applied-ai-01-prompting-llms-reliably.md#part-3-prove-it-and-ship-it-stage-5) |
+| Curate | LLMs degrade when overwhelmed with irrelevant tokens, and hallucinations increase with noise | Remove text the task does not need |
+| Start small | A small prompt is easier to debug | Add instructions one at a time, as failures show up |
+| Keep your prompts specific | A vague prompt gives a vague answer | Name the task, the audience and the format |
 
-## 2. 7 tag prompt engineering technique
+"Longer is fine" and "curate" can look like opposites. My reading: long is fine as long as everything in it is relevant. The source listed both without reconciling them.
 
-- Role: The persona
-- Task: The goal. What the LLM wants to achieve. Better to have task as one liner. Task will be used by the LLM to strategize its actions. it is the high level goal
-- Context: Provide background information for LLM to reason so that the LLM does not assume
-- Reasoning: How we want the LLM to approach the problem. It is the step by step execution which the LLM needs to follow.
-- Rules: what we want the LLM to do and what we want the LLM to not do.
-- Stop Conditions: control the output from the LLM. control how much the LLM should generate
-- Output Style: How we want the output to look like
+## 2. Choosing a style
 
-- Example:
+Prompts can be written in four styles. The session taught each as a separate technique. Pick by what the output is for.
+
+| Style | Use it when | Strength | Watch out |
+| --- | --- | --- | --- |
+| [7 tag](#3-the-7-tag-technique) | A rich task with a persona, context and steps (planning, advice) | Covers everything a model needs to not assume | Longer to write |
+| [Markdown](#4-markdown-prompting) | A structured task where the answer is parsed or screened | The headings give a clear hierarchy, so attention does not blur | The model may still ignore a rule buried in a long section |
+| [Keyword](#5-keyword-prompting) | Image or video generation, or search-style input | Short and dense | A blunt tool. No structure or logic |
+| [JSON style](#6-json-style-prompting) | The output feeds code and must be typed | Fixes the schema and kills chatty text | Provider-enforced schemas are stronger when available |
+
+```mermaid
+flowchart TD
+    A{What is the output for?} -->|Image or video, or a search query| K[Keyword]
+    A -->|Parsed by code| J[JSON style, or a provider schema]
+    A -->|Read by a person| B{Does it need a persona and step by step reasoning?}
+    B -->|Yes| T[7 tag]
+    B -->|No, a structured task| M[Markdown]
+```
+
+The chooser diagram and the strength and watch-out columns are my summary of the session's descriptions. Model preference also matters: use XML-style tags for Claude and markdown for GPT.
+
+## 3. The 7 tag technique
+
+| Tag | What it holds |
+| --- | --- |
+| **Role** | The persona |
+| **Task** | The goal. What the LLM wants to achieve. Better as a one-liner. The LLM uses it to strategise its actions. It is the high-level goal |
+| **Context** | Background information, so the LLM does not assume |
+| **Reasoning** | How you want the LLM to approach the problem. The step-by-step execution it must follow |
+| **Rules** | What the LLM must do and must not do |
+| **Stop Conditions** | Controls the output: how much the LLM should generate |
+| **Output Style** | What the output should look like |
+
+**Why both Task and Reasoning?** The instructor said that writing a key statement in a prompt twice made the model follow it more reliably, which is why the goal appears in the task and again in the reasoning steps. This was his observation, and I have not verified it. Treat it as a technique to test on your own prompts.
+
+Example:
 
 ```
 Role: You are an Indian Travel Agent. You have experience in planning trips for people travelling
@@ -58,20 +100,20 @@ Stop Conditions: just generate the plan in two table with no additional supporti
 Output Style: Two table, one with road trip and other one with city exploration.
 ```
 
-## 3. Markdown Prompting Technique
+## 4. Markdown prompting
 
-- Why
-  - LLMs are pattern-matching engines; they process raw text. If you feed them a wall of text, their attention mechanism diffuses. If you use basic Markdown syntax (#, -, ), you force a hierarchical semantic structure onto the prompt.
+**Why:** LLMs are pattern-matching engines that process raw text. A wall of text makes the attention mechanism diffuse. Basic Markdown syntax (`#`, `-`) forces a hierarchical structure onto the prompt.
 
-- Components
-  - `# SYSTEM ROLE`: Defines the operational boundaries and persona. This establishes the baseline weights for how the model should behave and reason
-  - `## CONTEXT`: The background data. This is where you inject the necessary external state or data payload required to execute the task
-  - `## TASK`: The single, clear objective. What exactly is the model supposed to execute?
-  - `## CONSTRAINTS`: The hard rules. Using bullet points here limits the search space and dictates what the model must not do
-  - `## EXAMPLES` (Few-Shot): The expected input/output contract. This proves to the model what a successful execution looks like
-  - `## OUTPUT FORMAT`: The strict definition of the return payload, locking down the structure so your application can parse it reliably.
+| Section | What it holds |
+| --- | --- |
+| `# SYSTEM ROLE` | The operational boundaries and persona. It sets the baseline for how the model behaves and reasons |
+| `## CONTEXT` | The background data. Where you inject the external state or data the task needs |
+| `## TASK` | The single, clear objective. What exactly the model should execute |
+| `## CONSTRAINTS` | The hard rules. Bullet points limit the search space and say what the model must not do |
+| `## EXAMPLES` (few-shot) | The expected input and output. It shows what a successful run looks like |
+| `## OUTPUT FORMAT` | The strict definition of the return payload, so your application can parse it reliably |
 
-- Example:
+Example:
 
 ```
 # ROLE
@@ -97,27 +139,29 @@ Provide the response using the following structure:
 **Missing Core Skills:** [Bullet list of missing Target Stack items]
 ```
 
-## 4. Keyword Prompting
+## 5. Keyword prompting
 
-- Keyword Prompting is a blunt instrument. It is the practice of stripping away grammar, syntax, and structural logic entirely, and instead bombarding the AI with a dense, comma-separated list of high-value trigger words
-- Usage:
-  - Image & Video Generation (Diffusion models)
-  - Traditional Information Retrieval (Search Engines)
-- Example:
-  - Natural Language Prompt: "Please draw me a picture of a futuristic city at night while it is raining, and make it look like a high-quality 3D render."
-  - Keyword Prompt: "cyberpunk city, neon, heavy rain, night, 8k resolution, unreal engine 5, photorealistic, volumetric lighting."
+A blunt instrument. You strip away grammar, syntax and structural logic, and give the model a dense, comma-separated list of high-value trigger words.
 
-## 5. JSON Style prompting
+**Used for:** image and video generation (diffusion models), and traditional information retrieval (search engines).
 
-- What:
-  - A JSON Style Transfer prompt is a defensive engineering pattern
-  - It completely replaces the original text's tone, formatting, and vocabulary with a deterministic data structure
-- How:
-  - Kill the Persona: Explicitly instruct the model that it is a data transformation pipeline
-  - Define the Translation Rules: Give it strict rules on how to convert subjective text into objective metrics
-  - Enforce Type Coercion: Explicitly tell the model how to handle edge cases (e.g., "If a number is not found, output null, do not guess")
-  - Lock the Schema: Provide the exact JSON structure, including expected keys and allowed values (Enums).
-- Example:
+| Style | Prompt |
+| --- | --- |
+| Natural language | "Please draw me a picture of a futuristic city at night while it is raining, and make it look like a high-quality 3D render." |
+| Keyword | "cyberpunk city, neon, heavy rain, night, 8k resolution, unreal engine 5, photorealistic, volumetric lighting." |
+
+## 6. JSON style prompting
+
+A **JSON Style Transfer** prompt is a defensive engineering pattern. It completely replaces the original text's tone, formatting and vocabulary with a deterministic data structure.
+
+| Step | What you tell the model |
+| --- | --- |
+| Kill the persona | It is a data transformation pipeline |
+| Define the translation rules | How to convert subjective text into objective metrics |
+| Enforce type coercion | How to handle edge cases, for example "if a number is not found, output null, do not guess" |
+| Lock the schema | The exact JSON structure, including expected keys and allowed values (enums) |
+
+Example:
 
 ```
 # SYSTEM ROLE
@@ -145,9 +189,13 @@ Extract the technical failure points from the `[RAW_TICKET]` and map them to the
 [RAW_TICKET]: "I am so sick of this! I tried to check out on my iPhone 13 and the screen just went completely white after I put in my credit card. I refreshed like five times and it still won't let me buy the shoes. Fix this immediately!"
 ```
 
-## 6. What a production system prompt looks like (GPT-5 insights)
+When the provider supports schema-enforced output, prefer it to a prompt-only schema. See [structured outputs](./applied-ai-01-prompting-llms-reliably.md#structured-outputs).
 
-- A piece of formatting based on the iCalendar (RFC 5545) specification. Specifically, an RRULE (Recurrence Rule), which calendar applications use to define how often an event repeats.
+## 7. What a production system prompt looks like (GPT-5 insights)
+
+A real system prompt is mostly rules for tools and formats, not a persona. These points come from the leaked GPT-5 system prompt in the session's source.
+
+**A scheduling format.** Recurring events use the iCalendar (RFC 5545) standard, specifically an RRULE (recurrence rule), which calendar applications use to define how often an event repeats:
 
 ```
 For example, "every morning" would be:
@@ -156,7 +204,7 @@ For example, "every morning" would be:
   END:VEVENT"
 ```
 
-- Tool instructions: if you are generating files, you MUST use the instructed library for each supported file format, and do not assume any other libraries are available:
+**Tool instructions.** If you are generating files, you MUST use the instructed library for each supported file format, and not assume any other libraries are available:
 
 | Format | Library |
 | --- | --- |
@@ -168,30 +216,43 @@ For example, "every morning" would be:
 | rtf, txt, md | pypandoc |
 | ods, odt, odp | odfpy |
 
-- Use the `web` tool to access up-to-date information from the web or when responding to the user requires information about their location:
-  - **Local information:** questions that depend on the user's location, such as the weather, local businesses or events.
-  - **Freshness:** if up-to-date information could change or improve the answer, call the `web` tool any time you would otherwise refuse because your knowledge might be out of date.
-  - **Niche information:** if the answer benefits from detail not widely known (a small neighborhood, a less well-known company, arcane regulations), use web sources directly rather than relying on the distilled knowledge from pretraining.
-  - **Accuracy:** if the cost of a small mistake or outdated information is high (an outdated software library version, the date of the next game for a sports team), use the `web` tool.
+**When to use the `web` tool.** Use it to access up-to-date information from the web or when responding requires information about the user's location:
 
-## 7. Insights and opinions
-
-- Why do we need Task and Reasoning
-  - Writing a particular statement in a prompt 2 times increased the attention mechanism of the LLM to follow the instructions properly
-
-## 8. Hallucination and confabulation
-
-| Hallucination | Confabulation |
+| Case | Rule |
 | --- | --- |
-| Fabrication | Plausible but incorrect |
+| Local information | Questions that depend on the user's location, such as the weather, local businesses or events |
+| Freshness | If up-to-date information could change or improve the answer, call the tool any time you would otherwise refuse because your knowledge might be out of date |
+| Niche information | If the answer benefits from detail not widely known (a small neighborhood, a less well-known company, arcane regulations), use web sources directly rather than relying on pretraining |
+| Accuracy | If the cost of a small mistake or outdated information is high (an outdated software library version, the date of the next game for a sports team), use the tool |
 
-## 9. Gaps
+**What to take from it:** production prompts spell out exactly which tool to use for which case, and what to do instead of refusing.
 
-- Learn more about [harness engineering](../agents/harness-engineering/): the discipline of designing the environment, tools and feedback loops that govern autonomous AI agents. Its parts are the system prompt, tool definitions, memory, routing logic, output validation and the feedback loop.
+## Where next
+
+- **Make the output reliable:** [part 2 of the cohort note](./applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3) (structured outputs, injection, hallucination).
+- **The system around the prompt:** [harness engineering](../agents/harness-engineering/), the discipline of designing the environment, tools and feedback loops that govern autonomous AI agents. Its parts are the system prompt, tool definitions, memory, routing logic, output validation and the feedback loop.
+
+**Interview line:** "I pick the style by what the output is for: tags or markdown for people, a JSON schema for code, keywords for image models. I start small, curate what goes in, write for the model's preferred format and re-run my evals whenever the model changes."
+
+## Quick Q&A
+
+| Question | Short answer |
+| --- | --- |
+| Name the parts of the 7 tag technique | Role, task, context, reasoning, rules, stop conditions, output style |
+| Why prefer markdown or JSON over a wall of text? | A wall of text diffuses attention. Structure gives a clear hierarchy and a parseable output |
+| When use keyword prompting? | Image or video generation and search-style input. Not for tasks that need logic |
+| What is JSON style prompting? | Tell the model it is a data pipeline, give translation rules, type coercion for edge cases and a locked schema with enums |
+| Claude or GPT, which format? | Claude prefers XML-style tags. GPT prefers markdown |
+| Why keep prompts short or long? | Long is fine if every line is relevant. Irrelevant tokens degrade quality and raise hallucination |
+| What do real system prompts contain? | Tool rules, formats and when to call which tool, more than a persona |
 
 ## Notes
 
-- Merged from the former `notes.md` and `techniques.md`, which came from the same session. Sections 1, 6, 8 and 9 came from `notes.md`.
+- **Merged** from the former `notes.md` and `techniques.md`, which came from the same session. The old sections on habits, the GPT-5 prompt, hallucination and confabulation, and gaps came from `notes.md`.
+- **Restructured** into the prompting flow (stage 2 of 5). The habits bullets became a table, and each style got a table.
+- **Moved out:** the hallucination vs confabulation table now sits with the failure modes in the [cohort note](./applied-ai-01-prompting-llms-reliably.md#hallucination). The "Gaps" pointer to harness engineering is now under "Where next". The "Insights and opinions" bullet is now the "Why both Task and Reasoning?" paragraph in the 7 tag section.
+- **Added by me:** the stage line, flow and chooser diagrams, the strength and watch-out columns, the reconciliation of "longer is fine" with "curate", the opening of the production system prompt section, the Q&A and the interview line.
+- **Unverified:** the instructor's claim that stating an instruction twice increases attention. It is a technique to test.
 - In the GPT-5 library list the source had `pypandocdoc` for txt and `pypan` for md. I read both as `pypandoc`, which is also the library for rtf, so check against the original if it matters.
 - The two old files had a duplicate title and no date on `notes.md`. The date 2026-04-25 comes from `techniques.md`.
 - "Keep your prompts where specific" in the original habits list read as a typo, so I wrote "Keep your prompts specific".

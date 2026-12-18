@@ -1,8 +1,8 @@
-# Worked designs: agentic code reviewer and self-updating API docs
+# Worked designs: code reviewer, API docs and fact-checking agent
 
-**Source:** Applied AI cohort session 5
+**Source:** Applied AI cohort sessions 5 and 1
 
-Two full system designs from the cohort. They share one architecture: a webhook, a queue, a database for task state, an enricher that gathers context, and an LLM executor. Both are practice for [AI system design](../ai-system-design.md): sizing, ordering, idempotency, context building and human review. For how such systems are tested see [evals](./evals.md).
+Three full system designs from the cohort. The first two share one architecture: a webhook, a queue, a database for task state, an enricher that gathers context, and an LLM executor. The third (the fact-checking agent) uses a job queue, parallel calls and a majority vote. All three are practice for [AI system design](../ai-system-design.md): sizing, ordering, idempotency, context building and human review. For how such systems are tested see [evals](./evals.md).
 
 ## System design: agentic code reviewer
 
@@ -90,6 +90,63 @@ flowchart LR
 
 **Interview line:** "I make a rich per-endpoint spec the source of truth, generate docs and SDKs from it, ask the LLM only for minimal diffs, and use deterministic checks before a human merges the PR."
 
+## System design: fact-checking agent
+
+Given an article, the system extracts atomic factual claims and checks each against the model's own knowledge by majority vote. Web search is a later extension.
+
+This one differs from the two designs above. It has no webhook or code graph. Its pattern is a queue of jobs, parallel LLM calls and a majority vote. It was taught with [prompting](../prompting/applied-ai-01-prompting-llms-reliably.md#part-2-make-it-reliable-stage-3) (see self-consistency), cohort session 1.
+
+```mermaid
+flowchart LR
+    API[REST API: store article] --> Q[Queue: SQS or Kafka]
+    Q --> W[Worker: extract claims in one call]
+    W --> DB[(Save claims)]
+    DB --> V["Verify each claim: 3 parallel calls"]
+    V --> M[Majority verdict]
+    M --> S[One synthesis call writes the report]
+    S --> UI[UI polls for results]
+```
+
+**Requirements**
+
+- Correctness matters more than latency.
+- Each article has up to about 30 claims (20 on average). Load is 1 article per minute, peaking at 20.
+- Output per claim: supported, refuted or unverifiable, plus a 0 to 1 confidence and a short justification. Confidence scores are not reliable.
+- A factual claim is a non-opinion, atomic, self-contained statement with pronouns resolved (coreference resolution).
+
+**Flow**
+
+1. A REST API stores the article and puts a job on a queue (Kafka or SQS).
+2. A worker extracts claims in one LLM call and saves them for observability and resumption.
+3. Each claim is verified in 3 parallel calls and the majority verdict is taken.
+4. One synthesis call writes the report. Results are saved and the UI polls for them.
+
+**Numbers**
+
+- About 62 LLM calls per article (1 extract, 20 claims × 3 votes, 1 synthesis), roughly 20 to 40 seconds.
+- Storage is trivial (about 140 MB per day at 1,000 articles), so it can share an existing cluster.
+
+**Design decisions**
+
+- **Async over sync:** A spike of 10,000 articles would overload synchronous processing. Async smooths the load.
+- **One article per node:** Memory and network contention make multiple articles per node harder. Bound the worker count by LLM rate limits.
+- **Retries:** Back off exponentially with jitter on 429s.
+- **Idempotency and partial failure:** Save progress per claim and don't reprocess claims that already succeeded.
+- **Queue choice:** SQS has a visibility timeout and supports partial batch failure. Kafka allows long processing but caps parallelism at the partition count.
+- **Consistency:** Use a transactional outbox or CDC so the database write and the queue message both succeed.
+- **Batching:** Use parallel calls with a thread pool, not many claims in one prompt (lost-in-the-middle). Provider batch APIs (about 24 hour SLA) only suit offline work.
+- **Deduplication:** Exact-match dedupe helps little unless the domain is homogeneous. Don't add it prematurely.
+- **Temperature:** 0 to 0.1 for synthesis, higher is fine for extraction.
+- **Over-optimizing:** Removing the synthesis call saves a few cents and may not be worth the effort.
+
+**Prompt essentials**
+
+- Extraction: include only checkable facts (names, dates, numbers, attributions), exclude opinions, predictions, rhetorical questions and tautologies, resolve pronouns, and return only a JSON array with the text and span start and end.
+- Verification: pick a single verdict (no hedging), prefer unverifiable when uncertain, and return JSON only.
+- Synthesis: write a short summary of how many claims were checked, supported and refuted, and treat the verdicts as final.
+
+**Interview line:** "I'd run it asynchronously with a queue, persist claims for idempotent resumption, vote three times per claim, and bound concurrency by the LLM's rate limits."
+
 ## Quick Q&A
 
 | Question | Short answer |
@@ -103,10 +160,13 @@ flowchart LR
 | Why not regenerate docs fully? | Lossy, noisy diffs, harms search ranking. Ask for a minimal delta and check deterministically |
 | What is the source of truth for the docs? | One YAML per endpoint that generates the OpenAPI spec, docs, SDKs and MCP server |
 | Why must the LLM not guess error codes? | They are public. Take them from code, handlers and tests, and check the count deterministically |
+| Why async for the fact checker? | LLM calls are slow and rate limited, so a queue absorbs spikes and workers are capped by the rate limit |
+| SQS vs Kafka for LLM jobs? | SQS has a visibility timeout and supports partial batch failure. Kafka allows long processing but caps parallelism at the partition count |
+| Why not pack many claims into one call? | Lost-in-the-middle and missed items. Use parallel calls instead |
 
 ## Notes
 
-- Moved out of the cohort session 5 note.
+- Moved out of the cohort session 5 note. The fact-checking agent design moved here from the prompting note (cohort session 1), because it is a system design, not a prompting topic. Its Q&A rows moved with it, and I added the flow diagram.
 - **Capacity numbers were corrected.** The session gave about 500 PRs per hour, then used 500 per minute, then a 1,800 per minute peak, and a 120 second review time against a 30 second target. I used the 1,800 per minute peak, since that is the stress case the session's math used, and treated 120 seconds as total work per PR, spread over parallel files. That gives 3,600 reviews in flight and 900 cores, where the session's 450 cores did not match its own inputs. Verify before reusing.
 - Added by me: the two diagrams, the capacity table, expanded acronyms (DAG, HPA, EFS, GEO), the linter and line-number Q&A row, and the link to evals.
 - The Razorpay setup is the session's example and is not verified.
