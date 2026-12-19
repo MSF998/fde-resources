@@ -50,6 +50,8 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 
 **Interview line:** "I cap every loop and add cycle detection or a supervisor for any agents that can delegate to each other, and use critic loops only where correctness justifies the cost."
 
+**Going further:** [swarms at scale](./swarms-at-scale.md) covers what breaks with hundreds of agents (state in chat, self-grading, broadcast chatter) and the runtime design that fixes it.
+
 **Next: [stage 7, harness engineering](./harness-engineering/).** It covers the system around all of this.
 
 ## Quick Q&A
