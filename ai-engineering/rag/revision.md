@@ -1,6 +1,6 @@
 # RAG revision sheet
 
-**You are here:** stage 1 of 8 in the [RAG flow](./README.md#the-flow), a revision aid. Learn from the notes first: [foundations](./notes.md), [when to use RAG](./when-to-use-rag.md), [chunking](./chunking-and-ingestion.md), [retrieval](./retrieval.md), [at scale](./retrieval-at-scale.md), [GraphRAG](./graphrag.md).
+**You are here:** stage 1 of 9 in the [RAG flow](./README.md#the-flow), a revision aid. Learn from the notes first: [foundations](./notes.md), [when to use RAG](./when-to-use-rag.md), [chunking](./chunking-and-ingestion.md), [retrieval](./retrieval.md), [at scale](./retrieval-at-scale.md), [taxonomy](./taxonomy.md), [GraphRAG](./graphrag.md).
 
 From [my RAG notes](./notes.md) and [cohort session 2](./applied-ai-02-tool-use-and-rag.md). Read the key ideas, then answer each question before opening it.
 

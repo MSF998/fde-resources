@@ -2,7 +2,7 @@
 
 **Source:** FDE course, Sept 19 enterprise retrieval session (pre and post filtering, partitioning, hot shards, caching, escalation) by Sameer Dubey, with the advanced RAG sessions by Rutvik Acharya.
 
-**You are here:** stage 5 of 8 in the [RAG flow](./README.md#the-flow). Before this: [retrieval](./retrieval.md). Next: [GraphRAG](./graphrag.md), then [evals](../evals/rag-and-agent-evals.md).
+**You are here:** stage 5 of 9 in the [RAG flow](./README.md#the-flow). Before this: [retrieval](./retrieval.md). Next: [taxonomy and hierarchical retrieval](./taxonomy.md), then [GraphRAG](./graphrag.md).
 
 ## Why this note exists
 
@@ -67,7 +67,9 @@ A finer split helps because the typical query lands in a **small** partition. To
 
 **Namespace or metadata filter?** A namespace is a hard wall chosen before the search, so other rooms are never touched. A metadata filter is a condition checked inside the room, such as `document_type = policy`. Use namespaces for big, stable splits (country, tenant, year) and filters for finer conditions.
 
-**Limit:** you cannot list every condition in advance, so some unwanted chunks get through. That is why there is a [post-filter](#4-post-filter-and-guard). For why chunks carry metadata at all, see [chunking and ingestion](./chunking-and-ingestion.md#4-metadata).
+**Limit:** you cannot list every condition in advance, so some unwanted chunks get through. That is why there is a [post-filter](#4-post-filter-and-guard).
+
+**The opposite failure: a filter that is too narrow.** A topic filter such as `category = home_loan` also removes a parent document that applies, such as a Secured Loan Policy covering every secured product. The retriever never sees it. Include the parent categories, or boost by category instead of filtering. See [taxonomy and hierarchical retrieval](./taxonomy.md#1-the-problem-a-filter-that-hides-the-answer). Permissions stay hard filters either way. For why chunks carry metadata at all, see [chunking and ingestion](./chunking-and-ingestion.md#4-metadata).
 
 ## 3. Search
 

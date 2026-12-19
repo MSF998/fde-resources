@@ -2,7 +2,7 @@
 
 **Source:** FDE course, technical session 16 and the Week 1 Tech session 2 (the leave-policy example). Types of RAG are expanded from the original papers, see Notes.
 
-**You are here:** stage 1 of 8 in the [RAG flow](./README.md#the-flow). Next: [when to use RAG](./when-to-use-rag.md), then [chunking and ingestion](./chunking-and-ingestion.md).
+**You are here:** stage 1 of 9 in the [RAG flow](./README.md#the-flow). Next: [when to use RAG](./when-to-use-rag.md), then [chunking and ingestion](./chunking-and-ingestion.md).
 
 An LLM only knows what it was trained on and what is in its prompt. RAG (retrieval-augmented generation) fetches the relevant pieces of **your** data at question time and puts them in the prompt, so the model answers from them. This note builds the picture in order: the problem, the three stages, the building blocks, then the variants.
 

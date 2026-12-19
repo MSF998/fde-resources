@@ -86,7 +86,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - 1. [When to use RAG](./rag/when-to-use-rag.md), [RAG foundations](./rag/notes.md)
   - 2. [Chunking and ingestion](./rag/chunking-and-ingestion.md)
   - 3. [Retrieval](./rag/retrieval.md)
-  - 4. [Retrieval at scale](./rag/retrieval-at-scale.md), [GraphRAG](./rag/graphrag.md)
+  - 4. [Retrieval at scale](./rag/retrieval-at-scale.md), [taxonomy](./rag/taxonomy.md), [GraphRAG](./rag/graphrag.md)
   - [Session 2: tool use and RAG](./rag/applied-ai-02-tool-use-and-rag.md), [revision sheet](./rag/revision.md)
 - **Agents** ([folder](./agents/))
   - 1. [What an agent is](./agents/what-is-an-agent.md), 2. [when to use an agent](./agents/when-to-use-an-agent.md)
