@@ -2,7 +2,7 @@
 
 Which framework to pick, and how agents built in different ones work together. Page 1 of 2.
 
-**You are here:** page 1 of 2. Before: [LangGraph](./langgraph/subgraphs-and-project-layout.md). Next: [One pipeline, three frameworks](./framework-masterclass.md).
+**You are here:** page 1 of 2. Before: [MCP](../tools-and-mcp/model-context-protocol/enterprise-servers.md). Next: [One pipeline, three frameworks](./framework-masterclass.md).
 
 ```mermaid
 flowchart TD

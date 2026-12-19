@@ -2,7 +2,7 @@
 
 Split a graph that has grown too big, and turn a notebook into a project. Stage 7 of 7.
 
-**You are here:** stage 7 of 7. Before: [Persistence and recovery](./persistence-and-recovery.md). Next: [Choosing a framework](../choosing-a-framework.md).
+**You are here:** stage 7 of 7. Before: [Persistence and recovery](./persistence-and-recovery.md). Next: [MCP](../../tools-and-mcp/model-context-protocol/notes.md).
 
 ```mermaid
 flowchart LR
@@ -117,7 +117,7 @@ Test the routers and nodes, including the edge cases. Use logging, not `print`. 
 - **Added by me:** the code, which is not the class notebook's.
 - **Docs:** [subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs), [multi-agent](https://docs.langchain.com/oss/python/langchain/multi-agent), [application structure](https://docs.langchain.com/oss/python/langgraph/application-structure).
 
-**Next: [Choosing a framework](../choosing-a-framework.md)** LangGraph is done. Now compare it with the others.
+**Next: [MCP](../../tools-and-mcp/model-context-protocol/notes.md)** LangGraph is done. Now give agents a standard way to reach tools.
 
 ---
 

@@ -2,7 +2,7 @@
 
 The same research and write job in LangGraph, CrewAI and Microsoft Agent Framework. Page 2 of 2.
 
-**You are here:** page 2 of 2. Before: [Choosing a framework](./choosing-a-framework.md). Next: [MCP](../tools-and-mcp/model-context-protocol/README.md).
+**You are here:** page 2 of 2. Before: [Choosing a framework](./choosing-a-framework.md). Next: [Sales agent project](../agents/applied-project-sales-agent.md).
 
 ```mermaid
 flowchart TD
@@ -136,7 +136,7 @@ This example uses Azure's model service. Other providers have their own clients.
 - **Not verified:** none of this code was run, and package names and imports change often.
 - **Docs:** [CrewAI processes](https://docs.crewai.com/en/concepts/processes), [Agent Framework orchestrations](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/).
 
-**Next: [MCP](../tools-and-mcp/model-context-protocol/README.md)** Give any of these agents a standard way to reach tools.
+**Next: [Sales agent project](../agents/applied-project-sales-agent.md)** Put the pieces together on a real project.
 
 ---
 

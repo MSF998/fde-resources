@@ -2,6 +2,8 @@
 
 MCP standardizes how an agent discovers and calls tools and data. The notes are one flow, so read them in this order.
 
+**Start here: [Why, architecture and primitives](./notes.md)**. Every page ends with a **Next** link.
+
 **Read first:** [Agents](../../agents/), [LangChain](../../frameworks/langchain/). See the [learning path](../../learning-tree.md#the-learning-path).
 
 ## The flow

@@ -176,6 +176,8 @@ The server file's **path inside the client must match where the file really is**
 - **Updated (2026-12-19):** the instructor was right that `FastMCP` is replaced by `MCPServer`. In Python SDK v2, now the stable line that `pip install mcp` installs, `mcp.server.fastmcp` is gone rather than deprecated (its contents moved to `mcp.server.mcpserver`). The import is `from mcp.server import MCPServer`, and `@mcp.tool()`, `@mcp.resource()` and `@mcp.prompt()` work as before. Source: [SDK v2, what's new](https://py.sdk.modelcontextprotocol.io/v2/whats-new/)
 - **Left out:** the time spent on folder creation, the failed first run of the client and server demo and its fix, the breakout rooms, and the feedback poll.
 
+**Next: [Stage 5: Enterprise servers](./enterprise-servers.md)** What a server looks like when it does real work.
+
 ---
 
 [Model Context Protocol](./README.md) · [Home](../../../README.md)
