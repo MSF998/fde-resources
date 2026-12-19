@@ -10,6 +10,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [RAG and agent evals](./rag-and-agent-evals.md) | The four RAGAS metrics, golden datasets, agent evals, passive and inline online scoring |
 | [Evals in LangSmith](./langsmith-evals.md) | Datasets, targets, evaluators and experiments, running RAG evals with `aevaluate`, the online LLM judge, attaching scores to traces |
 | [Adversarial testing](./adversarial-testing.md) | Attack types, prompt injection, token smuggling, system prompt extraction, defences, generating attack cases |
+| [Human oversight of agents](./human-oversight-of-agents.md) | Decision levels L1 to L5, disclosure and objection rates, measuring whether reviewers understand agent decisions, what to build into a client deployment |
 | [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
 
 Cohort session 5 is spread across the evals, adversarial testing and worked designs files.
@@ -39,6 +40,12 @@ Cohort session 5 is spread across the evals, adversarial testing and worked desi
 - [Online evaluation with an LLM judge](./langsmith-evals.md#online-evaluation-with-an-llm-judge)
 - [Attaching scores to traces](./langsmith-evals.md#attaching-scores-to-traces-in-code)
 
+## Jump to: human oversight
+
+- [Agents make decisions, not just tasks](./human-oversight-of-agents.md#what-changed-agents-make-decisions-not-just-tasks)
+- [Do people understand what the agent did?](./human-oversight-of-agents.md#do-people-understand-what-the-agent-did)
+- [What this means for an FDE](./human-oversight-of-agents.md#what-this-means-for-an-fde-deploying-agents)
+
 ## Jump to: adversarial testing and worked designs
 
 - [Attack types](./adversarial-testing.md#attack-types)
@@ -65,6 +72,7 @@ Answer from memory, then open the notes.
 13. Which RAGAS metrics need the expected answer, and what falls if an irrelevant chunk is ranked first?
 14. What does a golden dataset row contain, and why does the pipeline never see the reference answer?
 15. Passive or inline online evaluation: which adds latency, and when is it worth it?
+16. Why is a human approval gate not proof of oversight, and what would you measure instead?
 
 ## Related
 

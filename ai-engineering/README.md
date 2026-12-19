@@ -106,7 +106,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - Choosing: [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md)
 - **Generative UI** ([folder](./generative-ui/)): [building the UI at runtime from model output](./generative-ui/notes.md)
 - **Evals and safety** ([folder](./evals/))
-  - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
+  - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [human oversight of agents](./evals/human-oversight-of-agents.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
 - **Tools and MCP** ([folder](./tools-and-mcp/))
   - Model Context Protocol ([folder](./tools-and-mcp/model-context-protocol/)): [why and architecture](./tools-and-mcp/model-context-protocol/notes.md), [building a server](./tools-and-mcp/model-context-protocol/building-servers.md), [enterprise server](./tools-and-mcp/model-context-protocol/enterprise-servers.md)
 - **Production** ([folder](./production/))

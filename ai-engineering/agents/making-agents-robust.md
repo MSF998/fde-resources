@@ -93,6 +93,8 @@ Do not trust the LLM blindly when stakes are high. Frameworks that give you dura
 - System prompts matter, but they are not hard guardrails. Add input checks (for example cosine similarity between the input and the task) and deterministic validation in code (an incident ID must exist in the database).
 - Uppercase and markdown bold do affect behavior. Words like "please" do not help and cost tokens.
 
+**Is the human really overseeing it?** An approval gate is not enough if the reviewer does not understand what the agent decided. See [human oversight of agents](../evals/human-oversight-of-agents.md) for how to measure it.
+
 **Interview line:** "I use HITL for high-stakes steps through approval gates, queues or a request-human-input tool, and back it with deterministic validation, because system prompts alone are not guardrails."
 
 **Next: [stage 5, agent memory](./agent-memory.md).** It covers what an agent remembers and how to keep the context from overflowing.
