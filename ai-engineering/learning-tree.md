@@ -107,7 +107,7 @@ Layer 4 has six steps. LangChain, LangGraph and MCP each have their own stages i
 
 | Step | Read | Done when you can | Build to prove it |
 | --- | --- | --- | --- |
-| 1 | [LangChain](./frameworks/langchain/README.md#the-flow), four stages: core abstractions, tool calling, Pydantic, production | Draw the tool calling message sequence, and get checked data out of text | A chat with one tool and a typed result |
+| 1 | [LangChain](./frameworks/langchain/README.md#the-flow), five stages: models and messages, tool calling, structured output, agents, production | Draw the tool calling message sequence, and get checked data out of text | A chat with one tool and a typed result |
 | 2 | [LangGraph](./frameworks/langgraph/README.md#the-flow), six stages: the idea, state, routing, business workflows, agent parts, scaling up | Say what a reducer does, write a router, and draw the agent and tool node loop | The same tool flow as a graph with a retry loop |
 | 3 | [MCP](./tools-and-mcp/model-context-protocol/README.md#the-flow), five stages: why, architecture, primitives, build, enterprise | Explain M x N versus M + N, and choose tool, resource or prompt | Run a small server, inspect it and call it from a client |
 | 4 | [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | Pick between LangGraph, CrewAI and AutoGen for a team, and say why | Argue the choice for one use case |

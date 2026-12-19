@@ -1,92 +1,117 @@
-# LangChain core abstractions
+# Models and messages
 
-Why LangChain exists, what a message is, and how a chatbot remembers. Stage 1 of 4.
+Why LangChain exists, what a message is, and how a chat remembers. Stage 1 of 5.
 
-**You are here:** stage 1 of 4. Next: [Tool calling](./tool-calling.md).
-
-**Source:** FDE course technical session, 2026-06-30 (core abstractions), plus the recap quiz in 2026-07-14.
+**You are here:** stage 1 of 5. Next: [Tool calling](./tool-calling.md).
 
 ```mermaid
 flowchart LR
     A["1. A chatbot that breaks"] --> B["2. Five design questions"]
-    B --> C["3. API vs SDK vs LangChain"]
-    C --> D["4. Messages and history"]
-    D --> E["5. Prompts and session history"]
+    B --> C["3. What LangChain adds"]
+    C --> D["4. Messages"]
+    D --> E["5. Keeping history"]
 ```
+
+## Before you start
+
+```bash
+pip install -U langchain "langchain[openai]"   # Python 3.11 or later
+```
+
+Put your API key in an environment variable (`OPENAI_API_KEY`), never in the code or in notes.
 
 ## 1. A chatbot that breaks
 
-The instructor's case: "Vagabond.ai", a travel-gear company with a lead-generation chatbot. It fails in four ways. Each failure maps to one missing piece.
+The instructor's case is a travel-gear company with a lead-generation chatbot. It fails in four ways, and each failure is one missing piece.
 
 | What the user saw | What is missing |
 | --- | --- |
-| It forgets the destination I just gave | No conversation history is sent. The model is stateless |
-| It mixes me up with another user | Storage is not keyed by user or session |
-| It obeys "ignore your earlier instruction" | System, human and AI messages are not kept apart (prompt injection) |
-| It answers Thailand for a Japan request | Too much old context shown, or a bad summary of it |
+| It forgets the destination I just gave | The history is not sent. The model is stateless |
+| It mixes me up with another user | History is not stored per user or conversation |
+| It obeys "ignore your earlier instructions" | Nothing limits what a user message can make it do (prompt injection) |
+| It answers about Thailand for a Japan request | Too much old context, or a bad summary of it |
 
-**Interview line:** the model remembers nothing. Everything it "knows" about the chat is the list you send it each time.
+**Interview line:** the model remembers nothing. Everything it "knows" about the chat is the list you send each time.
 
 ## 2. Five design questions
 
 Ask these before building any AI app.
 
-1. **Who is talking?** A session ID.
+1. **Who is talking?** A user ID and a conversation ID.
 2. **What should the model know right now?** Only what this turn needs.
 3. **How is the information structured?** Roles and fields, not one blob of text.
-4. **What do we remember?** Short-term (this chat) versus long-term (across chats, via RAG, a knowledge graph or a cache).
+4. **What do we remember?** Short-term (this conversation) or long-term (across conversations).
 5. **What breaks when usage grows?** History length, cost, latency.
 
-## 3. API vs SDK vs LangChain
+## 3. What LangChain adds
 
-An **API** is a way to call a service over the network, for example `requests.get` returning JSON. Older APIs used SOAP and XML, modern ones use REST and JSON. An **SDK** is a library that wraps the API so you write less code.
+An **SDK** is a provider's own library for calling its API. Each one has a different request and response shape, so changing provider means rewriting code. LangChain puts one interface on top.
 
-The trouble: every provider's SDK looks different.
+```python
+from langchain.chat_models import init_chat_model
 
-| Provider | Call shape (as taught) |
+model = init_chat_model("openai:gpt-5.4-mini", temperature=0, timeout=30, max_retries=2)
+reply = model.invoke("Suggest one thing to pack for Japan.")
+print(reply.text)
+```
+
+- The string is `provider:model`. To change provider, change the string, install that provider's package and set its key.
+- `invoke` returns an `AIMessage`. `.text` is a property, not a method.
+- Model names change often. Check the provider's list before you copy one.
+
+Provider classes such as `ChatOpenAI` still work. Use one when you need a setting only that provider has.
+
+## 4. Messages
+
+| Message | Who it is from |
 | --- | --- |
-| Gemini (`google.genai`) | `client.models.generate_content(contents=..., config=types.GenerateContentConfig(system_instruction=...))` |
-| OpenAI | `client.responses` with `input`, or the older `chat.completions.create` with a list of role messages |
+| `SystemMessage` | You: the rules |
+| `HumanMessage` | The user |
+| `AIMessage` | The model |
+| `ToolMessage` | Your code: the result of a tool (stage 2) |
 
-Different request format, different response format, different place for the system prompt. **LangChain** gives one interface on top: `ChatGoogleGenerativeAI` or `ChatOpenAI`, both called with `.invoke(...)` and both returning an `AIMessage`. Switch provider by changing one line. OpenRouter is another way to reach many models behind one key (it charges a small extra, about 5 percent as quoted). LangChain itself adds no fee, only a few extra prompt tokens.
+**Never paste user text into the system prompt.** Keep rules in the system message and the user's words in a human message. This lowers the risk of prompt injection but does not remove it, so limit what the app can do as well.
 
-## 4. Messages and history
+## 5. Keeping history
 
-LangChain has message containers: `SystemMessage` (rules), `HumanMessage` (the user), `AIMessage` (the model's reply).
+The model is stateless, so you keep the list and send all of it.
 
-Two rules from the session:
+```python
+from langchain.messages import HumanMessage, SystemMessage
 
-- **Never put user text inside the system prompt.** The instructor's analogy: a joining letter versus a tax form. The rules live in one place and the user's words in another, so "ignore the above" is only user data, not a rule.
-- **The model is stateless, so you keep the history.** After each call, append the human message and the AI reply to a list, and send the whole list next time. A loop with an exit word is the simplest chatbot.
+history = [SystemMessage("You are a travel assistant. Ask if a detail is missing.")]
 
-History grows, so cap it (last N turns or a summary). Anything that must outlive the chat goes to long-term memory. Also teach the model to ask rather than assume when a detail is missing.
+def chat(text):
+    history.append(HumanMessage(text))
+    reply = model.invoke(history)
+    history.append(reply)
+    return reply.text
+```
 
-## 5. Prompts and session history
-
-From the recap quiz in the next session (named, not demonstrated in the transcript):
-
-| Piece | Job |
-| --- | --- |
-| `ChatPromptTemplate` | A reusable prompt with named slots |
-| `MessagesPlaceholder` | Inserts a whole list of messages (the history) into the template |
-| `RunnableWithMessageHistory` | Loads and saves history per session ID for you |
+This works for one user in one process. History grows, so cap it or summarize it. Stage 4 replaces the list with a **checkpointer**, which stores history per conversation.
 
 ## Quick Q&A
 
 | Question | Answer |
 | --- | --- |
 | Why does the bot forget? | The model is stateless. Send the history each call |
-| Why not put user text in the system prompt? | It lets users overwrite your rules |
-| What does LangChain unify? | The call shape and the response type across providers |
-| Short vs long-term memory? | This chat's list versus RAG, a graph or a cache |
+| What does LangChain unify? | The call shape, messages and tool calls across providers |
+| Is a system prompt a security control? | No. It helps, but limit actions in code |
+| Short or long-term memory? | This conversation, or facts kept across conversations |
+
+## Check yourself
+
+1. Name the four chatbot failures and their causes.
+2. Where should user text go, and why is that not enough on its own?
 
 ## Notes
 
-- **Added by me:** the failure-to-cause table in section 1 and the Quick Q&A.
-- **Not verified:** the exact Gemini and OpenAI method names are as spoken in class and SDKs change often, so check the current docs. The 5 percent OpenRouter figure is the instructor's.
-- **Gap:** `MessagesPlaceholder` and `RunnableWithMessageHistory` appear only in a quiz recap, so there is no worked example here.
+- **Source:** FDE course technical session, 2026-06-30, and the recap in 2026-07-14.
+- **Updated 2026-12-19:** `init_chat_model` replaces the per-provider call examples. `RunnableWithMessageHistory` and `MessagesPlaceholder` were removed, since the current docs keep chat memory with a checkpointer.
+- **Corrected:** keeping system and user messages apart reduces prompt injection. It does not prevent it, as the session implied.
+- **Docs:** [models](https://docs.langchain.com/oss/python/langchain/models), [messages](https://docs.langchain.com/oss/python/langchain/messages), [install](https://docs.langchain.com/oss/python/langchain/install).
 
-**Next: [Stage 2: Tool calling](./tool-calling.md)** You can now keep a conversation. Next the model gets to use your functions.
+**Next: [Stage 2: Tool calling](./tool-calling.md)** You can hold a conversation. Next the model gets to use your functions.
 
 ---
 

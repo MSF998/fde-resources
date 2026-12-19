@@ -1,119 +1,105 @@
-# Pydantic and structured output
+# Structured output with Pydantic
 
-Turn a free-text conversation into checked data, then act on it with tools. Stage 3 of 4.
+Turn free text into checked data. Stage 3 of 5.
 
-**You are here:** stage 3 of 4. Before: [Tool calling code](./tool-calling-code.md). Next: [Pydantic code](./pydantic-code.md).
-
-**Source:** FDE course technical session, 2026-07-16 and the recap in 2026-07-18. The code is on the next page.
+**You are here:** stage 3 of 5. Before: [Tool calling](./tool-calling.md). Next: [Agents](./create-agent.md).
 
 ```mermaid
 flowchart LR
-    A["Order text"] --> B["Prompt only: JSON string"]
-    A --> C["Pydantic + structured output"]
-    A --> D["Pydantic bound to a tool"]
-    B --> E["You parse and check it"]
-    C --> F["Validated object"]
-    D --> G["AIMessage with tool_calls"]
+    A["Order text"] --> B["Model + schema"]
+    B --> C["Pydantic checks shape"]
+    C --> D["Your code checks policy"]
+    D --> E["Save"]
 ```
 
-## 1. The business problem
+## 1. The problem
 
-A kiosk (a coffee and wrap shop) has a chat between customer and front desk. It must become a database row: items (name and quantity), special instruction, order type (dine-in or takeaway), discount percent, payment method, timestamp.
+A food kiosk has a conversation at the counter. It must become a database row: items and quantities, order type, payment method, discount.
 
-Asking for JSON in the prompt (with `{{ }}` to escape braces in a `ChatPromptTemplate`) mostly works, but:
+Asking for JSON in the prompt is fragile: you get a string to parse, values drift ("dine in", "dine-in"), fields go missing and extra text appears.
 
-| Problem | Example |
-| --- | --- |
-| Output is a string | You must run `json.loads` or `ast.literal_eval` yourself |
-| Values drift | "dine-in" vs "dine in" |
-| Made-up values, no cap | Discount 15 vs 100 percent |
-| Missing fields vary | null, None, NA |
-| The model may ignore the format | Extra prose around the JSON |
+## 2. Describe the shape
 
-## 2. Pydantic in one idea
-
-**Pydantic** is a Python library, not an AI tool. You describe a form (field names, types, limits) as a class, and it checks every value. A number given as text `"23"` for an int field is converted. A wrong value is rejected.
+**Pydantic** is a Python validation library, not an AI tool. You write a class and it checks every value.
 
 ```python
-from pydantic import BaseModel, Field
 from typing import Literal
+from pydantic import BaseModel, Field
 
 class OrderItem(BaseModel):
-    name: str
-    quantity: int = Field(gt=0, description="How many")   # gt = greater than
+    item_code: Literal["paneer_wrap", "veg_burger", "cold_coffee"]
+    quantity: int = Field(gt=0, description="How many")
 
 class Order(BaseModel):
     items: list[OrderItem]
-    special_instruction: str | None = None
-    order_type: Literal["dine-in", "takeaway"]
+    order_type: Literal["dine_in", "takeaway"]
     payment_method: Literal["cash", "card", "upi"]
-    discount_percent: int = Field(ge=0, le=50)
+    discount_percent: int = Field(default=0, ge=0, le=100)
+    special_instruction: str | None = None
 ```
 
-- `Field` describes and limits a variable. It is not a default value.
-- `Literal` fixes the allowed values, like an enum.
-- A list of items is a second class used inside the first.
-- `model_dump()` turns the object back into a plain dict.
+- `Literal` fixes the allowed values, so the model cannot invent a menu item.
+- `Field` adds limits and a description the model reads.
+- A value outside the limits is **rejected** with an error. Pydantic never clamps it.
 
-**Interview line:** without Pydantic you do two jobs, put the format in the prompt and check every reply. Pydantic does both.
+## 3. Ask the model for it
 
-## 3. Three ways to combine it with a model
+```python
+extractor = model.with_structured_output(Order)
+order = extractor.invoke("Two paneer wraps to take away, I'll pay by UPI.")
+print(order.model_dump())        # a plain dict
+```
 
-| Way | Code idea | What comes back | Use it for |
-| --- | --- | --- | --- |
-| Prompt only | Format in the system prompt | A string | Not recommended |
-| Structured output | `llm.with_structured_output(Order)` | A **Pydantic object**, no `AIMessage`, no `tool_calls` | Pure extraction |
-| Bind to a tool | `@tool(args_schema=Order)` then `llm.bind_tools([...])` | An `AIMessage` whose `tool_calls` hold arguments that are checked when the tool runs | Extract and act in one step |
+`order` is an `Order` object, not an `AIMessage`. Add `include_raw=True` to get a dict with `raw`, `parsed` and `parsing_error`, which you want when you log or retry.
 
-LangChain turns the class into text and puts it in the request, which is why input tokens go up. The tool route is stricter, because the model fills the arguments against the schema.
+## 4. Extract or act
 
-If you need both the object and the reply, `with_structured_output(Order, include_raw=True)` returns them together.
+| You want | Use | You get |
+| --- | --- | --- |
+| Data only | `model.with_structured_output(Order)` | An `Order` object |
+| The model to decide to act | `@tool(args_schema=Order)` with `bind_tools` | An `AIMessage` with `tool_calls` |
+| An agent that uses tools, then returns data | `create_agent(..., response_format=Order)` (stage 4) | `result["structured_response"]` |
 
-**Interview line:** with structured output you get a Pydantic object and, by default, lose the `AIMessage`. With a bound tool you keep the `AIMessage` and the structure sits inside `tool_calls`.
+With a bound tool, the arguments in `tool_calls` are only the model's proposal. Pydantic checks them when the tool is **invoked**.
 
-## 4. Extract, then act
+**Interview line:** structured output is for getting data back. A tool is for doing something. Both use a schema, and neither checks your business rules.
 
-The first build used two models:
+## 5. Shape is not policy
 
-1. **Extractor:** structured output returns the order object.
-2. **Tool model:** gets that object, returns a `tool_call` for a database tool that reads the menu prices, computes the total and writes the `orders` and `order_items` tables.
-3. **Your loop** runs the tool and a third call writes the confirmation.
+`le=100` says 90 is a valid number. It does not say this customer may have 90 percent off. Check policy in code, and reject or ask for approval.
 
-Three model calls. The better way binds the Pydantic class to the tool (`args_schema`), so one model call both extracts and decides. A note from the build: the item field used `Literal` of the real menu codes, so the model could not invent an item.
+```python
+MAX_DISCOUNT = 10
 
-## 5. Prompt, model, loop as one chain
+def check_policy(order: Order) -> None:
+    if order.discount_percent > MAX_DISCOUNT:
+        raise ValueError("discount needs a manager's approval")
+```
 
-Everything is the same three parts: **prompt, LLM, loop**. Put the loop in a function and wrap it with `RunnableLambda` so it becomes a chain: `prompt | llm_with_tools | RunnableLambda(tool_loop)`. Then `chain.invoke({...})` does it all.
-
-For two independent jobs (save to database, email the chef) `RunnableParallel` runs both chains from one `invoke`. It costs more compute, and the next stage shows why parallel can be the wrong choice.
-
-Three levels of tool orchestration, as named by the instructor:
-
-| Level | What it is |
-| --- | --- |
-| Manual loop (this course so far) | You write the loop. Most transparent, good for production |
-| LangGraph `ToolNode` | The middle option, studied in LangGraph |
-| `create_agent` | Binds tools and skips the loop, but gives you the least control |
+Do not encode a policy as `le=10`. In class, a request for 90 percent then came back as 10: the model saw the limit, filled in 10, and the request passed silently.
 
 ## Quick Q&A
 
 | Question | Answer |
 | --- | --- |
-| Is Pydantic an AI library? | No. It validates data. LangChain turns it into prompt text |
-| What does `with_structured_output` return? | A Pydantic object, not an `AIMessage` |
-| Why bind Pydantic to a tool? | One call, stricter arguments, and you keep the `AIMessage` |
-| What does `Literal` do? | Limits a field to fixed values |
-| What does `RunnableLambda` do? | Makes any function a chain step |
+| Is Pydantic an AI library? | No. It validates data |
+| What does `with_structured_output` return? | The object you described |
+| When are tool arguments checked? | When the tool runs |
+| Where do business rules go? | In code, not only in the schema |
+
+## Check yourself
+
+1. Pick structured output or a bound tool for "read this invoice".
+2. Why can a schema limit hide a policy breach?
 
 ## Notes
 
-- **Corrected:** this note said `tool_calls` hold validated arguments. `bind_tools` only gets the model's proposed arguments. Pydantic checks them when the tool is invoked.
-- **Checked:** the instructor's "minus one paneer wrap will not fill" matches `gt=0`, which rejects it.
-- **Added by me:** the three-ways table, the code sketch (shaped from the class intuition in the transcript) and the orchestration levels table.
-- **Not verified:** the `args_schema=Order` form and `str | None` syntax are the current LangChain and Python style, so run them before relying on them.
-- **Left out:** the Colab drive mount, SQLite setup and the Gmail app-password steps. Keep any app password out of notes.
+- **Source:** FDE course technical sessions, 2026-07-16 and 2026-07-18.
+- **Updated 2026-12-19:** the hand-written prompt, loop and chain code was removed. Agents (stage 4) do that now.
+- **Corrected:** the class called the 90 to 10 result clamping. Pydantic rejects out-of-range values, so the 10 came from the model.
+- **Docs:** [structured output](https://docs.langchain.com/oss/python/langchain/structured-output).
 
-**Next: [Pydantic code](./pydantic-code.md)** The kiosk build, from prompt to chain.
+**Next: [Stage 4: Agents](./create-agent.md)** LangChain can run the tool loop for you.
 
 ---
 
