@@ -94,7 +94,7 @@ A server's tool can be a **local function**, an **API call**, or **another MCP s
 
 | Layer | Job |
 | --- | --- |
-| **Data layer** | The messages between client and server. It uses **JSON-RPC 2.0**, a plain format for "call this method with these arguments, here is the result". Covers the handshake, the three primitives, and client features such as **elicitation** (the server asks the user for more information through the client) |
+| **Data layer** | The messages between client and server. It uses **JSON-RPC 2.0**, a plain format for "call this method with these arguments, here is the result". Covers the three primitives, and client features such as **elicitation** (the server asks the user for more information through the client) |
 | **Transport layer** | Establishes the connection, handles message framing and authorisation |
 
 ### Two transports
@@ -110,20 +110,21 @@ A server's tool can be a **local function**, an **API call**, or **another MCP s
 sequenceDiagram
     participant C as Client
     participant S as Server
-    C->>S: initialize (my protocol version and capabilities)
-    S-->>C: my protocol version and capabilities
-    C->>S: initialized, connection is live
-    loop while connected
-        C->>S: list tools, call tool, read resource, get prompt
-        S-->>C: result
-        S-->>C: optional notification, unasked
+    opt optional
+        C->>S: server/discover
+        S-->>C: my capabilities
     end
-    C->>S: disconnect
+    loop each request stands alone
+        C->>S: list tools, call tool, read resource, get prompt (protocol version, client identity, capabilities in _meta)
+        S-->>C: result
+    end
 ```
 
-1. **Dial.** The client sends an initialize request with its protocol version and capabilities. The server answers with its own. If the versions are incompatible, they cannot talk.
-2. **Talk.** The client lists and calls tools, reads resources and fetches prompts. The server can also **push** a notification without being asked.
-3. **Hang up.** Normally the **client** ends it. The server rarely does, since it is meant to be always available. A connection can still end because the transport drops, or the server shuts down.
+Since the **2026-07-28 spec, MCP is stateless**: a request/response protocol, not a stateful two-way session.
+
+1. **No dial.** The `initialize`/`initialized` handshake and the session ID (`Mcp-Session-Id`) are retired. Every request carries its own protocol version, client identity and client capabilities in `_meta`. A client that wants the server's capabilities up front can call the optional `server/discover`.
+2. **Talk.** The client lists and calls tools, reads resources and fetches prompts. Each request stands on its own.
+3. **Hang up.** There is no protocol session to end, but the transport still closes. Normally the **client** closes it. The server rarely does, since it is meant to be always available. A connection can still end because the transport drops, or the server shuts down.
 
 How shutdown works in detail, as the session described it:
 
@@ -138,7 +139,7 @@ The client does three things in order: **discover** (ask for the tool list), **u
 
 The server only serves clients that are **authorised**, in the same way a Canva connection in a chat app gives you your own Canva account and nobody else's. The session promised the full authentication walkthrough for the next day and only briefly showed it (see the [enterprise note](./enterprise-servers.md#5-what-the-session-left-open)).
 
-**Interview line:** "A host contains one or more MCP clients, and each client keeps one connection to one server. They talk JSON-RPC, over STDIO when both are on one machine and over streamable HTTP when the server is remote. The client starts the session with an initialize handshake and normally ends it."
+**Interview line:** "A host contains one or more MCP clients, and each client keeps one connection to one server. They talk JSON-RPC, over STDIO when both are on one machine and over streamable HTTP when the server is remote. Since the 2026-07-28 spec MCP is stateless: there is no initialize handshake or session ID, and every request carries its own protocol version and capabilities."
 
 ## 3. Tools, resources, prompts
 
@@ -193,9 +194,10 @@ The instructor's table (dates as he gave them): SQL, 1970s, one database; REST, 
   - The session said a tool "stores only the documentation, not the code, so the context does not explode". More accurately, the server sends each tool's **name, description and schema** in the tool list, and a host normally puts **all** of those definitions into the model's context. That is exactly why a very large tool list bloats context. The code stays on the server and runs only when the tool is called.
   - The session described discovery and understanding as two calls (tool list, then tool documentation). One `list tools` response normally carries both.
   - It called the remote transport "HTTP plus SSE, a bidirectional stream". SSE is a one-way stream from server to client. The current remote transport is called **streamable HTTP**, and the older separate HTTP and SSE transport is superseded. I wrote it as streamable HTTP.
-  - The session called a connection "stateful" in one place and said MCP is "ultimately stateless" in another. A session has an initialize handshake, so it is stateful by design, and some servers can be run without session state. I kept "stateful session" and did not repeat the contradiction.
+  - The session called a connection "stateful" in one place and said MCP is "ultimately stateless" in another. Under the spec of the time a session had an initialize handshake, so it was stateful. The 2026-07-28 spec settles it: MCP is now stateless (see Updated below).
   - The session said STDIO needs a port. It does not: STDIO uses the process's input and output streams. The port in the demo (6274) belonged to the Inspector web page, and a student made this point, which the instructor said he would check. See the [building note](./building-servers.md#4-inspect-it-with-the-mcp-inspector).
 - **Added by me:** the problems table, the "which one when" list, the lifecycle sequence diagram, the host and client diagram, the two Q&A rows on tool design and lifecycle, the interview lines, and the one-line definitions of the data and transport layers beyond what was said.
+- **Updated (2026-12-19):** rewrote the lifecycle for the 2026-07-28 spec. MCP is stateless, the initialize handshake and session ID are retired, and `server/discover` is an optional capabilities call. Roots, sampling and logging are deprecated (they keep working for at least twelve months), and so is the legacy HTTP plus SSE transport. Server-to-client requests such as sampling and elicitation are being redesigned as Multi Round-Trip Requests. Source: [MCP blog, 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 - **Not verified:**
   - The instructor said agent traffic is 40 to 50 percent of web traffic now and would pass 90 percent by 2030. I have not checked it and left it out of the body.
   - He said deleting through MCP is "generally not allowed because of past incidents". That is a design habit he described, not a rule of the protocol.

@@ -37,9 +37,9 @@ Run the install **inside the project folder**. Running it one folder up reports 
 The structure is always the same: **create the server, attach things to it, run it.** The name on the left is a variable you choose. The class you import on the right is fixed.
 
 ```python
-from mcp.server.fastmcp import FastMCP   # see Notes: the session used a class named MCPServer
+from mcp.server import MCPServer          # SDK v2. v1 was: from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("demo")                     # the server, with a name
+mcp = MCPServer("demo")                   # the server, with a name
 
 @mcp.tool()                               # a tool: can compute or change things
 def add(a: int, b: int) -> int:
@@ -168,11 +168,12 @@ The server file's **path inside the client must match where the file really is**
 
 - **Corrected:**
   - The session said two programs always need a port, even on one machine. Not for STDIO: it uses pipes. The Inspector page has the port, as the student worked out.
-- **Added by me:** the `FastMCP` code block (see below), the client code block with the resources and prompts calls, the troubleshooting table beyond the session's two problems, the standard-output warning, the diagram, the Quick Q&A and the interview-style framing.
+- **Added by me:** the server code block, the client code block with the resources and prompts calls, the troubleshooting table beyond the session's two problems, the standard-output warning, the diagram, the Quick Q&A and the interview-style framing.
 - **Not verified:**
-  - The instructor said the old `FastMCP` is "replaced by `MCP server`" in SDK version 2 and later, and that an older Inspector fails against it. I could not confirm that. The official Python SDK in its 1.x line ships `FastMCP` under `mcp.server.fastmcp`, so I used that in the example. Check the version you install and adjust the import.
+  - The instructor said an older Inspector fails against an SDK v2 server. I have not checked that.
   - The weather server's exact code is not in the repo, so section 3 describes it.
   - The `mcp dev` command and the Inspector's port come from the session. They depend on the installed versions.
+- **Updated (2026-12-19):** the instructor was right that `FastMCP` is replaced by `MCPServer`. In Python SDK v2, now the stable line that `pip install mcp` installs, `mcp.server.fastmcp` is gone rather than deprecated (its contents moved to `mcp.server.mcpserver`). The import is `from mcp.server import MCPServer`, and `@mcp.tool()`, `@mcp.resource()` and `@mcp.prompt()` work as before. Source: [SDK v2, what's new](https://py.sdk.modelcontextprotocol.io/v2/whats-new/)
 - **Left out:** the time spent on folder creation, the failed first run of the client and server demo and its fix, the breakout rooms, and the feedback poll.
 
 ---

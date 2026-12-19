@@ -266,6 +266,14 @@ else:
     print(response.content)
 ```
 
+## Recent changes (December 2026)
+
+- **LangChain 1.6 (Dec 10):** `ToolSearchMiddleware` (beta) lets an agent discover tools on demand instead of sending every tool schema up front. Useful when the tool list is large enough to bloat context.
+- **LangChain 1.7 (Dec 15):** the agent v3 event streaming hooks are deprecated. The `transformers` parameter will be removed in 2.0.0, and `internal_call_metadata()` and `InternalCallTransformer` in 1.8.0.
+- **LangGraph 1.3 (Dec 8):** needs Python 3.11 or later (3.10 support dropped).
+
+Source: [LangChain changelog](https://docs.langchain.com/oss/python/releases/changelog)
+
 ## What I Built / Tried
 
 -

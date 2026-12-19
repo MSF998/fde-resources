@@ -153,7 +153,7 @@ Run the same question k times and take the majority answer. It costs k times as 
 | Practice | What it means |
 | --- | --- |
 | **Prompts are code** | Keep them in a central repo or database with immutable versions. Reference them by name and version, and use Jinja templates for variables. At minimum, use a prompts file under git. How: [managing prompts](./managing-prompts.md#2-prompt-versioning-strategies) |
-| **Evals first** | Never trust a model upgrade. Opus 4.6 to 4.8 broke one documented workflow, and providers deprecate models (Gemini 2.0 sunsets this month). See [evals](../evals/evals.md) |
+| **Evals first** | Never trust a model upgrade. Opus 4.6 to 4.8 broke one documented workflow, and providers deprecate models (Gemini 2.0 Flash's shutdown date was June 1, 2026, and Gemini 2.5 Flash shut down on December 1, 2026; [deprecations](https://aistudio.google.com/docs/deprecations)). See [evals](../evals/evals.md) |
 | **Regression harness** | Store the eval set and its baseline score with the prompt. When the prompt or model changes, rerun, compare and see what regressed |
 | **Provider switching** | A prompt tuned for one model can fail on another. Failover needs its own evals, and regional model availability varies |
 | **Orchestration** | Do not encode a long workflow in one prompt, because of lost-in-the-middle. Split into steps and prefer a deterministic orchestrator with agents inside the steps |
