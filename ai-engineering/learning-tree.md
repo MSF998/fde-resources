@@ -88,7 +88,7 @@ flowchart LR
 
 ## The learning path
 
-The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layer 3 is the agents, broken down in [Agents in detail](#agents-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
+The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layers 2 and 3 are broken down in [RAG in detail](#rag-in-detail) and [Agents in detail](#agents-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
 
 ```mermaid
 flowchart LR
@@ -109,12 +109,30 @@ Each layer ends with a check and a small build. If you can answer the check and 
 | Trunk | 1. [AI system design](./ai-system-design.md) | none | Name the steps and say which branch each sends you to | Sketch the steps for a system you know |
 | 0 | 1. [Foundations](./foundations/) | none | Explain what an LLM is, the context window, context rot, and why RAG and agents exist | Explain it aloud in two minutes |
 | 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
-| 2 | 1. [RAG](./rag/), stages 1 to 9 in its README. 2. [RAG revision sheet](./rag/revision.md) | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
+| 2 | [RAG](./rag/README.md#the-flow), stages 1 to 8. Steps are in [RAG in detail](#rag-in-detail) below | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
 | 3 | [Agents](./agents/README.md#the-flow), stages 1 to 6. Steps are in [Agents in detail](#agents-in-detail) below | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md), after stage 4 | Explain the agent loop, pick a pattern, survive a crash, choose a memory strategy, and say when several agents are justified | Write the loop for one task and mark which steps must be idempotent |
 | 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md). 5. Build it (agents stage 8): [sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md). 6. [Generative UI](./generative-ui/notes.md): the screen your agent answers with | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and AutoGen, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent, then one tool result drawn as a card |
 | 5 | 1. [Harness engineering](./agents/harness-engineering/) (agents stage 7). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
 | 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./cloud/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
 | 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
+
+### RAG in detail
+
+The [RAG folder](./rag/README.md#the-flow) has nine stages. Stages 1 to 8 are layer 2 above. Stage 9 (managed RAG on AWS) comes with cloud, in layer 6.
+
+| Stage | Layer | Read | Done when you can | Build to prove it |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | [Foundations of RAG](./rag/notes.md) | Say what RAG is, why it exists, and name its three stages | Draw the three stages for your own documents |
+| 2 | 2 | [When to use RAG](./rag/when-to-use-rag.md) | Say when retrieval is the wrong tool, and what to use instead | Decide RAG, long context or fine-tuning for one case |
+| 3 | 2 | [Chunking and ingestion](./rag/chunking-and-ingestion.md) | Name four chunking strategies and when each fits, and say what metadata to store | Chunk one document two ways and compare |
+| 4 | 2 | [Retrieval](./rag/retrieval.md) | Explain BM25 and embeddings, and why a reranker only runs on a short list | A small index over your own notes |
+| 5 | 2 | [Retrieval at scale](./rag/retrieval-at-scale.md) | Compare pre and post filtering, KNN and ANN, and answer the 150 ms to 4 s question | Write down where the time goes in your pipeline |
+| 6 | 2 | [Taxonomy and hierarchical retrieval](./rag/taxonomy.md) | Say why a narrow filter hides answers, and when to use a soft filter | Label ten documents and one query |
+| 7 | 2 | [GraphRAG](./rag/graphrag.md) | Say which questions plain vector search fails on, and when a graph pays off | Sketch the entities and links for one document set |
+| 8 | 2 | [RAG and agent evals](./evals/rag-and-agent-evals.md), the RAG half | Name the RAGAS metrics and find which part of a RAG system is failing | A 10-question golden set for your index |
+| 9 | 6 | [Bedrock knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md) | Say when managed RAG beats building your own | Compare it with your own index on paper |
+
+The [revision sheet](./rag/revision.md) is for revising, and the [cohort session](./rag/applied-ai-02-tool-use-and-rag.md) is a deep dive to read after stage 5.
 
 ### Agents in detail
 
