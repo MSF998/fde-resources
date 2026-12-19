@@ -32,7 +32,7 @@ In this course "harness" means everything around the model: tools, memory and th
 | Observability | CloudWatch and OpenTelemetry |
 | Evaluation | LLM as judge and A/B tests |
 
-**Why this tool for learning:** monitoring needs something deployed, and AgentCore turns your virtual environment into a container for you, so you skip writing a Docker file. You still need to learn Docker later ([deployment and CI/CD](../deployment-and-cicd.md)). If a client is on Azure or GCP, use their equivalent (Cloud Run on GCP).
+**Why this tool for learning:** monitoring needs something deployed, and AgentCore turns your virtual environment into a container for you, so you skip writing a Docker file. You still need to learn Docker later ([deployment and CI/CD](../../production/deployment-and-cicd.md)). If a client is on Azure or GCP, use their equivalent (Cloud Run on GCP).
 
 ## 2. Prerequisites
 

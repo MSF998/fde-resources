@@ -1,6 +1,14 @@
 # MCP example
 
-A minimal MCP server and client.
+A minimal MCP server and client, for Python SDK v2 (Python 3.11 or later).
+
+```powershell
+pip install "mcp[cli]"
+```
+
+```powershell
+python client.py
+```
 
 ## Index
 

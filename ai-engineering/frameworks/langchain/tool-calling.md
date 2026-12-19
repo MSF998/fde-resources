@@ -1,12 +1,8 @@
-# Tool calling in LangChain
+# Tool calling
 
-How a model "uses" a function, the loop that makes it work, and when calls can run in parallel. Stage 2 of 4.
+How a model "uses" a function, and the loop that makes it work. Stage 2 of 5.
 
-**You are here:** stage 2 of 4. Before: [Core abstractions](./core-abstractions.md). Next: [Pydantic and structured output](./pydantic-and-structured-output.md).
-
-**Read first:** [Core abstractions](./core-abstractions.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
-**Source:** FDE course technical session, 2026-07-14. Runnable code is in [Tools (code reference)](./tools.md).
+**You are here:** stage 2 of 5. Before: [Models and messages](./core-abstractions.md). Next: [Structured output](./pydantic-and-structured-output.md).
 
 ```mermaid
 sequenceDiagram
@@ -14,59 +10,87 @@ sequenceDiagram
     participant M as Model
     participant T as Tool
     U->>M: messages + tool schemas
-    M-->>U: AIMessage with tool_calls (no text)
+    M-->>U: AIMessage with tool_calls
     U->>T: invoke(tool_call)
     T-->>U: ToolMessage
     U->>M: messages + AIMessage + ToolMessage
-    M-->>U: final AIMessage (text)
+    M-->>U: final AIMessage
 ```
 
-## 1. The key idea: the model does not call functions
+## 1. The model does not call functions
 
-A model is stateless, has a training cutoff, and cannot act. It can only **say** that a function should be called and with which arguments. **Your code** runs the function and sends the result back.
+A model cannot act. It can only **ask** for a function to be called, with arguments. **Your code** runs it and sends the result back.
 
-**Interview line:** "LLMs do not call functions. They return a request to call one. The application executes it."
+**Interview line:** "LLMs do not call functions. They return a request to call one, and the application executes it."
 
-Without LangChain, the manual version is a prompt that says "answer with only the function name if the question is about weather", then a Python `if` that calls it, then a second model call that includes the query, the answer and the function output. It works, but it is fragile string matching. LangChain replaces it with schemas.
+## 2. Define a tool
 
-## 2. The LangChain steps
+```python
+from langchain.tools import tool
 
-| Step | Code idea | What it does |
-| --- | --- | --- |
-| Define | `@tool` on a function | Makes a `StructuredTool`. The docstring becomes its description, so write what it does, when to use it, args and returns, but do not pad it |
-| Register | A dict `tool_repo` of name to tool | Lets you look a tool up by the name the model returns |
-| Bind | `llm.bind_tools([...])` | Sends the tool schemas with each request |
-| Call | `response = llm_with_tools.invoke(messages)` | `content` is empty and `tool_calls` is a list of name, args and id |
-| Run | `tool_repo[name].invoke(tool_call)` | Returns a `ToolMessage` linked to the call id |
-| Reply | Append the `AIMessage` first, then each `ToolMessage`, call the model again | The model writes the final answer |
+@tool
+def get_weather(city: str) -> str:
+    """Get the current weather for a city. Use for weather questions."""
+    fake = {"Delhi": "34 C, hot", "Mumbai": "31 C, humid"}
+    return fake.get(city, "unknown city")
+```
 
-The message list ends up as: System, Human, AI (tool_calls), Tool, then a final AI. The `AIMessage` must come before its `ToolMessage` so each result stays linked to its request.
+- The **docstring** is what the model reads to choose a tool. Say what it does and when to use it.
+- **Type hints** are required. They become the argument schema.
+- The names `config` and `runtime` are reserved, so do not use them as arguments.
+- Always return something, including on failure.
 
-Binding adds the tool descriptions to what the model sees, so the prompt is a little longer. A tool must always return something, success or failure, so the model is never left waiting.
+## 3. The loop
 
-## 3. One call, many calls, chains of calls
+```python
+from langchain.messages import HumanMessage, ToolMessage
 
-- **Several calls in one reply:** the `AIMessage` can hold many `tool_calls`. Loop over all of them.
-- **Dependent calls:** if the second call needs the first one's result, one pass is not enough. Use `while response.tool_calls:` instead of `if`, so it keeps going until the model answers in text.
-- **Search tool:** `DuckDuckGoSearchRun` (from `langchain_community`, needs the `duckduckgo-search` package) needs no key but is low accuracy. Tavily and others are alternatives. It calls an API, so a locked-down on-prem machine needs internet access.
+tools = [get_weather]
+tools_by_name = {t.name: t for t in tools}
+model_with_tools = model.bind_tools(tools)          # sends the schemas
+
+messages = [HumanMessage("Compare the weather in Delhi and Mumbai")]
+
+for _ in range(5):                                  # always cap the loop
+    reply = model_with_tools.invoke(messages)
+    messages.append(reply)                          # the AIMessage goes in first
+    if not reply.tool_calls:
+        break                                       # answered in text
+    for call in reply.tool_calls:
+        try:
+            result = tools_by_name[call["name"]].invoke(call)   # a ToolMessage
+        except Exception as error:
+            result = ToolMessage(f"Error: {error}", tool_call_id=call["id"], status="error")
+        messages.append(result)
+else:
+    raise RuntimeError("tool loop did not finish")
+
+print(messages[-1].text)
+```
+
+Four rules:
+
+1. Append the `AIMessage` before its `ToolMessage`s.
+2. Answer **every** tool call, matched by `tool_call_id`.
+3. Loop, do not use a single `if`, so that one call can depend on another.
+4. Cap the rounds.
+
+`model` is the one from stage 1.
 
 ## 4. Parallel or sequential
 
 | | Parallel | Sequential |
 | --- | --- | --- |
-| Use when | Calls are independent | Tool B needs tool A's output, or B may not be needed |
-| Effect | Fewer model round trips, lower latency and cost | More round trips |
-| Demo | 2 model calls | 3 model calls for the same task, about a third more |
+| Use when | The calls are independent | B needs A's result, or B may not be needed |
+| Effect | Fewer model calls, lower latency and cost | More model calls |
 
-How to steer it:
+The model asks for several tools in one reply. The `for` loop above still runs them one by one, so run them concurrently yourself if they are slow.
 
-1. **System prompt:** list each tool's latency and cost and add a rule such as "if a prerequisite call exists, do it first and wait". The model follows this most of the time, not always, because it is probabilistic.
-2. **Planner LLM:** a model that only knows the tools by description and outputs a plan (an execution order, in effect a small DAG). A second tool-bound model runs it.
-3. **Split across agents:** covered later with [LangGraph](../langgraph/agents-with-langgraph.md).
+To steer the order:
 
-Worked timing from the session, recomputed: model planning 2s, search 3s, weather 1s, attractions 8s. If attractions depends on the search, sequential is 2 + 3 + 1 + 8 = 14s and running search and weather together saves 1s, so about 13s. If the attractions call must wait for both, it is 2 + 3 + 8 = 13s. The transcript quoted different numbers.
-
-Deep-research style models loop on their own output, which gets costly. LangSmith shows what was called but does not decide the order.
+1. **Say it in the system prompt**, for example "look up the order before refunding". The model usually follows, not always.
+2. **Enforce it in code** when it matters: the second tool checks that the first one happened.
+3. **Plan first:** one model call writes a plan, then another carries it out.
 
 ## Quick Q&A
 
@@ -74,16 +98,23 @@ Deep-research style models loop on their own output, which gets costly. LangSmit
 | --- | --- |
 | Who runs the tool? | Your code |
 | What does `bind_tools` do? | Sends the tool schemas with the request |
-| Why append the `AIMessage` before the `ToolMessage`? | Keeps each result tied to its request |
-| `if` or `while` for the loop? | `while`, so dependent calls can chain |
-| When can calls run in parallel? | When none needs another's output |
+| Why append the `AIMessage` first? | Each result must follow its request |
+| What if the tool fails? | Send the error back as the tool result |
+| How do you stop an endless loop? | Cap the rounds, then fail |
+
+## Check yourself
+
+1. Draw the message order for one tool call.
+2. When must two tools run one after the other?
 
 ## Notes
 
-- **Corrected:** the transcript's timing figures (40 and 10 seconds) were garbled. The arithmetic above is mine.
-- **Added by me:** the step table and the Quick Q&A.
-- **Not verified:** the "about 99 percent" system-prompt compliance figure is the instructor's guess, so treat it as unmeasured.
-- **Gap:** an unbounded `while` can loop forever. The safe version is in [Production failure modes](./production-failure-modes.md#4-reliability).
+- **Source:** FDE course technical session, 2026-07-14.
+- **Updated 2026-12-19:** one capped loop replaces the session's four variations. The manual "reply with the function name" prompt and the `DuckDuckGoSearchRun` demo were removed.
+- **Added by me:** the error handling and the "enforce it in code" rule.
+- **Docs:** [tools](https://docs.langchain.com/oss/python/langchain/tools).
+
+**Next: [Stage 3: Structured output](./pydantic-and-structured-output.md)** Tool arguments and answers need a checked shape.
 
 ---
 

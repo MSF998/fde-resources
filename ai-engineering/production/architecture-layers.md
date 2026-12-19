@@ -2,7 +2,7 @@
 
 **Source:** Cohort session (2026-10-15), the "what a production system looks like" part. Instructor Vinay Kumar, who also shared two interactive simulations of this flow (not copied here).
 
-**Read first:** [How to approach AI system design](./ai-system-design.md).
+**Read first:** [How to approach AI system design](../ai-system-design.md).
 
 *Question this note answers: starting from a user and a model, what do I add, in what order, and why?*
 
@@ -23,7 +23,7 @@ The base is the four parts the course keeps using (LKTM): **L**LM, **K**nowledge
 
 - A **local function** is a Python function (a calculator).
 - An **API** is that function served over the network.
-- **MCP** is many APIs behind one standard interface. See [MCP](./frameworks/model-context-protocol/).
+- **MCP** is many APIs behind one standard interface. See [MCP](../tools-and-mcp/model-context-protocol/).
 - **Knowledge** is exposed as a retrieval function bound as a tool (agentic RAG).
 - **Memory** is also exposed through tools that read and write a store.
 
@@ -56,15 +56,15 @@ Add an **ingestion pipeline** that keeps the knowledge base fresh. When a policy
 
 ## 5. Tools and human control
 
-Tools reach dynamic data and take actions. Because actions can be risky, add **human in the loop** (a person approves before it happens) and **human on the loop** (a person watches and can step in). An agent loop ends when the task is finished, or when it needs a human. See [agents](./agents/what-is-an-agent.md).
+Tools reach dynamic data and take actions. Because actions can be risky, add **human in the loop** (a person approves before it happens) and **human on the loop** (a person watches and can step in). An agent loop ends when the task is finished, or when it needs a human. See [agents](../agents/what-is-an-agent.md).
 
 ## 6. Memory
 
-Add the memory types from [the memory notes](./agents/agent-memory.md). The model reads and writes them through tools. Memory is kept per user, so the token count and the stored facts are per user too.
+Add the memory types from [the memory notes](../agents/agent-memory.md). The model reads and writes them through tools. Memory is kept per user, so the token count and the stored facts are per user too.
 
 ## 7. Observability and evals
 
-Without a view into the system, you cannot answer: did the input guardrail fire, did the model call the right tool, what did the tool return, did it use memory, did the output guardrail fire? So add **traces and eval tests**. Long-running agents (hours) need this most. See [observability](./observability/notes.md).
+Without a view into the system, you cannot answer: did the input guardrail fire, did the model call the right tool, what did the tool return, did it use memory, did the output guardrail fire? So add **traces and eval tests**. Long-running agents (hours) need this most. See [observability](../observability/notes.md).
 
 ## 8. What is still missing
 
@@ -94,8 +94,8 @@ His own north star for building agents: **scalable, secure, measurable, deployab
 - **Restructured** from a spoken build-up over a hand-drawn diagram into eight numbered layers.
 - **Added by me:** the layer order diagram, the table of layers and the Quick Q&A. The "small classifier model" is my reading: the session named a model whose name the audio garbled, so I did not name it.
 - **Not verified:** the tool names given for the gateway and the specific products (Cloudflare, Auth0, OIDC) are the instructor's examples, and I did not check them. Replace with your stack.
-- **Left out:** the simulation walkthroughs, the story of the model-news from that day, and the folder-layout talk (see [subgraphs and project layout](./frameworks/langgraph/subgraphs-and-project-layout.md#5-notebook-to-project-files)).
+- **Left out:** the simulation walkthroughs, the story of the model-news from that day, and the folder-layout talk (see [subgraphs and project layout](../frameworks/langgraph/subgraphs-and-project-layout.md#5-notebook-to-project-files)).
 
 ---
 
-[AI Engineering](./README.md) · [Home](../README.md) · [Tree](learning-tree.md)
+[Production](./README.md) · [AI Engineering](../README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)

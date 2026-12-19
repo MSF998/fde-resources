@@ -50,6 +50,35 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 
 **Interview line:** "I cap every loop and add cycle detection or a supervisor for any agents that can delegate to each other, and use critic loops only where correctness justifies the cost."
 
+## Cost, handoffs and other failures
+
+**What it costs.** Anthropic reports that an agent typically uses about **4 times** the tokens of a chat, and a multi-agent system about **15 times**. The task has to be valuable enough to pay for that.
+
+**What goes into a handoff.** Each sub-agent needs:
+
+- an **objective**
+- an **output format**
+- guidance on which **tools and sources** to use
+- clear **task boundaries**, so two sub-agents do not repeat the same work
+
+**When not to split.** Anthropic says work where all agents need the same context, or with many dependencies between agents, is a poor fit today. Cognition argues the same point with two principles: share context (full agent traces, not single messages), and remember that actions carry implicit decisions, so two agents that decide separately can conflict.
+
+**How else they fail.** A Berkeley study (MAST) found 14 failure modes in three groups. The examples are mine:
+
+| Group | Example |
+| --- | --- |
+| System design issues | A role or stop condition is vague |
+| Inter-agent misalignment | One agent ignores or misreads what another sent |
+| Task verification | Nobody checks the final result properly |
+
+**A sub-agent fails or times out.** Set a timeout, retry a limited number of times, resume from a checkpoint, and if you continue with partial results, say so in the answer.
+
+**Testing and tracing.** Start evaluating early with a small set of cases. Test each agent alone and then the whole system, judge the end result, and trace every handoff so you can see why a run failed.
+
+**Interview line:** "I avoid splitting when agents would need the same context. When I do split, every handoff has an objective, an output format, tools and boundaries, and I trace and evaluate the whole system."
+
+**Going further:** [swarms at scale](./swarms-at-scale.md) covers what breaks with hundreds of agents (state in chat, self-grading, broadcast chatter) and the runtime design that fixes it.
+
 **Next: [stage 7, harness engineering](./harness-engineering/).** It covers the system around all of this.
 
 ## Quick Q&A
@@ -62,12 +91,16 @@ An orchestrator plans and splits the task, hands sub-tasks to specialist agents,
 | LLM orchestration or a workflow engine? | The LLM for intelligence, the engine for orchestration when the flow is known, for predictability and cost |
 | What is a deadlock in agents and how do you fix it? | Agents delegate to each other forever. Cap iterations, convergence rules, or a supervisor with cycle detection |
 | When use critic and refiner or mixture of agents? | When correctness justifies the extra tokens and latency, and evals show a gain |
+| When should you not use several agents? | When they need the same context or depend heavily on each other |
+| How much more does multi-agent cost? | Anthropic reports about 15 times the tokens of a chat, against 4 times for an agent |
+| What does a sub-agent need in a handoff? | Objective, output format, tools and sources, and task boundaries |
 
 ## Notes
 
 - **Split out** of the old "Session 4: memory and multi-agent" note. This is the second half. Headings keep their names.
 - **Moved out:** the incident auto-remediation design lives in the worked designs note, which is not part of this flow.
 - **Added by me:** the diagram above and the pointers to agentic patterns and protocols.
+- **Added from the web, not the session:** "Cost, handoffs and other failures" and the last three Q&A rows. The MAST examples, the timeout and partial-result advice and the interview line are my suggestions. Sources, read on 2026-12-19: [Anthropic's multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Cognition, Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents), [MAST paper](https://arxiv.org/abs/2503.13657). The Anthropic and Cognition posts date from June 2025.
 - **Gap:** the A2A handoff was called immature in the session. I did not check the current state of the protocol.
 
 ---

@@ -138,7 +138,7 @@ The first limit you usually hit is the provider's rate limit, so check it early.
 | Confident wrong answer | Ground in sources, cite them, allow "I don't know" |
 | [Prompt injection](./prompting/applied-ai-01-prompting-llms-reliably.md#prompt-injection) | Treat retrieved and user text as data, least-privilege tools, checks at the action |
 | Data leak | Permission filtering before retrieval results reach the model |
-| Provider outage or rate limit | [Fallback models](./observability/applied-ai-06-productionization-and-gotchas.md#graceful-degradation), capped retries with jitter, queue |
+| Provider outage or rate limit | [Fallback models](./production/applied-ai-06-productionization-and-gotchas.md#graceful-degradation), capped retries with jitter, queue |
 | Runaway agent | Limits on turns, time, tokens and cost, plus a circuit breaker |
 | Repeated side effects | Idempotency keys, saved progress |
 | Harmful action | Human approval for anything irreversible |
@@ -158,7 +158,7 @@ Put hard limits in code. A prompt is a request, not a guarantee.
 ## 8. Evaluate, observe, improve
 
 - **Before release:** run the eval set on every prompt, model or retrieval change ([regression harness](./evals/evals.md#regression-harness)).
-- **In production:** [trace every call](./observability/applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution) with inputs, outputs, tokens, latency and cost.
+- **In production:** [trace every call](./production/applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution) with inputs, outputs, tokens, latency and cost.
 - **Feedback:** turn bad traces and user corrections into new eval cases.
 - **Rollout:** shadow or suggest-only first, then give more autonomy as the scores earn it.
 
@@ -222,7 +222,7 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 
 ## See a whole system built up
 
-[Production architecture in layers](./production-architecture-layers.md) adds authentication, limits, router, guardrails, ingestion, tools, memory and observability one layer at a time. [Production concepts at scale](./production-concepts-at-scale.md) covers what changes with a real database: agentic RAG, table cards, a semantic layer, caching and intent routing.
+[Production architecture in layers](./production/architecture-layers.md) adds authentication, limits, router, guardrails, ingestion, tools, memory and observability one layer at a time. [Production concepts at scale](./production/concepts-at-scale.md) covers what changes with a real database: agentic RAG, table cards, a semantic layer, caching and intent routing.
 
 ## Practise on worked designs
 
@@ -232,7 +232,7 @@ Most of these trade against each other: voting and re-ranking raise quality and 
 | [Fact-checking agent](./evals/worked-designs.md#system-design-fact-checking-agent) | Async processing, voting, idempotency |
 | [Agentic code reviewer](./evals/worked-designs.md#system-design-agentic-code-reviewer) | Context building, ordering, capacity |
 | [Incident auto-remediation](./evals/worked-designs.md#system-design-incident-auto-remediation) | Priorities, human approval, resilience |
-| [Natural language workflow engine](./observability/applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio) | Checkpointing, tool connectors, cost |
+| [Natural language workflow engine](./production/applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio) | Checkpointing, tool connectors, cost |
 
 ## Notes
 

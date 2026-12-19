@@ -2,9 +2,9 @@
 
 **Source:** Cohort session "MCP in the enterprise" (2026-11-22), including two student walkthroughs
 
-**You are here:** stage 5 of 5 in the [MCP flow](./README.md#the-flow). Before this: [building a server and client](./building-servers.md).
+**You are here:** stage 5 of 5 in the [MCP flow](./README.md#the-flow). Before this: [building a server and client](./building-servers.md). Next: [Choosing a framework](../../frameworks/choosing-a-framework.md).
 
-**Read first:** [Building a server and client](./building-servers.md), and the [four agent parts](../langgraph/agents-with-langgraph.md#1-the-four-parts-of-an-agent) (LLM, knowledge, tools, memory, the "LKTM" the instructor uses). See the [learning path](../../learning-tree.md#the-learning-path).
+The instructor's shorthand for the four parts of an agent is **LKTM**: LLM, knowledge, tools, memory.
 
 *Question this note answers: what does a server look like when it does real work, and where does the agent loop live, in the server or in the client?*
 
@@ -71,13 +71,13 @@ flowchart TD
 
 The second notebook moved the loop to the **client**.
 
-**The problem it solved:** with the loop inside the server, the code grew bulky, and every workflow rule (such as "always search the handbook first") meant editing the server. On the client, a [LangGraph](../langgraph/) graph gives you control of the flow.
+**The problem it solved:** with the loop inside the server, the code grew bulky, and every workflow rule (such as "always search the handbook first") meant editing the server. On the client, a LangGraph graph gives you control of the flow.
 
 | Idea | How it was done |
 | --- | --- |
 | **The server keeps the business logic** | Each tool's real code stays on the MCP server |
 | **The client holds thin copies** | For each server tool, a LangChain `@tool` with the **same name** whose body is just `await session.call_tool("get_weather", {...})`. The tool names found on the server are checked against these |
-| **The graph** | A state that holds the messages, a system prompt, an **assistant node** (the LLM with the tools bound), a **tool node**, and a **conditional edge** from the assistant to the tool node or the end. That is the same [agent, router and tool node loop](../langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop) |
+| **The graph** | A state that holds the messages, a system prompt, an **assistant node** (the LLM with the tools bound), a **tool node**, and a **conditional edge** from the assistant to the tool node or the end. That is the usual model, router and tool node loop |
 | **Threads** | A checkpointer with a `thread_id` keeps separate conversations on one agent object |
 | **The tool** | A weather tool that calls the OpenWeatherMap API. "Compare Bangalore and Mumbai" made **two** tool calls, then the answer |
 
@@ -88,6 +88,8 @@ flowchart LR
     T --> A
     A -->|no tool call| E([END])
 ```
+
+**You no longer need the thin copies.** An MCP adapter reads the server's tool list and builds the framework tools for you, so names and arguments cannot drift apart. LangChain ships one as `langchain.mcp` (beta).
 
 What you gain: the loop and message handling disappear into the graph, and a rule like "retrieval must always run" becomes a **node you add**, not a prompt you hope the model follows. It matters more with tens, hundreds or thousands of tools, or several MCP servers.
 
@@ -104,7 +106,7 @@ This table is my summary of the two notebooks, not the instructor's wording. Mem
 
 ## 5. What the session left open
 
-- **Authentication.** A student asked whether it happens inside MCP or outside, and through tools or another process. The first day deferred it to day two, and day two only **showed a failing and then a passing authenticated call** and promised a later session. I can say only that the authorisation is between the client and that server, as the instructor said.
+- **Authentication.** A student asked whether it happens inside MCP or outside, and through tools or another process. The first day deferred it to day two, and day two only **showed a failing and then a passing authenticated call** and promised a later session. The current spec answers it for remote servers: authorisation happens at the transport, with OAuth 2.1, not through a tool.
 - **Where memory should live.** A student asked whether an MCP server (a mail service, say) should store the user's memory, or whether the **host** owns memory. The instructor's answer: technically a server can store it (he gave the case of a chat app keeping memory on its servers so it follows you across devices); whether it **should** is a business decision. My view, flagged as mine: a server keyed by employee that stores personal facts needs a clear owner and a way to clear it, which is why the demo has a clear-memory tool.
 - **Promised, not shown here:** remote transport over streamable HTTP, LangChain and LangGraph integration beyond this example, and observability, evaluation and guardrails (the next course topics).
 - The instructor's claim that "anything in business maps to a local function, a retrieval, an LLM or memory" is a good first lens, not a complete list.
@@ -128,6 +130,8 @@ This table is my summary of the two notebooks, not the instructor's wording. Mem
 - **Added by me:** the build-up table, the loop diagram, section 4's comparison table, the assumed notice-pay formula (flagged), the memory-ownership view, the interview line and the Q&A.
 - **Not verified:** the exact server and client code (generated by the instructor's notebook, not in the repo), the 287 line count, and how the student-described HNSW and cosine settings were configured.
 - **Left out:** the Colab runtime steps, the link and file-sharing confusion at the start, breakout room logistics, the Thursday project presentation plan, and the course architecture diagram sharing.
+
+**Next: [Choosing a framework](../../frameworks/choosing-a-framework.md)** MCP is done. You have built enough to compare frameworks.
 
 ---
 

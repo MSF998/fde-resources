@@ -4,8 +4,6 @@
 
 **You are here:** stage 4 of 5 in the [MCP flow](./README.md#the-flow). Before this: [why, architecture, primitives](./notes.md). Next: [enterprise servers](./enterprise-servers.md).
 
-**Read first:** [Why, architecture and primitives](./notes.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
 *Question this note answers: how do I build the smallest working server and client, run them, and look inside with a debugger?*
 
 ```mermaid
@@ -21,7 +19,7 @@ The instructor's goal for this half was **confidence**, not features. The exampl
 
 ## 1. Set up the project
 
-The session used **uv** (a fast Python package manager written in Rust). `pip` works the same way.
+You need Python 3.11 or later. The session used **uv** (a fast Python package manager written in Rust). `pip` works the same way.
 
 | Step | Command (as in the session) | Why |
 | --- | --- | --- |
@@ -59,10 +57,11 @@ if __name__ == "__main__":
 ```
 
 - The **type hints** and the **docstring** become the tool's argument schema and description. Write the docstring for the model, including what each argument means.
+- For a remote server, use `mcp.run(transport="streamable-http")`. Clients then connect to an address such as `http://localhost:8000/mcp`.
 - You do not need all three kinds. **One tool is a complete server.** Comment out the resource and the prompt and it still runs.
 - Inside the function, anything goes: a calculation, an API call, an LLM call, a database read. For a **resource** the only rule is that it must stay read-only.
 
-The repo's own [example server](./example/server.py) is the same idea written with the lower-level `Server` class, where you list the tools and handle the calls yourself. It is more code but shows what the decorators hide.
+The repo's own [example server](./example/server.py) is the smallest version: one tool.
 
 ## 3. A weather tool over a real API
 
@@ -90,7 +89,7 @@ flowchart LR
     S -->|formatted alerts| H
 ```
 
-There is **no LLM inside this server**. The model is in the host, and it decides to call the tool. The instructor noted that nothing stops the tool's function from calling an LLM or a database, because it is ordinary Python. The next note does exactly that.
+There is **no LLM inside this server**. The model is in the host, and it decides to call the tool. Nothing stops the tool's function from calling an LLM or a database, because it is ordinary Python. The next page does exactly that.
 
 The instructor's full file was shared in the class and is not in the repo, so the table above describes it and I did not reproduce code I could not check.
 
@@ -105,12 +104,14 @@ uv run mcp dev server.py
 | Step | What you see |
 | --- | --- |
 | The command starts the Inspector and gives a local address (the session's was on port 6274) | The Inspector page in your browser |
-| Choose transport **STDIO**, connect | A session is established |
+| Choose transport **STDIO**, connect | The Inspector starts your server and lists what it offers |
 | **Tools** tab | `add` or `get_alerts`: fill in the arguments, run it, read the result |
 | **Prompts** tab | Fill in the slot, get back the completed prompt text |
 | **Resources** tab | Read the resource |
 
 Two checks the instructor made in the Inspector: running `get_alerts` for `CA` returned the same data as the browser URL, and `LA` returned "no active alerts".
+
+To inspect a server in any language, run the Inspector on its own with `npx @modelcontextprotocol/inspector`. Both ways need Node.js. Open the address it prints, which includes a one-time token.
 
 **About ports.** The port belongs to the **Inspector web page**. A STDIO server has no port of its own: the Inspector (or your client) starts the server as a subprocess and talks to it through its input and output streams. The instructor argued a port is always needed for two programs to talk, and a student (Hanu) pushed back correctly. See Notes.
 
@@ -120,25 +121,24 @@ You do not run the server yourself. You **run the client**, and it starts the se
 
 ```python
 import asyncio, sys
-from mcp.client.session import ClientSession
-from mcp.client.stdio import StdioServerParameters, stdio_client
+from mcp import Client, StdioServerParameters
 
 async def main():
     params = StdioServerParameters(command=sys.executable, args=["server.py"])
-    async with stdio_client(params) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()                       # the handshake
-            tools = await session.list_tools()               # discover
-            result = await session.call_tool("add", {"a": 5, "b": 10})   # use
-            resources = await session.list_resources()       # same shape for resources
-            prompts = await session.list_prompts()           # and prompts
+    async with Client(params) as client:                                 # start and connect
+        tools = await client.list_tools()                                # discover
+        print([tool.name for tool in tools.tools])
+        result = await client.call_tool("add", {"a": 5, "b": 10})        # use
+        print(result.structured_content)
+        resources = await client.list_resources()                        # same shape
+        prompts = await client.list_prompts()
 
 asyncio.run(main())
 ```
 
-This is the same shape as the repo's [example client](./example/client.py), which starts the server, initialises, lists tools and calls `say_hello`. Notice the order, which is the lifecycle from the [architecture note](./notes.md#2-host-client-server): connect, initialise, list, call.
+This is SDK v2. The `Client` class handles the protocol, including older servers that still expect a handshake. The class used `ClientSession` and `await session.initialize()`, which is the older style.
 
-The server file's **path inside the client must match where the file really is**.
+The server file's **path inside the client must match where the file really is**. The child process gets only a few environment variables, so pass any keys it needs with `env=`.
 
 ## 6. Common problems
 
@@ -150,7 +150,7 @@ The server file's **path inside the client must match where the file really is**
 | Inspector will not connect, shows an old-version warning | An older Inspector was already installed. Install the latest Inspector and retry (a student hit this on Windows, with the Inspector and the SDK out of step) |
 | The server works alone but fails under a client | Something is writing to standard output. See the warning below |
 
-**Warning for STDIO servers (added by me).** On STDIO the server's standard output **is** the protocol channel. A stray `print` to stdout corrupts the messages. Log to **standard error** instead. The repo's [example server](./example/server.py) prints "Init-ing MCP Server" to stdout before starting, which can break a strict client. I flagged it and did not change your code.
+**Warning for STDIO servers (added by me).** On STDIO the server's standard output **is** the protocol channel. A stray `print` to stdout corrupts the messages. Log to **standard error** instead.
 
 ## Quick Q&A
 
@@ -171,10 +171,13 @@ The server file's **path inside the client must match where the file really is**
 - **Added by me:** the server code block, the client code block with the resources and prompts calls, the troubleshooting table beyond the session's two problems, the standard-output warning, the diagram, the Quick Q&A and the interview-style framing.
 - **Not verified:**
   - The instructor said an older Inspector fails against an SDK v2 server. I have not checked that.
+  - The server and client code on this page were not run.
   - The weather server's exact code is not in the repo, so section 3 describes it.
   - The `mcp dev` command and the Inspector's port come from the session. They depend on the installed versions.
 - **Updated (2026-12-19):** the instructor was right that `FastMCP` is replaced by `MCPServer`. In Python SDK v2, now the stable line that `pip install mcp` installs, `mcp.server.fastmcp` is gone rather than deprecated (its contents moved to `mcp.server.mcpserver`). The import is `from mcp.server import MCPServer`, and `@mcp.tool()`, `@mcp.resource()` and `@mcp.prompt()` work as before. Source: [SDK v2, what's new](https://py.sdk.modelcontextprotocol.io/v2/whats-new/)
 - **Left out:** the time spent on folder creation, the failed first run of the client and server demo and its fix, the breakout rooms, and the feedback poll.
+
+**Next: [Stage 5: Enterprise servers](./enterprise-servers.md)** What a server looks like when it does real work.
 
 ---
 

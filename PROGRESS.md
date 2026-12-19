@@ -11,6 +11,7 @@ Tracked by topic. Ticked items have notes logged.
 - [x] [Agentic AI](./ai-engineering/agents/)
 - [x] [Harness engineering](./ai-engineering/agents/harness-engineering/)
 - [x] [Observability](./ai-engineering/observability/)
+- [x] [Generative UI](./ai-engineering/generative-ui/)
 - [x] [Amazon Bedrock](./ai-engineering/cloud/amazon-bedrock/)
 
 ## Programming
