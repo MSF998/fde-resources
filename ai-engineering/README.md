@@ -42,6 +42,7 @@ flowchart LR
     CL --> BR[Bedrock model selection]
     CL --> DEP[Deploying and CI/CD]
     S5 --> SC[Production layers and scale]
+    S5 --> GUI[Generative UI]
     CL --> AC[AgentCore]
     AC --> ACR[Runtime]
     AC --> ACM[Memory]
@@ -68,6 +69,7 @@ flowchart LR
 | How do I ship it? | [Deploying an AI service](./cloud/deployment-and-cicd.md), [deploy with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
 | How do I see what it did? | [Observability](./observability/) |
 | How do I attack or protect it? | [Adversarial testing](./evals/adversarial-testing.md) |
+| How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
 
 ## Trace every note
@@ -100,6 +102,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - MCP ([folder](./frameworks/model-context-protocol/)): [why and architecture](./frameworks/model-context-protocol/notes.md), [building a server](./frameworks/model-context-protocol/building-servers.md), [enterprise server](./frameworks/model-context-protocol/enterprise-servers.md)
   - Strands ([folder](./frameworks/strands-agents-sdk/)): [notes](./frameworks/strands-agents-sdk/notes.md), [resources](./frameworks/strands-agents-sdk/resources.md)
   - Choosing: [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md)
+- **Generative UI** ([folder](./generative-ui/)): [building the UI at runtime from model output](./generative-ui/notes.md)
 - **Evals and safety** ([folder](./evals/))
   - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
 - **Production**
@@ -120,6 +123,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
 | RAG | [rag](./rag/) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
 | Frameworks | [frameworks](./frameworks/) |
+| Generative UI | [generative-ui](./generative-ui/) |
 | Evals | [evals](./evals/) |
 | Observability | [observability](./observability/) |
 | Cloud | [cloud](./cloud/) |

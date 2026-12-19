@@ -39,12 +39,32 @@ The idea: the context window is small and costly, so the agent treats the file s
 
 Every agent is effectively long-running. A pod can die, you may deploy mid-run, or you may run on spot instances. Draining for 5 minutes does not work when an agent can run for 20.
 
+Save the progress after each step, like a save point in a game. A missed-delivery agent, for example:
+
+| Step | What the agent does | What is saved |
+| --- | --- | --- |
+| 1 | Looks up the order | Messages from step 1 |
+| 2 | Phones the customer | Messages from steps 1 and 2 |
+| 3 | Books a new delivery slot | **The server crashes here** |
+
+On restart, the program loads the saved messages and hands them to the model as the conversation so far. It carries on with step 3, and the earlier model calls are not run again.
+
+**Terms:** a **pod** is one running copy of your app, a **spot instance** is a cheap cloud server that the provider can take back at short notice, and **draining** means letting running work finish before a server shuts down.
+
 - **Why:** saves LLM cost, makes the system robust, and allows safe deployments.
 - **Idempotency keys:** if step 2 placed a phone call (ElevenLabs example) and the run restarts, the customer must not get called again.
 - **What to save:** the history (every prompt and response), plus metadata such as model config, task definition and file timestamps. Dump after every successful step to a file, JSONL or a database (Postgres, Mongo, Dynamo). Claude sessions are already JSON files, so you can store them in S3 by session id.
 - **Restore:** load the saved messages as the conversation and continue from there. You do not replay the LLM calls.
 - **Trade-offs:** you can skip tool calls that a later step already used, but keeping them helps prompt caching.
 - **Demo:** designing a URL shortener with plan and execute and a checkpoint.json. After a kill and restart, completed steps are skipped and it resumes at the next one.
+
+**The gap an idempotency key closes.** If the call is made and the server dies *before* the save, the checkpoint says step 2 never happened, and the agent would call again. An **idempotency key** is a fixed ID for one action, such as `order-123-call`:
+
+1. Before acting, the code checks whether the key is already recorded.
+2. If it is, the code skips the action and returns the earlier result.
+3. If it isn't, it records the key and then acts.
+
+Build the key from the task and the step, not a new random value, or the restarted run will not recognise it. It works best when the service you call accepts the key itself. Otherwise a crash between recording and acting leaves you unsure whether it happened, and you have to check. Checkpoints stop you redoing work; idempotency keys stop you repeating actions.
 
 **Interview line:** "I checkpoint the full context after each successful step, make side effects idempotent, and resume by reloading the messages instead of replaying the LLM calls."
 
@@ -93,6 +113,7 @@ Do not trust the LLM blindly when stakes are high. Frameworks that give you dura
 - **Moved out:** the paper-to-code system design lives in the worked designs note, which is not part of this flow.
 - **Added from the web, not the session:** the technique table, the "can still see" catch, the Claude Code versions and the interview line under "File system as context". Sources: [Manus on context engineering](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), [Anthropic on context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md).
 - **Corrected:** the session said terminal agents reuse unchanged files. That is no longer true of Claude Code's Read tool.
+- **Added by me under "Checkpoint and resume":** the delivery example, the terms, and the crash-before-save explanation with its key steps. The session mentioned idempotency keys but did not spell these out.
 - **Added by me:** the problem-and-fix table and the diagram above it. They summarise the session and add no new claims.
 
 ---
