@@ -1,53 +1,77 @@
-# Choosing an agent framework: LangGraph, CrewAI, AutoGen
+# Choosing an agent framework
 
-**Source:** Cohort session on subgraphs and multi-framework agents (2026-10-13). Instructor Vinay Kumar.
+Which framework to pick, and how agents built in different ones work together. Page 1 of 2.
 
-**Deeper:** [framework masterclass](./framework-masterclass.md) builds the same pipeline in all three.
+**You are here:** page 1 of 2. Before: [LangGraph](./langgraph/subgraphs-and-project-layout.md). Next: [One pipeline, three frameworks](./framework-masterclass.md).
 
-**Read first:** [LangGraph](./langgraph/), [Agents](../agents/).
+```mermaid
+flowchart TD
+    Q{"What do you need?"}
+    Q -->|"one agent with tools"| LC["LangChain create_agent"]
+    Q -->|"control of every step"| LG["LangGraph"]
+    Q -->|"a team with roles and tasks"| CR["CrewAI"]
+    Q -->|"Microsoft stack, .NET"| MAF["Microsoft Agent Framework"]
+```
 
-*Question this note answers: which framework should I pick, and can agents built in different frameworks work together?*
+## 1. Choose by way of thinking
 
-## 1. Different schools of thought, not rivals
-
-The instructor's rule: do not ask "what can X do that Y cannot". Ask which way of thinking fits your team. All three can express the same workflow.
+The class rule still holds: do not ask what one can do that another cannot. Ask which way of thinking fits your team and your constraints.
 
 | Framework | The picture | You define | Pick it when |
 | --- | --- | --- | --- |
-| **LangGraph** | A state machine. Fine control, like writing C++ | Nodes, edges, state, routers | You need control of every step: branches, loops, parallel work, subgraphs, checkpoints |
-| **CrewAI** | A team with a manager. Higher level, more opinionated | Agents by **role, goal, backstory**, and tasks with a description and expected output | Your team thinks in jobs and tickets, or the builders are not deep programmers |
-| **AutoGen** | A group chat or round table | Agents that talk, with a chat manager choosing the next speaker | You want to see who said what to whom in a conversation between agents |
+| **LangChain** `create_agent` | One agent and its tools | Model, tools, middleware | One agent is enough (start here) |
+| **LangGraph** | A state machine | State, nodes, edges | You need control: branches, loops, approval, recovery |
+| **CrewAI** | A team | Agents with role, goal and backstory, plus tasks | The work reads like job descriptions. **Flows** add event-driven control |
+| **Microsoft Agent Framework** | Agents joined by workflows | Agents, then a sequential, concurrent, handoff, group chat or Magentic (manager-led) pattern | You build on Microsoft or .NET |
 
-The same research, write and review problem was built in all three. Solving one problem three ways is the clearest comparison.
+**AutoGen**, taught in class as the group chat option, was **archived on 20 November 2026** and gets no more fixes. Its successor is Microsoft Agent Framework, which also replaces Semantic Kernel. Do not start a new project on AutoGen.
 
-**Flow.** CrewAI now has a workflow feature, **Flow**, which is its parallel to a graph. So they overlap more over time.
+## 2. Others you will hear about
 
-**No super framework.** A student asked for an all-in-one framework. The answer was that none exists, and that LangGraph is not easy: it has fan-out and fan-in, subgraphs, edgeless execution and middleware, and the course is only starting on it.
+| Name | In one line |
+| --- | --- |
+| **OpenAI Agents SDK** | A light library: agents, handoffs and guardrails |
+| **Google ADK** | Agents plus graph workflows, with a choice of models and languages |
+| **Strands Agents** | An open-source agent toolkit with swarm and graph patterns, common on AWS |
 
-## 2. Mixed teams: A2A
+## 3. Mixed teams: A2A
 
-If another team wrote an agent in CrewAI and yours is in LangGraph, they can still work together. The **agent to agent (A2A) protocol** lets one agent act as a server and another as a client, whatever the framework behind each. That is the point of the protocol. See [agentic protocols](../agents/what-is-an-agent.md#2-agentic-protocols).
+**A2A** (agent to agent) lets an agent built in one framework call an agent built in another. Version 1.0 is current.
 
-## 3. What to say in an interview
+| Term | Meaning |
+| --- | --- |
+| **Agent Card** | A description of what an agent can do, published at `/.well-known/agent-card.json` |
+| **Task** | One unit of work, with states such as working, input required, completed and failed |
 
-"I pick by team and control, not by feature lists. LangGraph when I need explicit control and checkpoints, CrewAI when the team thinks in roles and tasks, AutoGen when I need to watch the conversation. A2A lets them interoperate."
+**MCP connects an agent to tools. A2A connects an agent to other agents.**
+
+## 4. What to say in an interview
+
+"I start with one agent. I move to LangGraph when I need explicit control and recovery, or to a role-based framework when the team thinks that way. Before choosing I check that the project is still maintained. A2A lets different frameworks work together."
 
 ## Quick Q&A
 
 | Question | Answer |
 | --- | --- |
-| LangGraph or CrewAI? | Control and explicit state, or roles and tasks. Both can do either, so choose by how your team thinks |
-| What is the CrewAI role, goal, backstory? | The way you describe each agent: what job, what it aims for, and its background |
-| When AutoGen? | When the visible agent conversation is the point |
-| Can they interoperate? | Yes, through A2A |
+| LangGraph or CrewAI? | Explicit state and control, or roles and tasks |
+| Is AutoGen still a choice? | No. It is archived. Use Microsoft Agent Framework |
+| MCP or A2A? | Tools, or other agents |
+
+## Check yourself
+
+1. Name the signal that would move you from `create_agent` to LangGraph.
+2. What does an Agent Card tell a client?
 
 ## Notes
 
-- **Corrected:** the instructor said CrewAI uses LangGraph and LangChain inside, so it is not a competing technology. I could not confirm that, and I believe CrewAI describes itself as its own framework independent of LangChain. The comparison above does not depend on it. Check the current CrewAI documentation.
-- **Added by me:** the chooser table and the interview line.
-- **Not verified:** that CrewAI's Flow is analogous to LangGraph in features. It is the instructor's comparison, and I did not read the CrewAI docs.
-- **Left out:** the line-by-line notebook code for CrewAI and AutoGen.
+- **Source:** cohort session on subgraphs and multi-framework agents (2026-10-13), instructor Vinay Kumar.
+- **Updated 2026-12-19:** AutoGen's archiving, Microsoft Agent Framework and A2A 1.0.
+- **Corrected:** the class said CrewAI uses LangGraph and LangChain inside. None of the CrewAI pages checked say so.
+- **Added by me:** the diagram and the other-frameworks table.
+- **Docs:** [CrewAI](https://docs.crewai.com/), [Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/), [AutoGen repository](https://github.com/microsoft/autogen), [A2A](https://a2a-protocol.org/latest/), [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/).
+
+**Next: [One pipeline, three frameworks](./framework-masterclass.md)** See the same job built three ways.
 
 ---
 
-[Up one level](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)
+[Frameworks](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)

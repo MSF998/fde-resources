@@ -40,7 +40,7 @@ The tree diagram lives in one place, on the [AI Engineering README](./README.md#
 
 ## The learning path
 
-The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layers 2, 3 and 4 are broken down in [RAG in detail](#rag-in-detail), [Agents in detail](#agents-in-detail) and [Frameworks in detail](#frameworks-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
+The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layers 2 to 5 are broken down in [RAG in detail](#rag-in-detail), [Agents in detail](#agents-in-detail), [Frameworks in detail](#frameworks-in-detail) and [Production in detail](#production-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
 
 ```mermaid
 flowchart LR
@@ -63,8 +63,8 @@ Each layer ends with a check and a small build. If you can answer the check and 
 | 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
 | 2 | [RAG](./rag/README.md#the-flow), stages 1 to 8. Steps are in [RAG in detail](#rag-in-detail) below | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
 | 3 | [Agents](./agents/README.md#the-flow), stages 1 to 6. Steps are in [Agents in detail](#agents-in-detail) below | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md), after stage 4 | Explain the agent loop, pick a pattern, survive a crash, choose a memory strategy, and say when several agents are justified | Write the loop for one task and mark which steps must be idempotent |
-| 4 | [Frameworks](./frameworks/README.md), then build. Steps are in [Frameworks in detail](#frameworks-in-detail) below | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and AutoGen, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent, then one tool result drawn as a card |
-| 5 | 1. [Harness engineering](./agents/harness-engineering/) (agents stage 7). 2. [Productionization](./production/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production/architecture-layers.md). 4. [Concepts at scale](./production/concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
+| 4 | [Frameworks](./frameworks/README.md), then build. Steps are in [Frameworks in detail](#frameworks-in-detail) below | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, pick between LangGraph, CrewAI and Microsoft Agent Framework, connect a tool through MCP, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent, then one tool result drawn as a card |
+| 5 | Production. Steps are in [Production in detail](#production-in-detail) below | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
 | 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./production/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
 | 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
 
@@ -109,12 +109,25 @@ Layer 4 has six steps. LangChain, LangGraph and MCP each have their own stages i
 | --- | --- | --- | --- |
 | 1 | [LangChain](./frameworks/langchain/README.md#the-flow), five stages: models and messages, tool calling, structured output, agents, production | Draw the tool calling message sequence, and get checked data out of text | A chat with one tool and a typed result |
 | 2 | [LangGraph](./frameworks/langgraph/README.md#the-flow), seven stages: basics, state, routing, business workflows, agents, persistence, subgraphs | Say what a reducer does, write a router, and draw the agent and tool node loop | The same tool flow as a graph with a retry loop |
-| 3 | [MCP](./tools-and-mcp/model-context-protocol/README.md#the-flow), five stages: why, architecture, primitives, build, enterprise | Explain M x N versus M + N, and choose tool, resource or prompt | Run a small server, inspect it and call it from a client |
-| 4 | [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | Pick between LangGraph, CrewAI and AutoGen for a team, and say why | Argue the choice for one use case |
+| 3 | [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | Pick between LangGraph, CrewAI and Microsoft Agent Framework for a team, and say why | Argue the choice for one use case |
+| 4 | [MCP](./tools-and-mcp/model-context-protocol/README.md#the-flow), five stages: why, architecture, primitives, build, enterprise | Explain M x N versus M + N, and choose tool, resource or prompt | Run a small server, inspect it and call it from a client |
 | 5 | [Sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md) (agents stage 8) | Scope a small agent project, and write a PRD with a definition of done | Test each tool alone before wiring it up |
 | 6 | [Generative UI](./generative-ui/notes.md) | Say how a model can build a UI without writing code that runs | One tool result drawn as a card |
 
 [Strands Agents SDK](./frameworks/strands-agents-sdk/) is extra reading, useful if you work on AWS.
+
+### Production in detail
+
+Layer 5 has six steps. Read them in order.
+
+| Step | Read | Done when you can | Build to prove it |
+| --- | --- | --- | --- |
+| 1 | [Harness engineering](./agents/harness-engineering/) (agents stage 7) | Name the six areas of a harness and match a symptom to an area | Debug one failing agent by symptom |
+| 2 | [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md) | Explain graceful degradation, prompt caching and cost attribution | Write what your agent does when the model or a tool is down |
+| 3 | [Architecture in layers](./production/architecture-layers.md) | Say what to add to a proof of concept, in what order, and why | Draw the layers for your own project |
+| 4 | [Concepts at scale](./production/concepts-at-scale.md) | Say what changes with a real database and real traffic: context size and routing by intent | List which requests of your app need no large model |
+| 5 | [Observability](./observability/) | Follow one request through a trace and diagnose by layer | Add tracing to your agent |
+| 6 | [Adversarial testing](./evals/adversarial-testing.md) | Name the attack types and put the guard where the model cannot talk past it | Add one injection test |
 
 **Worked designs, for practice at any point after layer 3:** [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md).
 
