@@ -134,7 +134,7 @@ Four options, from simplest to most production-ready. They stack, so you can sta
 version: 2.3.0
 author: msf
 changelog: added citation requirement
-model_tested: gemini-2.5-flash
+model_tested: gemini-3.5-flash-lite
 #}
 You are...
 ```
