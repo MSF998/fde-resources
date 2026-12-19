@@ -21,8 +21,19 @@ flowchart LR
 
 ## File system as context
 
-- Terminal agents keep metadata on every file they read (path, last modified time). If the file is already in the context and unchanged, they reuse it. If the modified time changed, they reload it.
-- This stops each iteration from re-adding redundant text to the context.
+The idea: the context window is small and costly, so the agent treats the file system as **external memory**. It writes things to files and reads them back only when it needs them.
+
+| Technique | What it does |
+| --- | --- |
+| **External memory** | Notes, tool results and intermediate work go into files instead of staying in the context |
+| **Just-in-time loading** | Keep lightweight pointers (file paths, URLs) in the context and load the contents with tools only when needed |
+| **Restorable compression** | Drop bulky content but keep its path or URL, so nothing is lost for good |
+| **Todo file** | The agent keeps rewriting a `todo.md`, so the goal stays in its recent attention |
+| **Note-taking** | A file such as `NOTES.md` survives when the context is trimmed or summarised |
+
+**Re-reading unchanged files.** The session's point: keep metadata on each file read (path, last modified time). If it is unchanged, reuse the copy already in the context. If the modified time changed, reload it. This saves tokens in your own agent, with one catch: you also need to know that the model can **still see** the earlier copy. After a summary or a rewind it may not, and then "unchanged" leaves it with nothing. Claude Code added this de-duplication to its Read tool (2.1.86) and later removed it (2.1.317), so reading an unchanged file there returns the content again.
+
+**Interview line:** "I treat the file system as external memory: keep pointers in the context, load on demand, and make any compression reversible."
 
 ## Checkpoint and resume
 
@@ -80,6 +91,8 @@ Do not trust the LLM blindly when stakes are high. Frameworks that give you dura
 
 - **Split out** of the old "Session 3: building agents" note. This is the second half (robustness). Headings keep their names.
 - **Moved out:** the paper-to-code system design lives in the worked designs note, which is not part of this flow.
+- **Added from the web, not the session:** the technique table, the "can still see" catch, the Claude Code versions and the interview line under "File system as context". Sources: [Manus on context engineering](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), [Anthropic on context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md).
+- **Corrected:** the session said terminal agents reuse unchanged files. That is no longer true of Claude Code's Read tool.
 - **Added by me:** the problem-and-fix table and the diagram above it. They summarise the session and add no new claims.
 
 ---
