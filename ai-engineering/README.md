@@ -92,7 +92,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - 1. [What an agent is](./agents/what-is-an-agent.md), 2. [when to use an agent](./agents/when-to-use-an-agent.md)
   - 3. [Agent loops](./agents/agent-loops.md), 4. [making agents robust](./agents/making-agents-robust.md)
   - 5. [Agent memory](./agents/agent-memory.md), 6. [several agents](./agents/multi-agent-systems.md)
-  - 7. Harness: [overview](./agents/harness-engineering/notes.md), [Claude Code](./agents/harness-engineering/claude-code.md), [build an agent loop](./agents/harness-engineering/build-an-agent-loop.md), [resources](./agents/harness-engineering/resources.md)
+  - 7. Harness: [overview](./agents/harness-engineering/notes.md), [Claude Code](./agents/harness-engineering/claude-code.md), [running Claude Code unsupervised](./agents/harness-engineering/claude-code-best-practices.md), [build an agent loop](./agents/harness-engineering/build-an-agent-loop.md), [resources](./agents/harness-engineering/resources.md)
   - 8. Applied projects: [sales agent](./agents/applied-project-sales-agent.md), [recovery agent](./agents/applied-project-recovery-agent.md)
 - **Frameworks** ([folder](./frameworks/))
   - LangChain ([folder](./frameworks/langchain/)): 1. [core abstractions](./frameworks/langchain/core-abstractions.md), 2. [tool calling](./frameworks/langchain/tool-calling.md), 3. [Pydantic and structured output](./frameworks/langchain/pydantic-and-structured-output.md), 4. [production failure modes](./frameworks/langchain/production-failure-modes.md). Code reference: [tools](./frameworks/langchain/tools.md), [notes](./frameworks/langchain/notes.md)

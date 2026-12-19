@@ -2,7 +2,7 @@
 
 **Source:** FDE course, technical session 10 (2026-07-29), and the cohort session "Build your own agent harness 1" (2026-11-16)
 
-**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 1 of 3 in the [harness flow](./README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [Claude Code as a harness](./claude-code.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 1 of 4 in the [harness flow](./README.md#the-flow). Before this: [several agents](../multi-agent-systems.md). Next: [Claude Code as a harness](./claude-code.md).
 
 *Question this note answers: what surrounds the model in a real agent, why is the model alone not enough, and how do I find which part is at fault?*
 
@@ -158,7 +158,7 @@ Two kinds of agent eval, as the instructor framed them:
 
 ## Next
 
-**Next: [Claude Code as a harness](./claude-code.md)** (part 2 of 3). It maps each of the six areas to a real harness.
+**Next: [Claude Code as a harness](./claude-code.md)** (part 2 of 4). It maps each of the six areas to a real harness.
 
 ## Quick Q&A
 
