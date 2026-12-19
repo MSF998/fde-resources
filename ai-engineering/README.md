@@ -101,7 +101,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - Strands ([folder](./frameworks/strands-agents-sdk/)): [notes](./frameworks/strands-agents-sdk/notes.md), [resources](./frameworks/strands-agents-sdk/resources.md)
   - Choosing: [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md)
 - **Evals and safety** ([folder](./evals/))
-  - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
+  - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [human oversight of agents](./evals/human-oversight-of-agents.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
 - **Production**
   - [Architecture in layers](./production-architecture-layers.md), [concepts at scale](./production-concepts-at-scale.md), [Session 6: productionization](./observability/applied-ai-06-productionization-and-gotchas.md)
 - **Observability** ([folder](./observability/)): [notes](./observability/notes.md), [AgentCore observability](./observability/agent-core-observability.md)
