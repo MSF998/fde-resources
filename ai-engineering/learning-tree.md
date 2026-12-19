@@ -42,6 +42,7 @@ flowchart LR
     CL --> BR[Bedrock model selection]
     CL --> DEP[Deploying and CI/CD]
     S5 --> SC[Production layers and scale]
+    S5 --> GUI[Generative UI]
     CL --> AC[AgentCore]
     AC --> ACR[Runtime]
     AC --> ACM[Memory]
@@ -61,6 +62,7 @@ flowchart LR
 | 2. Define good | How do I measure quality? | [Evaluation](./evals/) |
 | 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/agent-memory.md) |
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
+| 5. Components | How does the answer become a screen? | [Generative UI](./generative-ui/) |
 | 5. Components | How do tools connect? | [MCP](./frameworks/model-context-protocol/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md) |
 | 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./cloud/deployment-and-cicd.md) |
@@ -86,7 +88,7 @@ flowchart LR
 
 ## The learning path
 
-The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layer 3 is split into steps 3.1 to 3.6. Inside a layer, read the notes in the order listed, and read the evals note beside it.
+The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. Go down the layers in order. Layer 3 is the agents, broken down in [Agents in detail](#agents-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
 
 ```mermaid
 flowchart LR
@@ -109,7 +111,7 @@ Each layer ends with a check and a small build. If you can answer the check and 
 | 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
 | 2 | 1. [RAG](./rag/), stages 1 to 9 in its README. 2. [RAG revision sheet](./rag/revision.md) | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
 | 3 | [Agents](./agents/README.md#the-flow), stages 1 to 6. Steps are in [Agents in detail](#agents-in-detail) below | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md), after stage 4 | Explain the agent loop, pick a pattern, survive a crash, choose a memory strategy, and say when several agents are justified | Write the loop for one task and mark which steps must be idempotent |
-| 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md). 5. Build it (agents stage 8): [sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md) | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and AutoGen, and scope a small agent project with a PRD and a definition of done | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent |
+| 4 | 1. [LangChain](./frameworks/langchain/). 2. [LangGraph](./frameworks/langgraph/). 3. [MCP](./frameworks/model-context-protocol/). 4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md). 5. Build it (agents stage 8): [sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md). 6. [Generative UI](./generative-ui/notes.md): the screen your agent answers with | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and AutoGen, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent, then one tool result drawn as a card |
 | 5 | 1. [Harness engineering](./agents/harness-engineering/) (agents stage 7). 2. [Productionization](./observability/applied-ai-06-productionization-and-gotchas.md). 3. [Architecture in layers](./production-architecture-layers.md). 4. [Concepts at scale](./production-concepts-at-scale.md). 5. [Observability](./observability/) | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
 | 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./cloud/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
 | 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
