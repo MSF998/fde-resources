@@ -1,6 +1,6 @@
 # Choosing an agent framework: LangGraph, CrewAI, AutoGen
 
-**Source:** Cohort session on subgraphs and multi-framework agents (2026-10-13). Instructor Vinay Kumar. Short version also in [agents with LangGraph](./langgraph/agents-with-langgraph.md#which-framework).
+**Source:** Cohort session on subgraphs and multi-framework agents (2026-10-13). Instructor Vinay Kumar.
 
 **Deeper:** [framework masterclass](./framework-masterclass.md) builds the same pipeline in all three.
 
