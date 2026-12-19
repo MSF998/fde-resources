@@ -2,7 +2,7 @@
 
 **Source:** FDE course, Sept 15 advanced RAG session (the retrieval decision framework) and its quiz. Instructor Sameer Dubey.
 
-**You are here:** stage 2 of 8 in the [RAG flow](./README.md#the-flow). Before this: [RAG foundations](./notes.md). Next: [chunking and ingestion](./chunking-and-ingestion.md).
+**You are here:** stage 2 of 9 in the [RAG flow](./README.md#the-flow). Before this: [RAG foundations](./notes.md). Next: [chunking and ingestion](./chunking-and-ingestion.md).
 
 An FDE is expected to say **when not to build RAG**. Interviewers often ask a question where RAG is the wrong answer, and candidates start explaining re-ranking. This note gives the order to think in: first whether to retrieve, then which retrieval, then what to use if not retrieval. You can also give the same steps to an agent as a system prompt so it decides whether to call the retrieval tool, a web search or nothing.
 

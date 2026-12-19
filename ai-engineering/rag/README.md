@@ -12,10 +12,12 @@ flowchart TD
     B --> C["3. Build the index: chunking and ingestion"]
     C --> D["4. Find the right chunks: retrieval"]
     D --> E["5. Run it at scale: filtering, latency, caching, permissions"]
-    D --> F["6. When relationships matter: GraphRAG"]
-    E --> G["7. Measure it: evals"]
+    E --> T["6. Filter without hiding answers: taxonomy"]
+    D --> F["7. When relationships matter: GraphRAG"]
+    T --> F
+    T --> G["8. Measure it: evals"]
     F --> G
-    G --> H["8. Run it managed: Bedrock knowledge bases"]
+    G --> H["9. Run it managed: Bedrock knowledge bases"]
 ```
 
 | Stage | Open | What it covers |
@@ -26,9 +28,10 @@ flowchart TD
 | 3. Build the index | [Chunking and ingestion](./chunking-and-ingestion.md) | Chunking strategies, document types, metadata, the loading blueprint |
 | 4. Find the chunks | [Retrieval](./retrieval.md) | The pipeline map, how search works (BM25, embeddings, encoders), choosing a method, query enhancement and re-ranking, the experiment grid, agentic search |
 | 5. Run at scale | [Retrieval at scale](./retrieval-at-scale.md) | Pre and post filtering, stale documents, token budget, KNN and ANN, the 150 ms to 4 s question, hot shards, safe caching, permissions |
-| 6. Relationships | [GraphRAG](./graphrag.md) | Knowledge graphs, communities, local and global search, when it pays off |
-| 7. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
-| 8. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
+| 6. Taxonomy | [Taxonomy and hierarchical retrieval](./taxonomy.md) | Why a narrow filter hides answers, labelling documents and queries, hard and soft filters, hierarchical retrieval, routing, taxonomy vs ontology vs knowledge graph, how to evaluate it |
+| 7. Relationships | [GraphRAG](./graphrag.md) | Knowledge graphs, communities, local and global search, when it pays off |
+| 8. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
+| 9. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
 | Cohort deep dive | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, 10 million document design. Read after stage 5 |
 
 ## Jump to
@@ -56,6 +59,11 @@ flowchart TD
 - [Sharding and hot shards](./retrieval-at-scale.md#sharding-and-hot-shards)
 - [Caching safely](./retrieval-at-scale.md#caching-safely)
 
+**Taxonomy**
+- [A filter that hides the answer](./taxonomy.md#1-the-problem-a-filter-that-hides-the-answer)
+- [Five ways to use a taxonomy](./taxonomy.md#4-five-ways-to-use-a-taxonomy-in-retrieval)
+- [Taxonomy vs ontology vs knowledge graph](./taxonomy.md#5-taxonomy-vs-related-ideas)
+
 **Relationships**
 - [Indexing: build the graph](./graphrag.md#2-how-it-works)
 - [When to use GraphRAG](./graphrag.md#4-when-to-use-it)
@@ -80,8 +88,9 @@ Answer from memory, then open the notes.
 5. What is the difference between KNN and ANN, and what do HNSW, IVF and product quantization each trade away?
 6. Pre-filtering or post-filtering: which can return fewer than k results, and why?
 7. What is a [hot shard](./retrieval-at-scale.md#sharding-and-hot-shards), and how do you relieve it without skipping the LLM?
-8. A question needs facts from several documents, or a summary of the whole corpus. Why does vector RAG fail, and what does [GraphRAG](./graphrag.md#2-how-it-works) change?
-9. How do you measure a RAG system? See [evals for RAG](../evals/rag-and-agent-evals.md#the-four-ragas-metrics-what-each-one-compares).
+8. A category filter returns nothing useful though the answer is in the corpus. What happened, and what are the [five ways to use a taxonomy](./taxonomy.md#4-five-ways-to-use-a-taxonomy-in-retrieval)?
+9. A question needs facts from several documents, or a summary of the whole corpus. Why does vector RAG fail, and what does [GraphRAG](./graphrag.md#2-how-it-works) change?
+10. How do you measure a RAG system? See [evals for RAG](../evals/rag-and-agent-evals.md#the-four-ragas-metrics-what-each-one-compares).
 
 ## Revising
 

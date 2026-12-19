@@ -2,7 +2,7 @@
 
 **Source:** FDE course, the Aug 31 and Sept 4 fundamentals sessions (why retrieve, BM25, encoders, embeddings, experiment grid), the advanced RAG retrieval sessions (retrieval options, KNN vs ANN, query enhancement, re-ranking) and the biomedical RAG practice project. Instructors Rutvik Acharya and Sameer Dubey.
 
-**You are here:** stage 4 of 8 in the [RAG flow](./README.md#the-flow). Before this: [chunking and ingestion](./chunking-and-ingestion.md). Next: [retrieval at scale](./retrieval-at-scale.md).
+**You are here:** stage 4 of 9 in the [RAG flow](./README.md#the-flow). Before this: [chunking and ingestion](./chunking-and-ingestion.md). Next: [retrieval at scale](./retrieval-at-scale.md).
 
 The query-time half of RAG, part one: **how to find the right chunks.** Filtering, latency, ANN indexes, sharding, caching and permissions are in [retrieval at scale](./retrieval-at-scale.md). Relationship questions are in [GraphRAG](./graphrag.md). The basics of hybrid search, RRF, cross-encoders and HyDE are also in [cohort session 2](./applied-ai-02-tool-use-and-rag.md).
 

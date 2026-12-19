@@ -2,7 +2,7 @@
 
 **Source:** FDE course, technical sessions on advanced RAG: chunking and evals, parsing and chunking, and the retrieval recap. Instructors Sameer Dubey and Rutvik Acharya.
 
-**You are here:** stage 3 of 8 in the [RAG flow](./README.md#the-flow). Before this: [when to use RAG](./when-to-use-rag.md). Next: [retrieval](./retrieval.md).
+**You are here:** stage 3 of 9 in the [RAG flow](./README.md#the-flow). Before this: [when to use RAG](./when-to-use-rag.md). Next: [retrieval](./retrieval.md).
 
 Retrieval can only find what ingestion put in. This note covers the offline half of RAG: how to split documents, how to parse tables and images, what metadata to attach, and the fixed set of steps that loads everything into a vector database. For the query-time half see [retrieval](./retrieval.md). For the basic pipeline see the [RAG notes](./notes.md#3-building-blocks).
 
@@ -201,6 +201,7 @@ With about a hundred filters (country, genre, release year and so on), Netflix e
 
 - **Document level:** title, source, type, date, version, owner, access group.
 - **Chunk level:** section heading, page number, position, summary or tags.
+- **Category from a shared taxonomy:** label each document, or each section when it covers several topics, against one organisation-wide hierarchy (Home Loan under Secured Loans under Lending), and store the category on every chunk. The query is later labelled against the same hierarchy. See [taxonomy](./taxonomy.md#3-using-it-label-both-sides).
 - **How to create it:** with deterministic code (regular expressions), with an LLM, or both. Use the LLM in one place, not twice for the same field.
 - **Why it matters:** without metadata you cannot filter by quarter, version or permission, and you cannot chunk by structure. See [metadata filtering](./applied-ai-02-tool-use-and-rag.md#metadata-filtering-rbac-and-cross-encoders).
 - **Stale versions:** if a policy is updated and you upload the new file without deleting the old one, both versions answer queries. Keep a version or date in metadata and delete or filter the old one. See [retrieval](./retrieval-at-scale.md#2-pre-filter).
