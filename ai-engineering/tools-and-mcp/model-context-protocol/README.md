@@ -4,8 +4,6 @@ MCP standardizes how an agent discovers and calls tools and data. The notes are 
 
 **Start here: [Why, architecture and primitives](./notes.md)**. Every page ends with a **Next** link.
 
-**Read first:** [Agents](../../agents/), [LangChain](../../frameworks/langchain/). See the [learning path](../../learning-tree.md#the-learning-path).
-
 ## The flow
 
 ```mermaid
@@ -53,12 +51,6 @@ Answer from memory, then open the notes.
 7. Why does a STDIO server not use a port, and why must it not print to standard output?
 8. In the HR server, why is memory mandatory but retrieval optional, and what stops the agent loop?
 9. When would you keep the agent loop in the server, and when in a LangGraph client?
-
-## Related
-
-- [Agents](../../agents/) for what an agent and its protocols are
-- [LangGraph](../../frameworks/langgraph/) for the client-side graph in stage 5
-- [LangChain](../../frameworks/langchain/) for tool calling
 
 ---
 

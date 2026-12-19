@@ -1,10 +1,8 @@
 # MCP: why, architecture and what a server exposes
 
-**Source:** Cohort session "MCP from scratch" (2026-11-21), with a short self-study outline kept at the end
+**Source:** Cohort session "MCP from scratch" (2026-11-21), checked against the 2026-07-28 spec
 
 **You are here:** stages 1 to 3 of 5 in the [MCP flow](./README.md#the-flow). Next: [building a server and client](./building-servers.md).
-
-**Read first:** [Agentic AI](../../agents/what-is-an-agent.md) (what a tool is for an agent) and [LangChain](../../frameworks/langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what is MCP, why use it instead of calling APIs directly, who talks to whom, and what can a server offer?*
 
@@ -137,7 +135,9 @@ The client does three things in order: **discover** (ask for the tool list), **u
 
 ### Authorisation
 
-The server only serves clients that are **authorised**, in the same way a Canva connection in a chat app gives you your own Canva account and nobody else's. The session promised the full authentication walkthrough for the next day and only briefly showed it (see the [enterprise note](./enterprise-servers.md#5-what-the-session-left-open)).
+The server only serves clients that are **authorised**, in the same way a Canva connection in a chat app gives you your own Canva account and nobody else's. The session promised the full authentication walkthrough for the next day and only briefly showed it.
+
+The current rules: authorisation is optional. A **remote** (HTTP) server that needs it should follow **OAuth 2.1**, so the user signs in and the client gets a token for that server only. A **STDIO** server reads its credentials from environment variables.
 
 **Interview line:** "A host contains one or more MCP clients, and each client keeps one connection to one server. They talk JSON-RPC, over STDIO when both are on one machine and over streamable HTTP when the server is remote. Since the 2026-07-28 spec MCP is stateless: there is no initialize handshake or session ID, and every request carries its own protocol version and capabilities."
 
@@ -163,15 +163,22 @@ Users are lazy and cannot be expected to write a complete prompt. Take an HR por
 
 ### What a tool definition contains
 
-A tool has three parts: a **name**, a **description**, and a **JSON schema for its arguments** (the typed input). The description matters most, because the LLM picks the tool by reading it. In the SDK you write the tool as a normal function with a docstring and type hints, and the SDK builds the definition. The [example server](./example/server.py) writes the schema by hand.
+A tool has three parts: a **name**, a **description**, and a **JSON schema for its arguments** (the typed input). The description matters most, because the LLM picks the tool by reading it. In the SDK you write the tool as a normal function with a docstring and type hints, and the SDK builds the definition.
+
+A tool can also declare an **output schema** and return matching **structured content**, so code can read the result without parsing text. A failed run returns a result marked `isError`, so the model can see what went wrong. Optional **annotations** describe behaviour (for example, that a tool only reads). Treat them as claims, not guarantees, unless you trust the server.
 
 ### Using an SDK
 
-An SDK does the repetitive work: **tool registration**, discovery and metadata, invocation and routing, exposing tools to the client, and dispatching incoming calls. The same reason you use any SDK. Python, TypeScript and other SDKs exist, and LangChain, LangGraph and LlamaIndex have their own **MCP adapters** (see [LangGraph with MCP tools](../../frameworks/langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop)).
+An SDK does the repetitive work: **tool registration**, discovery and metadata, invocation and routing, exposing tools to the client, and dispatching incoming calls. The same reason you use any SDK. Python, TypeScript and other SDKs exist, and frameworks such as LangChain have **MCP adapters** that turn server tools into framework tools.
 
-### Where MCP sits in the history of how programs talk
+### What else is in the current spec
 
-The instructor's table (dates as he gave them): SQL, 1970s, one database; REST, around 2000, one stateless web service; gRPC, 2015, persistent bidirectional streaming; MCP, any compatible server, with stateful or stateless sessions.
+| Term | Meaning |
+| --- | --- |
+| **Elicitation** | The server asks the user for more information, through the client |
+| **Multi round-trip request** | How it asks now: the result says "input required", and the client sends the request again with the answer |
+| **Extensions** | Opt-in additions, such as **Tasks** for long-running work |
+| **Deprecated** | Roots, sampling, logging and the old HTTP plus SSE transport. Do not build new things on them |
 
 ## Quick Q&A
 
@@ -201,12 +208,7 @@ The instructor's table (dates as he gave them): SQL, 1970s, one database; REST, 
 - **Not verified:**
   - The instructor said agent traffic is 40 to 50 percent of web traffic now and would pass 90 percent by 2030. I have not checked it and left it out of the body.
   - He said deleting through MCP is "generally not allowed because of past incidents". That is a design habit he described, not a rule of the protocol.
-  - The dates in the history table are his.
-- **Left out:** the course logistics, the live demo of a travel-planner chat, the discussion of job openings and the feedback poll.
-
-## Self-study outline
-
-MCP is a protocol that standardises tool calls and context handling with different models. Components: tools (functions with a name, description and JSON schema for arguments), resources, prompt templates.
+- **Left out:** the class table of protocol history (its dates were not checked), the course logistics, the live demo of a travel-planner chat, the discussion of job openings and the feedback poll.
 
 **Next: [Stage 4: Building a server and client](./building-servers.md)** Now build one.
 
