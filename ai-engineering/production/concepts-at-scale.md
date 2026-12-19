@@ -2,9 +2,9 @@
 
 What changes when a prototype meets a real database, real traffic and real money. A guest session from a practitioner who builds multi-agent systems for large travel and enterprise customers.
 
-**You are here:** a stand-alone reading note. Best after [Production architecture layers](./production-architecture-layers.md) and before [AI system design](./ai-system-design.md).
+**You are here:** a stand-alone reading note. Best after [Production architecture layers](./architecture-layers.md) and before [AI system design](../ai-system-design.md).
 
-**Read first:** [Production architecture layers](./production-architecture-layers.md), [Agentic patterns](./agents/when-to-use-an-agent.md). See the [learning path](./learning-tree.md#the-learning-path).
+**Read first:** [Production architecture layers](./architecture-layers.md), [Agentic patterns](../agents/when-to-use-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** FDE course guest session, 2026-07-20. The speaker's figures (user counts, timings, team sizes) are their own experience and are not checked.
 
@@ -109,11 +109,11 @@ Design a **co-pilot for a SaaS platform** (examples named: Atlassian's Rovo, Dat
 ## Notes
 
 - **Corrected:** none found. The speaker's "context engineering and architecture" claim is a view, not a fact.
-- **Added by me:** the diagram, the chooser tables and the answer to the faithfulness question: **faithfulness** is mostly a generation metric (does the answer stay true to the retrieved text). It depends on retrieval, and retrieval itself is judged by context precision, context recall or hit rate. Check [RAG and agent evals](./evals/rag-and-agent-evals.md).
+- **Added by me:** the diagram, the chooser tables and the answer to the faithfulness question: **faithfulness** is mostly a generation metric (does the answer stay true to the retrieved text). It depends on retrieval, and retrieval itself is judged by context precision, context recall or hit rate. Check [RAG and agent evals](../evals/rag-and-agent-evals.md).
 - **Not verified:** the user and customer counts, "about ten failed experiments", the 80/20 figure, the claim that 9 of 10 interviewees fail the RAG question, the bank story, and the model names suggested for decomposition (as spoken, they may be out of date).
 - **Left out:** the speaker's professional background and contact details.
 - **Gap:** no worked code. The sources describe patterns, not an implementation.
 
 ---
 
-[AI Engineering](./README.md) · [Home](../README.md)
+[Production](./README.md) · [AI Engineering](../README.md) · [Home](../../README.md)

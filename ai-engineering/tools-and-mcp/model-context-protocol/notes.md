@@ -4,7 +4,7 @@
 
 **You are here:** stages 1 to 3 of 5 in the [MCP flow](./README.md#the-flow). Next: [building a server and client](./building-servers.md).
 
-**Read first:** [Agentic AI](../../agents/what-is-an-agent.md) (what a tool is for an agent) and [LangChain](../langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agentic AI](../../agents/what-is-an-agent.md) (what a tool is for an agent) and [LangChain](../../frameworks/langchain/) (tool calling). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what is MCP, why use it instead of calling APIs directly, who talks to whom, and what can a server offer?*
 
@@ -167,7 +167,7 @@ A tool has three parts: a **name**, a **description**, and a **JSON schema for i
 
 ### Using an SDK
 
-An SDK does the repetitive work: **tool registration**, discovery and metadata, invocation and routing, exposing tools to the client, and dispatching incoming calls. The same reason you use any SDK. Python, TypeScript and other SDKs exist, and LangChain, LangGraph and LlamaIndex have their own **MCP adapters** (see [LangGraph with MCP tools](../langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop)).
+An SDK does the repetitive work: **tool registration**, discovery and metadata, invocation and routing, exposing tools to the client, and dispatching incoming calls. The same reason you use any SDK. Python, TypeScript and other SDKs exist, and LangChain, LangGraph and LlamaIndex have their own **MCP adapters** (see [LangGraph with MCP tools](../../frameworks/langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop)).
 
 ### Where MCP sits in the history of how programs talk
 

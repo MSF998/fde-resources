@@ -2,7 +2,7 @@
 
 MCP standardizes how an agent discovers and calls tools and data. The notes are one flow, so read them in this order.
 
-**Read first:** [Agents](../../agents/), [LangChain](../langchain/). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Agents](../../agents/), [LangChain](../../frameworks/langchain/). See the [learning path](../../learning-tree.md#the-learning-path).
 
 ## The flow
 
@@ -55,8 +55,8 @@ Answer from memory, then open the notes.
 ## Related
 
 - [Agents](../../agents/) for what an agent and its protocols are
-- [LangGraph](../langgraph/) for the client-side graph in stage 5
-- [LangChain](../langchain/) for tool calling
+- [LangGraph](../../frameworks/langgraph/) for the client-side graph in stage 5
+- [LangChain](../../frameworks/langchain/) for tool calling
 
 ---
 

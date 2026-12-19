@@ -9,7 +9,7 @@ My own notes and interview Q&A from six sessions on building reliable LLM system
 | 03 | [Agent loops](./agents/agent-loops.md), [making agents robust](./agents/making-agents-robust.md) |
 | 04 | [Agent memory](./agents/agent-memory.md), [several agents](./agents/multi-agent-systems.md) |
 | 05 | Evals, safety and agentic systems: [evals](./evals/evals.md), [adversarial testing](./evals/adversarial-testing.md), [worked designs](./evals/worked-designs.md) |
-| 06 | [Productionization and gotchas](./observability/applied-ai-06-productionization-and-gotchas.md) |
+| 06 | [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md) |
 
 ---
 

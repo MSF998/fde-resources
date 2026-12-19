@@ -63,7 +63,7 @@ Answer from memory, then open the notes.
 ## Related
 
 - [LangChain](../langchain/) for prompts, structured output and tool calling
-- [MCP](../model-context-protocol/) for the tool protocol
+- [MCP](../../tools-and-mcp/model-context-protocol/) for the tool protocol
 - [Agents](../../agents/) for the loops, checkpoints and human in the loop that LangGraph implements
 - [Observability](../../observability/) for tracing
 - [Choosing a framework](../choosing-a-framework.md) for LangGraph versus CrewAI and AutoGen

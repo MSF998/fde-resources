@@ -30,7 +30,7 @@ Answer from memory, then open the notes.
 ## Related
 
 - [AgentCore Observability](../../observability/agent-core-observability.md)
-- [Deploying an AI service on Cloud Run](../deployment-and-cicd.md)
+- [Deploying an AI service on Cloud Run](../../production/deployment-and-cicd.md)
 
 ---
 
