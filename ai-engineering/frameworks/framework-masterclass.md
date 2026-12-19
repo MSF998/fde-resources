@@ -149,7 +149,7 @@ LangSmith showed a waterfall of every call: which agent ran, prompts, token use,
 | How to handle updated documents? | Compare versions and re-embed only what changed, test on a sandbox, switch production after the evals pass, keep old and new versions until then, and keep a version in the metadata so you can filter at query time |
 | Is hybrid search a hybrid graph? | No. Hybrid means keyword plus vector search. RAG does not need embeddings; Claude Code searches files with grep |
 | Intent detection | It can route to a direct API call, a small model or a large model, or avoid the LLM. A classifier prompt on a small model can do it |
-| Production picture | The layers (auth, rate limit, router, guardrails, ingestion, tools, memory, cache, evals, queue) are covered in [production architecture layers](../production-architecture-layers.md) |
+| Production picture | The layers (auth, rate limit, router, guardrails, ingestion, tools, memory, cache, evals, queue) are covered in [production architecture layers](../production/architecture-layers.md) |
 
 ## Quick Q&A
 

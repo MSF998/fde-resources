@@ -1,6 +1,6 @@
 # Frameworks
 
-Libraries and protocols for building LLM apps.
+Libraries for building LLM apps. The MCP protocol lives in [Tools and MCP](../tools-and-mcp/).
 
 **Read first:** [Agents](../agents/). See the [learning path](../learning-tree.md#the-learning-path).
 
@@ -13,7 +13,7 @@ Libraries and protocols for building LLM apps.
 | [Choosing a framework](./choosing-a-framework.md) | LangGraph versus CrewAI and AutoGen, and A2A |
 | [Framework masterclass](./framework-masterclass.md) | The same pipeline built three ways: subgraphs, supervisor, crew, group chat |
 | [Strands Agents SDK](./strands-agents-sdk/) | Multi-agent patterns |
-| [Model Context Protocol](./model-context-protocol/) | Standard tool and context access, in a five-stage flow with example code |
+| [Model Context Protocol](../tools-and-mcp/model-context-protocol/) | Now in [Tools and MCP](../tools-and-mcp/): standard tool and context access, in a five-stage flow with example code |
 
 ---
 

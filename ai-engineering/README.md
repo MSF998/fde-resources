@@ -33,6 +33,7 @@ flowchart LR
 
     S5 --> PR[Prompting]
     S5 --> TOOL[Tools and MCP]
+    TOOL --> MCP[MCP]
     S5 --> FW[Frameworks]
     FW --> LC[LangChain]
     FW --> LG[LangGraph]
@@ -40,8 +41,10 @@ flowchart LR
     FW --> CH[Choosing a framework and masterclass]
     S5 --> CL[Cloud]
     CL --> BR[Bedrock model selection]
-    CL --> DEP[Deploying and CI/CD]
-    S5 --> SC[Production layers and scale]
+    S5 --> PROD[Production]
+    PROD --> SC[Layers and scale]
+    PROD --> DEP[Deploying and CI/CD]
+    S5 --> GUI[Generative UI]
     CL --> AC[AgentCore]
     AC --> ACR[Runtime]
     AC --> ACM[Memory]
@@ -63,11 +66,13 @@ flowchart LR
 | Retrieval returns the wrong chunks | [Chunking](./rag/chunking-and-ingestion.md), [retrieval](./rag/retrieval.md) |
 | My agent loops, forgets, or fails halfway | [Loops](./agents/agent-loops.md), [robustness](./agents/making-agents-robust.md), [memory](./agents/agent-memory.md), [harness: debug by symptom](./agents/harness-engineering/notes.md#4-debug-by-symptom) |
 | Which framework should we use? | [Choosing a framework](./frameworks/choosing-a-framework.md) |
+| How do tools connect? | [Tools and MCP](./tools-and-mcp/) |
 | A tool call goes wrong | [Tool calling](./frameworks/langchain/tool-calling.md), [production failure modes](./frameworks/langchain/production-failure-modes.md) |
-| It works in a demo, what breaks at scale? | [Concepts at scale](./production-concepts-at-scale.md), [architecture in layers](./production-architecture-layers.md) |
-| How do I ship it? | [Deploying an AI service](./cloud/deployment-and-cicd.md), [deploy with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
+| It works in a demo, what breaks at scale? | [Concepts at scale](./production/concepts-at-scale.md), [architecture in layers](./production/architecture-layers.md) |
+| How do I ship it? | [Deploying an AI service](./production/deployment-and-cicd.md), [deploy with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
 | How do I see what it did? | [Observability](./observability/) |
-| How do I attack or protect it? | [Adversarial testing](./evals/adversarial-testing.md) |
+| How do I attack or protect it? | [Safety and guardrails](./safety/), [adversarial testing](./evals/adversarial-testing.md) |
+| How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
 
 ## Trace every note
@@ -97,16 +102,18 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
 - **Frameworks** ([folder](./frameworks/))
   - LangChain ([folder](./frameworks/langchain/)): 1. [core abstractions](./frameworks/langchain/core-abstractions.md), 2. [tool calling](./frameworks/langchain/tool-calling.md), 3. [Pydantic and structured output](./frameworks/langchain/pydantic-and-structured-output.md), 4. [production failure modes](./frameworks/langchain/production-failure-modes.md). Code reference: [tools](./frameworks/langchain/tools.md), [notes](./frameworks/langchain/notes.md)
   - LangGraph ([folder](./frameworks/langgraph/)): [graph, state and routing](./frameworks/langgraph/notes.md), [building an agent](./frameworks/langgraph/agents-with-langgraph.md), [business workflows](./frameworks/langgraph/business-workflows.md), [subgraphs and project layout](./frameworks/langgraph/subgraphs-and-project-layout.md)
-  - MCP ([folder](./frameworks/model-context-protocol/)): [why and architecture](./frameworks/model-context-protocol/notes.md), [building a server](./frameworks/model-context-protocol/building-servers.md), [enterprise server](./frameworks/model-context-protocol/enterprise-servers.md)
   - Strands ([folder](./frameworks/strands-agents-sdk/)): [notes](./frameworks/strands-agents-sdk/notes.md), [resources](./frameworks/strands-agents-sdk/resources.md)
   - Choosing: [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md)
+- **Generative UI** ([folder](./generative-ui/)): [building the UI at runtime from model output](./generative-ui/notes.md)
 - **Evals and safety** ([folder](./evals/))
   - [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md), [adversarial testing](./evals/adversarial-testing.md), [human oversight of agents](./evals/human-oversight-of-agents.md), [evals in LangSmith](./evals/langsmith-evals.md), [worked designs](./evals/worked-designs.md)
-- **Production**
-  - [Architecture in layers](./production-architecture-layers.md), [concepts at scale](./production-concepts-at-scale.md), [Session 6: productionization](./observability/applied-ai-06-productionization-and-gotchas.md)
+- **Tools and MCP** ([folder](./tools-and-mcp/))
+  - Model Context Protocol ([folder](./tools-and-mcp/model-context-protocol/)): [why and architecture](./tools-and-mcp/model-context-protocol/notes.md), [building a server](./tools-and-mcp/model-context-protocol/building-servers.md), [enterprise server](./tools-and-mcp/model-context-protocol/enterprise-servers.md)
+- **Production** ([folder](./production/))
+  - 1. [Architecture in layers](./production/architecture-layers.md), 2. [concepts at scale](./production/concepts-at-scale.md), 3. [Session 6: productionization](./production/applied-ai-06-productionization-and-gotchas.md), 4. [deploying an AI service](./production/deployment-and-cicd.md)
 - **Observability** ([folder](./observability/)): [notes](./observability/notes.md), [AgentCore observability](./observability/agent-core-observability.md)
+- **Safety and guardrails** ([folder](./safety/)): one index of the attack, guardrail, approval and permission notes across branches
 - **Cloud** ([folder](./cloud/))
-  - [Deploying an AI service](./cloud/deployment-and-cicd.md)
   - Bedrock and AgentCore ([folder](./cloud/amazon-bedrock/)): [model selection](./cloud/amazon-bedrock/model-selection.md), [knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md), [AgentCore](./cloud/amazon-bedrock/agent-core.md), [runtime](./cloud/amazon-bedrock/agent-core-runtime.md), [memory](./cloud/amazon-bedrock/agent-core-memory.md), [gateway](./cloud/amazon-bedrock/agent-core-gateway.md), [identity](./cloud/amazon-bedrock/agent-core-identity.md), [tools](./cloud/amazon-bedrock/agent-core-tools.md), [deploy an agent](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md)
 - **Delivery:** [project delivery in the agentic era](../consulting/delivery/notes.md)
 - **Cohort index:** [Applied AI cohort](./applied-ai-cohort.md) lists the six sessions in order.
@@ -120,7 +127,11 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
 | RAG | [rag](./rag/) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
 | Frameworks | [frameworks](./frameworks/) |
+| Tools and MCP | [tools-and-mcp](./tools-and-mcp/) |
+| Generative UI | [generative-ui](./generative-ui/) |
 | Evals | [evals](./evals/) |
+| Production | [production](./production/) |
+| Safety and guardrails | [safety](./safety/) |
 | Observability | [observability](./observability/) |
 | Cloud | [cloud](./cloud/) |
 

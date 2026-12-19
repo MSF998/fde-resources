@@ -4,7 +4,7 @@
 
 **You are here:** stage 5 of 5 in the [MCP flow](./README.md#the-flow). Before this: [building a server and client](./building-servers.md).
 
-**Read first:** [Building a server and client](./building-servers.md), and the [four agent parts](../langgraph/agents-with-langgraph.md#1-the-four-parts-of-an-agent) (LLM, knowledge, tools, memory, the "LKTM" the instructor uses). See the [learning path](../../learning-tree.md#the-learning-path).
+**Read first:** [Building a server and client](./building-servers.md), and the [four agent parts](../../frameworks/langgraph/agents-with-langgraph.md#1-the-four-parts-of-an-agent) (LLM, knowledge, tools, memory, the "LKTM" the instructor uses). See the [learning path](../../learning-tree.md#the-learning-path).
 
 *Question this note answers: what does a server look like when it does real work, and where does the agent loop live, in the server or in the client?*
 
@@ -71,13 +71,13 @@ flowchart TD
 
 The second notebook moved the loop to the **client**.
 
-**The problem it solved:** with the loop inside the server, the code grew bulky, and every workflow rule (such as "always search the handbook first") meant editing the server. On the client, a [LangGraph](../langgraph/) graph gives you control of the flow.
+**The problem it solved:** with the loop inside the server, the code grew bulky, and every workflow rule (such as "always search the handbook first") meant editing the server. On the client, a [LangGraph](../../frameworks/langgraph/) graph gives you control of the flow.
 
 | Idea | How it was done |
 | --- | --- |
 | **The server keeps the business logic** | Each tool's real code stays on the MCP server |
 | **The client holds thin copies** | For each server tool, a LangChain `@tool` with the **same name** whose body is just `await session.call_tool("get_weather", {...})`. The tool names found on the server are checked against these |
-| **The graph** | A state that holds the messages, a system prompt, an **assistant node** (the LLM with the tools bound), a **tool node**, and a **conditional edge** from the assistant to the tool node or the end. That is the same [agent, router and tool node loop](../langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop) |
+| **The graph** | A state that holds the messages, a system prompt, an **assistant node** (the LLM with the tools bound), a **tool node**, and a **conditional edge** from the assistant to the tool node or the end. That is the same [agent, router and tool node loop](../../frameworks/langgraph/agents-with-langgraph.md#4-add-tools-and-the-agent-loop) |
 | **Threads** | A checkpointer with a `thread_id` keeps separate conversations on one agent object |
 | **The tool** | A weather tool that calls the OpenWeatherMap API. "Compare Bangalore and Mumbai" made **two** tool calls, then the answer |
 

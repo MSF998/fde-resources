@@ -9,7 +9,7 @@ Seeing what an AI app is doing in production, and running it reliably and afford
 | [Notes](./notes.md) | OpenTelemetry, traces and spans, five layer monitoring, diagnosing by layer, the default LangSmith dashboard and its limits, building derived charts, a practice project |
 | [AgentCore Observability](./agent-core-observability.md) | CloudWatch and OpenTelemetry example |
 | [Deploy an agent with AgentCore](../cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | Get something deployed first, plus the log, span, trace and metric vocabulary |
-| [Cohort session 6](./applied-ai-06-productionization-and-gotchas.md) | Degradation, prompt caching, cost, production gotchas |
+| [Cohort session 6](../production/applied-ai-06-productionization-and-gotchas.md) | Now in [Production](../production/): degradation, prompt caching, cost, production gotchas |
 
 ## Jump to: notes
 
@@ -22,13 +22,13 @@ Seeing what an AI app is doing in production, and running it reliably and afford
 
 ## Jump to: cohort session 6
 
-- [Graceful degradation](./applied-ai-06-productionization-and-gotchas.md#graceful-degradation)
-- [Prompt caching](./applied-ai-06-productionization-and-gotchas.md#prompt-caching)
-- [Observability and cost attribution](./applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution)
-- [System design: natural language workflow engine (Agent Studio)](./applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio)
-- [Production gotchas (brainstorm)](./applied-ai-06-productionization-and-gotchas.md#production-gotchas-brainstorm)
-- [Other notes from the close of the course](./applied-ai-06-productionization-and-gotchas.md#other-notes-from-the-close-of-the-course)
-- [Interview questions](./applied-ai-06-productionization-and-gotchas.md#interview-questions)
+- [Graceful degradation](../production/applied-ai-06-productionization-and-gotchas.md#graceful-degradation)
+- [Prompt caching](../production/applied-ai-06-productionization-and-gotchas.md#prompt-caching)
+- [Observability and cost attribution](../production/applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution)
+- [System design: natural language workflow engine (Agent Studio)](../production/applied-ai-06-productionization-and-gotchas.md#system-design-natural-language-workflow-engine-agent-studio)
+- [Production gotchas (brainstorm)](../production/applied-ai-06-productionization-and-gotchas.md#production-gotchas-brainstorm)
+- [Other notes from the close of the course](../production/applied-ai-06-productionization-and-gotchas.md#other-notes-from-the-close-of-the-course)
+- [Interview questions](../production/applied-ai-06-productionization-and-gotchas.md#interview-questions)
 
 ## Check yourself
 

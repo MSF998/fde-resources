@@ -6,7 +6,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 ## Topics
 
-- [AI Engineering](./ai-engineering/) — prompting, RAG, agents, frameworks, evals, cloud
+- [AI Engineering](./ai-engineering/) — prompting, RAG, agents, frameworks, tools and MCP, evals, safety, production, cloud
 - [System Design](./system-design/) — scaling, databases, design documents
 - [Backend](./backend/) — backend engineering from first principles
 - [Programming](./programming/) — Python, NumPy, pandas, SQL
@@ -19,8 +19,8 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 | Area | Jump to |
 | --- | --- |
-| AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Agents](./ai-engineering/agents/) · [Frameworks](./ai-engineering/frameworks/) · [Evals](./ai-engineering/evals/) · [Observability](./ai-engineering/observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) |
-| Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/frameworks/model-context-protocol/) |
+| AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Agents](./ai-engineering/agents/) · [Generative UI](./ai-engineering/generative-ui/) · [Frameworks](./ai-engineering/frameworks/) · [Tools and MCP](./ai-engineering/tools-and-mcp/) · [Evals](./ai-engineering/evals/) · [Safety](./ai-engineering/safety/) · [Production](./ai-engineering/production/) · [Observability](./ai-engineering/observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) |
+| Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/tools-and-mcp/model-context-protocol/) |
 | System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Arpit Bhayani Masterclass](./system-design/arpit-bhayani-masterclass/) · [Design documents](./system-design/design-docs/) |
 | Programming | [Python](./programming/python/) · [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) |
 | DSA | [Big O](./dsa/01-big-o.md) · [Arrays](./dsa/04-arrays.md) · [Hash tables](./dsa/05-hash-tables.md) · [Interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet) |
