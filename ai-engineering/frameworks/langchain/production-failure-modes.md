@@ -2,9 +2,7 @@
 
 Where the order-and-email design breaks when it meets real traffic, and the fix for each. Stage 4 of 4.
 
-**You are here:** stage 4 of 4. Before: [Pydantic and structured output](./pydantic-and-structured-output.md). Next: [LangGraph](../langgraph/README.md).
-
-**Read first:** [Pydantic and structured output](./pydantic-and-structured-output.md). See the [learning path](../../learning-tree.md#the-learning-path).
+**You are here:** stage 4 of 4. Before: [Pydantic code](./pydantic-code.md). Next: [LangGraph](../langgraph/README.md).
 
 **Source:** FDE course technical session, 2026-07-18, including the build exercise.
 
@@ -40,7 +38,7 @@ The instructor calls out about 13 layers of a real deployment (taught later). Th
 
 ## 2. Validation
 
-Pydantic checks **shape**, not **policy**. With `le=10` on discount, a customer asking for 90 percent got **10**, because the value was clamped to the boundary, not rejected. A Pydantic bound is not a business rule.
+Pydantic checks **shape**, not **policy**. With `le=10` on discount, a customer asking for 90 percent got **10**. Pydantic did not change it (it rejects, it never clamps). The model saw the limit in the schema and filled in 10, so the request passed silently. A Pydantic bound is not a business rule.
 
 Fix: after extraction, run explicit policy checks in the tool or in a policy function or module: how much discount is allowed, for whom, whether it needs approval. Reject or escalate, do not silently clamp.
 
@@ -66,12 +64,13 @@ Fix: **extract once, validate once, reuse the object.** One extraction chain pro
 
 ```text
 for round in range(MAX_ROUNDS):          # for example 5
+    response = llm.invoke(messages)
+    messages.append(response)             # the AIMessage goes in first
     if not response.tool_calls: break     # model answered in text
     for call in response.tool_calls:
         run tool, append ToolMessage      # on error, send the error back as the result
-    response = llm.invoke(messages)
 else:
-    fail the request                       # treat as a system-level failure
+    fail the request                      # treat as a system-level failure
 ```
 
 Why a count and not a timer: a time-based retry keeps the whole system waiting on one slow part. Five tries of about 8 seconds each spend 40 seconds for nothing. Fail fast, then let system-level handling take over. Keep a list of the retries so you can see them. Also keep your tool registry, because the model sometimes asks for a tool that does not exist.
@@ -106,8 +105,11 @@ Homework (production rules): idempotency using a database table (Supabase sugges
 
 - **Corrected:** the transcript called the lease-and-poll step a "dead worker". It is a lease to another worker, separate from a dead-letter queue.
 - **Added by me:** the diagram, the loop sketch and the exercise table.
-- **Not verified:** whether a 90 percent request is clamped or rejected depends on the Pydantic and LangChain versions, so test it. The instructor's own run showed clamping.
+- **Corrected:** the instructor described the 90 to 10 result as Pydantic clamping the value. Pydantic raises an error for an out-of-range value, so the 10 came from the model.
+- **Corrected:** the earlier loop sketch never appended the new `AIMessage` before its `ToolMessage`, and could fail a request that had just succeeded on the last round.
 - **Left out:** the instructor's email address for the homework and the GitHub token steps.
+
+**Next: [LangGraph](../langgraph/README.md)** LangChain is done. LangGraph turns this hand-written loop into a graph with state.
 
 ---
 

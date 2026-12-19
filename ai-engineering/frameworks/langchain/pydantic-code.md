@@ -1,6 +1,8 @@
-# Pydantic and structured output: code reference
+# Pydantic and structured output: code
 
-Raw code from the session. For the explanation read [Pydantic and structured output](./pydantic-and-structured-output.md) first.
+The session code for stage 3. Read Notes at the end before you run it.
+
+**You are here:** stage 3 of 4, code. Before: [Pydantic and structured output](./pydantic-and-structured-output.md). Next: [Production failure modes](./production-failure-modes.md).
 
 **Source:** FDE course, technical session 09
 
@@ -137,9 +139,9 @@ print(response.content)
     from pydantic import BaseModel, Field
     from typing import Literal
 
-    class Order(BaseModel):
-    name: str
-    quantity: int = Field(gt=0)
+    class OrderItem(BaseModel):
+        name: str
+        quantity: int = Field(gt=0)
   ```
 
 - `Field` is used to desribe the variable
@@ -597,6 +599,15 @@ FROM sqlite_master
 WHERE type = 'table'
 """, conn)
 ```
+
+## Notes
+
+- **Corrected:** the first Pydantic class was not indented, and was named `Order` although the next lines use `OrderItem`.
+- **Watch out:** `run_tool_loop` starts its message list from the `AIMessage` only, so the second model call never sees the system prompt or the order text. Pass the earlier messages into the loop. `run_tools` has the same problem.
+- **Watch out:** the snippets are from different moments in the class. Later cells redefine `OrderItem` with `item_code`, and the sample `model_dump()` output does not match that schema.
+- **Not verified:** none of this code was run.
+
+**Next: [Stage 4: Production failure modes](./production-failure-modes.md)** Where this build breaks with real traffic.
 
 ---
 

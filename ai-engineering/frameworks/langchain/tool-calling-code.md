@@ -1,6 +1,8 @@
-# Tool calling: code reference
+# Tool calling: code
 
-Raw code from the session. For the explanation read [Tool calling](./tool-calling.md) first.
+The session code for stage 2, lightly fixed (see Notes at the end).
+
+**You are here:** stage 2 of 4, code. Before: [Tool calling](./tool-calling.md). Next: [Pydantic and structured output](./pydantic-and-structured-output.md).
 
 **Source:** FDE course, technical session 09
 
@@ -99,8 +101,10 @@ query = "What is the weather like in Delhi?"
 messages_to_send = [sysmsg] + [HumanMessage(query)]
 response = llm_with_tools.invoke(messages_to_send)
 
-# Tool call is supposed to be done by langchain not the llm
+# Your code runs the tool, not the model
+tool_repo = {get_city_weather.name: get_city_weather}
 tool_details = response.tool_calls[0]
+tool_name = tool_details["name"]
 tool_message = tool_repo[tool_name].invoke(tool_details)
 messages_to_send.append(response)
 messages_to_send.append(tool_message)
@@ -197,20 +201,17 @@ response = llm_with_tools.invoke(messages_to_send)
 # Append the AI message
 messages_to_send.append(response)
 
-if(response.tool_calls):
-  # Get details of the first tool
+if response.tool_calls:
+  # Run every tool the model asked for
   for tool_details in response.tool_calls:
-  # GEt the name of the tool to call
-  tool_name = tool_details['name']
-  # Calling that tool from repo with all tool details
-  tool_output = tool_repo[tool_name].invoke(tool_details) # Output will be tool message
+    tool_name = tool_details['name']
+    tool_output = tool_repo[tool_name].invoke(tool_details)  # a ToolMessage
+    messages_to_send.append(tool_output)
 
-  messages_to_send.append(tool_output)
+  # Call the model once, after all the results are in
   response = llm_with_tools.invoke(messages_to_send)
-  print(response.content)
-else:
-  print(response.content)
-  messages_to_send.append(response)
+
+print(response.content)
 ```
 
 - if we want the llm to call tool in a specific sequence
@@ -260,10 +261,10 @@ while response.tool_calls:
         tool_output = tool_repo[tool_name].invoke(tool_call)
         messages_to_send.append(tool_output)
     response = llm_with_tools.invoke(messages_to_send)
-    print(response.content)
-else:
-    messages_to_send.append(response)
-    print(response.content)
+
+# The loop ends when the model answers in text
+messages_to_send.append(response)
+print(response.content)
 ```
 
 ## Recent changes (December 2026)
@@ -289,6 +290,14 @@ Source: [LangChain changelog](https://docs.langchain.com/oss/python/releases/cha
 ## Links to Projects
 
 -
+
+## Notes
+
+- **Corrected:** the first `bind_tools` example used `tool_repo` and `tool_name` before defining them. The multiple-calls example was not indented correctly and called the model inside the loop. The `while` example printed the answer twice.
+- **Corrected:** "tools will be called in parallel" means the model asks for them in one reply. This `for` loop still runs them one after another.
+- **Not verified:** none of this code was run when it was fixed.
+
+**Next: [Stage 3: Pydantic and structured output](./pydantic-and-structured-output.md)** Tool arguments need a checked shape.
 
 ---
 

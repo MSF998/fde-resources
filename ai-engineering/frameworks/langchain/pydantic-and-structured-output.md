@@ -2,11 +2,9 @@
 
 Turn a free-text conversation into checked data, then act on it with tools. Stage 3 of 4.
 
-**You are here:** stage 3 of 4. Before: [Tool calling](./tool-calling.md). Next: [Production failure modes](./production-failure-modes.md).
+**You are here:** stage 3 of 4. Before: [Tool calling code](./tool-calling-code.md). Next: [Pydantic code](./pydantic-code.md).
 
-**Read first:** [Tool calling](./tool-calling.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
-**Source:** FDE course technical session, 2026-07-16 and the recap in 2026-07-18. Code is in [Notes (code reference)](./notes.md).
+**Source:** FDE course technical session, 2026-07-16 and the recap in 2026-07-18. The code is on the next page.
 
 ```mermaid
 flowchart LR
@@ -65,11 +63,13 @@ class Order(BaseModel):
 | --- | --- | --- | --- |
 | Prompt only | Format in the system prompt | A string | Not recommended |
 | Structured output | `llm.with_structured_output(Order)` | A **Pydantic object**, no `AIMessage`, no `tool_calls` | Pure extraction |
-| Bind to a tool | `@tool(args_schema=Order)` then `llm.bind_tools([...])` | An `AIMessage` whose `tool_calls` hold validated arguments | Extract and act in one step |
+| Bind to a tool | `@tool(args_schema=Order)` then `llm.bind_tools([...])` | An `AIMessage` whose `tool_calls` hold arguments that are checked when the tool runs | Extract and act in one step |
 
 LangChain turns the class into text and puts it in the request, which is why input tokens go up. The tool route is stricter, because the model fills the arguments against the schema.
 
-**Interview line:** with structured output you get a Pydantic object and lose the `AIMessage`. With a bound tool you keep the `AIMessage` and the structure sits inside `tool_calls`.
+If you need both the object and the reply, `with_structured_output(Order, include_raw=True)` returns them together.
+
+**Interview line:** with structured output you get a Pydantic object and, by default, lose the `AIMessage`. With a bound tool you keep the `AIMessage` and the structure sits inside `tool_calls`.
 
 ## 4. Extract, then act
 
@@ -92,7 +92,7 @@ Three levels of tool orchestration, as named by the instructor:
 | Level | What it is |
 | --- | --- |
 | Manual loop (this course so far) | You write the loop. Most transparent, good for production |
-| LangGraph `ToolNode` | The middle option, studied with [LangGraph](../langgraph/agents-with-langgraph.md) |
+| LangGraph `ToolNode` | The middle option, studied in LangGraph |
 | `create_agent` | Binds tools and skips the loop, but gives you the least control |
 
 ## Quick Q&A
@@ -107,10 +107,13 @@ Three levels of tool orchestration, as named by the instructor:
 
 ## Notes
 
-- **Corrected:** none found. The instructor's "minus one paneer wrap will not fill" matches `gt=0`, which rejects it.
+- **Corrected:** this note said `tool_calls` hold validated arguments. `bind_tools` only gets the model's proposed arguments. Pydantic checks them when the tool is invoked.
+- **Checked:** the instructor's "minus one paneer wrap will not fill" matches `gt=0`, which rejects it.
 - **Added by me:** the three-ways table, the code sketch (shaped from the class intuition in the transcript) and the orchestration levels table.
 - **Not verified:** the `args_schema=Order` form and `str | None` syntax are the current LangChain and Python style, so run them before relying on them.
 - **Left out:** the Colab drive mount, SQLite setup and the Gmail app-password steps. Keep any app password out of notes.
+
+**Next: [Pydantic code](./pydantic-code.md)** The kiosk build, from prompt to chain.
 
 ---
 

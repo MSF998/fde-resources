@@ -4,8 +4,6 @@ Why LangChain exists, what a message is, and how a chatbot remembers. Stage 1 of
 
 **You are here:** stage 1 of 4. Next: [Tool calling](./tool-calling.md).
 
-**Read first:** [Prompting](../../prompting/). See the [learning path](../../learning-tree.md#the-learning-path).
-
 **Source:** FDE course technical session, 2026-06-30 (core abstractions), plus the recap quiz in 2026-07-14.
 
 ```mermaid
@@ -87,6 +85,8 @@ From the recap quiz in the next session (named, not demonstrated in the transcri
 - **Added by me:** the failure-to-cause table in section 1 and the Quick Q&A.
 - **Not verified:** the exact Gemini and OpenAI method names are as spoken in class and SDKs change often, so check the current docs. The 5 percent OpenRouter figure is the instructor's.
 - **Gap:** `MessagesPlaceholder` and `RunnableWithMessageHistory` appear only in a quiz recap, so there is no worked example here.
+
+**Next: [Stage 2: Tool calling](./tool-calling.md)** You can now keep a conversation. Next the model gets to use your functions.
 
 ---
 

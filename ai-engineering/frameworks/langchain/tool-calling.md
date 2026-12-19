@@ -2,11 +2,9 @@
 
 How a model "uses" a function, the loop that makes it work, and when calls can run in parallel. Stage 2 of 4.
 
-**You are here:** stage 2 of 4. Before: [Core abstractions](./core-abstractions.md). Next: [Pydantic and structured output](./pydantic-and-structured-output.md).
+**You are here:** stage 2 of 4. Before: [Core abstractions](./core-abstractions.md). Next: [Tool calling code](./tool-calling-code.md).
 
-**Read first:** [Core abstractions](./core-abstractions.md). See the [learning path](../../learning-tree.md#the-learning-path).
-
-**Source:** FDE course technical session, 2026-07-14. Runnable code is in [Tools (code reference)](./tools.md).
+**Source:** FDE course technical session, 2026-07-14. The code is on the next page.
 
 ```mermaid
 sequenceDiagram
@@ -56,15 +54,15 @@ Binding adds the tool descriptions to what the model sees, so the prompt is a li
 | --- | --- | --- |
 | Use when | Calls are independent | Tool B needs tool A's output, or B may not be needed |
 | Effect | Fewer model round trips, lower latency and cost | More round trips |
-| Demo | 2 model calls | 3 model calls for the same task, about a third more |
+| Demo | 2 model calls | 3 model calls for the same task, half as many again |
 
 How to steer it:
 
 1. **System prompt:** list each tool's latency and cost and add a rule such as "if a prerequisite call exists, do it first and wait". The model follows this most of the time, not always, because it is probabilistic.
 2. **Planner LLM:** a model that only knows the tools by description and outputs a plan (an execution order, in effect a small DAG). A second tool-bound model runs it.
-3. **Split across agents:** covered later with [LangGraph](../langgraph/agents-with-langgraph.md).
+3. **Split across agents:** covered later, in LangGraph.
 
-Worked timing from the session, recomputed: model planning 2s, search 3s, weather 1s, attractions 8s. If attractions depends on the search, sequential is 2 + 3 + 1 + 8 = 14s and running search and weather together saves 1s, so about 13s. If the attractions call must wait for both, it is 2 + 3 + 8 = 13s. The transcript quoted different numbers.
+Worked timing from the session, recomputed: model planning 2s, search 3s, weather 1s, attractions 8s, where attractions needs the search result. One after another is 2 + 3 + 1 + 8 = 14s. Running search and weather together, then attractions, is 2 + 3 + 8 = 13s. This counts one planning call only.
 
 Deep-research style models loop on their own output, which gets costly. LangSmith shows what was called but does not decide the order.
 
@@ -81,9 +79,12 @@ Deep-research style models loop on their own output, which gets costly. LangSmit
 ## Notes
 
 - **Corrected:** the transcript's timing figures (40 and 10 seconds) were garbled. The arithmetic above is mine.
+- **Corrected:** three model calls against two is 50 percent more, not "about a third more" as this note said before.
 - **Added by me:** the step table and the Quick Q&A.
 - **Not verified:** the "about 99 percent" system-prompt compliance figure is the instructor's guess, so treat it as unmeasured.
-- **Gap:** an unbounded `while` can loop forever. The safe version is in [Production failure modes](./production-failure-modes.md#4-reliability).
+- **Gap:** an unbounded `while` can loop forever. The safe version is in stage 4.
+
+**Next: [Tool calling code](./tool-calling-code.md)** The same steps as Python you can run.
 
 ---
 
