@@ -76,7 +76,7 @@ For long conversations the history grows without limit. Ways to cut it are in [m
 | **API call** | A web-search tool (the transcript says "Tableau key", most likely a mis-hearing of Tavily) |
 | **MCP tool** | Flight search from an MCP server |
 
-For MCP, you copy the server's configuration (from a server directory), load it with the MCP adapter, and call `client.get_tools()`. You get a **list** of tools. This one had two: flight search and a feedback tool. The tool types all end up in the same list. See [MCP](../model-context-protocol/) for what MCP is.
+For MCP, you copy the server's configuration (from a server directory), load it with the MCP adapter, and call `client.get_tools()`. You get a **list** of tools. This one had two: flight search and a feedback tool. The tool types all end up in the same list. See [MCP](../../tools-and-mcp/model-context-protocol/) for what MCP is.
 
 **What MCP is, in the session's picture.** A set of different APIs (flights, hotels, buses) with a **natural-language layer** on top: you ask in plain words, the server works out the parameters, calls the APIs and answers in plain words. Build your own MCP server when you want users to reach your service in natural language. For using someone else's page, a browser-automation MCP such as Playwright exists. The instructor had not used it and promised to check.
 

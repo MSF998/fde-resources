@@ -2,7 +2,7 @@
 
 **Source:** FDE course, Saturday build day (deployment to Google Cloud Run, Docker versioning and CI/CD patterns). Instructor Sameer Dubey.
 
-How a backend moves from a laptop to production, first by hand and then the way real teams automate it. The example is a FastAPI agent backend deployed to Google Cloud Run. The ideas carry over to AWS (see [AgentCore Runtime](./amazon-bedrock/agent-core-runtime.md)).
+How a backend moves from a laptop to production, first by hand and then the way real teams automate it. The example is a FastAPI agent backend deployed to Google Cloud Run. The ideas carry over to AWS (see [AgentCore Runtime](../cloud/amazon-bedrock/agent-core-runtime.md)).
 
 ## The manual path
 
@@ -145,4 +145,4 @@ flowchart LR
 
 ---
 
-[Cloud](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)
+[Production](./README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)

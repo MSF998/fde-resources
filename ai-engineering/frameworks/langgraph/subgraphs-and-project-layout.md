@@ -111,7 +111,7 @@ A notebook is fine to learn. For anything deployable, split it. There is no sing
 
 For a LangGraph project you also add a graph config file that names the graph so it can be served.
 
-**Functional versus non-functional.** The files above satisfy the functional requirements: the agent does its job. Non-functional requirements are the limits around it: how many users, how many tokens per user, who may ask what, how fast. They need extra parts such as a rate limiter and authentication. See [production architecture in layers](../../production-architecture-layers.md).
+**Functional versus non-functional.** The files above satisfy the functional requirements: the agent does its job. Non-functional requirements are the limits around it: how many users, how many tokens per user, who may ask what, how fast. They need extra parts such as a rate limiter and authentication. See [production architecture in layers](../../production/architecture-layers.md).
 
 **Tests and linting.** Test the graph, the parsing and the router, including edge cases. Run a linter to catch unused imports, naming problems, undocumented code and leftover `print` calls. A `print` in production is slow, and worse inside a loop. Use logging, or a trace tool.
 
@@ -133,7 +133,7 @@ For a LangGraph project you also add a graph config file that names the graph so
 - **Restructured** from a notebook walkthrough and a file-layout tour into a five-part flow.
 - **Added by me:** the parent-graph code sketch, the supervisor diagram, the chooser tables, and the interview line.
 - **Not verified:** how state keys are shared between a parent and a subgraph. In LangGraph, keys with the same name pass between them. I stated it loosely as "part shared, part private". Check the current LangGraph docs before relying on it.
-- **Left out:** the notebook install delays, the CrewAI and AutoGen halves of the notebook (see [choosing a framework](../choosing-a-framework.md)), and the long Docker, career and domain discussion that opened the session (see [deployment](../../cloud/deployment-and-cicd.md#why-docker-helps-you-scale), [verticals and horizontals](../../../consulting/domain-context/verticals-and-horizontals.md)).
+- **Left out:** the notebook install delays, the CrewAI and AutoGen halves of the notebook (see [choosing a framework](../choosing-a-framework.md)), and the long Docker, career and domain discussion that opened the session (see [deployment](../../production/deployment-and-cicd.md#why-docker-helps-you-scale), [verticals and horizontals](../../../consulting/domain-context/verticals-and-horizontals.md)).
 
 ---
 

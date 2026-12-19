@@ -31,7 +31,7 @@ Answer from memory, then open the notes.
 ## Related
 
 - [Pydantic and structured output](../frameworks/langchain/pydantic-and-structured-output.md): the same validation idea, used here for UI.
-- [MCP](../frameworks/model-context-protocol/): MCP Apps puts a tool's UI inside Claude or ChatGPT.
+- [MCP](../tools-and-mcp/model-context-protocol/): MCP Apps puts a tool's UI inside Claude or ChatGPT.
 - [Adversarial testing](../evals/adversarial-testing.md): prompt injection through the data a UI shows.
 
 ---
