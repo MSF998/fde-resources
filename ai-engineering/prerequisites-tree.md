@@ -182,6 +182,15 @@ Phase 6 can move to the front: its notes depend only on notes that were already 
 | 29 | [Splitting models across GPUs](./inference/splitting-models-across-gpus.md) | #48 |
 | 30 | [Serving fine-tuned and quantised models](./inference/serving-fine-tuned-and-quantised-models.md) | #58 |
 
+## New reads
+
+Notes added after the tree was built, with their own prerequisites.
+
+| Note | Read first |
+| --- | --- |
+| [Calibrated probabilities](./evals/calibrated-probabilities.md) (prerequisite) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [23](./foundations/tokens-ids-and-decoding.md) |
+| [System One models and Jev](./foundations/system-one-models-jev.md) | [Calibrated probabilities](./evals/calibrated-probabilities.md), [06](./evals/classifier-metrics.md), [23](./foundations/tokens-ids-and-decoding.md) |
+
 ---
 
 [AI Engineering](./README.md) · [Home](../README.md) · [Tree](./learning-tree.md)

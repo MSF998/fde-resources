@@ -14,6 +14,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
 | [Grade the final state](./grade-the-final-state.md) | Crash-testing agents in a fake world with injected faults |
 | [Classifier metrics](./classifier-metrics.md) | How to tell whether a judge or monitor can be trusted |
+| [Calibrated probabilities](./calibrated-probabilities.md) | When "90% sure" should mean right 9 times in 10: reliability diagrams, ECE, Brier score and thresholds |
 | [Evals FAQ](./evals-faq.md) | Error analysis first, binary judges, and how to trust them |
 | [Statistics for evals](./statistics-for-evals.md) | How big a gap has to be before it means anything |
 | [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |

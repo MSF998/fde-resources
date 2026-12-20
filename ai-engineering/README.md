@@ -13,6 +13,7 @@ flowchart LR
     TRN --> FT[Fine-tuning and LoRA]
     TRN --> RL[Reinforcement learning and reward hacking]
     FD --> TOK[Tokens and decoding]
+    FD --> S1M[System One models: Jev]
     ROOT --> S2[2. Define good]
     ROOT --> S3[3. Pick the shape]
     ROOT --> S4[4. Data and context]
@@ -24,6 +25,8 @@ flowchart LR
     S8 --> EV
     S8 --> OB[Observability]
     EV --> STAT[Statistics and classifier metrics]
+    STAT --> CAL[Calibrated probabilities]
+    CAL --> S1M
     EV --> BEN[Benchmarks and contamination]
     EV --> AGE[Agent reliability and concealed mistakes]
     EV --> MON[Interpretability and monitors]
@@ -103,6 +106,7 @@ flowchart LR
 | How do I ship it? | [Deploying an AI service](./production/deployment-and-cicd.md), [deploy with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
 | How do I see what it did? | [Observability](./observability/) |
 | How do I attack or protect it? | [Safety and guardrails](./safety/), [adversarial testing](./evals/adversarial-testing.md) |
+| I only need a decision, not text: is there something cheaper than an LLM? | [System One models and Jev](./foundations/system-one-models-jev.md), [calibrated probabilities](./evals/calibrated-probabilities.md) |
 | How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
 

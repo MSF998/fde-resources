@@ -14,6 +14,7 @@ The background everything else builds on: what machine learning is, the layers o
 | [Fine-tuning and LoRA](./fine-tuning-and-lora.md) | What an adapter is, how it is stored, and how it gets attached to a model |
 | [Reinforcement learning and reward hacking](./reinforcement-learning-and-reward-hacking.md) | How a grader can teach a model to cheat |
 | [Tokens, IDs and decoding](./tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
+| [System One models and Jev](./system-one-models-jev.md) | TypeSafe's model that returns typed decisions with probabilities instead of text, and when to use it over an LLM |
 
 ## Jump to
 
