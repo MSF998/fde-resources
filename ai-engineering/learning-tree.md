@@ -4,7 +4,7 @@ Start at [how to approach AI system design](./ai-system-design.md). It is the tr
 
 ## The tree
 
-The tree diagram lives in one place, on the [AI Engineering README](./README.md#the-tree), which also lists every note. This page keeps the branches in order and the learning path.
+The tree diagram lives in one place, on the [AI Engineering README](./README.md#the-tree), which also has a branch index linking every folder. This page keeps the branches in order and the learning path.
 
 For the notes added in December 2026 (evals, security, inference and post-training), the [prerequisites tree](./prerequisites-tree.md) shows what to learn before each one and in what order.
 
