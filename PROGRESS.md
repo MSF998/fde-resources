@@ -16,7 +16,7 @@ Tracked by topic. Ticked items have notes logged.
 
 ## Programming
 
-- [x] [Python](./programming/python/)
+- [x] [Python refresher](./dsa/python-refresher.md) (now in DSA)
 - [x] [NumPy](./programming/numpy/)
 - [x] [pandas](./programming/pandas/)
 - [x] [SQL](./programming/sql/)
