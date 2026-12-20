@@ -7,7 +7,7 @@ Working with tables of data.
 | Open | What it covers |
 | --- | --- |
 | [Introduction](./introduction.md) | Loading, filtering, grouping, merging |
-| [Notebook](./Pandas_19th_May_2026.ipynb) | Worked session |
+| [Notebook](https://github.com/MSF998/fde-class-code/tree/main/numpy-pandas) | Worked session, kept in the fde-class-code repo |
 
 ## Jump to: topic
 

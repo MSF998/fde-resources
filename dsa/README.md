@@ -12,6 +12,7 @@ For building and for interviews.
 | [Arrays](./04-arrays.md) | Operations, static vs dynamic, implementing an array |
 | [Array patterns](./patterns/README.md) | [Identifying the pattern](./patterns/README.md#how-to-identify-the-pattern), [two pointers](./patterns/two-pointers.md), [sliding window](./patterns/sliding-window.md), [prefix sums](./patterns/prefix-sums.md), [binary search](./patterns/binary-search.md) |
 | [Hash tables](./05-hash-tables.md) | Hashing, collisions, [hash map patterns](./05-hash-tables.md#hash-map-patterns) |
+| [Python refresher](./python-refresher.md) | Classes, constructors, file handling, reduce |
 
 Each new topic gets its own file.
 

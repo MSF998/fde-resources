@@ -8,7 +8,7 @@ Arrays and vectorised maths.
 | --- | --- |
 | [Notes](./notes.md) | ndarrays, vectorisation, 2D arrays |
 | [examples.py](./examples.py) | Summing along each axis |
-| [Notebook](./Numpy__Pandas_with_Rajan_FDE_.ipynb) | Worked session |
+| [Notebook](https://github.com/MSF998/fde-class-code/tree/main/numpy-pandas) | Worked session, kept in the fde-class-code repo |
 
 ## Check yourself
 
