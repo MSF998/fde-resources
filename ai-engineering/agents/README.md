@@ -22,7 +22,7 @@ flowchart TD
 | 1. What an agent is | [What an agent is](./what-is-an-agent.md) | The three parts (model, framework, protocols), AG-UI, A2A and MCP |
 | 2. Decide | [When to use an agent](./when-to-use-an-agent.md) | The agency spectrum, where your use case fits, working backwards, the design process, design patterns |
 | 3. One agent runs | [Agent loops](./agent-loops.md) | OTA, Ralph, ReAct, plan and execute, and how to choose |
-| 4. Keep it alive | [Making agents robust](./making-agents-robust.md) | File system as context, checkpoint and resume, idempotency, human in the loop |
+| 4. Keep it alive | [Making agents robust](./making-agents-robust.md) | File system as context, checkpoint and resume, idempotency, human in the loop. Deep dive: [goal drift](./goal-drift-in-long-running-agents.md) for agents that run for weeks |
 | 5. Remember | [Agent memory](./agent-memory.md) | Memory types, eviction, summarization, external storage, writing and decaying memory |
 | 6. Several agents | [Several agents](./multi-agent-systems.md) | When to split, orchestrator and specialist, critic, mixture of agents, deadlock. Deep dive: [swarms at scale](./swarms-at-scale.md) for hundreds of agents |
 | 7. Look inside | [Harness engineering](./harness-engineering/) | What surrounds the model, the six areas, debug by symptom, Claude Code, build a loop (three parts) |
@@ -57,6 +57,7 @@ Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage
 - [File system as context](./making-agents-robust.md#file-system-as-context)
 - [Checkpoint and resume](./making-agents-robust.md#checkpoint-and-resume)
 - [Human in the loop (HITL)](./making-agents-robust.md#human-in-the-loop-hitl)
+- Deep dive: [goal drift in long-running agents](./goal-drift-in-long-running-agents.md), [the four drift patterns](./goal-drift-in-long-running-agents.md#the-four-drift-patterns)
 
 **5. Remember**
 - [Memory types](./agent-memory.md#memory-types)
@@ -78,7 +79,7 @@ Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage
 - [Discovery](./applied-project-sales-agent.md#1-discovery-finding-the-problem), [two-layer check](./applied-project-sales-agent.md#2-the-two-layer-check-before-you-build), [Redis memory per lead](./applied-project-sales-agent.md#5-memory-one-thread-per-lead)
 - [Two mindsets](./applied-project-recovery-agent.md#1-two-mindsets), [PRD.md](./applied-project-recovery-agent.md#2-prdmd-for-an-ai-coding-agent), [architecture.md](./applied-project-recovery-agent.md#3-architecturemd)
 
-**Quick Q&A:** [what an agent is](./what-is-an-agent.md#quick-qa), [when to use](./when-to-use-an-agent.md#quick-qa), [loops](./agent-loops.md#quick-qa), [robust](./making-agents-robust.md#quick-qa), [memory](./agent-memory.md#quick-qa), [several agents](./multi-agent-systems.md#quick-qa), [swarms](./swarms-at-scale.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
+**Quick Q&A:** [what an agent is](./what-is-an-agent.md#quick-qa), [when to use](./when-to-use-an-agent.md#quick-qa), [loops](./agent-loops.md#quick-qa), [robust](./making-agents-robust.md#quick-qa), [goal drift](./goal-drift-in-long-running-agents.md#quick-qa), [memory](./agent-memory.md#quick-qa), [several agents](./multi-agent-systems.md#quick-qa), [swarms](./swarms-at-scale.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
 
 ## Check yourself
 
