@@ -9,6 +9,7 @@ How a model reaches live data and takes actions: tool calling, and the protocol 
 | Open | What it covers |
 | --- | --- |
 | [Model Context Protocol](./model-context-protocol/) | Why MCP, host, client and server, primitives, building a server, an enterprise server, with example code |
+| [Code graphs for coding agents](./code-graphs-for-coding-agents.md) | SpannerCG: a code graph served over MCP instead of grep, up to 50% fewer tokens and 65% fewer tool calls |
 | [Tool calling in LangChain](../frameworks/langchain/tool-calling.md) | How a model picks and calls a tool, in code |
 | [Cohort session 2: tool use and RAG](../rag/applied-ai-02-tool-use-and-rag.md) | Tool use alongside retrieval |
 
