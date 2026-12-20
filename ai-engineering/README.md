@@ -4,11 +4,16 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 
 ## The tree
 
-Each arrow from the trunk is a step that sends you to a branch.
+Each arrow from the trunk is a step that sends you to a branch. Foundations comes before the trunk. The [prerequisites tree](./prerequisites-tree.md) gives the order for the notes added in December 2026, and the [branch index](#branch-index) links every folder.
 
 ```mermaid
 flowchart LR
-    ROOT[AI system design] --> S2[2. Define good]
+    FD[Foundations] --> ROOT[AI system design]
+    FD --> TRN[How models are trained]
+    TRN --> FT[Fine-tuning and LoRA]
+    TRN --> RL[Reinforcement learning and reward hacking]
+    FD --> TOK[Tokens and decoding]
+    ROOT --> S2[2. Define good]
     ROOT --> S3[3. Pick the shape]
     ROOT --> S4[4. Data and context]
     ROOT --> S5[5. Components]
@@ -18,12 +23,19 @@ flowchart LR
     S2 --> EV[Evaluation]
     S8 --> EV
     S8 --> OB[Observability]
+    EV --> STAT[Statistics and classifier metrics]
+    EV --> BEN[Benchmarks and contamination]
+    EV --> AGE[Agent reliability and concealed mistakes]
+    EV --> MON[Interpretability and monitors]
+    OB --> SHO[Self-hosted observability and Langfuse]
     ROOT --> DL[Delivery to a client]
 
     S3 --> RAG[RAG]
     S3 --> AG[Agents]
     AG --> MEM[Memory]
     AG --> MA[Multi-agent]
+    AG --> GD[Goal drift]
+    MA --> GOV[Governing groups of agents]
     AG --> HE[Harness engineering]
     AG --> PAT[Agentic patterns]
     AG --> APP[Applied projects: sales and recovery agents]
@@ -32,8 +44,11 @@ flowchart LR
     S4 --> MEM
 
     S5 --> PR[Prompting]
+    PR --> OPT[Prompt optimisation]
     S5 --> TOOL[Tools and MCP]
     TOOL --> MCP[MCP]
+    TOOL --> AX[Designing tools for agents]
+    TOOL --> CG[Code graphs]
     S5 --> FW[Frameworks]
     FW --> LC[LangChain]
     FW --> LG[LangGraph]
@@ -41,9 +56,20 @@ flowchart LR
     FW --> CH[Choosing a framework and masterclass]
     S5 --> CL[Cloud]
     CL --> BR[Bedrock model selection]
+    CL --> SHA[Self-hosted agent platforms]
     S5 --> PROD[Production]
     PROD --> SC[Layers and scale]
     PROD --> DEP[Deploying and CI/CD]
+    PROD --> GIT[Git, GitHub and testing]
+    S5 --> INF[Inference]
+    INF --> GPU[GPU memory and precision]
+    INF --> ATT[Attention variants and MoE]
+    INF --> SPD[Speedups and multi-GPU serving]
+    INF --> CT[Chat templates and prompt caching]
+    INF --> QNT[Quantisation]
+    INF --> SRV[Serving fine-tuned and quantised models]
+    FT --> SRV
+    TOK --> CT
     S5 --> GUI[Generative UI]
     CL --> AC[AgentCore]
     AC --> ACR[Runtime]
@@ -53,6 +79,11 @@ flowchart LR
     AC --> ACT[Tools]
 
     S7 --> SAFE[Safety and guardrails]
+    SAFE --> NET[Network basics and SSRF]
+    SAFE --> OA[OAuth and MCP auth]
+    SAFE --> AUTHZ[Authorising agent actions]
+    SAFE --> SUP[Supply-chain attacks and gateway keys]
+    SAFE --> VUL[Incidents and vulnerability IDs]
     S7 --> PR
 ```
 
