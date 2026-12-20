@@ -2,7 +2,7 @@
 
 **Source:** Cohort session "Agent loop and multi-agent with Gemini" (2026-12-07)
 
-**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 3 of 3 in the [harness flow](./README.md#the-flow). Before this: [Claude Code as a harness](./claude-code.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 4 of 4 in the [harness flow](./README.md#the-flow). Before this: [running Claude Code unsupervised](./claude-code-best-practices.md). Next: [build it, stage 8](../applied-project-sales-agent.md).
 
 *Question this note answers: what is the smallest working agent loop, which tools does a general coding agent need, and how do I add more than one agent?*
 

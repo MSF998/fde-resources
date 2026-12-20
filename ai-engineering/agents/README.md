@@ -25,7 +25,7 @@ flowchart TD
 | 4. Keep it alive | [Making agents robust](./making-agents-robust.md) | File system as context, checkpoint and resume, idempotency, human in the loop. Deep dive: [goal drift](./goal-drift-in-long-running-agents.md) for agents that run for weeks |
 | 5. Remember | [Agent memory](./agent-memory.md) | Memory types, eviction, summarization, external storage, writing and decaying memory |
 | 6. Several agents | [Several agents](./multi-agent-systems.md) | When to split, orchestrator and specialist, critic, mixture of agents, deadlock. Deep dive: [swarms at scale](./swarms-at-scale.md) for hundreds of agents |
-| 7. Look inside | [Harness engineering](./harness-engineering/) | What surrounds the model, the six areas, debug by symptom, Claude Code, build a loop (three parts) |
+| 7. Look inside | [Harness engineering](./harness-engineering/) | What surrounds the model, the six areas, debug by symptom, Claude Code, running it unsupervised, build a loop (four parts) |
 | 8. Build it | [Sales agent](./applied-project-sales-agent.md), [recovery agent](./applied-project-recovery-agent.md) | Discovery, tools, Redis memory, tool loop. PRD.md and architecture.md for an AI coding agent |
 
 Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage 8 uses everything before it, so do the sales agent first. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md). They are good practice after stage 6.
@@ -73,13 +73,13 @@ Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage
 
 **7. Look inside**
 - [What a harness is](./harness-engineering/notes.md#1-what-a-harness-is), [the six areas](./harness-engineering/notes.md#3-the-six-areas), [debug by symptom](./harness-engineering/notes.md#4-debug-by-symptom), [seeing what it did](./harness-engineering/notes.md#5-seeing-what-the-harness-did)
-- [Claude Code as a harness](./harness-engineering/claude-code.md), [build an agent loop](./harness-engineering/build-an-agent-loop.md)
+- [Claude Code as a harness](./harness-engineering/claude-code.md), [running Claude Code unsupervised](./harness-engineering/claude-code-best-practices.md), [build an agent loop](./harness-engineering/build-an-agent-loop.md)
 
 **8. Build it**
 - [Discovery](./applied-project-sales-agent.md#1-discovery-finding-the-problem), [two-layer check](./applied-project-sales-agent.md#2-the-two-layer-check-before-you-build), [Redis memory per lead](./applied-project-sales-agent.md#5-memory-one-thread-per-lead)
 - [Two mindsets](./applied-project-recovery-agent.md#1-two-mindsets), [PRD.md](./applied-project-recovery-agent.md#2-prdmd-for-an-ai-coding-agent), [architecture.md](./applied-project-recovery-agent.md#3-architecturemd)
 
-**Quick Q&A:** [what an agent is](./what-is-an-agent.md#quick-qa), [when to use](./when-to-use-an-agent.md#quick-qa), [loops](./agent-loops.md#quick-qa), [robust](./making-agents-robust.md#quick-qa), [goal drift](./goal-drift-in-long-running-agents.md#quick-qa), [memory](./agent-memory.md#quick-qa), [several agents](./multi-agent-systems.md#quick-qa), [swarms](./swarms-at-scale.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
+**Quick Q&A:** [what an agent is](./what-is-an-agent.md#quick-qa), [when to use](./when-to-use-an-agent.md#quick-qa), [loops](./agent-loops.md#quick-qa), [robust](./making-agents-robust.md#quick-qa), [goal drift](./goal-drift-in-long-running-agents.md#quick-qa), [memory](./agent-memory.md#quick-qa), [several agents](./multi-agent-systems.md#quick-qa), [swarms](./swarms-at-scale.md#quick-qa), [harness](./harness-engineering/notes.md#quick-qa), [Claude Code](./harness-engineering/claude-code.md#quick-qa), [unsupervised](./harness-engineering/claude-code-best-practices.md#quick-qa), [build a loop](./harness-engineering/build-an-agent-loop.md#quick-qa), [sales agent](./applied-project-sales-agent.md#quick-qa), [recovery agent](./applied-project-recovery-agent.md#quick-qa)
 
 ## Check yourself
 
