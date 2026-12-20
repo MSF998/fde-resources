@@ -2,7 +2,7 @@
 
 **Source:** [lisptc: a Lisp built for AI agents](https://blog-worker.hachem-betrouni.workers.dev/blog/lisptc/), Hachem Betrouni, 2026-08-16 (updated 2026-10-26). Found via The Daily Diff (tdd.cat), 2026-12-13.
 
-**Read first:** [Build an agent loop: the loop](./build-an-agent-loop.md#3-the-loop), [MCP: tools, resources, prompts](../../frameworks/model-context-protocol/notes.md#3-tools-resources-prompts)
+**Read first:** [Build an agent loop: the loop](./build-an-agent-loop.md#3-the-loop), [MCP: tools, resources, prompts](../../tools-and-mcp/model-context-protocol/notes.md#3-tools-resources-prompts)
 
 Normal tool calling is call and wait: the model emits one structured call, the runtime runs it, and the result goes back into the context before the next call. Every step is a round trip, and every intermediate value passes through the context. **Programmatic tool calling (PTC)** has the model write a short program instead, in which tools are functions it can compose, loop over and branch on. The runtime runs the whole program and returns only what it chooses to surface. The author's take, called lisptc, solves PTC's main risk (running agent-written code) by giving the agent a small Lisp that never had dangerous abilities in the first place.
 
