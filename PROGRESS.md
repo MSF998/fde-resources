@@ -33,10 +33,11 @@ Tracked by topic. Ticked items have notes logged.
 - [x] [01-personal-fitness-tracker-ai-assistant](https://github.com/MSF998/fde-01-personal-fitness-tracker-ai-assistant)
 - [ ] [02-patient-report-simplifier](https://github.com/MSF998/fde-02-patient-report-simplifier)
 - [ ] [03-youtube-trending-channel-analysis](https://github.com/MSF998/fde-03-youtube-trending-channel-analysis)
-- [ ] 04-hotel-revenue-prediction
-- [ ] 05-full-stack-ai-ordering-system
-- [ ] [06-freight-logistics-ops](./projects/06-freight-logistics-ops/) — domain research only, not yet built
-- [x] [Slice Matic post-development discussion](./projects/slice-matic-discussion/)
+- [ ] [04-hotel-revenue-prediction](https://github.com/MSF998/fde-04-hotel-revenue-prediction)
+- [ ] [05-full-stack-ai-ordering-system](https://github.com/MSF998/fde-05-full-stack-ai-ordering-system)
+- [ ] [06-hospital-readmission](https://github.com/MSF998/fde-06-hospital-readmission)
+- [ ] [07-set-haul](https://github.com/MSF998/fde-07-set-haul) — [freight and logistics domain research](https://github.com/MSF998/fde-07-set-haul/blob/main/docs/domain-research/freight-logistics-ops.md)
+- [x] [Slice Matic post-development discussion](https://github.com/MSF998/fde-05-full-stack-ai-ordering-system/blob/main/docs/design-discussion/notes.md)
 
 ## Questions / Gaps
 

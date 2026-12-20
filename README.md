@@ -12,7 +12,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 - [Programming](./programming/) — Python, NumPy, pandas, SQL
 - [DSA](./dsa/) — data structures, algorithms, interview method
 - [Consulting](./consulting/) — client psychology, costing, ROI, stakeholder management
-- [Projects](./projects/) — builds, domain research and post-build discussions
+- [Projects](./projects/) — links to each project's own repository
 - [References](./references/) — skills and personal development notes
 
 ## Quick Index
@@ -26,7 +26,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | DSA | [Big O](./dsa/01-big-o.md) · [Arrays](./dsa/04-arrays.md) · [Hash tables](./dsa/05-hash-tables.md) · [Interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
 | Consulting | [Client psychology](./consulting/client-psychology/) · [Costing](./consulting/costing/) · [Delivery](./consulting/delivery/) · [ROI](./consulting/roi/) · [Domain context](./consulting/domain-context/) |
-| Projects | [Freight and logistics](./projects/06-freight-logistics-ops/) · [Slice Matic](./projects/slice-matic-discussion/) |
+| Projects | [All projects](./projects/) · [Slice Matic (fde-05)](https://github.com/MSF998/fde-05-full-stack-ai-ordering-system) · [SetuHaul freight (fde-07)](https://github.com/MSF998/fde-07-set-haul) |
 
 ## How to Revise
 
