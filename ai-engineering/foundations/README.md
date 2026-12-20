@@ -6,7 +6,8 @@ The background everything else builds on: what machine learning is, the layers o
 
 | Open | What it covers |
 | --- | --- |
-| [Transformers deep dive](./transformers.md) | The pipeline from text to the next token, what is inside a block, encoder vs decoder, size and parameters, misconceptions, interview prep |
+| [The math behind attention](./math-for-transformers.md) | Vectors, dot products, matrix multiplication, softmax and a tiny neural network, each worked by hand. Read before the transformers deep dive |
+| [Transformers deep dive](./transformers.md) | The pipeline from text to the next token, what is inside a block (with attention worked by hand), encoder vs decoder, size and parameters, misconceptions, interview prep |
 | [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, weights and precision, what the model knows and where it fails, reasoning, structured output and tool calling, context engineering (RAG and tool calls), open source vs proprietary models, agents and multi-agent systems, when not to use an LLM |
 | [Silent post-training failures](./silent-post-training-failures.md) | Four fine-tuning and quantisation bugs that raised no error (LoRA never applied, AWQ broke brackets, quant config matched nothing, unclosed think tags) and the checks that catch them |
 | [LoRA fine-tuning pitfalls](./lora-fine-tuning-pitfalls.md) | Why a better perplexity can make a worse agent |
@@ -36,6 +37,7 @@ The background everything else builds on: what machine learning is, the layers o
 - [The big picture](./transformers.md#2-the-big-picture)
 - [Worked example](./transformers.md#3-worked-example-today-is-sunday)
 - [Inside one block](./transformers.md#4-inside-one-block)
+- [Attention by hand](./transformers.md#42-attention-by-hand-today-is-sunday)
 - [Encoder, decoder and how they connect](./transformers.md#5-encoder-decoder-and-how-they-connect)
 - [Size, parameters and dimensions](./transformers.md#6-size-parameters-and-dimensions)
 - [Context window and output limits](./transformers.md#7-context-window-and-output-limits)
@@ -45,8 +47,9 @@ The background everything else builds on: what machine learning is, the layers o
 ## Suggested reading order
 
 1. [Notes](./notes.md), to get the vocabulary and the story.
-2. [Transformers deep dive](./transformers.md), to open the box.
-3. Then move on to [RAG](../rag/) and [agents](../agents/).
+2. [The math behind attention](./math-for-transformers.md), so the next step makes sense.
+3. [Transformers deep dive](./transformers.md), to open the box.
+4. Then move on to [RAG](../rag/) and [agents](../agents/).
 
 ## Check yourself
 
