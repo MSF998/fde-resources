@@ -8,6 +8,7 @@ The background everything else builds on: what machine learning is, the layers o
 | --- | --- |
 | [Transformers deep dive](./transformers.md) | The pipeline from text to the next token, what is inside a block, encoder vs decoder, size and parameters, misconceptions, interview prep |
 | [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, weights and precision, what the model knows and where it fails, reasoning, structured output and tool calling, context engineering (RAG and tool calls), open source vs proprietary models, agents and multi-agent systems, when not to use an LLM |
+| [Silent post-training failures](./silent-post-training-failures.md) | Four fine-tuning and quantisation bugs that raised no error (LoRA never applied, AWQ broke brackets, quant config matched nothing, unclosed think tags) and the checks that catch them |
 
 ## Jump to
 
