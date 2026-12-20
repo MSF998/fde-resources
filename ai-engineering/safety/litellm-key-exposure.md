@@ -1,8 +1,12 @@
 # AI gateway security: how one low-privilege LiteLLM key could reach every agent
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Taking over LiteLLM to compromise an organization's whole AI fleet](https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent), Dor Benjamin, Vero Security, 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [Production architecture: what is still missing](../production-architecture-layers.md#8-what-is-still-missing) (where an AI gateway fits), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
+**Read first:** [Production architecture: what is still missing](../production/architecture-layers.md#8-what-is-still-missing) (where an AI gateway fits), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
 
 An AI gateway such as LiteLLM sits between all of an organisation's agents and the model providers. That makes it convenient, and it also makes it the single most valuable target in the stack. Vero Security found a chain in LiteLLM where any ordinary virtual key (the kind handed to many developers, apps and CI jobs) could lead to the provider API keys, the gateway's master key and, from there, control over what every agent behind the gateway receives. It was fixed on 18 December 2026. This note explains the weakness at the level a builder needs to prevent it, not how to exploit it.
 

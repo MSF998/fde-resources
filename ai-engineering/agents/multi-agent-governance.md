@@ -1,5 +1,9 @@
 # Governing groups of agents: five collective failures and the fixes that worked
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Group behaviour of agents](./group-behaviour-of-agents.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance), Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain and Deep Ganguli, Anthropic Societal Impacts team, 2026-12-09. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
 **Read first:** [Several agents: deadlock and other failures](./multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock), [Cost, handoffs and other failures](./multi-agent-systems.md#cost-handoffs-and-other-failures)
@@ -88,7 +92,7 @@ flowchart LR
 ## What this means for an FDE
 
 1. **Budget shared resources explicitly.** Rate limits, API quotas and a GitHub token shared by many agents need a written usage rule, not hope. A price per call did nothing here.
-2. **Give every task one owner, with a fallback.** First-claim and owner schemes worked until the owner went quiet, so add claim expiry and reassignment. This matches the single-owner rule in the orchestrator pattern note (open PR) and the shared-state approach in the Capy Swarms note (open PR #5).
+2. **Give every task one owner, with a fallback.** First-claim and owner schemes worked until the owner went quiet, so add claim expiry and reassignment. This matches the single-owner rule in the [orchestrator pattern note](./orchestrator-pattern.md) and the shared-state approach in the [Capy Swarms note](./swarms-at-scale.md).
 3. **Make agents share evidence, not verdicts.** A board of conclusions caused herding. Pass tool outputs and quotes between agents.
 4. **Put a lifecycle on agent-written rules.** If agents edit `CLAUDE.md`, `AGENTS.md` or a policy file, add sunsets, a size cap or a review step, and delete rules that were withdrawn.
 5. **Test the group, not just each agent.** These failures only appear when many agents run together, so load-test a multi-agent design with realistic concurrency before a client sees it.
@@ -109,7 +113,7 @@ flowchart LR
 ## Sources and changes
 
 - **From the article:** everything above unless marked. Read on 2026-12-19.
-- **Added by me:** the summary table layout, the diagram, the "What this means for an FDE" section, the interview line and the Q&A. The links to the orchestrator pattern and Capy Swarms notes refer to open PRs, not to the article.
+- **Added by me:** the summary table layout, the diagram, the "What this means for an FDE" section, the interview line and the Q&A. The links to the orchestrator pattern and Capy Swarms notes are to my own notes, not to the article.
 
 ---
 

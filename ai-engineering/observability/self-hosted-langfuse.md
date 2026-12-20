@@ -1,8 +1,12 @@
 # Self-hosted Langfuse: an audit trail for every prompt on your own server
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Self-hosting observability](./self-hosting-observability.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [An audit trail for every prompt](https://conn3x.org/blog/an-audit-trail-for-every-prompt), James Conway, Conn3x blog, 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
-**Read first:** [Observability and cost attribution](./applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution), [Observability notes](./notes.md#key-concepts).
+**Read first:** [Observability and cost attribution](../production/applied-ai-06-productionization-and-gotchas.md#observability-and-cost-attribution), [Observability notes](./notes.md#key-concepts).
 
 A support bot tells a customer their refund was approved, and it was not. To investigate you need what the model was sent, what it answered, and whether it has done this before. If those records live in a vendor dashboard, getting them takes a support ticket. The article shows how to run Langfuse, the open-source LLM tracing platform, on a single server you control, so every call is a searchable record you can filter by user, day or cost. It is written around Conn3x's own deployment module (a "circuit"), but the architecture and the lessons apply to any self-hosted Langfuse.
 

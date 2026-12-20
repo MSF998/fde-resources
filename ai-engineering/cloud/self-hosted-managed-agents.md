@@ -1,5 +1,9 @@
 # Self-hosted Claude Managed Agents: running the agent service on your own infrastructure
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Self-hosting agent platforms](./self-hosting-agent-platforms.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted), Anthropic (Claude Platform docs), no date shown. Also read the linked pages [Differences from the hosted service](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences) and [Data and access](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access). Found via The Daily Diff (tdd.cat), 18 December 2026.
 
 **Read first:** [Agent Core Runtime](./amazon-bedrock/agent-core-runtime.md), [Harness Engineering](../agents/harness-engineering/notes.md#1-what-a-harness-is)

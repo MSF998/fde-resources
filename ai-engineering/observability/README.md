@@ -10,6 +10,8 @@ Seeing what an AI app is doing in production, and running it reliably and afford
 | [AgentCore Observability](./agent-core-observability.md) | CloudWatch and OpenTelemetry example |
 | [Deploy an agent with AgentCore](../cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | Get something deployed first, plus the log, span, trace and metric vocabulary |
 | [Cohort session 6](../production/applied-ai-06-productionization-and-gotchas.md) | Now in [Production](../production/): degradation, prompt caching, cost, production gotchas |
+| [Self-hosting observability](./self-hosting-observability.md) | What you must know to run your own trace store |
+| [Self-hosted Langfuse](./self-hosted-langfuse.md) | An audit trail for every prompt on your own server |
 
 ## Jump to: notes
 

@@ -1,8 +1,12 @@
 # MCP inside MySQL: enforcing agent rules in the database, not the MCP server
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Database-level permissions](./database-level-permissions.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [MCP inside MySQL: mysql-mcp-components 1.0.0 and mysql-mcp-server 1.9.0](https://askdba.net/mcp-inside-mysql-mysql-mcp-components-1-0-0-and-mysql-mcp-server-1-9-0/), Alkin Tezuysal, askdba.net, 14 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [MCP: choosing where logic lives](../frameworks/model-context-protocol/enterprise-servers.md#4-choosing-where-logic-lives), [MCP: tools, resources, prompts](../frameworks/model-context-protocol/notes.md#3-tools-resources-prompts).
+**Read first:** [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [MCP: choosing where logic lives](../tools-and-mcp/model-context-protocol/enterprise-servers.md#4-choosing-where-logic-lives), [MCP: tools, resources, prompts](../tools-and-mcp/model-context-protocol/notes.md#3-tools-resources-prompts).
 
 A database MCP server usually guards the data with its own SQL validator, a read-only flag and a schema allowlist. Those rules live only in the MCP server, so anything that connects to MySQL another way skips them. These two releases (shipped 11 December 2026) move the guard into `mysqld` itself: MySQL decides, per session, whether an agent's statement is allowed, whatever client sent it. The overhead measured was about 1 to 2%.
 

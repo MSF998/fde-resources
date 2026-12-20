@@ -1,5 +1,9 @@
 # Layered agent security: eight layers that each narrow what an agent can do
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [A Layer Cake Approach to Securing Agent Capabilities](https://hubspot.engineering/blog/a-layer-cake-approach-to-securing-agent-capabilities/), Paul Hemberger, HubSpot Engineering, 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
 **Read first:** [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure), [Making agents robust: human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl).

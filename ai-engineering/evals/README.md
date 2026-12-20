@@ -12,6 +12,19 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Adversarial testing](./adversarial-testing.md) | Attack types, prompt injection, token smuggling, system prompt extraction, defences, generating attack cases |
 | [Human oversight of agents](./human-oversight-of-agents.md) | Decision levels L1 to L5, disclosure and objection rates, measuring whether reviewers understand agent decisions, what to build into a client deployment |
 | [Worked designs](./worked-designs.md) | Agentic code reviewer and self-updating API docs: pipeline, ordering, idempotency, capacity |
+| [Grade the final state](./grade-the-final-state.md) | Crash-testing agents in a fake world with injected faults |
+| [Classifier metrics](./classifier-metrics.md) | How to tell whether a judge or monitor can be trusted |
+| [Evals FAQ](./evals-faq.md) | Error analysis first, binary judges, and how to trust them |
+| [Statistics for evals](./statistics-for-evals.md) | How big a gap has to be before it means anything |
+| [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |
+| [Measuring agent reliability](./measuring-agent-reliability.md) | How often "done" really means done |
+| [Benchmarks and contamination](./benchmarks-and-contamination.md) | What a public score measures and how it leaks |
+| [Postmortems as evals](./postmortems-as-evals.md) | Turning your own incidents into a private test suite |
+| [Flawed benchmarks](./flawed-benchmarks.md) | Why a public score should not pick your model |
+| [Agent action reporting](./agent-action-reporting.md) | Coding agents leave most notable changes out of their final report |
+| [Interpretability and monitors](./interpretability-and-monitors.md) | Catching misbehaviour from inside and outside the model |
+| [Concealed mistakes](./concealed-mistakes.md) | When a coding agent hides what it did |
+| [Guardrails for multi-agent coding](./guardrails-for-coding-loops.md) | Gates in the loop beat instructions in the prompt |
 
 Cohort session 5 is spread across the evals, adversarial testing and worked designs files.
 

@@ -1,8 +1,12 @@
 # Designing tools for agents (AX): 16 heuristics for software whose user is an LLM
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Usability heuristics](../tools-and-mcp/usability-heuristics.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Designing for Agents: The AX Field Guide](https://spektiv.io/field-guide), Spektiv (Perspektives Digital Oy), 2026 (no exact date on the page), licensed CC BY 4.0. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [MCP: what a tool definition contains](../frameworks/model-context-protocol/notes.md#what-a-tool-definition-contains), [Build an agent loop: general tools](./harness-engineering/build-an-agent-loop.md#4-general-tools)
+**Read first:** [MCP: what a tool definition contains](../tools-and-mcp/model-context-protocol/notes.md#what-a-tool-definition-contains), [Build an agent loop: general tools](./harness-engineering/build-an-agent-loop.md#4-general-tools)
 
 When an agent calls your API or MCP server, the agent is the user. Spektiv describes that user as one who "reads every word, remembers nothing between sessions, and never complains", and whose failed tool use often goes unreported. The field guide calls designing for this user **Agent Experience (AX)** and builds it on classic usability heuristics: 16 "design laws for non-human users" plus a lexicon of 63 terms. The overview page is an index; this note uses it, the heuristics index, and two heuristic pages read in full.
 

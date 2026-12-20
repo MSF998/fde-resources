@@ -41,6 +41,17 @@ Stages 1 to 6 build on each other. Stage 7 needs a working agent to debug. Stage
 | Decide between one agent and many | Stage 7 |
 | Name the six areas of a harness | Stage 8 |
 
+## More notes
+
+In learning order. The [prerequisites tree](../prerequisites-tree.md) says what to read before each.
+
+| Open | What it covers |
+| --- | --- |
+| [Group behaviour of agents](./group-behaviour-of-agents.md) | Why sensible agents fail together, and the ideas used to fix it |
+| [Designing tools for agents (AX)](./llm-first-interfaces.md) | 16 heuristics for software whose user is an LLM |
+| [Governing groups of agents](./multi-agent-governance.md) | Five collective failures and the fixes that worked |
+| [Stanford CS 329Z](./cs329z-agentic-systems-course.md) | A study map for engineering AI agents |
+
 ## Jump to
 
 **1. What an agent is**

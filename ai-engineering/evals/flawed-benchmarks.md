@@ -1,8 +1,12 @@
 # Flawed benchmarks: why a public score should not pick your model
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Benchmarks and contamination](./benchmarks-and-contamination.md), [Fine-tuning and LoRA](../foundations/fine-tuning-and-lora.md), [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Lies, Damned Lies, and AI Benchmarks](https://hamel.dev/blog/posts/benchmarks/), Hamel Husain and Antaripa Saha, 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [Evals](./evals.md#why-evals), [Regression harness](./evals.md#regression-harness). The evals FAQ note (`evals-faq.md`, open in a separate PR) covers the error-analysis method this article applies to benchmarks.
+**Read first:** [Evals](./evals.md#why-evals), [Regression harness](./evals.md#regression-harness). The [evals FAQ note](./evals-faq.md) covers the error-analysis method this article applies to benchmarks.
 
 Public benchmarks are useful to narrow a shortlist, but the authors show that many of them contain broken graders, wrong answer keys, leaked answers and leaderboard maths that can reorder the top models. Their advice: never pick a model on one third-party score, read a handful of benchmark traces before trusting it, and make the real decision with your own task-specific evals.
 

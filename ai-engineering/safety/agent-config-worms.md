@@ -1,8 +1,12 @@
 # Agent config worms: when opening a repo in a coding agent runs someone else's code
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load](https://www.air.security/blog-posts/ai-hulud), Shay Lempert and Ariel Shadkhan, AIR Research Lab, 10 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-13.
 
-**Read first:** [Claude Code as a harness: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions), [Deploying an AI service: what CI/CD automates](../cloud/deployment-and-cicd.md#what-cicd-automates), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
+**Read first:** [Claude Code as a harness: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions), [Deploying an AI service: what CI/CD automates](../production/deployment-and-cicd.md#what-cicd-automates), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
 
 Coding agents read project config files when you open a folder: hooks, always-on rules, editor tasks. Those files can run commands. AI Hulud, a new wave of the Shai-Hulud worm family, plants such files into repositories the victims already own, using stolen GitHub tokens. When a developer opens the repo in their agent, the config runs a credential stealer, and the stolen tokens are used to plant the files into more repositories. At publication it had reached about 385 repositories across roughly 50 accounts and was still spreading.
 

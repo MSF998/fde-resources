@@ -99,4 +99,4 @@ This is known in epidemiology as the Rogan-Gladen correction. It only works when
 
 ---
 
-[Learning plan](../dependency-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)

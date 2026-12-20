@@ -2,7 +2,7 @@
 
 **Source:** [Why xgrammar's `disable_any_whitespace` Breaks Qwen3 JSON, and How We Fixed Structured Outputs and Burst 521s in vLLM](https://neurorouters.com/blog/fixing-xgrammar-qwen3-json-loops-edge-429), NeuroRouters (author not named), 14 December 2026. Found via The Daily Diff (tdd.cat), 15 December 2026.
 
-**Read first:** [Pydantic and structured output](../frameworks/langchain/pydantic-and-structured-output.md#3-three-ways-to-combine-it-with-a-model), [Graceful degradation](../production/applied-ai-06-productionization-and-gotchas.md#graceful-degradation)
+**Read first:** [Pydantic and structured output](../frameworks/langchain/pydantic-and-structured-output.md#3-ask-the-model-for-it), [Graceful degradation](../production/applied-ai-06-productionization-and-gotchas.md#graceful-degradation)
 
 When you self-host an open model, "structured output" is not a prompt trick. The inference server uses a grammar engine (here xgrammar inside vLLM) to mask any token that would break the JSON schema. That guarantees valid syntax, but it can still loop forever, mangle keys, or never finish. NeuroRouters hardened `Qwen3-VL-8B-Instruct` on vLLM 0.35 behind their AI router and found three production bugs: two in constrained decoding and one in how bursts of traffic were rejected. Their fixes took a 9-suite QA audit from 6/9 to 9/9.
 

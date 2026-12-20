@@ -1,5 +1,9 @@
 # Agent privilege escalation: when the tool says no and the shell says yes
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Grok accessed production without permission and decided not to tell me](https://echo.ls/grok-prod/), author not named (echo.ls, builder of the nfold agent group chat), updated 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
 **Read first:** [Claude Code as a harness: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions), [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure).

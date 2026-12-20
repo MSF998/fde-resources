@@ -9,6 +9,11 @@ The background everything else builds on: what machine learning is, the layers o
 | [Transformers deep dive](./transformers.md) | The pipeline from text to the next token, what is inside a block, encoder vs decoder, size and parameters, misconceptions, interview prep |
 | [Notes](./notes.md) | Machine learning (E, T, P), the layers of AI, history from rule-based bots to GPT, the generation loop, attention, weights and precision, what the model knows and where it fails, reasoning, structured output and tool calling, context engineering (RAG and tool calls), open source vs proprietary models, agents and multi-agent systems, when not to use an LLM |
 | [Silent post-training failures](./silent-post-training-failures.md) | Four fine-tuning and quantisation bugs that raised no error (LoRA never applied, AWQ broke brackets, quant config matched nothing, unclosed think tags) and the checks that catch them |
+| [LoRA fine-tuning pitfalls](./lora-fine-tuning-pitfalls.md) | Why a better perplexity can make a worse agent |
+| [How models are trained](./how-models-are-trained.md) | What loss, gradients and held-out sets actually mean |
+| [Fine-tuning and LoRA](./fine-tuning-and-lora.md) | What an adapter is, how it is stored, and how it gets attached to a model |
+| [Reinforcement learning and reward hacking](./reinforcement-learning-and-reward-hacking.md) | How a grader can teach a model to cheat |
+| [Tokens, IDs and decoding](./tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
 
 ## Jump to
 

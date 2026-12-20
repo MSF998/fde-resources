@@ -1,5 +1,9 @@
 # Postmortems as evals: turning your own incidents into a private test suite
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Testing beyond unit tests](../production/testing-beyond-unit-tests.md), [Benchmarks and contamination](./benchmarks-and-contamination.md), [Incidents and vulnerability IDs](../safety/incidents-and-vulnerability-ids.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Your Postmortems Are Your Best Eval Set](https://www.lukasmarquardt.com/writing/your-postmortems-are-your-best-eval-set/), Lukas Marquardt, 14 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-15.
 
 **Read first:** [Build the eval set](./evals.md#build-the-eval-set), [Regression harness](./evals.md#regression-harness), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer).

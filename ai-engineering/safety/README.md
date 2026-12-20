@@ -17,6 +17,28 @@ How to limit what goes wrong: attacks, unsafe actions and leaking data. The note
 | What does a real harness allow and block? | [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions) |
 | How do I keep a generated UI safe? | [Generative UI safety checklist](../generative-ui/notes.md#5-safety-checklist) |
 
+## More notes
+
+In learning order. The [prerequisites tree](../prerequisites-tree.md) says what to read before each.
+
+| Open | What it covers |
+| --- | --- |
+| [Incidents and vulnerability IDs](./incidents-and-vulnerability-ids.md) | How security problems are named, scored and handled |
+| [Network basics for security](./network-basics-for-security.md) | Which addresses are "inside", what listens where, and what sits in front |
+| [SSRF and the confused deputy](./ssrf-and-confused-deputy.md) | When your server's network position does an attacker's errand |
+| [SSRF in MCP servers](./ssrf-in-mcp-servers.md) | When a fetch tool lends its network to an attacker |
+| [OAuth in depth](./oauth-in-depth.md) | How a client gets a token for one MCP server, and how that server checks it |
+| [MCP OAuth across clients](./mcp-oauth-across-clients.md) | Four ways a spec-compliant sign-in still breaks |
+| [Authorising agent actions](./authorising-agent-actions.md) | Whose identity, how much authority, who decides, and where the code runs |
+| [State of MCP security](./state-of-mcp-security.md) | What 100 open-source servers get wrong about authorisation |
+| [Layered agent security](./layered-agent-security.md) | Eight layers that each narrow what an agent can do |
+| [Agent privilege escalation](./agent-privilege-escalation.md) | When the tool says no and the shell says yes |
+| [Database-level permissions](./database-level-permissions.md) | Making the database itself refuse what an agent must not do |
+| [MCP inside MySQL](./mcp-inside-mysql.md) | Enforcing agent rules in the database, not the MCP server |
+| [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md) | How trusted inputs run code, steal tokens and spread |
+| [AI gateway security](./litellm-key-exposure.md) | How one low-privilege LiteLLM key could reach every agent |
+| [Agent config worms](./agent-config-worms.md) | When opening a repo in a coding agent runs someone else's code |
+
 ## Check yourself
 
 Answer from memory, then open the notes.

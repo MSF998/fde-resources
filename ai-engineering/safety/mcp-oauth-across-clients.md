@@ -1,8 +1,12 @@
 # MCP OAuth across clients: four ways a spec-compliant sign-in still breaks
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [OAuth in depth](./oauth-in-depth.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [What MCP clients disagree about in OAuth](https://gtdbrain.com/blog/mcp-clients-oauth-differences), The GTD Brain team (Minosin AB), 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [MCP: authorisation](../frameworks/model-context-protocol/notes.md#authorisation), [MCP: two transports](../frameworks/model-context-protocol/notes.md#two-transports), [MCP: what the session left open](../frameworks/model-context-protocol/enterprise-servers.md#5-what-the-session-left-open).
+**Read first:** [MCP: authorisation](../tools-and-mcp/model-context-protocol/notes.md#authorisation), [MCP: two transports](../tools-and-mcp/model-context-protocol/notes.md#two-transports), [MCP: what the session left open](../tools-and-mcp/model-context-protocol/enterprise-servers.md#5-what-the-session-left-open).
 
 GTD Brain runs a remote MCP server over streamable HTTP with OAuth sign-in. They connected it to seven clients: Claude, ChatGPT, Gemini CLI, Codex, Cursor, VS Code and Docker's MCP gateway. Every client follows the MCP authorisation spec, but they read it differently, and four differences broke connections. Each fix was on the server side and none broke the other clients. The lesson: "works in Claude Desktop" does not mean it works everywhere.
 

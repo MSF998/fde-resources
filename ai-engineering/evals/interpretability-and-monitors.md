@@ -97,4 +97,4 @@ Simplification: this assumes the two detectors make independent mistakes. Detect
 
 ---
 
-[Learning plan](../dependency-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)

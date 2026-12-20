@@ -111,12 +111,14 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
   - Model Context Protocol ([folder](./tools-and-mcp/model-context-protocol/)): [why and architecture](./tools-and-mcp/model-context-protocol/notes.md), [building a server](./tools-and-mcp/model-context-protocol/building-servers.md), [enterprise server](./tools-and-mcp/model-context-protocol/enterprise-servers.md)
 - **Production** ([folder](./production/))
   - 1. [Architecture in layers](./production/architecture-layers.md), 2. [concepts at scale](./production/concepts-at-scale.md), 3. [Session 6: productionization](./production/applied-ai-06-productionization-and-gotchas.md), 4. [deploying an AI service](./production/deployment-and-cicd.md)
-- **Observability** ([folder](./observability/)): [notes](./observability/notes.md), [AgentCore observability](./observability/agent-core-observability.md)
-- **Safety and guardrails** ([folder](./safety/)): one index of the attack, guardrail, approval and permission notes across branches
+- **Observability** ([folder](./observability/)): [notes](./observability/notes.md), [AgentCore observability](./observability/agent-core-observability.md), [self-hosting observability](./observability/self-hosting-observability.md), [self-hosted Langfuse](./observability/self-hosted-langfuse.md)
+- **Inference** ([folder](./inference/)): how a model is served, GPU memory, quantisation, chat templates, serving fine-tuned models
+- **Safety and guardrails** ([folder](./safety/)): one index of the attack, guardrail, approval and permission notes across branches, plus the security notes (OAuth, SSRF, agent permissions, supply-chain attacks)
 - **Cloud** ([folder](./cloud/))
   - Bedrock and AgentCore ([folder](./cloud/amazon-bedrock/)): [model selection](./cloud/amazon-bedrock/model-selection.md), [knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md), [AgentCore](./cloud/amazon-bedrock/agent-core.md), [runtime](./cloud/amazon-bedrock/agent-core-runtime.md), [memory](./cloud/amazon-bedrock/agent-core-memory.md), [gateway](./cloud/amazon-bedrock/agent-core-gateway.md), [identity](./cloud/amazon-bedrock/agent-core-identity.md), [tools](./cloud/amazon-bedrock/agent-core-tools.md), [deploy an agent](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md)
 - **Delivery:** [project delivery in the agentic era](../consulting/delivery/notes.md)
 - **Cohort index:** [Applied AI cohort](./applied-ai-cohort.md) lists the six sessions in order.
+- **Prerequisites tree:** [what to learn before each new note](./prerequisites-tree.md), in six phases.
 
 ## Branch index
 
@@ -132,6 +134,7 @@ Open any branch. Notes are in reading order. Numbers are the stage inside that b
 | Evals | [evals](./evals/) |
 | Production | [production](./production/) |
 | Safety and guardrails | [safety](./safety/) |
+| Inference | [inference](./inference/) |
 | Observability | [observability](./observability/) |
 | Cloud | [cloud](./cloud/) |
 

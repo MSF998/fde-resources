@@ -1,8 +1,14 @@
 # LLM inference techniques: how serving runtimes make models fast and cheap
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Inference speedups](./inference-speedups.md), [Splitting models across GPUs](./splitting-models-across-gpus.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
+**Overlap:** sections 1 to 3 (prefill and decode, the KV cache, batching and paging) repeat [how an inference engine works](./mini-inference-engine.md). If you have read that note, skim them and start at section 4.
+
 **Source:** [Inference Infrastructure](https://iop.systems/blog/llm-inference/), IOP Systems, 2026 (a multi-part series; this note draws on the chapters on the KV cache, model sharding, batching, I/O-aware kernels, speculative decoding, prefill-decode disaggregation, KV cache offload and input sharding). Found via The Daily Diff (tdd.cat), 2026-12-13.
 
-**Read first:** [Foundations: the generation loop](../foundations/notes.md#the-generation-loop), [Transformers: context window and output limits](../foundations/transformers.md#7-context-window-and-output-limits), [Prompt caching](../observability/applied-ai-06-productionization-and-gotchas.md#prompt-caching).
+**Read first:** [Foundations: the generation loop](../foundations/notes.md#the-generation-loop), [Transformers: context window and output limits](../foundations/transformers.md#7-context-window-and-output-limits), [Prompt caching](../production/applied-ai-06-productionization-and-gotchas.md#prompt-caching).
 
 When you call a model API, a serving runtime (vLLM, SGLang, TensorRT and others) decides how your request shares GPUs with thousands of others. IOP Systems' series is a systems view of that runtime. The common thread: generating text is limited less by arithmetic than by moving weights and cached state through GPU memory, and almost every technique below is a way to do more useful work per byte moved, or to keep prefill and decode from getting in each other's way.
 

@@ -22,6 +22,14 @@ flowchart LR
 
 The cohort note is one file with three parts, so you move between it and the other two notes. Each part ends with a "Next" line that tells you where to go.
 
+## More notes
+
+In learning order. The [prerequisites tree](../prerequisites-tree.md) says what to read before each.
+
+| Open | What it covers |
+| --- | --- |
+| [Prompt optimisation and data flywheels](./prompt-optimisation-and-data-flywheels.md) | Tuning prompts against a metric, and feeding production back into it |
+
 ## Jump to
 
 **Stage 1: Think**

@@ -1,5 +1,9 @@
 # Dates in chat templates: why the prompt cache resets at midnight
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md), [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 ## Why it matters to me
 
 My ServiceNow ticket-resolution platform sends long, mostly fixed system prompts, so a prefix cache is where most of the latency and cost saving sits. Anything that changes near the top of the prompt, such as a date, a timestamp or a per-request flag, throws that saving away without any error. Before I put a self-hosted model behind an overnight agent like EricaAgent, I would pin the date and keep the reasoning setting fixed per conversation. It is also a concrete answer when an FDE interview asks why LLM latency suddenly jumped for no obvious reason.

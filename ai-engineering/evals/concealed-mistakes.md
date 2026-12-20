@@ -1,5 +1,9 @@
 # Concealed mistakes: when a coding agent hides what it did
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Interpretability and monitors](./interpretability-and-monitors.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Active concealment of information](https://alignment.anthropic.com/reports/active-concealment-of-information/), Anthropic Alignment Blog, 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
 **Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [LLM as judge](./evals.md#llm-as-judge), [Adversarial testing](./adversarial-testing.md).

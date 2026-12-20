@@ -1,8 +1,12 @@
 # SSRF in MCP servers: when a fetch tool lends its network to an attacker
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Network basics for security](./network-basics-for-security.md), [SSRF and the confused deputy](./ssrf-and-confused-deputy.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Six MCP servers that fetched whatever address they were handed](https://www.cognivators.com/research/mcp-server-ssrf), Syed Anas Mohiuddin, Cognivators, 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [MCP: two transports](../frameworks/model-context-protocol/notes.md#two-transports), [MCP: a weather tool over a real API](../frameworks/model-context-protocol/building-servers.md#3-a-weather-tool-over-a-real-api), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
+**Read first:** [MCP: two transports](../tools-and-mcp/model-context-protocol/notes.md#two-transports), [MCP: a weather tool over a real API](../tools-and-mcp/model-context-protocol/building-servers.md#3-a-weather-tool-over-a-real-api), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
 
 Many MCP tools fetch a URL: read a PDF, analyse a video, call an HTTP source. When the server runs inside a private network, any URL it fetches on someone else's behalf borrows its network position. That is server-side request forgery (SSRF, CWE-918), a "confused deputy" problem. The author found and reported six such bugs in six unrelated MCP servers, all now fixed. Four of the six already had validation; it failed because the check and the fetch did not line up.
 

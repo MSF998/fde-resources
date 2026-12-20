@@ -1,5 +1,9 @@
 # Silent post-training failures: when the adapter, quant or template breaks with no error
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first, in this order:** [How models are trained](./how-models-are-trained.md), [Fine-tuning and LoRA](./fine-tuning-and-lora.md), [Tokens, IDs and decoding](./tokens-ids-and-decoding.md), [Chat templates and prompt parity](../inference/chat-templates-and-prompt-parity.md), [GPU memory and precision](../inference/gpu-memory-and-precision.md), [Quantisation methods](../inference/quantisation-methods.md), [Serving fine-tuned and quantised models](../inference/serving-fine-tuned-and-quantised-models.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 ## Why it matters to me
 
 If a client asks me to fine-tune or self-host a model, these are the failures that would pass every health check and still ship a broken model. The checklist below gives me concrete gates to put in a pipeline: confirm the LoRA actually changed the output, run code that the model writes, and compare the training prompt byte for byte with what the gateway sends. The same idea applies to my RAG and ServiceNow work: a score that matches the baseline is a plumbing signal, not a quality result. It pairs with my [LoRA fine-tuning pitfalls](./lora-fine-tuning-pitfalls.md) note for interview answers on fine-tuning.

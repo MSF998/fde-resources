@@ -1,5 +1,9 @@
 # Real-session evals: measuring how a model works with users, not just whether it solves tasks
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Statistics for evals](./statistics-for-evals.md), [Git and GitHub beyond the basics](../production/git-and-github-beyond-basics.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [Neon vs Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus), Cognition (Devin blog), 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
 **Read first:** [Offline and online evaluation](./evals.md#offline-and-online-evaluation), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer).

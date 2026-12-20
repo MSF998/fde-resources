@@ -1,5 +1,9 @@
 # Code graphs for coding agents: fewer tokens than grep (SpannerCG)
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Code graphs and ASTs](./code-graphs-and-asts.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 ## Why it matters to me
 
 Agents on large client codebases burn tokens on grep and full-file reads, and every file they load is sent again on each later turn. A code graph exposed as MCP tools answers "who calls this" and "what breaks if I change this" in one query, which is the kind of tool design I want for my tools-and-mcp work and any coding agent I deploy for a client. The same idea fits my ServiceNow work: give the agent structured queries over known relationships instead of letting it search raw text. In an FDE interview it is a concrete example of cutting agent cost by changing the tool, not the model.

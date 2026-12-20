@@ -1,5 +1,7 @@
 # Goal drift: where long-running agents spend their time
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
 ## Why it matters to me
 
 EricaAgent and any always-on ServiceNow agent I build will run for hours with an open-ended goal, which is exactly where this study found agents drifting half the time. The biggest cause was not broken tools but an agent finishing a task, seeing no next step and waiting, often because of a rule it wrote in its own memory. So my agent designs need a clear "what next" after each task, memory rules that expire or get reviewed, and an outside check on progress rather than the agent's own report. This is also a strong, data-backed answer when an FDE interview asks how I would supervise an autonomous agent.

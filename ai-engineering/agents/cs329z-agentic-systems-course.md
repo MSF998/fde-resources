@@ -1,5 +1,9 @@
 # Stanford CS 329Z: a study map for engineering AI agents
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Prompt optimisation and data flywheels](../prompting/prompt-optimisation-and-data-flywheels.md), [Benchmarks and contamination](../evals/benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/), Stanford University, Fall 2026, taught by Diyi Yang, Michael Ryan and John Yang. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
 **Read first:** [When to use an agent](./when-to-use-an-agent.md), [Agent loops](./agent-loops.md)
@@ -25,7 +29,7 @@ The page lists two or three core readings per lecture. "In the repo" points to t
 | 1 | Foundations: what are agentic systems? | Zaharia et al., The Shift from Models to Compound AI Systems (BAIR, 2024); Weng, LLM Powered Autonomous Agents (2023); Kapoor et al., AI Agents That Matter (2025) | [What an agent is](./what-is-an-agent.md) |
 | 2 | LLMs for builders | Attention Is All You Need (2017); Transformers are RNNs (2020); Anthropic, Effective Context Engineering for AI Agents (2025) | [Transformers](../foundations/transformers.md) |
 | 2 | RAG | Lewis et al., RAG (2020); Dense Passage Retrieval (2020); ColBERT (2020) | [RAG notes](../rag/notes.md), [retrieval](../rag/retrieval.md) |
-| 3 | Tool use and function calling | Toolformer (2023); Gorilla (2024); MCP specification 2025-06-18 | [MCP notes](../frameworks/model-context-protocol/notes.md) |
+| 3 | Tool use and function calling | Toolformer (2023); Gorilla (2024); MCP specification 2025-06-18 | [MCP notes](../tools-and-mcp/model-context-protocol/notes.md) |
 | 3 | Frameworks and orchestration | DSPy (2024); LangGraph overview; HarnessTax (2026) | [Choosing a framework](../frameworks/choosing-a-framework.md). DSPy: none |
 | 4 | Design patterns and scaffolds | ReAct (2023); Anthropic, Building Effective AI Agents (2024); LangChain, Context Engineering (2025). Extra: Reflexion, Executable Code Actions | [Agent loops](./agent-loops.md), [when to use an agent](./when-to-use-an-agent.md) |
 | 4 | Memory | Cognitive Architectures for Language Agents (2024); MemGPT (2023); Generative Agents (2023) | [Agent memory](./agent-memory.md) |

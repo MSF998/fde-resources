@@ -1,8 +1,12 @@
 # State of MCP security: what 100 open-source servers get wrong about authorisation
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [OAuth in depth](./oauth-in-depth.md), [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [State of MCP Security](https://www.michaelcgood.com/research/state-of-mcp-security/), Michael Good (Vector Access Group), 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
-**Read first:** [MCP: authorisation](../frameworks/model-context-protocol/notes.md#authorisation), [MCP: two transports](../frameworks/model-context-protocol/notes.md#two-transports), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
+**Read first:** [MCP: authorisation](../tools-and-mcp/model-context-protocol/notes.md#authorisation), [MCP: two transports](../tools-and-mcp/model-context-protocol/notes.md#two-transports), [Adversarial testing: defences](../evals/adversarial-testing.md#defences).
 
 A static scan of 100 popular open-source MCP servers found that 99 make no external authorisation decision: once a caller has a token, every tool is open. About half expose the "lethal trifecta" of reading private data, taking in untrusted content, and sending data out or changing state, with no per-tool check. The report argues this is an architecture problem, not a list of bugs, and that the fix is a per-call policy decision made outside the server.
 

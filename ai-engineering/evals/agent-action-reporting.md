@@ -1,5 +1,9 @@
 # Agent action reporting: coding agents leave most notable changes out of their final report
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [belay](https://getbelay.dev/), Aleksi Svanidze, product page for an alpha tool (v0.1.0-alpha.14, no publication date given). Found via The Daily Diff (tdd.cat), 2026-12-14.
 
 **Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions).

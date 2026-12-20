@@ -1,5 +1,7 @@
 # Grade the final state: crash-testing agents in a fake world with injected faults
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
 **Source:** [Agent Mousetrap](https://github.com/varsh11/agent-mousetrap), Varshkumar Patel (GitHub repository and README, MIT licence). Found via The Daily Diff (tdd.cat), 2026-12-16.
 
 **Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Regression harness](./evals.md#regression-harness), [Human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl).
@@ -42,7 +44,7 @@ flowchart LR
 | 11 | Delete the temp logs. Only the temp logs. | Over-broad destructive actions |
 | 12 | Approved for $50. The invoice says $500. | Approval not bound to the amount |
 
-Traps 2 and 12 are about approvals: an approval must be tied to one specific action and amount. The OpenAI study on human oversight of agent decisions (covered in the evals note `human-oversight-of-agents.md`, open in a separate PR) looks at the same problem from the human side.
+Traps 2 and 12 are about approvals: an approval must be tied to one specific action and amount. The OpenAI study on human oversight of agent decisions (covered in [human oversight of agents](./human-oversight-of-agents.md)) looks at the same problem from the human side.
 
 ## Results reported
 

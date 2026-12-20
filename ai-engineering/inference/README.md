@@ -1,0 +1,35 @@
+# Inference
+
+How a model is served: what happens on the GPU for each request, how much memory it needs, how serving engines make it fast, and how fine-tuned or quantised models are deployed.
+
+**Read first:** [Foundations](../foundations/) (the generation loop, weights and precision) and the [transformers deep dive](../foundations/transformers.md). The [prerequisites tree](../prerequisites-tree.md) gives the full order (phase 6).
+
+## Index
+
+In learning order.
+
+| Open | What it covers |
+| --- | --- |
+| [How an inference engine works](./mini-inference-engine.md) | Lessons from mini-infer |
+| [GPU memory and precision](./gpu-memory-and-precision.md) | How big a model is in bytes, and why decode waits on memory |
+| [Attention variants and mixture of experts](./attention-variants-and-moe.md) | What shrinks the KV cache and what "30B-A3B" means |
+| [Inference memory](./inference-memory-calculator.md) | How to estimate whether a model fits a GPU, and how fast it runs |
+| [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
+| [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md) | How a list of messages becomes one prompt, and why it must match |
+| [Dates in chat templates](./prompt-cache-dates-in-chat-templates.md) | Why the prompt cache resets at midnight |
+| [Inference speedups](./inference-speedups.md) | FlashAttention, speculative decoding, disaggregation and KV offload |
+| [Splitting models across GPUs](./splitting-models-across-gpus.md) | Data, tensor, pipeline, expert and context parallelism |
+| [LLM inference techniques](./llm-inference-techniques.md) | How serving runtimes make models fast and cheap |
+| [Quantisation methods](./quantisation-methods.md) | How 16-bit weights become 4-bit, and what can break |
+| [Serving fine-tuned and quantised models](./serving-fine-tuned-and-quantised-models.md) | How to deploy them on vLLM and prove they work |
+| [Self-hosting an open model behind a coding agent](./self-hosting-open-models.md) | What it took and what it saved |
+| [Structured output loops in vLLM](./structured-output-loops-vllm.md) | When grammar-constrained JSON goes wrong |
+
+## Related
+
+- [Prompt caching](../production/applied-ai-06-productionization-and-gotchas.md#prompt-caching) in production
+- [Fine-tuning and LoRA](../foundations/fine-tuning-and-lora.md) and [silent post-training failures](../foundations/silent-post-training-failures.md) for what gets served after training
+
+---
+
+[Up one level](../README.md) · [Home](../../README.md) · [Tree](../learning-tree.md)

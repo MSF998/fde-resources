@@ -1,5 +1,9 @@
 # Inference memory: how to estimate whether a model fits a GPU, and how fast it runs
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [GPU memory and precision](./gpu-memory-and-precision.md), [Attention variants and mixture of experts](./attention-variants-and-moe.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [LLM Memory Calculator](https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/), Sebastian Raschka, part of his LLM Architecture Gallery (no date shown, page footer 2026). Found via The Daily Diff (tdd.cat), 2026-12-14.
 
 **Read first:** [Foundations: weights, precision and architecture](../foundations/notes.md#weights-precision-and-architecture), [Transformers: size, parameters and dimensions](../foundations/transformers.md#6-size-parameters-and-dimensions), [AI system design: do the numbers](../ai-system-design.md#6-do-the-numbers).

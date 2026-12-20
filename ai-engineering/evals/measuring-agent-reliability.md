@@ -1,5 +1,9 @@
 # Measuring agent reliability: how often "done" really means done
 
+**Status:** unreviewed. Tick it in the learning progress issue once you have read it.
+
+**Learn these first:** [Statistics for evals](./statistics-for-evals.md), [Testing beyond unit tests](../production/testing-beyond-unit-tests.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+
 **Source:** [LLM Agents Are Measurably Unreliable: 68% of the Time, It Works Every Time](https://dumbideas.xyz/posts/llm-agents-are-measurably-unreliable/), omegastick (dumbideas.xyz), 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-15.
 
 **Read first:** [Regression harness](./evals.md#regression-harness), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Critic and refiner](../agents/multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock).
