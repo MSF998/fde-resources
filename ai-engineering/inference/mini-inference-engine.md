@@ -2,7 +2,7 @@
 
 **Source:** [mini-infer](https://github.com/shenli/mini-infer), Shen Li (GitHub, Apache-2.0), README read in December 2026. Found via The Daily Diff (tdd.cat), 18 December 2026.
 
-**Read first:** [The generation loop](../foundations/notes.md#the-generation-loop), [Transformers: inside one block](../foundations/transformers.md#4-inside-one-block), [Prompt caching](../observability/applied-ai-06-productionization-and-gotchas.md#prompt-caching)
+**Read first:** [The generation loop](../foundations/notes.md#the-generation-loop), [Transformers: inside one block](../foundations/transformers.md#4-inside-one-block), [Prompt caching](../production/applied-ai-06-productionization-and-gotchas.md#prompt-caching)
 
 vLLM and SGLang are the engines behind most self-hosted LLMs, but their code is too large to learn from directly. mini-infer is a teaching engine that builds one from first principles: a single-GPU engine for dense Qwen3 models in PyTorch, grown step by step from a plain generation loop to the tricks real engines use. It comes with 25 chapters, an illustrated story and 12 labs that run on CPU without downloading a model. Its headline result: the same workload went from 222 to 2,815 output tokens per second, a 12.65× gain, purely from engine techniques.
 

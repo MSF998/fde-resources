@@ -119,7 +119,7 @@ flowchart LR
 
 - **From the article:** everything above unless marked. Read on 2026-12-19.
 - **Added by me:** the principle table, the automerge table layout (numbers from the article), the diagram, the "What this means for an FDE" section, the interview line and the Q&A.
-- **Related:** Kunwar's orchestrator pattern (a separate note, in an open PR) shares several of these rules: one owner per PR, lessons promoted into rules, and a human for risky merges.
+- **Related:** Kunwar's [orchestrator pattern](../orchestrator-pattern.md) shares several of these rules: one owner per PR, lessons promoted into rules, and a human for risky merges.
 
 ---
 

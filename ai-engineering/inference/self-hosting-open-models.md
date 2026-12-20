@@ -2,7 +2,7 @@
 
 **Source:** [Migrating our Claude Code traffic from Opus to self-hosted GLM](https://www.anyscale.com/blog/migrating-claude-code-traffic), Kunling Geng, Xing Fang, Seiji Eicher and colleagues, Anyscale, 10 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-15.
 
-**Read first:** [Production architecture: what is still missing](../production-architecture-layers.md#8-what-is-still-missing) (the AI gateway), [Amazon Bedrock: model selection](../cloud/amazon-bedrock/model-selection.md#key-concepts), [Claude Code as a harness](../agents/harness-engineering/claude-code.md), [Prompt caching](../observability/applied-ai-06-productionization-and-gotchas.md#prompt-caching).
+**Read first:** [Production architecture: what is still missing](../production/architecture-layers.md#8-what-is-still-missing) (the AI gateway), [Amazon Bedrock: model selection](../cloud/amazon-bedrock/model-selection.md#key-concepts), [Claude Code as a harness](../agents/harness-engineering/claude-code.md), [Prompt caching](../production/applied-ai-06-productionization-and-gotchas.md#prompt-caching).
 
 Anyscale's AI coding bills were rising, so it moved a large share of its engineers' Claude Code text traffic from Claude Opus 5.5 to a self-hosted open-weight model, GLM-5.3, while keeping Opus for images, documents, explicit requests and fallbacks. The post is useful because it is honest on both sides: the open model is clearly weaker on hard tasks, self-hosting only wins on cost above about 29 percent GPU utilisation, and most of the engineering work went into keeping prompt caches warm.
 

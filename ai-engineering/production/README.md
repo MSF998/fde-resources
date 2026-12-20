@@ -14,6 +14,8 @@ Read in this order.
 | 2. [Concepts at scale](./concepts-at-scale.md) | Agentic RAG, context at database scale, keeping context small, routing by intent |
 | 3. [Cohort session 6: productionization and gotchas](./applied-ai-06-productionization-and-gotchas.md) | Graceful degradation, prompt caching, cost attribution, Agent Studio design, production gotchas |
 | 4. [Deploying an AI service](./deployment-and-cicd.md) | Docker image rules, Cloud Run, image tags, CI vs CD, three deployment patterns |
+| [Git and GitHub beyond the basics](./git-and-github-beyond-basics.md) | How changes get recorded, hidden, guarded and stolen |
+| [Testing beyond unit tests](./testing-beyond-unit-tests.md) | The kinds of test and gate that catch an agent's "looks done" code |
 
 ## Jump to
 

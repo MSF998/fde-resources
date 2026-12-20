@@ -2,7 +2,7 @@
 
 **Source:** Cohort session "Build your own agent harness 2" (2026-11-23)
 
-**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 2 of 3 in the [harness flow](./README.md#the-flow). Before this: [what a harness is](./notes.md). Next: [build an agent loop](./build-an-agent-loop.md).
+**You are here:** stage 7 of 8 in the [agents flow](../README.md#the-flow), part 2 of 4 in the [harness flow](./README.md#the-flow). Before this: [what a harness is](./notes.md). Next: [running Claude Code unsupervised](./claude-code-best-practices.md).
 
 *Question this note answers: what are the working parts of a real, popular harness, and which of the six areas does each one serve?*
 
@@ -125,7 +125,7 @@ Reading the traces afterwards shows which tools ran, how much context each used 
 
 ## 7. A fast-moving target
 
-- **Philosophy changes with the model.** Early in the year the advice was to use sub-agents, CLAUDE.md and many skills. A month or two before the session, Claude's team changed the stance: sub-agents are no longer started on their own, you define and invoke them. The instructor's reading: once the model understood the work, the need for scaffolding dropped.
+- **Philosophy changes with the model.** Early in the year the advice was to use sub-agents, CLAUDE.md and many skills. A month or two before the session, Claude's team changed the stance: sub-agents are no longer started on their own, you define and invoke them. The instructor's reading: once the model understood the work, the need for scaffolding dropped. The December update to this advice is in [running Claude Code unsupervised](./claude-code-best-practices.md).
 - **Version changes can change cost.** He saw costs balloon after a move between two versions of the SDK, because the way information passed between agent and orchestrator changed and the **cache** no longer applied. Watch cost and cache hits when you upgrade.
 - **Every model has its own post-training.** Swapping one model version for another can change behaviour. See [build an agent loop](./build-an-agent-loop.md#6-traces-and-model-changes).
 - **Where it runs.** The class asked whether the tools run inside the model or locally. They run in the harness, in a sandbox or on the machine you grant.
@@ -134,7 +134,7 @@ Reading the traces afterwards shows which tools ran, how much context each used 
 
 ## Next
 
-**Next: [build an agent loop](./build-an-agent-loop.md)** (part 3 of 3). It builds the loop by hand.
+**Next: [running Claude Code unsupervised](./claude-code-best-practices.md)** (part 3 of 4). It sets these parts up so a session can run safely without you.
 
 ## Quick Q&A
 
