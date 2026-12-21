@@ -14,6 +14,8 @@ The background everything else builds on: what machine learning is, the layers o
 | [How models are trained](./how-models-are-trained.md) | What loss, gradients and held-out sets actually mean |
 | [Fine-tuning and LoRA](./fine-tuning-and-lora.md) | What an adapter is, how it is stored, and how it gets attached to a model |
 | [Reinforcement learning and reward hacking](./reinforcement-learning-and-reward-hacking.md) | How a grader can teach a model to cheat |
+| [GRPO](./grpo-group-relative-policy-optimisation.md) | How RL trains a model by comparing a group of its own attempts, with no critic model |
+| [One LoRA adapter for every reasoning level](./qwen4-lora-reasoning-levels.md) | Hugging Face's GRPO-trained adapter that cuts agentic coding tokens by about a fifth, and how they proved it |
 | [Tokens, IDs and decoding](./tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
 | [System One models and Jev](./system-one-models-jev.md) | TypeSafe's model that returns typed decisions with probabilities instead of text, and when to use it over an LLM |
 

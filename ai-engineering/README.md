@@ -12,6 +12,9 @@ flowchart LR
     FD --> TRN[How models are trained]
     TRN --> FT[Fine-tuning and LoRA]
     TRN --> RL[Reinforcement learning and reward hacking]
+    RL --> GRPO[GRPO]
+    GRPO --> QLA[One LoRA adapter for every reasoning level]
+    FT --> QLA
     FD --> TOK[Tokens and decoding]
     FD --> S1M[System One models: Jev]
     ROOT --> S2[2. Define good]
