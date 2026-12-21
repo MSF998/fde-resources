@@ -100,7 +100,7 @@ They answer different questions and work together.
 | --- | --- | --- | --- |
 | Parent and child chunking | Parts **within one document** | Find a small chunk, return its section | [Chunking](./chunking-and-ingestion.md#2-chunking-strategies) |
 | **Taxonomy** | **Concepts** across documents | Home Loan is a kind of Secured Loan | This note |
-| Ontology | Entity **types, relationships and rules** | A Loan is secured by an Asset. A Policy sets eligibility | |
+| Ontology | Entity **types, relationships and rules** | A Loan is secured by an Asset. A Policy sets eligibility | [Ontologies](../ontologies/what-is-an-ontology.md) |
 | Knowledge graph | Specific **facts** | Loan HL101 is secured by Property P101 | [GraphRAG](./graphrag.md) |
 
 A knowledge graph may use an ontology and a taxonomy, but needs neither.

@@ -15,6 +15,7 @@ For the notes added in December 2026 (evals, security, inference and post-traini
 | Before the trunk | What is a model, and what can it do? | [Foundations](./foundations/) |
 | 2. Define good | How do I measure quality? | [Evaluation](./evals/) |
 | 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/agent-memory.md) |
+| 4. Data and context | What do the business's words mean, and how do I give agents that structure? | [Ontologies](./ontologies/README.md#the-flow), after RAG stage 6 |
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
 | 5. Components | How does the answer become a screen? | [Generative UI](./generative-ui/) |
 | 5. Components | How do tools connect? | [Tools and MCP](./tools-and-mcp/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
@@ -85,6 +86,8 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stages 1 to 8 are la
 | 7 | 2 | [GraphRAG](./rag/graphrag.md) | Say which questions plain vector search fails on, and when a graph pays off | Sketch the entities and links for one document set |
 | 8 | 2 | [RAG and agent evals](./evals/rag-and-agent-evals.md), the RAG half | Name the RAGAS metrics and find which part of a RAG system is failing | A 10-question golden set for your index |
 | 9 | 6 | [Bedrock knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md) | Say when managed RAG beats building your own | Compare it with your own index on paper |
+
+After stage 6, the [ontologies branch](./ontologies/README.md#the-flow) goes deeper: graphs and logic from zero, RDF and OWL, SPARQL and SHACL, enterprise and healthcare ontologies, and how LLMs and agents use them. Read it before or alongside stage 7 (GraphRAG).
 
 The [revision sheet](./rag/revision.md) is for revising, and the [cohort session](./rag/applied-ai-02-tool-use-and-rag.md) is a deep dive to read after stage 5.
 

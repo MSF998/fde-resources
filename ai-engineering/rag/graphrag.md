@@ -74,7 +74,7 @@ The official docs also describe a **DRIFT** search that starts like a local sear
 Rutvik's rule, which matches the paper: use GraphRAG **only when the documents hold real relationships**, such as reporting lines, ownership, billing links, organisations that share a project, or incident to component to team chains. It does not suit **self-contained technical documentation** ("click this option, call this API"), where each page stands alone and a graph adds cost without adding answers.
 
 - **You still need normal retrieval.** With a million documents you need the usual methods (lexical, semantic, filters) to choose where to start. The graph then helps follow relationships from there.
-- **Quality is the quality of the graph.** If extraction is poor, a vector RAG will beat it. Measure before committing.
+- **Quality is the quality of the graph.** If extraction is poor, a vector RAG will beat it. Measure before committing. An ontology is the main lever on graph quality: see [ontology-guided extraction](../ontologies/ontologies-with-llms.md#2-ontology-guided-graph-extraction).
 - **Start with vector RAG.** Move to GraphRAG when your evals show failures on multi-hop or whole-corpus questions. See [RAG and agent evals](../evals/rag-and-agent-evals.md).
 - **Cheaper partial versions:** the parent and child chunks in [chunking](./chunking-and-ingestion.md) are a one or two level hierarchy, "not quite a knowledge graph". A folder tree with summaries at each level, read by an agent, gives some of the same benefit.
 

@@ -67,6 +67,10 @@ Answer outline: one place to define "patient", "admission" and "ward" and to enf
 | What does OntoRank rank by? | How often knowledge is referenced and used, plus the org hierarchy |
 | Which competitor's context layer is also open source? | NVIDIA's |
 
+## Go deeper
+
+The [ontologies branch](../ontologies/README.md#the-flow) explains ontologies from zero and compares Unity Ontology with Palantir, Fabric IQ and semantic layers in [enterprise ontologies](../ontologies/enterprise-ontologies-and-semantic-layers.md#3-databricks-unity-ontology-december-2026).
+
 ## Sources and changes
 
 - **From the article:** the product description, OntoRank, formats, competitors and the reasons given. Funding and revenue figures are left out.

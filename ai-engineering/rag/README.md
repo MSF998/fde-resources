@@ -99,6 +99,7 @@ Use the [revision sheet](./revision.md), then the interview questions at the end
 
 ## Related
 
+- [Ontologies](../ontologies/README.md#the-flow): the step above a taxonomy, and how ontologies guide graph extraction and agents.
 - [Evals](../evals/rag-and-agent-evals.md): RAGAS metrics, golden datasets and online scoring for RAG.
 - [Observability](../observability/notes.md): tracing the retrieve, re-rank and generate steps.
 
