@@ -33,6 +33,7 @@ flowchart TD
 | 8. Measure | [RAG and agent evals](../evals/rag-and-agent-evals.md) | RAGAS metrics, golden datasets, diagnosing a RAG system |
 | 9. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
 | Cohort deep dive | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, 10 million document design. Read after stage 5 |
+| Deep dive | [Context layers: Unity Ontology](./unity-ontology-context-layer.md) | What a context layer is, why Databricks open-sourced its one, and how it differs from RAG over documents. Read after stage 6 |
 
 ## Jump to
 
