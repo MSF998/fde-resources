@@ -46,6 +46,7 @@ flowchart LR
 
     S4 --> RAG
     S4 --> MEM
+    S4 --> CTXL[Context layers: Unity Ontology]
 
     S5 --> PR[Prompting]
     PR --> OPT[Prompt optimisation]
