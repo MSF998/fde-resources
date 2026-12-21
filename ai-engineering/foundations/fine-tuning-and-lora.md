@@ -64,12 +64,23 @@ A PEFT adapter is a folder with `adapter_config.json` (r, alpha, target modules,
 | Merged or separate adapter? | Merged: no runtime cost, ship full weights. Separate: tiny file, many adapters on one base |
 | How can an adapter load and do nothing? | Its tensor names do not match the served model's module names, so nothing is patched |
 
+## Using Claude for this work: Anthropic's safeguards from 18 December 2026
+
+Anthropic said on 18 December 2026 that, **starting with its next Opus model**, Claude will block work on **LLM pretraining data, tokenizers, model architectures, optimizers and scaling**, at all model sizes. Most reinforcement learning and kernel work is not blocked on that model, though Anthropic says more blocks may come later. Work on non-LLM models is not the target.
+
+- **In Anthropic's apps**, blocked work falls back to an earlier Claude model automatically, and the user can see it happened.
+- **On the API**, the block applies by default; falling back to an earlier model is something developers opt in to.
+- Anthropic warns the blocks won't be perfect and may catch work it didn't mean to block.
+
+The post does not name supervised fine-tuning or LoRA, so I can't say whether a LoRA question counts. For client work this matters in two ways: a coding agent on the next Opus may refuse a training-pipeline task, and an API integration should decide up front whether to opt in to fallback or handle the refusal itself.
+
 ## Sources
 
 - [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), Hu et al., Microsoft, 2021
 - [LoRA conceptual guide](https://huggingface.co/docs/peft/main/conceptual_guides/lora), Hugging Face PEFT documentation
 - [Safetensors](https://huggingface.co/docs/safetensors/index), Hugging Face documentation
 - [Our LoRA was all zeros and nothing complained](https://praex.ai/blog/our-lora-was-all-zeros), Davor Jerković, Praex, December 2026
+- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research), Anthropic, 18 December 2026
 
 ---
 
