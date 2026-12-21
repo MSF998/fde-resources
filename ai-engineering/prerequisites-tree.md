@@ -191,6 +191,24 @@ Notes added after the tree was built, with their own prerequisites.
 | [Calibrated probabilities](./evals/calibrated-probabilities.md) (prerequisite) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [23](./foundations/tokens-ids-and-decoding.md) |
 | [System One models and Jev](./foundations/system-one-models-jev.md) | [Calibrated probabilities](./evals/calibrated-probabilities.md), [06](./evals/classifier-metrics.md), [23](./foundations/tokens-ids-and-decoding.md) |
 
+## Ontologies
+
+Added on 21 December 2026 as a branch of its own: [ontologies](./ontologies/README.md#the-flow). Notes O1 and O2 are prerequisites written from zero; each later note needs the ones listed.
+
+| Order | Note | Read first |
+| --- | --- | --- |
+| O1 | [Graphs and triples](./ontologies/graphs-and-triples.md) (prerequisite) | nothing new |
+| O2 | [Sets and logic for ontologies](./ontologies/sets-and-logic-for-ontologies.md) (prerequisite) | O1 |
+| O3 | [What an ontology is](./ontologies/what-is-an-ontology.md) | O1, O2, [taxonomy](./rag/taxonomy.md) |
+| O4 | [RDF, RDFS and Turtle](./ontologies/rdf-rdfs-and-turtle.md) | O3 |
+| O5 | [OWL and reasoning](./ontologies/owl-and-reasoning.md) | O2, O4 |
+| O6 | [SPARQL and SHACL](./ontologies/sparql-and-shacl.md) | O4 (O5 helps) |
+| O7 | [Enterprise ontologies and semantic layers](./ontologies/enterprise-ontologies-and-semantic-layers.md) | O3, [Unity Ontology article note](./rag/unity-ontology-context-layer.md) |
+| O8 | [Healthcare ontologies](./ontologies/healthcare-ontologies.md) | O3, O5 |
+| O9 | [Ontologies with LLMs](./ontologies/ontologies-with-llms.md) | O6, [GraphRAG](./rag/graphrag.md) |
+| O10 | [Ontologies as agent context](./ontologies/ontologies-as-agent-context.md) | O7, O9, [18](./safety/authorising-agent-actions.md) |
+| O11 | [Designing an ontology as an FDE](./ontologies/designing-an-ontology-as-an-fde.md) | all of the above |
+
 ---
 
 [AI Engineering](./README.md) · [Home](../README.md) · [Tree](./learning-tree.md)

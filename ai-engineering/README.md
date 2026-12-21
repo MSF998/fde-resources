@@ -53,6 +53,11 @@ flowchart LR
     S4 --> RAG
     S4 --> MEM
     S4 --> CTXL[Context layers: Unity Ontology]
+    S4 --> ONT[Ontologies]
+    ONT --> ONTL[Ontologies with LLMs]
+    ONT --> ONTA[Ontologies as agent context]
+    ONT --> ONTH[Healthcare ontologies]
+    CTXL --> ONTA
 
     S5 --> PR[Prompting]
     PR --> OPT[Prompt optimisation]
@@ -115,6 +120,7 @@ flowchart LR
 | How do I see what it did? | [Observability](./observability/) |
 | How do I attack or protect it? | [Safety and guardrails](./safety/), [adversarial testing](./evals/adversarial-testing.md) |
 | I only need a decision, not text: is there something cheaper than an LLM? | [System One models and Jev](./foundations/system-one-models-jev.md), [calibrated probabilities](./evals/calibrated-probabilities.md) |
+| What is an ontology, and how do I use one with RAG or agents? | [Ontologies](./ontologies/README.md#the-flow), [what an ontology is](./ontologies/what-is-an-ontology.md), [ontologies as agent context](./ontologies/ontologies-as-agent-context.md) |
 | How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
 | What will it cost to run, and is self-hosting cheaper? | [Cost estimation](./cost/), [self-hosting break-even](./cost/05-self-hosting-vs-api.md) |
@@ -126,6 +132,7 @@ flowchart LR
 | Foundations | [foundations](./foundations/) |
 | Prompting | [prompting](./prompting/) |
 | RAG | [rag](./rag/) |
+| Ontologies | [ontologies](./ontologies/) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
 | Frameworks | [frameworks](./frameworks/) |
 | Tools and MCP | [tools-and-mcp](./tools-and-mcp/) |
