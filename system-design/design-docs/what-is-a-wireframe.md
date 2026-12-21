@@ -1,5 +1,7 @@
 # What Is a Wireframe?
 
+**You are here:** document 4 of 9 in the [design documents](./README.md#the-sequence). Before: [User flow](./what-is-a-user-flow.md). Next: [UI/UX design](./what-is-ui-ux-design.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after User Flows are confirmed.
 
@@ -122,3 +124,9 @@ Wireframes are the last stage before a dedicated visual design pass (if the proj
 and, after that, the documents shift from product/design language into engineering language. Getting states and content right here is cheap; getting them wrong and
 discovering it once System Design or LLD is underway is not — a missing empty state or an
 unanchored screen surfaces as a scramble mid-build instead of a five-minute fix on a wireframe.
+
+**Next: [UI/UX design](./what-is-ui-ux-design.md)**, what does it look and feel like?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

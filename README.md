@@ -21,7 +21,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 | --- | --- |
 | AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Ontologies](./ai-engineering/ontologies/) · [Agents](./ai-engineering/agents/) · [Generative UI](./ai-engineering/generative-ui/) · [Frameworks](./ai-engineering/frameworks/) · [Tools and MCP](./ai-engineering/tools-and-mcp/) · [Evals](./ai-engineering/evals/) · [Safety](./ai-engineering/safety/) · [Production](./ai-engineering/production/) · [Observability](./ai-engineering/observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) · [Cost estimation](./ai-engineering/cost/) |
 | Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/tools-and-mcp/model-context-protocol/) |
-| System Design | [Zero To Mastery](./system-design/zero-to-mastery/) · [Arpit Bhayani](./system-design/arpit-bhayani-for-beginners/) · [Arpit Bhayani Masterclass](./system-design/arpit-bhayani-masterclass/) · [Design documents](./system-design/design-docs/) |
+| System Design | [The path](./system-design/README.md#the-path) · [Case studies](./system-design/case-studies/) · [Design documents](./system-design/design-docs/) |
 | Programming | [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) |
 | DSA | [Python refresher](./dsa/python-refresher.md) · [Big O](./dsa/01-big-o.md) · [Arrays](./dsa/04-arrays.md) · [Hash tables](./dsa/05-hash-tables.md) · [Interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet) |
 | Backend | [Notes](./backend/notes.md) · [HTTP](./backend/http.md) |
@@ -32,7 +32,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 Open a topic, then a folder. Every folder's README lists what is inside, and most end with questions to answer from memory.
 
-**Revise:** [RAG revision sheet](./ai-engineering/rag/revision.md) · [System design interview Q&A](./system-design/zero-to-mastery/part-1-notes.md#interview-qa) · [Applied AI interview questions](./ai-engineering/applied-ai-cohort.md) · [DSA interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet)
+**Revise:** [RAG revision sheet](./ai-engineering/rag/revision.md) · [System design interview Q&A](./system-design/interview-qa.md) · [Applied AI interview questions](./ai-engineering/applied-ai-cohort.md) · [DSA interview cheat sheet](./dsa/02-interviews.md#interview-cheat-sheet)
 
 ## Progress
 

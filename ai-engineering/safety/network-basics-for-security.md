@@ -5,7 +5,7 @@
 **Not checked against a source:** Docker port publishing bypassing ufw, and the default redirect behaviour of Python `requests` and `httpx` come from general knowledge, not from the sources below. Confirm before quoting them.
 
 **Needed for:** [PR #39](../observability/self-hosted-langfuse.md) (self-hosted Langfuse), [PR #41](./ssrf-in-mcp-servers.md) (SSRF in MCP servers), [PR #42](./mcp-oauth-across-clients.md) (MCP OAuth across clients), [PR #45](./litellm-key-exposure.md) (LiteLLM key exposure)
-**Read first:** [ZTM Part 1: DNS](../../system-design/zero-to-mastery/part-1-notes.md#dns), [ZTM Part 1: proxies](../../system-design/zero-to-mastery/part-1-notes.md#proxies), [HTTP](../../backend/http.md)
+**Read first:** [System design: client, server and DNS](../../system-design/02-networking-and-http.md#1-client-server-and-dns), [System design: proxies](../../system-design/02-networking-and-http.md#5-proxies), [HTTP](../../backend/http.md)
 
 *Question this note answers: when a security write-up says "loopback only", "non-global address", "behind a reverse proxy" or "the WAF can drop it", what exactly does that mean?*
 

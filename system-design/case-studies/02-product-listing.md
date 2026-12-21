@@ -1,6 +1,6 @@
-# 18. Case study: e-commerce product listing page
+# Case study: E-commerce product listing
 
-Source: lesson 26 (design e-commerce product listing). The remaining lessons (27 to 36) are case studies, which follow in later sections.
+**You are here:** case study 2 of 12 in the [system design path](../README.md#the-path). Before: [Online/offline indicator](./01-online-indicator.md). Next: [API rate limiter](./03-rate-limiter.md).
 
 **Diagram: E-commerce product listing**
 
@@ -34,7 +34,7 @@ flowchart LR
 
 - A cache would also scale reads but introduces invalidation when the owner updates a product. Replicas get updates automatically through replication, so no invalidation is needed. Adding a cache is still valid if you handle invalidation; just don't add one only because it exists.
 
-**Exercise from the course:** design the schema, load 100 random rows, write the backend API, set up replication with two database connections (primary and replica), alternate reads between them, change data on the primary and see it appear on the replica; as a stretch add a cache and notice the invalidation problem.
+**Exercise from the source:** design the schema, load 100 random rows, write the backend API, set up replication with two database connections (primary and replica), alternate reads between them, change data on the primary and see it appear on the replica; as a stretch add a cache and notice the invalidation problem.
 
 **Interview line:** "I size the data first (100 items is about 100 KB, so one relational node), put stateless servers behind a load balancer, keep admin and customer front ends separate, and scale the read-heavy database with replicas rather than a cache because replication avoids cache invalidation."
 
@@ -49,6 +49,13 @@ flowchart LR
 | Replicas or cache? | Replicas avoid invalidation; a cache needs invalidation on every update |
 | How to keep the admin UI available? | A load balancer with auto-scaling set to a minimum of one server |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 26).
+- **Updated:** 2026-12-21.
+
+**Next: [API rate limiter](./03-rate-limiter.md)**, a library instead of a service.
+
 ---
 
-[Previous](../04-storage-and-data-structures.md) · [Index](../README.md) · [Next](./19-rate-limiter.md)
+[Up one level](./README.md) · [Home](../../README.md)

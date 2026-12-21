@@ -1,6 +1,6 @@
-# 23. Case study: Twitter trends page
+# Case study: Twitter trends
 
-Source: lesson 31 (designing Twitter trends).
+**You are here:** case study 7 of 12 in the [system design path](../README.md#the-path). Before: [Tinder-style feed](./06-tinder-feed.md). Next: [URL shortener](./08-url-shortener.md).
 
 **Diagram: Twitter trends**
 
@@ -20,7 +20,7 @@ flowchart LR
 
 **Reuse:** do the heavy work in the background and serve a precomputed table.
 
-**Problem:** the trends page shows trending topics and entities (not just hashtags). Clicking a trend shows a representative image and top articles from reliable sources. Lesson point: a simple-looking feature hides many components; build it one piece at a time from input to output.
+**Problem:** the trends page shows trending topics and entities (not just hashtags). Clicking a trend shows a representative image and top articles from reliable sources. The point: a simple-looking feature hides many components; build it one piece at a time from input to output.
 
 **A. Input: tweets into Kafka**
 
@@ -30,7 +30,7 @@ flowchart LR
 
 1. Filter tweets that link to approved news sources (and replies or comments on them). Extract the URLs and push them to another Kafka topic.
 2. Fetch each URL's page (title, image, body) and store it in a key-value database: URL, tweets that share it, and metadata.
-3. Cluster the articles and tweets with any suitable algorithm (supervised or unsupervised, e.g. TF-IDF vectors; the lesson treats the algorithm as data science, out of scope). A predefined topic taxonomy (sports, cricket, politics...) exists, while clusters capture fine-grained events (a specific series). Rank clusters by recency as well as size, since recent events matter more.
+3. Cluster the articles and tweets with any suitable algorithm (supervised or unsupervised, e.g. TF-IDF vectors; the source treats the algorithm as data science, out of scope). A predefined topic taxonomy (sports, cricket, politics...) exists, while clusters capture fine-grained events (a specific series). Rank clusters by recency as well as size, since recent events matter more.
 4. Store each cluster in Elasticsearch: top n articles, a reference image, keywords and top tweet links. Elasticsearch because the queries are text-search style (e.g. 'cricket' returns the clusters for several different matches).
 5. A news clustering service exposes an API over Elasticsearch.
 
@@ -45,7 +45,7 @@ flowchart LR
 
 - Reads must be cheap, so precompute. A periodic job (every 5 to 10 minutes) takes the top candidate entities, enriches each through the news clustering service (image, articles, keywords) and writes the finished trend data to a trends database. The trends API just reads that table. The write path is heavy and background; the read path is optimized.
 
-**Exercise from the course:** draw the full diagram on paper; then pick a news clustering problem on Kaggle and solve it, since clustering is the new part here.
+**Exercise from the source:** draw the full diagram on paper; then pick a news clustering problem on Kaggle and solve it, since clustering is the new part here.
 
 **Interview line:** "Tweets go through Kafka; one branch clusters news links into Elasticsearch, the other cleans tweets, tags entities with NER and counts them per time window; a scorer ranks candidates; a periodic job enriches the top ones and writes them to a precomputed trends table that the API reads."
 
@@ -61,6 +61,13 @@ flowchart LR
 | Why a precomputed trends table? | The read path stays fast; heavy work runs in the background |
 | Why entities, not hashtags? | Many hashtags can refer to one entity, which can be merged and ranked as one |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 31).
+- **Updated:** 2026-12-21.
+
+**Next: [URL shortener](./08-url-shortener.md)**, unique ids at scale.
+
 ---
 
-[Previous](./22-tinder-feed.md) · [Index](../README.md) · [Next](./24-url-shortener.md)
+[Up one level](./README.md) · [Home](../../README.md)

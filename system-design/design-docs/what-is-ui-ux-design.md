@@ -1,5 +1,7 @@
 # What Is UI/UX Design (the visual design pass)?
 
+**You are here:** document 5 of 9 in the [design documents](./README.md#the-sequence). Before: [Wireframe](./what-is-a-wireframe.md). Next: [System design](./what-is-system-design.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after Wireframes are confirmed and before System Design begins.
 
@@ -131,3 +133,9 @@ This is the last stage in product/design language before everything after it shi
 engineering language. It's also the one stage in the sequence that's legitimately optional
 depending on project shape — see above — which is why every other reference doc in this library
 notes its presence without assuming it always runs.
+
+**Next: [System design](./what-is-system-design.md)**, what runs where and talks to what?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

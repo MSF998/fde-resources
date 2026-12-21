@@ -1,5 +1,7 @@
 # What Is a PRD (Product Requirements Document)?
 
+**You are here:** document 2 of 9 in the [design documents](./README.md#the-sequence). Before: [BRD](./what-is-a-brd.md). Next: [User flow](./what-is-a-user-flow.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after the BRD is confirmed.
 
@@ -139,3 +141,9 @@ The PRD is the last stage that's still product-language, not engineering-languag
 from User Flows onward starts translating these acceptance criteria into diagrams, screens, and
 eventually data models and API contracts — so vagueness left unresolved here compounds at every
 later stage.
+
+**Next: [User flow](./what-is-a-user-flow.md)**, what does the user see and decide?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

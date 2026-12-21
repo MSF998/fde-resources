@@ -1,5 +1,7 @@
 # What Is System Design?
 
+**You are here:** document 6 of 9 in the [design documents](./README.md#the-sequence). Before: [UI/UX design](./what-is-ui-ux-design.md). Next: [HLD](./what-is-hld.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after Wireframes are confirmed.
 
@@ -46,7 +48,7 @@ response bodies), that's LLD.
 - **Ground the stack choice in who owns the code, not just what's conventional.** The "standard"
   industry stack isn't automatically right for a solo project — if you're the one who has to read,
   debug, and extend this code, a stack you can actually reason about beats one that's merely
-  popular. This is the same principle as [what-is-a-prd.md](./what-is-a-prd.md)'s ownership
+  popular. This is the same principle as the PRD's ownership
   guidance, applied to technology choices.
 
 - **Diagram the architecture, don't just describe it in prose.** A flowchart showing components
@@ -152,3 +154,9 @@ sit *after* HLD and *before* LLD, not at the very end: LLD's concrete API contra
 models should be written against a settled NFR/guardrail spec, not the reverse — getting this
 order backwards means LLD gets built without a spec to follow, then NFRs retroactively second-
 guess it.
+
+**Next: [HLD](./what-is-hld.md)**, how does each component work?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

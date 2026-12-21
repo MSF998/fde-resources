@@ -3,7 +3,7 @@
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
 **Needed for:** [PR #24](./multi-agent-governance.md) (multi-agent governance), [PR #38](../evals/guardrails-for-coding-loops.md) (guardrails for multi-agent coding)
-**Read first:** [Several agents: orchestrators, critics and deadlock](./multi-agent-systems.md), [Leader election](../../system-design/arpit-bhayani-for-beginners/03-caching-and-communication.md#13-leader-election-client-server-model-http-and-websockets)
+**Read first:** [Several agents: orchestrators, critics and deadlock](./multi-agent-systems.md), [Leader election](../../system-design/09-availability-and-resilience.md#4-leader-election)
 
 *Question this note answers: what are collective-action failures, Bayesian updating, consensus and personas, in the plain sense [PR #24](./multi-agent-governance.md) and [PR #38](../evals/guardrails-for-coding-loops.md) use them?*
 

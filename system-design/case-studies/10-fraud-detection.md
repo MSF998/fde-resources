@@ -1,6 +1,6 @@
-# 26. Case study: fraud detection system
+# Case study: Fraud detection
 
-Source: lesson 34 (designing a fraud detection system).
+**You are here:** case study 10 of 12 in the [system design path](../README.md#the-path). Before: [Pastebin and Gists](./09-pastebin.md). Next: [Recommendation engine](./11-recommendation-engine.md).
 
 **Diagram: Fraud detection**
 
@@ -24,7 +24,7 @@ flowchart TD
 
 **Reuse:** train offline, serve from memory online.
 
-**Problem:** before a bank transfer completes, check if it's fraudulent. If suspicious, notify or call the customer (for large amounts, support confirms by phone; for small ones, an SMS); the transfer proceeds only when confirmed. Lesson goal: see where big data tools fit and what problem they solve.
+**Problem:** before a bank transfer completes, check if it's fraudulent. If suspicious, notify or call the customer (for large amounts, support confirms by phone; for small ones, an SMS); the transfer proceeds only when confirmed. Goal: see where big data tools fit and what problem they solve.
 
 **Transaction path**
 
@@ -48,7 +48,7 @@ flowchart TD
 
 **Note:** real banks may use deep learning; the algorithm changes, but the architecture (labels from support, batch training on big data tools, model stored on S3, in-memory serving behind a synchronous API with a latency budget) stays much the same.
 
-**Exercise from the course:** write a small Spark job (in PySpark) that extracts database data into multiple JSON files on local disk; learn how random forest classifies; explore Spark with MLlib for training.
+**Exercise from the source:** write a small Spark job (in PySpark) that extracts database data into multiple JSON files on local disk; learn how random forest classifies; explore Spark with MLlib for training.
 
 **Interview line:** "The transaction API calls a fraud service synchronously within a 200 ms budget; the service holds a random forest in memory loaded from S3. Training runs offline in Spark and MLlib on data joined from the transactions and customer support databases, with labels from support tickets, and writes the model back to S3."
 
@@ -65,6 +65,13 @@ flowchart TD
 | Why S3 in the middle? | A central store for training data and models that all jobs and servers share |
 | Does an inserted transaction row mean money moved? | No, only status done does |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 34).
+- **Updated:** 2026-12-21.
+
+**Next: [Recommendation engine](./11-recommendation-engine.md)**, clustering and precomputed lists.
+
 ---
 
-[Previous](./25-pastebin.md) · [Index](../README.md) · [Next](./27-recommendation-engine.md)
+[Up one level](./README.md) · [Home](../../README.md)

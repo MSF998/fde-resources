@@ -1,6 +1,6 @@
-# 22. Case study: Tinder-style feed
+# Case study: Tinder-style feed
 
-Source: lesson 30 (designing a Tinder feed).
+**You are here:** case study 6 of 12 in the [system design path](../README.md#the-path). Before: [Real-time abuse masker](./05-abuse-masker.md). Next: [Twitter trends](./07-twitter-trends.md).
 
 **Diagram: Tinder-style feed**
 
@@ -20,7 +20,7 @@ flowchart LR
 
 **Reuse:** one record per feed item, never one ever-growing list.
 
-**Problem:** show each user a feed of nearby profiles with common interests; support swipe left (no) and right (yes); never show a profile the user has already swiped; create a match when both swipe right. Lesson goals: geospatial data and efficiency at scale.
+**Problem:** show each user a feed of nearby profiles with common interests; support swipe left (no) and right (yes); never show a profile the user has already swiped; create a match when both swipe right. Goals: geospatial data and efficiency at scale.
 
 **Feed criteria:** proximity first, then common interests (without either, users just swipe left).
 
@@ -59,7 +59,7 @@ flowchart LR
 - Indexing the feed on candidate id would be wasteful. Use a Bloom filter per user in Redis (say about 10 KB each) that records every swiped profile. The generator checks it before adding a candidate to the feed, and updates it on every swipe.
 - Cost: false positives mean a few unseen people are skipped, which is fine among a million candidates.
 
-**Exercise from the course:** play with Redis Bloom filters and Redis geospatial radius queries (e.g. all users in a 5 km radius).
+**Exercise from the source:** play with Redis Bloom filters and Redis geospatial radius queries (e.g. all users in a 5 km radius).
 
 **Interview line:** "Proximity comes from Redis geo queries on current locations; profiles from a NoSQL store filled by enrichers after social login; a feed generator writes per-user feed items (user id partition key, created-at sort key) to DynamoDB; swipes are an attribute on the feed item; and a per-user Redis Bloom filter prevents repeats."
 
@@ -76,6 +76,13 @@ flowchart LR
 | How to avoid repeats? | A per-user Redis Bloom filter checked by the generator |
 | When is the next feed fetched? | The client asks when it's nearly out of profiles |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 30).
+- **Updated:** 2026-12-21.
+
+**Next: [Twitter trends](./07-twitter-trends.md)**, stream pipelines and precomputing.
+
 ---
 
-[Previous](./21-abuse-masker.md) · [Index](../README.md) · [Next](./23-twitter-trends.md)
+[Up one level](./README.md) · [Home](../../README.md)

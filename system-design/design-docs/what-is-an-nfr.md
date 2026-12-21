@@ -1,5 +1,7 @@
 # What Is an NFR (Non-Functional Requirement)?
 
+**You are here:** document 8 of 9 in the [design documents](./README.md#the-sequence). Before: [HLD](./what-is-hld.md). Next: [LLD](./what-is-an-lld.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after HLD is confirmed.
 
@@ -148,3 +150,9 @@ NFRs sit *after* HLD and *before* LLD, not at the end of the sequence — LLD's 
 and API contracts should be written against a settled spec, not the reverse. Placing NFRs last
 means LLD gets built without a spec to follow, and NFRs end up retroactively second-guessing
 implementation decisions instead of driving them.
+
+**Next: [LLD](./what-is-an-lld.md)**, what exactly do the data and contracts look like?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

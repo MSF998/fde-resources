@@ -1,6 +1,6 @@
-# 27. Case study: recommendation engine
+# Case study: Recommendation engine
 
-Source: lesson 35 (designing a recommendation engine). The running example is Amazon product recommendations.
+**You are here:** case study 11 of 12 in the [system design path](../README.md#the-path). Before: [Fraud detection](./10-fraud-detection.md). Next: [Web crawler](./12-web-crawler.md).
 
 **Diagram: Recommendation engine**
 
@@ -46,7 +46,7 @@ flowchart LR
 - Recommendations are expensive to compute, so a recommendation generator runs continuously (reading from the graph database) and writes a precomputed list per user into a key-value recommendation database. The recommendation API just reads it, so the home page shows 10 instantly.
 - When the list is exhausted, the front end sends an event (Kafka) that makes the generator produce more asynchronously.
 
-**Exercise from the course:** draw the whole architecture on paper; learn clustering (solve a Kaggle clustering problem) and collaborative filtering (a Kaggle problem); set up Neo4j locally with random users and orders and write the query 'items I haven't bought but my similar users have'.
+**Exercise from the source:** draw the whole architecture on paper; learn clustering (solve a Kaggle clustering problem) and collaborative filtering (a Kaggle problem); set up Neo4j locally with random users and orders and write the query 'items I haven't bought but my similar users have'.
 
 **Interview line:** "I blend content filtering (clustered items) with collaborative filtering (clustered users plus a graph query for what similar users bought that I haven't). Spark and MLlib build the clusters from data on S3; a generator precomputes ranked recommendations per user into a key-value store, so serving is a lookup."
 
@@ -63,6 +63,13 @@ flowchart LR
 | Why precompute recommendations? | On-the-fly computation is too expensive and slow |
 | When are more generated? | When the front end signals the list is exhausted |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 35).
+- **Updated:** 2026-12-21.
+
+**Next: [Web crawler](./12-web-crawler.md)**, everything together.
+
 ---
 
-[Previous](./26-fraud-detection.md) · [Index](../README.md) · [Next](./28-web-crawler.md)
+[Up one level](./README.md) · [Home](../../README.md)

@@ -1,10 +1,18 @@
 # How to approach system design
 
-From Arpit Bhayani, System Design for Beginners.
+What system design is, the steps to follow, and the test for when a design is good enough.
 
-## 1. What system design is and how to approach it
+**You are here:** stage 1 of 10 in the [system design path](./README.md#the-path). Next: [Networking, HTTP and services](./02-networking-and-http.md).
 
-Source: lessons 1 to 3 (course introduction, what is system design, how to approach system design). The course has 36 lessons.
+```mermaid
+flowchart LR
+    R[Requirements and scale] --> C[Components]
+    C --> D[Decide for each:<br/>storage, scaling, async, communication]
+    D --> T[Test: failures and bottlenecks]
+    T -->|gap found| C
+```
+
+## 1. What it is and how to start
 
 **Diagram: The process**
 
@@ -42,22 +50,41 @@ flowchart TD
 
 **Interview line:** "I start by pinning down the requirements and scale, split the system into components, and for each one decide storage, scaling and fault tolerance, async processing and communication. I only add a box when I can state its responsibility."
 
-**Quick Q&A**
 
-| Question | Answer |
+
+## 2. Two ways to build a system
+
+**Two ways to build any system.** Neither is a hard rule.
+
+| Approach | How it works | Use when |
+| --- | --- | --- |
+| Spiral | Pick the core of the system (often the database schema, or the communication layer such as WebSockets for a messaging app) and build components around it as needed | The system is familiar and you know what it needs |
+| Incremental | Start with the simplest architecture (user, load balancer, API server, database), see how each part behaves under load, find the bottleneck, re-architect, repeat | The situation is ambiguous; typical for startups |
+
+**Choose technology from the core property and access pattern, not from habit.**
+
+- Ask what the component needs (key-value access, expiry, ordering, strong consistency), then pick any tool that provides it.
+- "I only use Redis" or "I only use DynamoDB" is rigidity. If your company is not on AWS you cannot use DynamoDB, and you still have to build the system.
+- Sometimes a relational database is enough where people reach for Cassandra. Know the properties first.
+
+**Document every option you considered and why you chose one.** If someone asks "did you think of this?", you should already have an answer. Every decision is a trade-off, so ask "can I do better here?" at every step.
+
+**Interview line:** "I start from the access pattern and the properties I need, pick the simplest design that gives them, and note the alternatives and the trade-off I took."
+
+## 3. The six building decisions
+
+Every system comes down to six decisions. The pages that follow cover them.
+
+| Decision | Where on this path |
 | --- | --- |
-| First step in a design question? | Understand the problem and its constraints (scale, core features) |
-| Why avoid designing for more scale than asked? | Over-engineering and losing focus |
-| Four decisions per component? | Storage, scaling and fault tolerance, async processing, communication |
-| Top down or bottom up? | Top down for a broad product, bottom up for a narrow problem |
-| When do you skip a box on the diagram? | When you can't state its responsibility yet |
-| Why pre-generate a feed asynchronously? | Building it at request time would make the app slow to load |
+| Database | Stages 4 and 5 |
+| Caching | Stage 6 |
+| Scaling | Stages 3 and 5 |
+| Delegation (async work) | Stage 7 |
+| Concurrency | Only the basics, in stage 4 (transactions and isolation) |
+| Communication | Stages 2 and 8 |
 
-**Course practice note:** the instructor recommends doing the exercise at the end of each video and revising, since each lesson is dense.
-
-## 2. How to tell you have built a good system
-
-Source: lesson 4 (how do you evaluate that you have built a good system).
+## 4. How to tell you have built a good system
 
 **Diagram: A starting picture**
 
@@ -117,16 +144,7 @@ Components may share a database. What must not overlap is the job each one does.
 
 **Interview line:** "I check that the system is split into components with non-overlapping responsibilities, that storage, scaling, async work and communication are decided for each, and that each one is scalable, fault tolerant and available with no single point of failure."
 
-**Quick Q&A**
-
-| Question | Answer |
-| --- | --- |
-| How do you know a design is good? | Clear components, exclusive responsibilities, technical details decided, each scalable, fault tolerant and available |
-| Why should responsibilities not overlap? | It shows each box exists for a reason and keeps the parts independent |
-| Generator vs aggregator? | The generator collects candidates, the aggregator picks and builds the final feed |
-| What is a single point of failure? | A component whose failure takes the whole system down |
-
-## Design worksheet
+## 5. Design worksheet
 
 Copy this for your own design.
 
@@ -149,11 +167,29 @@ Single points of failure:
 Trade-offs I chose, and why:
 ```
 
-```mermaid
-flowchart LR
-    Client --> Server --> Database[(Database)]
-```
+## 6. Quick Q&A
+
+| Question | Answer |
+| --- | --- |
+| First step in a design question? | Understand the problem and its constraints (scale, core features) |
+| Why avoid designing for more scale than asked? | Over-engineering and losing focus |
+| Four decisions per component? | Storage, scaling and fault tolerance, async processing, communication |
+| Top down or bottom up? | Top down for a broad product, bottom up for a narrow problem |
+| When do you skip a box on the diagram? | When you can't state its responsibility yet |
+| Why pre-generate a feed asynchronously? | Building it at request time would make the app slow to load |
+| How do you know a design is good? | Clear components, exclusive responsibilities, technical details decided, each scalable, fault tolerant and available |
+| Why should responsibilities not overlap? | It shows each box exists for a reason and keeps the parts independent |
+| Generator vs aggregator? | The generator collects candidates, the aggregator picks and builds the final feed |
+| What is a single point of failure? | A component whose failure takes the whole system down |
+
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lessons 1 to 4) and Arpit Bhayani, System Design Masterclass (session 1).
+- **Updated:** 2026-12-21.
+- **Added by me:** the table that maps the six decisions to the pages.
+
+**Next: [Networking, HTTP and services](./02-networking-and-http.md)**, how does a request get there and back?
 
 ---
 
-[Index](./README.md) · [Next](./02-databases.md)
+[Up one level](./README.md) · [Home](../README.md)

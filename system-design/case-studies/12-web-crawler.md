@@ -1,6 +1,6 @@
-# 28. Case study: web crawler
+# Case study: Web crawler
 
-Source: lesson 36 (designing a web crawler). Approach: work backwards from the output, one small problem at a time.
+**You are here:** case study 12 of 12 in the [system design path](../README.md#the-path). Before: [Recommendation engine](./11-recommendation-engine.md). Next: the design documents.
 
 **Diagram: Web crawler**
 
@@ -24,7 +24,7 @@ flowchart LR
 
 - Estimate: 1 billion pages with 32-byte ids, 1 million unique words, each word in about 1 percent of pages (10 million documents): 1 million words x 10 million ids x 32 bytes is about 320 TB (the key size of about 8 bytes is negligible). One node can't hold that, so use a distributed persistent key-value store such as DynamoDB.
 - Space optimizations: compress rarely used lists (costs CPU to decompress); or a champion list, keeping only the top or most important documents per word (e.g. 1 million of 10 million).
-- A search engine reads this index and applies relevance on top.
+- DynamoDB limits an item to 400 KB, so a list of millions of ids cannot be one item: split each word across many items (word as partition key, document id as sort key). A search engine reads this index and applies relevance on top.
 
 **2. Filling the index**
 
@@ -51,11 +51,11 @@ flowchart LR
 
 **8. Duplicate content:** about 28 percent of the web is duplicate. Hash each page's content and skip pages whose hash is already stored (string comparison is too slow). A trade-off: hash collisions may skip genuinely new pages. It's optional.
 
-**9. Which crawler owns which domain:** use consistent hashing. Hash the domain onto the ring; the crawler group at the next position clockwise owns it. Benefits: one group handles all of a domain (resolves DNS once and caches it, no overlap between crawlers), and if a group fails its domains move to neighbors. In the design there are several queues, one per crawler group; the scheduler or re-index request uses the ring to pick the queue. (The lesson mentions a ring of 2^120 slots; typical rings use 2^128 or 2^32, which doesn't change the idea.)
+**9. Which crawler owns which domain:** use consistent hashing. Hash the domain onto the ring; the crawler group at the next position clockwise owns it. Benefits: one group handles all of a domain (resolves DNS once and caches it, no overlap between crawlers), and if a group fails its domains move to neighbors. In the design there are several queues, one per crawler group; the scheduler or re-index request uses the ring to pick the queue. (The source mentions a ring of 2^120 slots; typical rings use 2^128 or 2^32, which doesn't change the idea.)
 
 **End-to-end flow:** queue message, crawler, local disk, daemon zips and uploads to S3, Spark parses and tokenizes, inverted index in DynamoDB; with the URL database, domain configuration and optional Bloom filter deciding what to crawl.
 
-**Exercise from the course:** write a small Scrapy crawler and ingest into Elasticsearch (learn how inverted indexes power search); skip a page crawled within the last minute; implement consistent hashing; run five crawler processes that never overlap using it.
+**Exercise from the source:** write a small Scrapy crawler and ingest into Elasticsearch (learn how inverted indexes power search); skip a page crawled within the last minute; implement consistent hashing; run five crawler processes that never overlap using it.
 
 **Interview line:** "I work backwards: a DynamoDB inverted index (about 320 TB), filled by Spark from time-partitioned zip batches on S3; crawlers write locally and a daemon batches uploads; a URL and domain database enforces cool-downs; consistent hashing assigns each domain to one crawler group, fed by a scheduler and a re-index queue."
 
@@ -74,6 +74,15 @@ flowchart LR
 | What is a champion list? | Keep only the most important documents per word to save space |
 | What triggers a crawl? | Messages from the scheduler or user re-index requests |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 36).
+- **Updated:** 2026-12-21.
+- **Added by me:** the DynamoDB item size limit.
+- **Not verified:** the figure that about 28 percent of the web is duplicate.
+
+**Next: [What is a BRD](../design-docs/what-is-a-brd.md)**, the start of the documents you write before building.
+
 ---
 
-[Previous](./27-recommendation-engine.md) · [Index](../README.md)
+[Up one level](./README.md) · [Home](../../README.md)

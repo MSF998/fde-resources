@@ -2,6 +2,8 @@
 
 The documents to write before building a project, in order. Each one narrows the scope and adds detail to the one before. Each guide explains the purpose, the sections, common mistakes and gives a blank template.
 
+**Start here: [What is a BRD](./what-is-a-brd.md)**, then follow the Next link on each page.
+
 ## The sequence
 
 ```mermaid
@@ -49,3 +51,7 @@ The build roadmap comes after the LLD and has no guide here yet.
 - If a later stage exposes a gap, go back and amend the earlier document.
 - NFRs come after the HLD and before the LLD, so the data models are written against settled rules.
 - UI/UX design can be skipped on a small solo project, with a light visual pass after it works end to end.
+
+---
+
+[Up one level](../README.md) · [Home](../../README.md)

@@ -1,5 +1,7 @@
 # What Is an LLD (Low-Level Design)?
 
+**You are here:** document 9 of 9 in the [design documents](./README.md#the-sequence). Before: [NFR](./what-is-an-nfr.md). This is the last one.
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after NFRs & Guardrail Spec is confirmed.
 
@@ -127,3 +129,9 @@ implementation, not deciding what the product does or how it's shaped. That's ex
 "Open Questions" section should be nearly empty: if it isn't, something that should have been
 settled by now is still unsettled, and the Build Roadmap will inherit a gap it isn't built to
 close.
+
+**You have reached the end of the system design path.** For LLM products, carry on with [AI system design](../../ai-engineering/ai-system-design.md).
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

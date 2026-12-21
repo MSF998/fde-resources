@@ -1,6 +1,6 @@
-# 25. Case study: Pastebin / GitHub Gists
+# Case study: Pastebin and Gists
 
-Source: lesson 33 (designing GitHub Gists and Pastebin).
+**You are here:** case study 9 of 12 in the [system design path](../README.md#the-path). Before: [URL shortener](./08-url-shortener.md). Next: [Fraud detection](./10-fraud-detection.md).
 
 **Diagram: Pastebin / Gists**
 
@@ -16,7 +16,7 @@ flowchart LR
 
 **Reuse:** derive the file path instead of storing it, and skip a cache when reads are rare.
 
-**Requirements:** store a text file (up to 10 MB) and share it by URL, public or secret (anyone with the link can open it; secret means it isn't listed on the owner's profile); optional expiry with automatic deletion; unique URLs; only the owner can edit. Lesson goals: don't store what you can derive, and design cost-effectively instead of reflexively adding a cache.
+**Requirements:** store a text file (up to 10 MB) and share it by URL, public or secret (anyone with the link can open it; secret means it isn't listed on the owner's profile); optional expiry with automatic deletion; unique URLs; only the owner can edit. Goals: don't store what you can derive, and design cost-effectively instead of reflexively adding a cache.
 
 **Storage decision by numbers**
 
@@ -46,7 +46,7 @@ flowchart LR
 
 **Analytics:** on each access the API server extracts request header data (IP, location, OS, user agent), pushes an event to Kafka; consumers write to Elasticsearch; dashboards via Kibana or Grafana, and internal teams can use the same store. Only recent data stays in Elasticsearch; an archiver job moves anything older than six months to S3 to keep the cluster small and cheap.
 
-**Exercise from the course:** capture request data into Elasticsearch and build dashboards in Kibana or Grafana (write aggregation queries); write a cleanup job and compare deleting 1 million rows one at a time against batches of 100, 1,000 and 10,000.
+**Exercise from the source:** capture request data into Elasticsearch and build dashboards in Kibana or Grafana (write aggregation queries); write a cleanup job and compare deleting 1 million rows one at a time against batches of 100, 1,000 and 10,000.
 
 **Interview line:** "The file goes in S3 and the metadata row in a relational database; I derive the S3 path from owner and UUID rather than storing it, check expiry on every read, run a daily cleanup job that hard-deletes expired files, and skip a cache because the reads are rare. Analytics goes through Kafka to Elasticsearch, with six-month-old data archived to S3."
 
@@ -63,6 +63,13 @@ flowchart LR
 | Why archive old analytics to S3? | Keeps the Elasticsearch cluster small and cheaper |
 | Why batch deletes? | Far faster than deleting rows one by one |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 33).
+- **Updated:** 2026-12-21.
+
+**Next: [Fraud detection](./10-fraud-detection.md)**, online serving, offline training.
+
 ---
 
-[Previous](./24-url-shortener.md) · [Index](../README.md) · [Next](./26-fraud-detection.md)
+[Up one level](./README.md) · [Home](../../README.md)

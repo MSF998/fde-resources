@@ -1,6 +1,6 @@
-# 20. Case study: notification service
+# Case study: Notification service
 
-Source: lesson 28 (designing and scaling notifications).
+**You are here:** case study 4 of 12 in the [system design path](../README.md#the-path). Before: [API rate limiter](./03-rate-limiter.md). Next: [Real-time abuse masker](./05-abuse-masker.md).
 
 **Diagram: Notification service**
 
@@ -32,7 +32,7 @@ flowchart LR
 5. Priorities: a marketing blast to 100 million users would delay an appointment reminder in a single queue (starvation). Use several queues with workers per priority: P1 for transactional (payments, appointment reminders), P2 default, P3 for marketing. More priority levels can be added.
 6. Deduplication: if the iterator crashes after 500,000 messages and restarts, users get the same marketing message twice. This matters for marketing, not for transactional messages (two order-placed notices are tolerable). Keep a notification tracker recording that a user got a given campaign:
    - Key-value entries of user id plus campaign id: 8 bytes each. For 100 million users and 5 campaigns that is about 4 GB.
-   - Better: a Bloom filter per campaign in Redis. Workers add the user id after sending; the iterator checks before enqueuing and skips when the filter says yes. A false positive means a user might miss a marketing push (the lesson says dropping around 5 percent of a campaign is acceptable), which trades a little correctness for much less memory (megabytes instead of gigabytes).
+   - Better: a Bloom filter per campaign in Redis. Workers add the user id after sending; the iterator checks before enqueuing and skips when the filter says yes. A false positive means a user might miss a marketing push (the source says dropping around 5 percent of a campaign is acceptable), which trades a little correctness for much less memory (megabytes instead of gigabytes).
    - Check at the iterator, before enqueuing, so duplicates are never queued.
 
 **Scalability recap:** stateless API servers; managed queues; small meta database; iterators reading from replicas; sharded Redis for Bloom filters; workers added per queue as needed.
@@ -51,6 +51,13 @@ flowchart LR
 | Why a Bloom filter for the tracker? | Megabytes instead of gigabytes; false positives are acceptable for marketing |
 | Why read users from a replica? | Not to load the production users database |
 
+## Notes
+
+- **Source:** Arpit Bhayani, System Design for Beginners (lesson 28).
+- **Updated:** 2026-12-21.
+
+**Next: [Real-time abuse masker](./05-abuse-masker.md)**, keeping work in memory.
+
 ---
 
-[Previous](./19-rate-limiter.md) · [Index](../README.md) · [Next](./21-abuse-masker.md)
+[Up one level](./README.md) · [Home](../../README.md)

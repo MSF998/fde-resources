@@ -1,20 +1,37 @@
 # System Design
 
-- [Zero To Mastery, part 1](./zero-to-mastery/) — requests, scaling, caching, queues, networking, CAP
-- [Arpit Bhayani, System Design for Beginners](./arpit-bhayani-for-beginners/) — building blocks and case studies
-- [Arpit Bhayani, System Design Masterclass](./arpit-bhayani-masterclass/) — the cohort course, one session at a time
-- [Design documents](./design-docs/) — the design pipeline, one file per stage:
-  1. [BRD](./design-docs/what-is-a-brd.md)
-  2. [PRD](./design-docs/what-is-a-prd.md)
-  3. [User flow](./design-docs/what-is-a-user-flow.md)
-  4. [Wireframe](./design-docs/what-is-a-wireframe.md)
-  5. [UI/UX design](./design-docs/what-is-ui-ux-design.md)
-  6. [System design](./design-docs/what-is-system-design.md)
-  7. [HLD](./design-docs/what-is-hld.md)
-  8. [NFR](./design-docs/what-is-an-nfr.md)
-  9. [LLD](./design-docs/what-is-an-lld.md)
+One path from first principles to worked designs, merged from three courses by topic. Every page ends with a **Next** link.
 
-Worked system designs for LLM products are in the [Applied AI cohort](../ai-engineering/applied-ai-cohort.md) notes.
+**Start here: [How to approach system design](./01-how-to-approach.md)**
+
+## The path
+
+```mermaid
+flowchart TD
+    subgraph Core
+        A[1 Approach] --> B[2 Networking] --> C[3 Scaling servers] --> D[4 Databases] --> E[5 Scaling databases]
+        E --> F[6 Caching] --> G[7 Queues and streams] --> H[8 Live updates] --> I[9 Resilience] --> J[10 Storage and data]
+    end
+    J --> K[12 case studies]
+    K --> L[9 design documents]
+```
+
+| Stage | Question it answers | Open | Done when you can |
+| --- | --- | --- | --- |
+| 1 | What do I do with a design question? | [How to approach system design](./01-how-to-approach.md) | Run the steps on any product and say when the design is good enough |
+| 2 | How does a request get there and back? | [Networking, HTTP and services](./02-networking-and-http.md) | Trace a request from typing a name to the response |
+| 3 | One server is not enough. What now? | [Scaling servers and load balancing](./03-scaling-and-load-balancing.md) | Scale the API tier without a single point of failure |
+| 4 | Where does the data live, and what does it promise? | [Databases](./04-databases.md) | Choose a database and defend it |
+| 5 | What when the database is the bottleneck? | [Scaling databases](./05-scaling-databases.md) | Choose between replicas, sharding and consistent hashing |
+| 6 | How do I avoid doing the same work twice? | [Caching](./06-caching.md) | Place a cache and say what staleness it costs |
+| 7 | What need not happen inside the request? | [Queues, streams and background work](./07-queues-and-streams.md) | Pick a queue, a stream or pub/sub |
+| 8 | How does the client hear about changes? | [Live updates: polling, SSE and WebSockets](./08-live-updates.md) | Pick the lightest pattern that works |
+| 9 | What happens when something breaks? | [Availability and resilience](./09-availability-and-resilience.md) | Stop one failure from becoming an outage |
+| 10 | What about files, huge sets and huge jobs? | [Blob storage, Bloom filters and big data](./10-storage-and-data-structures.md) | Name the right tool for each |
+| Cases | Can I put it together? | [Case studies](./case-studies/) | Design one unseen product in 40 minutes |
+| Documents | What do I write before building? | [Design documents](./design-docs/) | Take an idea from BRD to LLD |
+
+Revising: [interview Q&A](./interview-qa.md). Designing with a model in the loop: [AI system design](../ai-engineering/ai-system-design.md).
 
 ---
 

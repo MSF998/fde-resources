@@ -1,5 +1,7 @@
 # What Is a BRD (Business Requirements Document)?
 
+**You are here:** document 1 of 9 in the [design documents](./README.md#the-sequence). Next: [PRD](./what-is-a-prd.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch.
 
@@ -148,3 +150,9 @@ Spec → LLD → Build Roadmap**
 Each stage narrows scope and increases concreteness. Skipping BRD and starting at PRD is common
 for small projects — but for anything where "why" isn't obvious, writing the BRD first prevents
 downstream rework.
+
+**Next: [PRD](./what-is-a-prd.md)**, what exactly are we building?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

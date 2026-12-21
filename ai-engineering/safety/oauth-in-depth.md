@@ -3,7 +3,7 @@
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
 **Needed for:** [PR #40](./state-of-mcp-security.md) (state of MCP security), [PR #42](./mcp-oauth-across-clients.md) (MCP OAuth across clients), [PR #44](./layered-agent-security.md) (layered agent security), [PR #52](../cloud/self-hosted-managed-agents.md) (self-hosted Managed Agents)
-**Read first:** [MCP: authorisation](../tools-and-mcp/model-context-protocol/notes.md#authorisation), [Agent Core Identity](../cloud/amazon-bedrock/agent-core-identity.md), [ZTM Part 1: access token flow](../../system-design/zero-to-mastery/part-1-notes.md#access-token-flow-between-services), [Network basics for security](./network-basics-for-security.md)
+**Read first:** [MCP: authorisation](../tools-and-mcp/model-context-protocol/notes.md#authorisation), [Agent Core Identity](../cloud/amazon-bedrock/agent-core-identity.md), [System design: services and access tokens](../../system-design/02-networking-and-http.md#6-services-and-access-tokens), [Network basics for security](./network-basics-for-security.md)
 
 *Question this note answers: what actually happens between "Connect" in an MCP client and a tool call that the server trusts, and which checks do servers forget?*
 

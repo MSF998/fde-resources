@@ -1,5 +1,7 @@
 # What Is a User Flow / Flowchart?
 
+**You are here:** document 3 of 9 in the [design documents](./README.md#the-sequence). Before: [PRD](./what-is-a-prd.md). Next: [Wireframe](./what-is-a-wireframe.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after the PRD is confirmed.
 
@@ -123,3 +125,9 @@ User flows are the bridge between requirements (PRD) and visuals (Wireframes) �
 what order" before Wireframes answer "what does it look like." Skipping this stage tends to
 produce wireframes that look fine individually but don't connect into a coherent journey when
 someone actually tries to use the product end-to-end.
+
+**Next: [Wireframe](./what-is-a-wireframe.md)**, what is on each screen?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

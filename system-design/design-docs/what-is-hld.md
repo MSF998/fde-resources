@@ -1,5 +1,7 @@
 # What Is an HLD (High-Level Design)?
 
+**You are here:** document 7 of 9 in the [design documents](./README.md#the-sequence). Before: [System design](./what-is-system-design.md). Next: [NFR](./what-is-an-nfr.md).
+
 A reusable reference — not tied to any one project. Use this whenever starting a new project's
 design docs from scratch, right after System Design is confirmed.
 
@@ -139,3 +141,9 @@ HLD is the last stage before exact values take over. Everything through HLD is s
 the documents shift to *exact, testable values* (thresholds, schemas, response bodies) — which is
 why HLD deliberately names patterns without filling in the numbers: filling them in here would
 mean guessing at what the next stage should be deciding deliberately.
+
+**Next: [NFR](./what-is-an-nfr.md)**, how well, and under what limits?
+
+---
+
+[Up one level](./README.md) · [Home](../../README.md)

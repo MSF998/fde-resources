@@ -1,6 +1,6 @@
 # How to approach AI system design
 
-A guide for design interviews and real builds. It keeps the shape of [the general approach](../system-design/arpit-bhayani-for-beginners/01-approach.md#1-what-system-design-is-and-how-to-approach-it) (requirements, components, decisions per component, then check the design) and adds what changes when a model sits inside the system.
+A guide for design interviews and real builds. It keeps the shape of [the general approach](../system-design/01-how-to-approach.md#1-what-it-is-and-how-to-start) (requirements, components, decisions per component, then check the design) and adds what changes when a model sits inside the system.
 
 ## What is different about AI systems
 
