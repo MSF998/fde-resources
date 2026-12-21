@@ -60,6 +60,9 @@ Anthropic's usage fields map straight onto it: `input_tokens` is only the uncach
 | gemini-3.1-pro-preview | $2.00 ($4.00 over 200K) | $0.20 | $12.00 ($18.00 over 200K) | $4.50 per MTok per hour |
 | gemini-3.5-flash | $1.50 | $0.15 | $9.00 | $1.00 per MTok per hour |
 | gemini-3.1-flash-lite | $0.25 | $0.025 | $1.50 | $1.00 per MTok per hour |
+| Gemini Helium (from 18 Dec 2026, 1M-token context) | $1.50 | not yet listed | $7.50 | not yet listed |
+
+Gemini Helium's two prices come from Google's launch post of 18 December 2026, not the price list: the price list I read did not show it yet, and the post gives no cache, batch or long-prompt rates and no model ID. Google calls it a fast model for high-volume work. Same input price as gemini-3.5-flash, but output is $7.50 against $9.00, so output-heavy calls get cheaper.
 
 Three pricing shapes to notice:
 
@@ -140,6 +143,7 @@ All read on 21 December 2026.
 - [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), Claude Platform docs (minimum lengths, usage fields)
 - [Pricing](https://developers.openai.com/api/docs/pricing), OpenAI API docs, and the [gpt-6.2-sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 - [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing), Google AI for Developers
+- [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), Google, 18 December 2026 (Helium prices and context window)
 - [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/), and the AWS Price List API offer files for AmazonBedrock and AmazonBedrockFoundationModels, us-east-1, published 11 and 18 December 2026
 
 ---

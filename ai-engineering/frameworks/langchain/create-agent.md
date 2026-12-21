@@ -84,8 +84,9 @@ Middleware is code that runs around the model and tool calls.
 | Retry a flaky call | `ModelRetryMiddleware`, `ToolRetryMiddleware` |
 | Ask a person first | `HumanInTheLoopMiddleware` (needs a checkpointer) |
 | Keep history short | `SummarizationMiddleware` |
-| Switch model on failure | `ModelFallbackMiddleware` |
+| Switch model on failure | `ModelFallbackMiddleware` (`fallback_on` picks which errors switch) |
 | Hide personal data | `PIIMiddleware` |
+| Give the agent many tools without sending every schema | `ToolSearchMiddleware` (beta, LangChain 1.6+) |
 
 ```python
 from langchain.agents.middleware import (
@@ -111,6 +112,34 @@ Set a limit yourself. The built-in recursion limit is very high.
 
 Retry only tools that are safe to run twice. Stage 5 explains how to make a write safe.
 
+### Tool search and narrower fallback (LangChain 1.6)
+
+**`ToolSearchMiddleware`** hides searchable tools from the model and gives it a `tool_search` tool instead. The model searches the catalog (BM25 keyword search by default, or an embedding retriever) and only the tools it finds are loaded, then stay loaded for the thread. Useful when an agent has dozens of tools, such as many MCP servers, and sending every schema each call wastes tokens and confuses tool choice. `loading="native"` hands the search to Anthropic's or OpenAI's server-side tool search instead. It is marked beta: the retriever signature may change.
+
+```python
+from langchain.agents.middleware import ToolSearchMiddleware
+
+agent = create_agent(
+    "openai:gpt-5.4-mini",
+    tools=all_servicenow_tools,               # say, 60 tools
+    middleware=[ToolSearchMiddleware(searchable_tools=all_servicenow_tools)],
+)
+```
+
+Hiding a tool is not access control. Still check permissions when the tool runs.
+
+**`fallback_on`** on `ModelFallbackMiddleware` says which errors move to the next model. It takes a tuple of exception types or a function that gets the exception and returns `True` to fall back. The default `(Exception,)` falls back on any error, as before. Narrow it so a bad request fails fast instead of being retried on every model:
+
+```python
+from openai import RateLimitError, APITimeoutError
+from langchain.agents.middleware import ModelFallbackMiddleware
+
+ModelFallbackMiddleware(
+    "openai:gpt-6-luna",                             # primary is openai:gpt-5.4-mini
+    fallback_on=(RateLimitError, APITimeoutError),   # a tuple, not a bare class
+)
+```
+
 ## Quick Q&A
 
 | Question | Answer |
@@ -129,6 +158,7 @@ Retry only tools that are safe to run twice. Stage 5 explains how to make a writ
 
 - **Added by me:** this whole page is newer than the class sessions, which wrote the loop by hand and described `create_agent` as giving the least control. Middleware now provides that control.
 - **Updated 2026-12-19:** LangChain 1.7. `create_react_agent` from LangGraph is replaced by `create_agent`.
+- **Updated 2026-12-21:** `ToolSearchMiddleware` and the `fallback_on` option were added in LangChain 1.6.0; both are still in 1.7.0, and tool search is still beta. Checked in the 1.6.0 and 1.7.0 package source.
 - **Docs:** [agents](https://docs.langchain.com/oss/python/langchain/agents), [short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory), [built-in middleware](https://docs.langchain.com/oss/python/langchain/middleware/built-in).
 
 **Next: [Stage 5: Production failure modes](./production-failure-modes.md)** A working agent still breaks under real traffic.
