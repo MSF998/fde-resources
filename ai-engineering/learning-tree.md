@@ -120,7 +120,7 @@ Layer 4 has six steps. LangChain, LangGraph and MCP each have their own stages i
 
 ### Production in detail
 
-Layer 5 has six steps. Read them in order.
+Layer 5 has seven steps. Read them in order.
 
 | Step | Read | Done when you can | Build to prove it |
 | --- | --- | --- | --- |
@@ -130,6 +130,7 @@ Layer 5 has six steps. Read them in order.
 | 4 | [Concepts at scale](./production/concepts-at-scale.md) | Say what changes with a real database and real traffic: context size and routing by intent | List which requests of your app need no large model |
 | 5 | [Observability](./observability/) | Follow one request through a trace and diagnose by layer | Add tracing to your agent |
 | 6 | [Adversarial testing](./evals/adversarial-testing.md) | Name the attack types and put the guard where the model cannot talk past it | Add one injection test |
+| 7 | [Cost estimation](./cost/) | Estimate tokens, monthly cost and self-hosting break-even by hand, and present it as a range | Price your own agent with the calculator, low, expected and high |
 
 **Worked designs, for practice at any point after layer 3:** [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md).
 

@@ -8,6 +8,8 @@ Commercial models.
 | --- | --- |
 | [Notes](./notes.md) | Margin erosion, fixed price and time and materials, negotiation |
 
+**Related:** [Cost estimation for AI systems](../../ai-engineering/cost/) (tokens, model prices, hosting, and [presenting an estimate](../../ai-engineering/cost/07-presenting-an-estimate.md))
+
 ## Check yourself
 
 Answer from memory, then open the notes.
