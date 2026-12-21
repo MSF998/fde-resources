@@ -35,6 +35,9 @@ flowchart LR
     EV --> MON[Interpretability and monitors]
     OB --> SHO[Self-hosted observability and Langfuse]
     ROOT --> DL[Delivery to a client]
+    ROOT --> COST[Cost estimation]
+    COST --> SHB[Self-hosting break-even]
+    SHB --> INF
 
     S3 --> RAG[RAG]
     S3 --> AG[Agents]
@@ -114,6 +117,7 @@ flowchart LR
 | I only need a decision, not text: is there something cheaper than an LLM? | [System One models and Jev](./foundations/system-one-models-jev.md), [calibrated probabilities](./evals/calibrated-probabilities.md) |
 | How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
+| What will it cost to run, and is self-hosting cheaper? | [Cost estimation](./cost/), [self-hosting break-even](./cost/05-self-hosting-vs-api.md) |
 
 ## Branch index
 
@@ -132,6 +136,7 @@ flowchart LR
 | Inference | [inference](./inference/) |
 | Observability | [observability](./observability/) |
 | Cloud | [cloud](./cloud/) |
+| Cost estimation | [cost](./cost/) |
 
 ---
 
