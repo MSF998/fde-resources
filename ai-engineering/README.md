@@ -38,6 +38,7 @@ flowchart LR
     AG --> MEM[Memory]
     AG --> MA[Multi-agent]
     AG --> GD[Goal drift]
+    AG --> PER[Persistent agent patterns]
     MA --> GOV[Governing groups of agents]
     AG --> HE[Harness engineering]
     AG --> PAT[Agentic patterns]
