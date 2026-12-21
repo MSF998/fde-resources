@@ -51,6 +51,7 @@ In learning order. The [prerequisites tree](../prerequisites-tree.md) says what 
 | [Designing tools for agents (AX)](./llm-first-interfaces.md) | 16 heuristics for software whose user is an LLM |
 | [Governing groups of agents](./multi-agent-governance.md) | Five collective failures and the fixes that worked |
 | [Stanford CS 329Z](./cs329z-agentic-systems-course.md) | A study map for engineering AI agents |
+| [Persistent agent patterns](./persistent-agent-patterns.md) | Watch mode, goal files, shared skills, heartbeat, nightly memory merge and async subagents for agents that run for days |
 
 ## Jump to
 
