@@ -52,6 +52,7 @@ In learning order. The [prerequisites tree](../prerequisites-tree.md) says what 
 | [Governing groups of agents](./multi-agent-governance.md) | Five collective failures and the fixes that worked |
 | [Stanford CS 329Z](./cs329z-agentic-systems-course.md) | A study map for engineering AI agents |
 | [Persistent agent patterns](./persistent-agent-patterns.md) | Watch mode, goal files, shared skills, heartbeat, nightly memory merge and async subagents for agents that run for days |
+| [Eggshell: memory as a cache](./eggshell-memory-as-a-cache.md) | Agent memory that keeps exact evidence pinned to file hashes and stops reusing it when a file changes; about 70% fewer tokens in the author's Codex benchmark |
 
 ## Jump to
 
