@@ -50,7 +50,7 @@ Each lever changes one term. Check quality on the [evals](../evals/) after every
 | Trim tool results and retrieved chunks | Input that grows per step | Agent: halving results from 3,000 to 1,500 tokens saved 30 percent | Dropping the fact the model needed |
 | Fewer agent steps (better plan, deterministic code for fixed steps) | Steps, which grow cost faster than linearly | 10 → 6 calls saved 34 percent | Less flexibility |
 | Shorter outputs (JSON schema, word limit) | Output at 5× to 6× input | Big when answers are long | Clipped answers |
-| Summarise or evict old history ([agent memory](../agents/agent-memory.md)) | History growth | Turns quadratic growth into near linear | Summaries invalidate the cache and lose detail |
+| Summarise or evict old history ([agent memory](../agents/05-memory/01-agent-memory.md)) | History growth | Turns quadratic growth into near linear | Summaries invalidate the cache and lose detail |
 | Response caching for repeated questions | Whole calls | Depends on repeat rate | Stale answers |
 | Self-host for very high steady volume | Token price → GPU hours | See [break-even](./05-self-hosting-vs-api.md) | Ops work, quality, idle GPUs |
 

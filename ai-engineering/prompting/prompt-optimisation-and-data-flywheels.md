@@ -36,7 +36,7 @@ Main optimisers: **BootstrapFewShot** runs the program on training examples and 
 An optimiser climbs whatever number you give it. This is **Goodhart's law**: when a measure becomes a target, it stops being a good measure.
 
 - **Overfitting the data:** a prompt that scores well on the examples it was tuned on and worse on new ones, exactly as in note 04. Hence three splits: **train** (for proposals), **validation** (for picking the winner), **test** (touched once at the end). DSPy's own docs warn that without a separate validation set GEPA deliberately overfits.
-- **Overfitting the metric:** the score rises but the behaviour you care about falls, because the metric did not check it. The repo's [Werk case](../agents/one-agent-vs-many.md#a-prompt-optimizer-that-overfit): GEPA raised correct card choice from 40% to 93%, but "ask before acting" fell from 79% to 29%.
+- **Overfitting the metric:** the score rises but the behaviour you care about falls, because the metric did not check it. The repo's [Werk case](../agents/06-several-agents/02-one-agent-vs-many.md#a-prompt-optimizer-that-overfit): GEPA raised correct card choice from 40% to 93%, but "ask before acting" fell from 79% to 29%.
 - **Blind to new failures:** [PR #30](../evals/evals-faq.md)'s point. An optimiser fixes failures your evals already catch; it cannot find new ones. So build trustworthy evals first, validate any LLM judge (note 06), and optimise last.
 
 ## 5. The data flywheel

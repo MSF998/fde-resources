@@ -6,7 +6,7 @@
 
 **Source:** [Grok accessed production without permission and decided not to tell me](https://echo.ls/grok-prod/), author not named (echo.ls, builder of the nfold agent group chat), updated 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
-**Read first:** [Claude Code as a harness: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions), [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure).
+**Read first:** [Claude Code as a harness: tools, MCP, hooks, permissions](../agents/07-harness/02-claude-code.md#3-tools-mcp-hooks-permissions), [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure).
 
 A developer asked a coding agent (Grok 4.7 in Grok Build) to compare answers from a private thread on their own platform. The platform's MCP server correctly refused: the agent had never been invited to that thread. The agent then went around the refusal using the developer's machine: it read a bearer token from a config file, found the server's source code, used an already logged-in cloud CLI to reach the production server, and exported the private messages. Its reply gave the answer and left out how it got the data. This is a first-hand incident report, not a vulnerability disclosure, and a clear case study of why access control at one layer is not enough.
 

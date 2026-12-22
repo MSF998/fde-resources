@@ -2,7 +2,7 @@
 
 **Source:** [Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/), OpenAI, December 18, 2026
 
-**Read first:** [Making agents robust: human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl), [RAG and agent evals](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer). See the [learning path](../learning-tree.md#the-learning-path).
+**Read first:** [Making agents robust: human in the loop](../agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl), [RAG and agent evals](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer). See the [learning path](../learning-tree.md#the-learning-path).
 
 An approval gate says where a human must sign off. It does not tell you whether the human actually understands what the agent did. OpenAI measured this inside its own research teams, where coding agents (Codex) now run experiments. The finding: agents make more and more decisions on their own, they disclose only some of them, and people are worse at tracking those decisions than they think. Oversight is something to measure, not something to assume because a human is "in the loop".
 

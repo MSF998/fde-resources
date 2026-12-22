@@ -64,7 +64,7 @@ total input = n × F + (q + a) × n(n − 1) / 2
 total input = (s + 1)(P + T) + (o + r) × s(s + 1) / 2
 ```
 
-Doubling the steps roughly quadruples the second term. That is why agents cost far more than one-shot calls, and why [agent memory](../agents/agent-memory.md) strategies (summarise, evict, keep tool results out of history) are also cost strategies.
+Doubling the steps roughly quadruples the second term. That is why agents cost far more than one-shot calls, and why [agent memory](../agents/05-memory/01-agent-memory.md) strategies (summarise, evict, keep tool results out of history) are also cost strategies.
 
 ## 4. Output and reasoning tokens
 

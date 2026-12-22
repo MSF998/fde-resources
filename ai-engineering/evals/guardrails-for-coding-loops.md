@@ -2,11 +2,11 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Group behaviour of agents](../agents/group-behaviour-of-agents.md), [Code graphs and ASTs](../tools-and-mcp/code-graphs-and-asts.md), [Testing beyond unit tests](../production/testing-beyond-unit-tests.md), [Benchmarks and contamination](./benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Group behaviour of agents](../agents/06-several-agents/04-group-behaviour-of-agents.md), [Code graphs and ASTs](../tools-and-mcp/code-graphs-and-asts.md), [Testing beyond unit tests](../production/testing-beyond-unit-tests.md), [Benchmarks and contamination](./benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
 
 **Source:** [Designing better loops: how to build reliable guardrails for multi-agent coding](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding), Joe Shirey and Amanda Fitch with Jason Davenport and Wei Hsia, Google Cloud Blog, 12 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-14.
 
-**Read first:** [Several agents: orchestrators, critics and deadlock](../agents/multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock), [Regression harness](./evals.md#regression-harness), [LLM as judge](./evals.md#llm-as-judge).
+**Read first:** [Several agents: orchestrators, critics and deadlock](../agents/06-several-agents/01-multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock), [Regression harness](./evals.md#regression-harness), [LLM as judge](./evals.md#llm-as-judge).
 
 Coding agents often produce builds that look done: the code compiles, their own tests pass and the summary says every edge case was checked. Google's team graded such builds against a secret answer key the agent never saw, and nearly three in four passing runs failed (27 of 37 in a first 48-run trial). Over 1,300 graded runs they found that prompt rules, AI judges, extra reviewers and bigger swarms did not fix this. Mechanical gates wired into the loop did.
 

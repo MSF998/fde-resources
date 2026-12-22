@@ -1,6 +1,6 @@
 # AI Engineering
 
-Designing a system? Start with [how to approach AI system design](./ai-system-design.md). It is the trunk. Each step raises a question, and each question sends you down one branch. For the order to read things in, use the [learning path](./learning-tree.md#the-learning-path) (layers 0 to 7, with agents split into 3.1 to 3.6).
+Designing a system? Start with [how to approach AI system design](./ai-system-design.md). It is the trunk. Each step raises a question, and each question sends you down one branch. For the order to read things in, use the [learning path](./learning-tree.md#the-learning-path) (core layers 0 to 7, then a deep track of six phases and four branches in the same order as the learning progress checklist).
 
 ## The tree
 
@@ -111,10 +111,10 @@ flowchart LR
 | My question | Go to |
 | --- | --- |
 | Where do I start on a new system? | [AI system design](./ai-system-design.md) |
-| Do I need RAG, or an agent, or neither? | [When to use RAG](./rag/when-to-use-rag.md), [when to use an agent](./agents/when-to-use-an-agent.md#2-where-does-my-use-case-fit) |
+| Do I need RAG, or an agent, or neither? | [When to use RAG](./rag/when-to-use-rag.md), [when to use an agent](./agents/02-decide/01-when-to-use-an-agent.md#2-where-does-my-use-case-fit) |
 | The answers are wrong or made up | [Evals](./evals/evals.md), [RAG and agent evals](./evals/rag-and-agent-evals.md) |
 | Retrieval returns the wrong chunks | [Chunking](./rag/chunking-and-ingestion.md), [retrieval](./rag/retrieval.md) |
-| My agent loops, forgets, or fails halfway | [Loops](./agents/agent-loops.md), [robustness](./agents/making-agents-robust.md), [memory](./agents/agent-memory.md), [harness: debug by symptom](./agents/harness-engineering/notes.md#4-debug-by-symptom) |
+| My agent loops, forgets, or fails halfway | [Loops](./agents/03-loops/01-agent-loops.md), [robustness](./agents/04-keep-it-alive/01-making-agents-robust.md), [memory](./agents/05-memory/01-agent-memory.md), [harness: debug by symptom](./agents/07-harness/01-what-a-harness-is.md#4-debug-by-symptom) |
 | Which framework should we use? | [Choosing a framework](./frameworks/choosing-a-framework.md) |
 | How do tools connect? | [Tools and MCP](./tools-and-mcp/) |
 | A tool call goes wrong | [Tool calling](./frameworks/langchain/tool-calling.md), [production failure modes](./frameworks/langchain/production-failure-modes.md) |
@@ -138,7 +138,7 @@ flowchart LR
 | Prompting | [prompting](./prompting/) |
 | RAG | [rag](./rag/) |
 | Ontologies | [ontologies](./ontologies/) |
-| Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
+| Agents | [agents](./agents/), [harness engineering](./agents/07-harness/) |
 | Vision models | [vision](./vision/) |
 | Computer use | [computer-use](./computer-use/) |
 | Frameworks | [frameworks](./frameworks/) |

@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Read first:** [2. Transactions for agent actions](./02-transactions-for-agent-actions.md), [4. NOCA architecture](./04-noca-architecture.md). Helpful: [orchestrator pattern](../agents/orchestrator-pattern.md), [making agents robust](../agents/making-agents-robust.md).
+**Read first:** [2. Transactions for agent actions](./02-transactions-for-agent-actions.md), [4. NOCA architecture](./04-noca-architecture.md). Helpful: [orchestrator pattern](../agents/07-harness/10-orchestrator-pattern.md), [making agents robust](../agents/04-keep-it-alive/01-making-agents-robust.md).
 **Needed for:** [8. Results and measuring](./08-noca-results-and-measuring.md), [9. Computer use as an FDE](./09-computer-use-as-an-fde.md)
 
 *Question this note answers: inside the sandbox, how does NOCA turn "export the April report" into checked, recoverable work, and how does it decide the task is really done?*
@@ -59,7 +59,7 @@ Steps do not share a conversation. Each role gets a **view built from the task r
 | Planner | Outcome, state left on the target, recorded facts, brief evidence |
 | Assessor | Full observations of steps in the active plan |
 
-When an executor finishes it records **state** (what it left on the target) and **facts** (exact values later steps need, like a file path or a total). A later step can page through full history with `step_details` or reopen a screenshot with `inspect_image`. Inside a long step, optional **compaction** archives older tool exchanges into a handoff summary (objective, constraints, verified progress, remaining work), cutting only between complete call-and-result pairs; `recall_context` reads the archive back. This is the [context engineering](../agents/sharing-context-with-subagents.md) problem solved with a database.
+When an executor finishes it records **state** (what it left on the target) and **facts** (exact values later steps need, like a file path or a total). A later step can page through full history with `step_details` or reopen a screenshot with `inspect_image`. Inside a long step, optional **compaction** archives older tool exchanges into a handoff summary (objective, constraints, verified progress, remaining work), cutting only between complete call-and-result pairs; `recall_context` reads the archive back. This is the [context engineering](../agents/07-harness/11-sharing-context-with-subagents.md) problem solved with a database.
 
 ## 5. Evidence-gated completion
 

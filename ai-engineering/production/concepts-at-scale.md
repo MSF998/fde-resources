@@ -4,7 +4,7 @@ What changes when a prototype meets a real database, real traffic and real money
 
 **You are here:** a stand-alone reading note. Best after [Production architecture layers](./architecture-layers.md) and before [AI system design](../ai-system-design.md).
 
-**Read first:** [Production architecture layers](./architecture-layers.md), [Agentic patterns](../agents/when-to-use-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
+**Read first:** [Production architecture layers](./architecture-layers.md), [Agentic patterns](../agents/02-decide/01-when-to-use-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** FDE course guest session, 2026-07-20. The speaker's figures (user counts, timings, team sizes) are their own experience and are not checked.
 

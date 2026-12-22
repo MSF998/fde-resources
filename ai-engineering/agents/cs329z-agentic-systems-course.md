@@ -6,7 +6,7 @@
 
 **Source:** [CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/), Stanford University, Fall 2026, taught by Diyi Yang, Michael Ryan and John Yang. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
-**Read first:** [When to use an agent](./when-to-use-an-agent.md), [Agent loops](./agent-loops.md)
+**Read first:** [When to use an agent](./02-decide/01-when-to-use-an-agent.md), [Agent loops](./03-loops/01-agent-loops.md)
 
 CS 329Z goes from simple LLM pipelines to compound AI systems to autonomous agents. Students learn to choose and decompose problems, pick components, curate data, build evaluations and weigh design trade-offs. They first build RAG, tool use and agent loops **from scratch**, then study how frameworks like DSPy abstract those patterns. The course page is public and lists every lecture's readings, which makes it a free, well-ordered reading list. This note summarises the syllabus and maps it onto this repo so you can see what is covered and what to study next.
 
@@ -26,14 +26,14 @@ The page lists two or three core readings per lecture. "In the repo" points to t
 
 | Week | Lecture | Core readings | In the repo |
 | --- | --- | --- | --- |
-| 1 | Foundations: what are agentic systems? | Zaharia et al., The Shift from Models to Compound AI Systems (BAIR, 2024); Weng, LLM Powered Autonomous Agents (2023); Kapoor et al., AI Agents That Matter (2025) | [What an agent is](./what-is-an-agent.md) |
+| 1 | Foundations: what are agentic systems? | Zaharia et al., The Shift from Models to Compound AI Systems (BAIR, 2024); Weng, LLM Powered Autonomous Agents (2023); Kapoor et al., AI Agents That Matter (2025) | [What an agent is](./01-what-an-agent-is/01-what-is-an-agent.md) |
 | 2 | LLMs for builders | Attention Is All You Need (2017); Transformers are RNNs (2020); Anthropic, Effective Context Engineering for AI Agents (2025) | [Transformers](../foundations/transformers.md) |
 | 2 | RAG | Lewis et al., RAG (2020); Dense Passage Retrieval (2020); ColBERT (2020) | [RAG notes](../rag/notes.md), [retrieval](../rag/retrieval.md) |
 | 3 | Tool use and function calling | Toolformer (2023); Gorilla (2024); MCP specification 2025-06-18 | [MCP notes](../tools-and-mcp/model-context-protocol/notes.md) |
 | 3 | Frameworks and orchestration | DSPy (2024); LangGraph overview; HarnessTax (2026) | [Choosing a framework](../frameworks/choosing-a-framework.md). DSPy: none |
-| 4 | Design patterns and scaffolds | ReAct (2023); Anthropic, Building Effective AI Agents (2024); LangChain, Context Engineering (2025). Extra: Reflexion, Executable Code Actions | [Agent loops](./agent-loops.md), [when to use an agent](./when-to-use-an-agent.md) |
-| 4 | Memory | Cognitive Architectures for Language Agents (2024); MemGPT (2023); Generative Agents (2023) | [Agent memory](./agent-memory.md) |
-| 5 | Multi-agent systems | AutoGen (2024); Why Do Multi-Agent LLM Systems Fail? (MAST, 2025); Towards a Science of Scaling Agent Systems (2025) | [Several agents](./multi-agent-systems.md) |
+| 4 | Design patterns and scaffolds | ReAct (2023); Anthropic, Building Effective AI Agents (2024); LangChain, Context Engineering (2025). Extra: Reflexion, Executable Code Actions | [Agent loops](./03-loops/01-agent-loops.md), [when to use an agent](./02-decide/01-when-to-use-an-agent.md) |
+| 4 | Memory | Cognitive Architectures for Language Agents (2024); MemGPT (2023); Generative Agents (2023) | [Agent memory](./05-memory/01-agent-memory.md) |
+| 5 | Multi-agent systems | AutoGen (2024); Why Do Multi-Agent LLM Systems Fail? (MAST, 2025); Towards a Science of Scaling Agent Systems (2025) | [Several agents](./06-several-agents/01-multi-agent-systems.md) |
 | 5 | Optimization | GEPA (2026); optimizing instructions and demonstrations for multi-stage LM programs (2024); DeepSeekMath (2024) | None |
 | 6 | Guest: Terminal-Bench | Terminal-Bench paper (2026) and project site | None |
 | 6 | Data for agentic systems | Shankar, Data Flywheels for LLM Applications (2024) | None |
@@ -42,7 +42,7 @@ The page lists two or three core readings per lecture. "In the repo" points to t
 | 8 | LLM-as-judge and eval infrastructure | Anthropic, Demystifying Evals for AI Agents (2026); Judging LLM-as-a-Judge (2023); AutoMetrics (2026) | [Evals](../evals/evals.md), [LangSmith evals](../evals/langsmith-evals.md) |
 | 9 | Guest: SWE-bench | SWE-bench (2024) | None |
 | 9 | Safety and guardrails | PrivacyLens (2024); privacy risks in agents via simulation (2025); agentic LLMs as deanonymizers (2026). Extra: OpenAI on prompt injection | [Adversarial testing](../evals/adversarial-testing.md) |
-| 11 | Coding and software agents | SWE-agent (2024); OpenHands (2025). Extra: Claude Code best practices; Effective Harnesses for Long-Running Agents | [Claude Code as a harness](./harness-engineering/claude-code.md) |
+| 11 | Coding and software agents | SWE-agent (2024); OpenHands (2025). Extra: Claude Code best practices; Effective Harnesses for Long-Running Agents | [Claude Code as a harness](./07-harness/02-claude-code.md) |
 | 11 | Proactive agents | Creating General User Models from Computer Use (2025). Extra: next-action predictors, OpenClaw | None |
 | Finals | Open problems and final demos | | |
 

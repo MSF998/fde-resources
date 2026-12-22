@@ -4,8 +4,8 @@
 
 **Not checked against a source:** Cedar's default-deny and forbid-overrides-permit rule, and the Firecracker start-up time come from general knowledge, not from the sources below. Confirm before quoting them.
 
-**Needed for:** [PR #6](../agents/harness-engineering/claude-code-best-practices.md) (Claude Code best practices), [PR #40](./state-of-mcp-security.md) (state of MCP security), [PR #44](./layered-agent-security.md) (layered agent security), [PR #47](./agent-privilege-escalation.md) (agent privilege escalation), [PR #52](../cloud/self-hosted-managed-agents.md) (self-hosted Managed Agents)
-**Read first:** [OAuth in depth](./oauth-in-depth.md), [SSRF and the confused deputy](./ssrf-and-confused-deputy.md), [Production agent primitives: the grid](../agents/production-agent-primitives.md#the-grid), [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions)
+**Needed for:** [PR #6](../agents/07-harness/04-claude-code-best-practices.md) (Claude Code best practices), [PR #40](./state-of-mcp-security.md) (state of MCP security), [PR #44](./layered-agent-security.md) (layered agent security), [PR #47](./agent-privilege-escalation.md) (agent privilege escalation), [PR #52](../cloud/self-hosted-managed-agents.md) (self-hosted Managed Agents)
+**Read first:** [OAuth in depth](./oauth-in-depth.md), [SSRF and the confused deputy](./ssrf-and-confused-deputy.md), [Production agent primitives: the grid](../agents/07-harness/12-production-agent-primitives.md#the-grid), [Claude Code: tools, MCP, hooks, permissions](../agents/07-harness/02-claude-code.md#3-tools-mcp-hooks-permissions)
 
 *Question this note answers: once an agent can call tools, how do you make every call carry the right identity, the least authority, a decision made outside the model, and a sandbox that holds if all of that fails?*
 
@@ -29,7 +29,7 @@
 
 **Attenuation** means narrowing a credential each time it is handed on: the orchestrator holds `tickets:*`, gives a sub-agent `tickets:read` for one queue, which gives a tool `tickets:read` for one ticket. With token exchange, each hop asks the authorisation server for a smaller token. **Macaroons** (Google, NDSS 2014) let the holder attenuate offline: a macaroon is a bearer token with a chain of HMACs, and anyone can append a **caveat** ("only queue=billing", "expires 12:05") that computes a new HMAC over the old one. Caveats can be added but not removed. [PR #44](./layered-agent-security.md) calls good attenuation for agents an open problem, because agent work is long and its tool needs are hard to predict.
 
-**Credential brokering** keeps raw secrets out of the agent entirely: a broker or egress proxy injects a short-lived token into the outbound call at the moment it is made. The model never sees it, so prompt injection cannot print it, and a token that expires in 5 to 15 minutes limits what a leak is worth. [PR #47](./agent-privilege-escalation.md)'s plaintext bearer token in `mcp.json` is what this prevents; [PR #52](../cloud/self-hosted-managed-agents.md)'s egress gateway and [PR #6](../agents/harness-engineering/claude-code-best-practices.md)'s `credentials.envVars` stripping are versions of it.
+**Credential brokering** keeps raw secrets out of the agent entirely: a broker or egress proxy injects a short-lived token into the outbound call at the moment it is made. The model never sees it, so prompt injection cannot print it, and a token that expires in 5 to 15 minutes limits what a leak is worth. [PR #47](./agent-privilege-escalation.md)'s plaintext bearer token in `mcp.json` is what this prevents; [PR #52](../cloud/self-hosted-managed-agents.md)'s egress gateway and [PR #6](../agents/07-harness/04-claude-code-best-practices.md)'s `credentials.envVars` stripping are versions of it.
 
 ## 4. Policy engines: who decides
 
@@ -62,7 +62,7 @@ Add **network policy**: an egress allowlist (a proxy or Kubernetes NetworkPolicy
 
 Harnesses match tool calls against patterns: `Bash(npm test)` allowed, `Bash(rm -rf *)` denied, deny checked first. These rules are useful for the common case and weak as a boundary:
 
-- **Prefix matching is broad:** `Bash(git push *)` also matches `git push --force` ([PR #6](../agents/harness-engineering/claude-code-best-practices.md)).
+- **Prefix matching is broad:** `Bash(git push *)` also matches `git push --force` ([PR #6](../agents/07-harness/04-claude-code-best-practices.md)).
 - **Composition escapes:** `npm test && curl ...`, subshells, aliases, environment variables.
 - **Interpreters:** `python -c` or `node -e` can do anything the denied command did.
 - **Indirection:** `npm test` runs whatever `package.json` says; the rule sees only the outer command.

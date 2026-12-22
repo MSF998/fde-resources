@@ -6,7 +6,7 @@
 
 **Source:** [A Layer Cake Approach to Securing Agent Capabilities](https://hubspot.engineering/blog/a-layer-cake-approach-to-securing-agent-capabilities/), Paul Hemberger, HubSpot Engineering, 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
-**Read first:** [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure), [Making agents robust: human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl).
+**Read first:** [Adversarial testing: defences](../evals/adversarial-testing.md#defences), [AI system design: plan for failure](../ai-system-design.md#7-plan-for-failure), [Making agents robust: human in the loop](../agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl).
 
 An agent is a model plus a harness. The model only proposes actions as text, and the harness runs them, usually as tool calls. So most of an agent's security lives in the harness, and it can be split into eight stacked layers, each one narrowing what the layer below allows. The article's main point: most of this is ordinary security work, and every check you can push down from a probabilistic layer (an LLM judge) into a deterministic one (code, identity, permissions) makes the upper layers easier.
 

@@ -4,7 +4,7 @@
 
 **Needed for:** [PR #52](./self-hosted-managed-agents.md) (self-hosted Managed Agents)
 
-**Read first:** [Self-hosting observability](../observability/self-hosting-observability.md), [OAuth in depth](../safety/oauth-in-depth.md), [Why Docker helps you scale](../production/deployment-and-cicd.md#why-docker-helps-you-scale), [Always-on agents: permissions](../agents/always-on-agents.md#4-permissions)
+**Read first:** [Self-hosting observability](../observability/self-hosting-observability.md), [OAuth in depth](../safety/oauth-in-depth.md), [Why Docker helps you scale](../production/deployment-and-cicd.md#why-docker-helps-you-scale), [Always-on agents: permissions](../agents/05-memory/06-always-on-agents.md#4-permissions)
 
 *Question this note answers: what do "control plane", "data residency", "pull-based worker", "tenant", "Helm chart" and "operator RBAC" mean, and how do they shape a decision to self-host an agent service?*
 

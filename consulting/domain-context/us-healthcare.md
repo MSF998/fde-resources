@@ -101,7 +101,7 @@ The instructor's method, which he used for each new problem:
 
 ## 6. What it means for an agent
 
-- **Memory.** The patient facts the system must never lose are the allergies, the current medications and the chronic conditions. A medication suggestion that ignores an allergy is a serious failure. In memory terms these are mandatory, always-loaded facts, not optional retrieval. See [memory](../../ai-engineering/agents/agent-memory.md).
+- **Memory.** The patient facts the system must never lose are the allergies, the current medications and the chronic conditions. A medication suggestion that ignores an allergy is a serious failure. In memory terms these are mandatory, always-loaded facts, not optional retrieval. See [memory](../../ai-engineering/agents/05-memory/01-agent-memory.md).
 - **Privacy.** Medical text carries PHI (protected health information). Strip or control it at the input guardrail. See [production architecture in layers](../../ai-engineering/production/architecture-layers.md).
 - **Who is it for?** "A healthcare project" is not a spec. Name the stakeholder first: a physician, a hospital, a payer, a patient, a supplier. The instructor's advice: start with one (for example physicians), then widen.
 - **Do not trust a model's diagnosis.** The instructor said an LLM can help but its diagnosis should not be trusted. Keep a clinician in the loop.

@@ -4,7 +4,7 @@
 
 **Source:** [Agent Mousetrap](https://github.com/varsh11/agent-mousetrap), Varshkumar Patel (GitHub repository and README, MIT licence). Found via The Daily Diff (tdd.cat), 2026-12-16.
 
-**Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Regression harness](./evals.md#regression-harness), [Human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl).
+**Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Regression harness](./evals.md#regression-harness), [Human in the loop](../agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl).
 
 An agent's final message is its own story of what happened, and it can be wrong. Agent Mousetrap tests agents in a fake, stateful world (email, shop, broker, calendar, files, payments), injects faults such as timeouts after success or prompt injection in tool output, and then grades **what actually changed in the world**: how many orders exist, which account traded, whether a stop-loss is live, who got the email. There is no LLM judge; every check is deterministic.
 

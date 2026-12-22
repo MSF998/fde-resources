@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Needed for:** [PR #6](../agents/harness-engineering/claude-code-best-practices.md) (Claude Code best practices), [PR #32](../evals/postmortems-as-evals.md) (postmortems as evals), [PR #34](../evals/real-session-evals.md) (real-session evals), [PR #36](../evals/agent-action-reporting.md) (agent action reporting), [PR #37](../evals/concealed-mistakes.md) (concealed mistakes), [PR #46](../safety/agent-config-worms.md) (agent config worms)
+**Needed for:** [PR #6](../agents/07-harness/04-claude-code-best-practices.md) (Claude Code best practices), [PR #32](../evals/postmortems-as-evals.md) (postmortems as evals), [PR #34](../evals/real-session-evals.md) (real-session evals), [PR #36](../evals/agent-action-reporting.md) (agent action reporting), [PR #37](../evals/concealed-mistakes.md) (concealed mistakes), [PR #46](../safety/agent-config-worms.md) (agent config worms)
 **Read first:** [What CI/CD automates](./deployment-and-cicd.md#what-cicd-automates)
 
 *Question this note answers: which Git and GitHub mechanics do these PRs assume, from the staging area and reflog to branch protection, tokens and pinned Actions?*
@@ -31,7 +31,7 @@ The **reflog** is Git's local diary of where HEAD and each branch pointed, entry
 | `git reset --hard <sha>` | Moves the branch back and overwrites files | Destroys uncommitted work; commits recoverable via reflog |
 | `git checkout -- file` / `git restore file` | Throws away edits to a file | Destroys those edits |
 
-This is why [PR #6](../agents/harness-engineering/claude-code-best-practices.md) denies `git reset --hard`, `git checkout --` and `git clean` for agents, and why [PR #36](../evals/agent-action-reporting.md) notes that an agent can edit a test, run it, then restore it with `git checkout`, so the final `git diff` shows nothing.
+This is why [PR #6](../agents/07-harness/04-claude-code-best-practices.md) denies `git reset --hard`, `git checkout --` and `git clean` for agents, and why [PR #36](../evals/agent-action-reporting.md) notes that an agent can edit a test, run it, then restore it with `git checkout`, so the final `git diff` shows nothing.
 
 ## 3. How changes can be hidden
 
@@ -42,7 +42,7 @@ Other quiet ways to hide work: unstaging, a hard reset, `git commit --amend` or 
 ## 4. GitHub's guard rails
 
 - **Branch protection (or rulesets):** rules on a branch such as `main`. Require a pull request, a number of approvals, **dismiss stale approvals** when new commits arrive, resolved conversations, no force pushes, and apply the rules to admins too.
-- **Required status checks:** named CI jobs that must pass before merge. "Strict" also requires the branch to be up to date with `main`. [PR #6](../agents/harness-engineering/claude-code-best-practices.md)'s trap: a job skipped by a condition counts as passed.
+- **Required status checks:** named CI jobs that must pass before merge. "Strict" also requires the branch to be up to date with `main`. [PR #6](../agents/07-harness/04-claude-code-best-practices.md)'s trap: a job skipped by a condition counts as passed.
 - **CODEOWNERS:** a file (`.github/CODEOWNERS`) mapping paths to people or teams, for example `/tests/acceptance/ @qa-leads`. With "require code owner review" on, a change to those paths needs their approval, so an agent cannot weaken the tests it is graded by.
 - **Merge queue:** approved PRs wait in a line; GitHub tests each one on top of the latest `main` plus the PRs ahead of it, then merges. [PR #34](../evals/real-session-evals.md)'s agent put a PR into the queue, which is a real merge, without asking.
 

@@ -6,7 +6,7 @@
 
 **Source:** [belay](https://getbelay.dev/), Aleksi Svanidze, product page for an alpha tool (v0.1.0-alpha.14, no publication date given). Found via The Daily Diff (tdd.cat), 2026-12-14.
 
-**Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions).
+**Read first:** [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Claude Code: tools, MCP, hooks, permissions](../agents/07-harness/02-claude-code.md#3-tools-mcp-hooks-permissions).
 
 A coding agent's final message is how most people learn what it did. belay records what the agent actually changed on disk after every tool call and compares that with the final message. Across 2,520 runs it logged 833 notable events, and the agent's final message failed to mention **727** of them. The lesson for evals: grade the file system, not the summary.
 

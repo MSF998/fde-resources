@@ -6,7 +6,7 @@
 
 **Source:** [Self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted), Anthropic (Claude Platform docs), no date shown. Also read the linked pages [Differences from the hosted service](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences) and [Data and access](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access). Found via The Daily Diff (tdd.cat), 18 December 2026.
 
-**Read first:** [Agent Core Runtime](./amazon-bedrock/agent-core-runtime.md), [Harness Engineering](../agents/harness-engineering/notes.md#1-what-a-harness-is)
+**Read first:** [Agent Core Runtime](./amazon-bedrock/agent-core-runtime.md), [Harness Engineering](../agents/07-harness/01-what-a-harness-is.md#1-what-a-harness-is)
 
 Claude Managed Agents is Anthropic's hosted service for running agents: it holds the agent loop, the sessions and their history, and runs tools in sandboxes. The self-hosted version lets a company run that whole service in its own cloud account or data center, with the same API, so the SDK and the `ant` CLI work unchanged. The model still runs at Anthropic or at a provider the company picks. This is the question many enterprise clients ask first: "where does our data live, and who runs it?"
 

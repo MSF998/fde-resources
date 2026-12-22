@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Read first:** notes [4](./04-noca-architecture.md) to [8](./08-noca-results-and-measuring.md) of this branch. Helpful: [when to use an agent](../agents/when-to-use-an-agent.md), [authorising agent actions](../safety/authorising-agent-actions.md).
+**Read first:** notes [4](./04-noca-architecture.md) to [8](./08-noca-results-and-measuring.md) of this branch. Helpful: [when to use an agent](../agents/02-decide/01-when-to-use-an-agent.md), [authorising agent actions](../safety/authorising-agent-actions.md).
 
 *Question this note answers: a client wants an agent to operate a system with no API. When do I say yes, how do I deploy it safely, and what from NOCA can I use even without a desktop?*
 

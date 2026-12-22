@@ -4,7 +4,7 @@
 
 **Needed for:** [PR #31](./flawed-benchmarks.md) (flawed benchmarks), [PR #32](./postmortems-as-evals.md) (postmortems as evals), [PR #34](./real-session-evals.md) (real-session evals), [PR #35](./measuring-agent-reliability.md) (measuring agent reliability), [PR #38](./guardrails-for-coding-loops.md) (guardrails for coding loops)
 
-**Read first:** [Evals: regression harness](./evals.md#regression-harness), [Evals: offline and online evaluation](./evals.md#offline-and-online-evaluation), [The harness tax: the setup](../agents/harness-engineering/harness-cost.md#the-setup)
+**Read first:** [Evals: regression harness](./evals.md#regression-harness), [Evals: offline and online evaluation](./evals.md#offline-and-online-evaluation), [The harness tax: the setup](../agents/07-harness/03-harness-cost.md#the-setup)
 
 *Question this note answers: when one eval score beats another, how do I tell a real difference from noise, and how many cases or runs do I need?*
 

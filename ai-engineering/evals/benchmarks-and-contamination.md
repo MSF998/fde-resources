@@ -4,7 +4,7 @@
 
 **Needed for:** [PR #26](../agents/cs329z-agentic-systems-course.md) (CS 329Z course map), [PR #31](./flawed-benchmarks.md) (flawed benchmarks), [PR #32](./postmortems-as-evals.md) (postmortems as evals), [PR #36](./agent-action-reporting.md) (agent action reporting), [PR #38](./guardrails-for-coding-loops.md) (guardrails for coding loops)
 
-**Read first:** [How models are trained](../foundations/how-models-are-trained.md), [Statistics for evals](./statistics-for-evals.md), [Evals](./evals.md), [The harness tax](../agents/harness-engineering/harness-cost.md)
+**Read first:** [How models are trained](../foundations/how-models-are-trained.md), [Statistics for evals](./statistics-for-evals.md), [Evals](./evals.md), [The harness tax](../agents/07-harness/03-harness-cost.md)
 
 *Question this note answers: what is inside a public benchmark score, why can the same model get very different scores, and how do answers leak into the model or the agent's reach?*
 

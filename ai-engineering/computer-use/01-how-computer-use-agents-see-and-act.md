@@ -4,7 +4,7 @@
 
 **Prerequisite** for the rest of this branch.
 **Needed for:** [NOCA architecture](./04-noca-architecture.md), [NOCA controllers](./06-noca-controllers.md)
-**Read first:** [What an agent is](../agents/what-is-an-agent.md), [agent loops](../agents/agent-loops.md), and the vision prerequisites: [V1. How an image becomes tokens](../vision/01-how-an-image-becomes-tokens.md), [V2. How a vision-language model is built](../vision/02-how-a-vision-language-model-is-built.md), [V3. Pointing at the screen](../vision/03-pointing-at-the-screen-grounding.md).
+**Read first:** [What an agent is](../agents/01-what-an-agent-is/01-what-is-an-agent.md), [agent loops](../agents/03-loops/01-agent-loops.md), and the vision prerequisites: [V1. How an image becomes tokens](../vision/01-how-an-image-becomes-tokens.md), [V2. How a vision-language model is built](../vision/02-how-a-vision-language-model-is-built.md), [V3. Pointing at the screen](../vision/03-pointing-at-the-screen-grounding.md).
 
 *Question this note answers: a language model only reads and writes tokens, so how does it "use" a computer: see the screen, click a button, type into a field?*
 

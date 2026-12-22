@@ -90,9 +90,9 @@ The longest chain is the one behind #58: foundations, then 04 (training), 12 (Lo
 
 | Order | # | Note | Read first |
 | --- | --- | --- | --- |
-| 1 | #59 | [Goal drift in long-running agents](./agents/goal-drift-in-long-running-agents.md) | nothing new |
-| 2 | #29 | [Designing tools for agents (AX)](./agents/llm-first-interfaces.md) | [01](./tools-and-mcp/usability-heuristics.md) |
-| 3 | #24 | [Governing groups of agents](./agents/multi-agent-governance.md) | [02](./agents/group-behaviour-of-agents.md) |
+| 1 | #59 | [Goal drift in long-running agents](./agents/04-keep-it-alive/02-goal-drift-in-long-running-agents.md) | nothing new |
+| 2 | #29 | [Designing tools for agents (AX)](./agents/07-harness/09-llm-first-interfaces.md) | [01](./tools-and-mcp/usability-heuristics.md) |
+| 3 | #24 | [Governing groups of agents](./agents/06-several-agents/05-multi-agent-governance.md) | [02](./agents/06-several-agents/04-group-behaviour-of-agents.md) |
 | 4 | #60 | [Code graphs for coding agents](./tools-and-mcp/code-graphs-for-coding-agents.md) | [03](./tools-and-mcp/code-graphs-and-asts.md) |
 
 ### Phase 2: Evals you can run
@@ -112,7 +112,7 @@ The longest chain is the one behind #58: foundations, then 04 (training), 12 (Lo
 | 10 | #31 | [Flawed benchmarks (after #30)](./evals/flawed-benchmarks.md) | [10](./evals/benchmarks-and-contamination.md), [12](./foundations/fine-tuning-and-lora.md), [13](./foundations/reinforcement-learning-and-reward-hacking.md) |
 | 11 | #36 | [Agent action reporting](./evals/agent-action-reporting.md) | [13](./foundations/reinforcement-learning-and-reward-hacking.md) |
 | 12 | #37 | [Concealed mistakes](./evals/concealed-mistakes.md) | [14](./evals/interpretability-and-monitors.md) |
-| 13 | #38 | [Guardrails for multi-agent coding loops](./evals/guardrails-for-coding-loops.md) | [02](./agents/group-behaviour-of-agents.md), [03](./tools-and-mcp/code-graphs-and-asts.md), [09](./production/testing-beyond-unit-tests.md), [10](./evals/benchmarks-and-contamination.md) |
+| 13 | #38 | [Guardrails for multi-agent coding loops](./evals/guardrails-for-coding-loops.md) | [02](./agents/06-several-agents/04-group-behaviour-of-agents.md), [03](./tools-and-mcp/code-graphs-and-asts.md), [09](./production/testing-beyond-unit-tests.md), [10](./evals/benchmarks-and-contamination.md) |
 | 14 | #26 | [Stanford CS 329Z study map](./agents/cs329z-agentic-systems-course.md) | [07](./prompting/prompt-optimisation-and-data-flywheels.md), [10](./evals/benchmarks-and-contamination.md) |
 
 ### Phase 4: Security
@@ -127,7 +127,7 @@ The longest chain is the one behind #58: foundations, then 04 (training), 12 (Lo
 | 20 | #43 | [MCP guard inside MySQL](./safety/mcp-inside-mysql.md) | [19](./safety/database-level-permissions.md) |
 | 21 | #45 | [LiteLLM key exposure](./safety/litellm-key-exposure.md) | [20](./safety/supply-chain-attacks-on-agents.md) |
 | 22 | #46 | [Agent config worms](./safety/agent-config-worms.md) | [20](./safety/supply-chain-attacks-on-agents.md) |
-| 23 | #6 | [Running Claude Code unsupervised](./agents/harness-engineering/claude-code-best-practices.md) | [08](./production/git-and-github-beyond-basics.md), [09](./production/testing-beyond-unit-tests.md), [18](./safety/authorising-agent-actions.md) |
+| 23 | #6 | [Running Claude Code unsupervised](./agents/07-harness/04-claude-code-best-practices.md) | [08](./production/git-and-github-beyond-basics.md), [09](./production/testing-beyond-unit-tests.md), [18](./safety/authorising-agent-actions.md) |
 
 ### Phase 5: Running the platform yourself
 
@@ -152,7 +152,7 @@ Phase 6 can move to the front: its notes depend only on notes that were already 
 | # | Note | Needed for |
 | --- | --- | --- |
 | 01 | [Usability heuristics](./tools-and-mcp/usability-heuristics.md) | #29 |
-| 02 | [Group behaviour of agents](./agents/group-behaviour-of-agents.md) | #24, #38 |
+| 02 | [Group behaviour of agents](./agents/06-several-agents/04-group-behaviour-of-agents.md) | #24, #38 |
 | 03 | [Code graphs and ASTs](./tools-and-mcp/code-graphs-and-asts.md) | #60, #38 |
 | 04 | [How models are trained](./foundations/how-models-are-trained.md) | #30, #38, #58 |
 | 05 | [Statistics for evals](./evals/statistics-for-evals.md) | #31, #32, #34, #35, #38 |
@@ -190,7 +190,7 @@ Notes added after the tree was built, with their own prerequisites.
 | --- | --- |
 | [Calibrated probabilities](./evals/calibrated-probabilities.md) (prerequisite) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [23](./foundations/tokens-ids-and-decoding.md) |
 | [System One models and Jev](./foundations/system-one-models-jev.md) | [Calibrated probabilities](./evals/calibrated-probabilities.md), [06](./evals/classifier-metrics.md), [23](./foundations/tokens-ids-and-decoding.md) |
-| [Eggshell: memory as a cache](./agents/eggshell-memory-as-a-cache.md) | [Agent memory](./agents/agent-memory.md), [Memory vs cached context](./agents/memory-vs-cached-context.md), [Persistent agent patterns](./agents/persistent-agent-patterns.md) |
+| [Eggshell: memory as a cache](./agents/05-memory/04-eggshell-memory-as-a-cache.md) | [Agent memory](./agents/05-memory/01-agent-memory.md), [Memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md) |
 | [Linear and sparse attention](./inference/linear-and-sparse-attention.md) (prerequisite) | [27](./inference/attention-variants-and-moe.md), [25](./inference/gpu-memory-and-precision.md) |
 | [Mistral 5 architecture](./inference/mistral-5-architecture.md) | [Linear and sparse attention](./inference/linear-and-sparse-attention.md), [27](./inference/attention-variants-and-moe.md), [Inference memory](./inference/inference-memory-calculator.md) |
 | [Scaling laws](./foundations/scaling-laws.md) (prerequisite) | [04](./foundations/how-models-are-trained.md) |
@@ -232,8 +232,8 @@ Added on 22 December 2026 as a branch of its own: [computer use](./computer-use/
 
 | Order | Note | Read first |
 | --- | --- | --- |
-| C1 | [How computer-use agents see and act](./computer-use/01-how-computer-use-agents-see-and-act.md) (prerequisite) | [What an agent is](./agents/what-is-an-agent.md), [agent loops](./agents/agent-loops.md), V1 to V3 |
-| C2 | [Transactions for agent actions](./computer-use/02-transactions-for-agent-actions.md) (prerequisite) | C1, [making agents robust](./agents/making-agents-robust.md) |
+| C1 | [How computer-use agents see and act](./computer-use/01-how-computer-use-agents-see-and-act.md) (prerequisite) | [What an agent is](./agents/01-what-an-agent-is/01-what-is-an-agent.md), [agent loops](./agents/03-loops/01-agent-loops.md), V1 to V3 |
+| C2 | [Transactions for agent actions](./computer-use/02-transactions-for-agent-actions.md) (prerequisite) | C1, [making agents robust](./agents/04-keep-it-alive/01-making-agents-robust.md) |
 | C3 | [Sandboxes, egress and credential brokers](./computer-use/03-sandboxes-egress-and-credential-brokers.md) (prerequisite) | [18](./safety/authorising-agent-actions.md), [hashes, signatures and TLS](../system-design/auth/02-hashes-signatures-and-tls.md) |
 | C4 | [NOCA architecture](./computer-use/04-noca-architecture.md) | C1, C3 |
 | C5 | [Task runtime](./computer-use/05-noca-task-runtime.md) | C2, C4 |
