@@ -17,6 +17,7 @@ For the notes added in December 2026 (evals, security, inference and post-traini
 | 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/agent-memory.md) |
 | 4. Data and context | What do the business's words mean, and how do I give agents that structure? | [Ontologies](./ontologies/README.md#the-flow), after RAG stage 6 |
 | 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
+| 5. Components | How does a model read an image, a screenshot or a scanned form? | [Vision models, applied](./vision/README.md#the-flow) |
 | 5. Components | How does the answer become a screen? | [Generative UI](./generative-ui/) |
 | 5. Components | How do tools connect? | [Tools and MCP](./tools-and-mcp/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
 | 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md) |
@@ -106,7 +107,7 @@ The [agents folder](./agents/README.md#the-flow) has eight stages, one note each
 | 7 | 5 | [Harness engineering](./agents/harness-engineering/) | Name the six areas of a harness and match a symptom to an area | Debug one failing agent by symptom |
 | 8 | 4 | [Sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md) | Scope a small agent project, test each tool alone, and write a PRD with a definition of done | The test-each-tool-first exercise from the sales agent |
 
-After stage 6 and [authorising agent actions](./safety/authorising-agent-actions.md), the [computer use branch](./computer-use/README.md#the-flow) shows how an agent operates a desktop, browser and terminal, and how NVIDIA's NOCA keeps it in scope: three prerequisites from zero (how agents see and act, transactions, sandboxes), then NOCA's architecture, runtime, controllers, security model, results and FDE use.
+After stage 6 and [authorising agent actions](./safety/authorising-agent-actions.md), the [computer use branch](./computer-use/README.md#the-flow) shows how an agent operates a desktop, browser and terminal, and how NVIDIA's NOCA keeps it in scope. If vision models are new, read the [vision branch](./vision/README.md#the-flow) first (how an image becomes tokens, how a vision-language model is built, grounding a point on the screen, OCR versus vision models). Then three prerequisites from zero (how agents see and act, transactions, sandboxes), then NOCA's architecture, runtime, controllers, security model, results and FDE use.
 
 ### Frameworks in detail
 

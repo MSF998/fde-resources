@@ -4,7 +4,7 @@
 
 **Prerequisite** for the rest of this branch.
 **Needed for:** [NOCA architecture](./04-noca-architecture.md), [NOCA controllers](./06-noca-controllers.md)
-**Read first:** [What an agent is](../agents/what-is-an-agent.md), [agent loops](../agents/agent-loops.md). Knowing that a vision model can take an image as input is enough.
+**Read first:** [What an agent is](../agents/what-is-an-agent.md), [agent loops](../agents/agent-loops.md), and the vision prerequisites: [V1. How an image becomes tokens](../vision/01-how-an-image-becomes-tokens.md), [V2. How a vision-language model is built](../vision/02-how-a-vision-language-model-is-built.md), [V3. Pointing at the screen](../vision/03-pointing-at-the-screen-grounding.md).
 
 *Question this note answers: a language model only reads and writes tokens, so how does it "use" a computer: see the screen, click a button, type into a field?*
 
@@ -41,13 +41,13 @@ A good agent mixes them: read a value in the browser, export a file through a de
 
 ## 3. Seeing the desktop: pixels, accessibility trees and screen parsing
 
-**Screenshots.** The simplest observation. The model must ground "the Save button" to a pixel position. Vision models have improved a lot at this, but small targets and high-resolution screens are still hard.
+**Screenshots.** The simplest observation. The model must ground "the Save button" to a pixel position. Vision models have improved a lot at this, but small targets and high-resolution screens are still hard. How the model does it, and the coordinate maths, are in [V3](../vision/03-pointing-at-the-screen-grounding.md).
 
 **Coordinate scaling.** Models usually see a resized screenshot. If the screen is 2560 x 1440 and the image sent is 1280 x 720, a click the model chooses at (400, 300) must be mapped back to (800, 600) on the real screen. Display scaling (a 150% Windows setting) adds another factor. NOCA's computer controller keeps both coordinate systems explicit (`capture_px` and `desktop_px`, [note 6](./06-noca-controllers.md)).
 
 **Accessibility trees.** Operating systems expose a tree of UI elements for screen readers: AT-SPI on Linux, UI Automation on Windows, the Accessibility API on macOS. Each node has a role (button, text field), a name ("Save"), its bounds and the actions it supports ("press"). An agent can act on a node directly ("press the node named Save") instead of guessing pixels. Not every app fills the tree well, so agents use both.
 
-**Screen parsing (set-of-marks).** A separate vision model draws boxes and labels on the screenshot ("box 12: Save button") so the main model picks a box number, not a coordinate. Microsoft's OmniParser is a common open one; NOCA can call it as an optional "parser" model ([note 6](./06-noca-controllers.md#5-screen-parsing-optional)).
+**Screen parsing (set-of-marks).** A separate vision model draws boxes and labels on the screenshot ("box 12: Save button") so the main model picks a box number, not a coordinate ([V3, section 3](../vision/03-pointing-at-the-screen-grounding.md#3-way-two-set-of-marks-so-the-model-picks-a-label-instead-of-a-pixel)). Microsoft's OmniParser is a common open one; NOCA can call it as an optional "parser" model ([note 6](./06-noca-controllers.md#5-screen-parsing-optional)).
 
 ## 4. Seeing the browser: the DOM and CDP
 

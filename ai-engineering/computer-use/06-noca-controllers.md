@@ -98,7 +98,7 @@ One Bash (Linux, macOS) or PowerShell (Windows) process, so `cd` and variables c
 
 ## 5. Screen parsing (optional)
 
-With the parser on, screenshots come back with labelled element boxes. The packaged integration uses **OmniParser**. The agent sends the image to the router with alias `noca/parser` on `/v1/completions`; the router posts it to the configured parser service and returns its JSON unchanged. If parsing fails, the screenshot is kept and the error recorded. Accessibility actions do not need the parser because they use references from the semantic snapshot.
+With the parser on, screenshots come back with labelled element boxes. The packaged integration uses **OmniParser** (how it works: [V3](../vision/03-pointing-at-the-screen-grounding.md#3-way-two-set-of-marks-so-the-model-picks-a-label-instead-of-a-pixel)). The agent sends the image to the router with alias `noca/parser` on `/v1/completions`; the router posts it to the configured parser service and returns its JSON unchanged. If parsing fails, the screenshot is kept and the error recorded. Accessibility actions do not need the parser because they use references from the semantic snapshot.
 
 ## 6. Using the controllers on their own
 

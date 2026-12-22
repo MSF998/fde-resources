@@ -164,7 +164,7 @@ No library splitter fixes these. The rule from the Sept 15 session: **keep what 
 ### 3.8 Habits that apply to every type
 
 - **Chunking happens at ingestion, not at query time.** If documents change faster than about once a day, RAG is the wrong tool. A nightly refresh of tickets is fine, news is not. For a new ticket that must be acted on at once, add it to the index and retrieve from past tickets and guidelines, as one team did with an MCP server used from coding agents.
-- **Tables and images need parsing first.** Use a parsing or OCR service such as LlamaParse, or a vision-based document model such as ColPali. Check the output yourself, and spend more time on parsing quality than on the chunking trick.
+- **Tables and images need parsing first.** Use a parsing or OCR service such as LlamaParse, or a vision-based document model such as ColPali. Check the output yourself, and spend more time on parsing quality than on the chunking trick. When to pick OCR or a vision model, and what each costs: [V4](../vision/04-ocr-vs-vision-models-and-image-costs.md).
 
 ## 3b. Rules for chunking, and contextual chunks
 

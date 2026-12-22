@@ -2,7 +2,7 @@
 
 How an AI agent operates a real machine through its screen, browser and shell, and how NVIDIA's open-source **NOCA** (NVIDIA-Labs Open Computer Agent) makes that safe: models propose, deterministic code outside the model decides what takes effect.
 
-Added 22 December 2026 from the [NOCA repository](https://github.com/NVIDIA/NOCA), its [paper (arXiv 2612.29645)](https://arxiv.org/abs/2612.29645) and NVIDIA's [five controls blog post](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope). Start after [agent loops](../agents/agent-loops.md) and [authorising agent actions](../safety/authorising-agent-actions.md). The first three notes are prerequisites written from zero.
+Added 22 December 2026 from the [NOCA repository](https://github.com/NVIDIA/NOCA), its [paper (arXiv 2612.29645)](https://arxiv.org/abs/2612.29645) and NVIDIA's [five controls blog post](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope). Start after [agent loops](../agents/agent-loops.md) and [authorising agent actions](../safety/authorising-agent-actions.md). If vision models are new, read the [vision prerequisites](../vision/README.md#the-flow) V1 to V3 first (V4 before C9). The first three notes here are prerequisites written from zero.
 
 ## The flow
 
@@ -10,6 +10,11 @@ Read in this order. Each note has a **Read first** line, a "Why it matters to me
 
 ```mermaid
 flowchart TD
+    V1["V1. How an image becomes tokens (vision prerequisite)"] --> V2["V2. How a vision-language model is built (vision prerequisite)"]
+    V2 --> V3["V3. Pointing at the screen (vision prerequisite)"]
+    V2 --> V4["V4. OCR versus vision models (vision prerequisite)"]
+    V3 --> P1
+    V4 --> F
     P1["C1. How computer-use agents see and act (prerequisite)"] --> P2["C2. Transactions for agent actions (prerequisite)"]
     P1 --> A["C4. NOCA architecture"]
     P3["C3. Sandboxes, egress and credential brokers (prerequisite)"] --> A
@@ -26,6 +31,7 @@ flowchart TD
 
 | # | Note | What it covers |
 | --- | --- | --- |
+| V1 to V4 | [Vision models, applied](../vision/README.md#the-flow) *prerequisites, own folder* | How an image becomes tokens, what is inside a vision-language model, grounding a point on the screen, OCR versus vision models and image costs |
 | C1 | [How computer-use agents see and act](./01-how-computer-use-agents-see-and-act.md) *prerequisite* | The observe, decide, act loop; screenshots, accessibility trees, screen parsing, CDP; the four core problems; the benchmarks |
 | C2 | [Transactions for agent actions](./02-transactions-for-agent-actions.md) *prerequisite* | TOCTOU, optimistic concurrency, the lost acknowledgement, idempotency keys, write-ahead logging, reconcile vs replay, a runnable toy |
 | C3 | [Sandboxes, egress and credential brokers](./03-sandboxes-egress-and-credential-brokers.md) *prerequisite* | Blast radius, OpenShell, Landlock, per-binary egress rules, the model router pattern, mTLS and tokens, Cosign and signed manifests |
@@ -70,6 +76,7 @@ Answer from memory, then open the note.
 
 ## Related
 
+- [Vision models, applied](../vision/README.md): how the model reads the screenshot and points at a spot.
 - [Agent loops](../agents/agent-loops.md) and [build an agent loop](../agents/harness-engineering/build-an-agent-loop.md): the loop NOCA wraps.
 - [Making agents robust](../agents/making-agents-robust.md): checkpoints and idempotency keys in a general agent.
 - [Authorising agent actions](../safety/authorising-agent-actions.md), [layered agent security](../safety/layered-agent-security.md), [SSRF and the confused deputy](../safety/ssrf-and-confused-deputy.md): the security background.

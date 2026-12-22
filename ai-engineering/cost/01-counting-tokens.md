@@ -42,7 +42,7 @@ A model call is billed on everything you send and everything it writes, not only
 | Retrieved RAG chunks | every RAG call | chunks × chunk size, for example 5 × 400 = 2,000 |
 | Conversation history | every turn after the first | grows each turn (section 3) |
 | Tool results fed back | every agent step after a tool call | 200 to 5,000 per result |
-| Images, PDFs, web pages | when attached | Anthropic's example: a 10 kB web page is about 2,500 tokens |
+| Images, PDFs, web pages | when attached | Anthropic's example: a 10 kB web page is about 2,500 tokens. Images: [V4, section 5](../vision/04-ocr-vs-vision-models-and-image-costs.md#5-what-an-image-costs-on-each-provider) |
 | Output (the answer) | once | set a `max_tokens` cap |
 | Reasoning (thinking) tokens | once per call | billed as output (section 4) |
 
