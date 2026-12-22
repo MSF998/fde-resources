@@ -13,7 +13,9 @@ In learning order.
 | [How an inference engine works](./mini-inference-engine.md) | Lessons from mini-infer |
 | [GPU memory and precision](./gpu-memory-and-precision.md) | How big a model is in bytes, and why decode waits on memory |
 | [Attention variants and mixture of experts](./attention-variants-and-moe.md) | What shrinks the KV cache and what "30B-A3B" means |
+| [Linear and sparse attention](./linear-and-sparse-attention.md) | Linear attention, the delta rule (DeltaNet, Gated DeltaNet, DeltaProduct), sparse attention, and why long-context models mix them |
 | [Inference memory](./inference-memory-calculator.md) | How to estimate whether a model fits a GPU, and how fast it runs |
+| [Mistral 5 architecture](./mistral-5-architecture.md) | Hybrid Gated DeltaProduct and sparse MQA layers, a 512-expert MoE with shortcut routing, and measured memory at 8k to 1M context |
 | [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
 | [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md) | How a list of messages becomes one prompt, and why it must match |
 | [Dates in chat templates](./prompt-cache-dates-in-chat-templates.md) | Why the prompt cache resets at midnight |

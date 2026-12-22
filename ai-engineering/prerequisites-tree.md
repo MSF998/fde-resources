@@ -191,6 +191,8 @@ Notes added after the tree was built, with their own prerequisites.
 | [Calibrated probabilities](./evals/calibrated-probabilities.md) (prerequisite) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [23](./foundations/tokens-ids-and-decoding.md) |
 | [System One models and Jev](./foundations/system-one-models-jev.md) | [Calibrated probabilities](./evals/calibrated-probabilities.md), [06](./evals/classifier-metrics.md), [23](./foundations/tokens-ids-and-decoding.md) |
 | [Eggshell: memory as a cache](./agents/eggshell-memory-as-a-cache.md) | [Agent memory](./agents/agent-memory.md), [Memory vs cached context](./agents/memory-vs-cached-context.md), [Persistent agent patterns](./agents/persistent-agent-patterns.md) |
+| [Linear and sparse attention](./inference/linear-and-sparse-attention.md) (prerequisite) | [27](./inference/attention-variants-and-moe.md), [25](./inference/gpu-memory-and-precision.md) |
+| [Mistral 5 architecture](./inference/mistral-5-architecture.md) | [Linear and sparse attention](./inference/linear-and-sparse-attention.md), [27](./inference/attention-variants-and-moe.md), [Inference memory](./inference/inference-memory-calculator.md) |
 
 ## Ontologies
 
