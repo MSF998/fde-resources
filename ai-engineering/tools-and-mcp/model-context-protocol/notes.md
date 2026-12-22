@@ -139,6 +139,30 @@ The server only serves clients that are **authorised**, in the same way a Canva 
 
 The current rules: authorisation is optional. A **remote** (HTTP) server that needs it should follow **OAuth 2.1**, so the user signs in and the client gets a token for that server only. A **STDIO** server reads its credentials from environment variables.
 
+**Signing in from a Python client (SDK 2.4, December 2026).** The Python SDK now has its own OAuth client in `mcp.client.oauth`. It handles the browser redirect, the callback, storing tokens and refreshing them, so you pick one class and pass it to `Client` as `auth=`.
+
+| Class | Use it for |
+| --- | --- |
+| `BrowserAuth` | Scripts, CLIs and desktop apps: opens the browser for the user to sign in. Keeps tokens in memory unless you give it a store |
+| `OAuthApp` | Web apps with many users: one object gets, stores and refreshes tokens per user. A request that needs sign-in raises `AuthorizationRequiredError`, and the app sends the user to the link from `start_authorization()` |
+| `ClientCredentialsAuth` | Services with their own client ID and secret, no user in the loop |
+| `BearerAuth` | Apps that already hold an access token |
+| `FileOAuthStore` | Saves tokens to an encrypted file so they survive restarts. For other storage, write your own `OAuthStore` |
+
+```python
+import os
+from mcp import Client
+from mcp.client.oauth import BrowserAuth, FileOAuthStore
+
+store = FileOAuthStore("~/.bookshop", encryption_key=os.environ["BOOKSHOP_STORE_KEY"])
+auth = BrowserAuth("Bookshop Agent", store=store)     # the app name the user sees when approving
+
+async with Client("https://mcp.example.com/mcp", auth=auth) as client:
+    tools = await client.list_tools()                 # signs in first if needed
+```
+
+A service swaps in `ClientCredentialsAuth(SERVER_URL, issuer=..., client_id=..., client_secret=os.environ[...], scopes=[...])` and passes it the same way. The older `OAuthClientProvider` (and the other providers in `mcp.client.auth`) still work but are **deprecated**, so new code should use `mcp.client.oauth`. On Windows and macOS the SDK asks for `truststore` 0.10.5 or newer with the new client.
+
 **Interview line:** "A host contains one or more MCP clients, and each client keeps one connection to one server. They talk JSON-RPC, over STDIO when both are on one machine and over streamable HTTP when the server is remote. Since the 2026-07-28 spec MCP is stateless: there is no initialize handshake or session ID, and every request carries its own protocol version and capabilities."
 
 ## 3. Tools, resources, prompts
@@ -205,6 +229,7 @@ An SDK does the repetitive work: **tool registration**, discovery and metadata, 
   - The session said STDIO needs a port. It does not: STDIO uses the process's input and output streams. The port in the demo (6274) belonged to the Inspector web page, and a student made this point, which the instructor said he would check. See the [building note](./building-servers.md#4-inspect-it-with-the-mcp-inspector).
 - **Added by me:** the problems table, the "which one when" list, the lifecycle sequence diagram, the host and client diagram, the two Q&A rows on tool design and lifecycle, the interview lines, and the one-line definitions of the data and transport layers beyond what was said.
 - **Updated (2026-12-19):** rewrote the lifecycle for the 2026-07-28 spec. MCP is stateless, the initialize handshake and session ID are retired, and `server/discover` is an optional capabilities call. Roots, sampling and logging are deprecated (they keep working for at least twelve months), and so is the legacy HTTP plus SSE transport. Server-to-client requests such as sampling and elicitation are being redesigned as Multi Round-Trip Requests. Source: [MCP blog, 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+- **Updated (2026-12-22):** added the Python SDK 2.4 OAuth client (`mcp.client.oauth`) under Authorisation, and that `OAuthClientProvider` is deprecated. The code was not run. Sources: [SDK docs, OAuth](https://py.sdk.modelcontextprotocol.io/client/oauth/), [OAuth for many users](https://py.sdk.modelcontextprotocol.io/client/oauth-many-users/), [mcp 2.4.0 release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
 - **Not verified:**
   - The instructor said agent traffic is 40 to 50 percent of web traffic now and would pass 90 percent by 2030. I have not checked it and left it out of the body.
   - He said deleting through MCP is "generally not allowed because of past incidents". That is a design habit he described, not a rule of the protocol.
