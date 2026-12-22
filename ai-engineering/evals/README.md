@@ -20,6 +20,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |
 | [Measuring agent reliability](./measuring-agent-reliability.md) | How often "done" really means done |
 | [Benchmarks and contamination](./benchmarks-and-contamination.md) | What a public score measures and how it leaks |
+| [The rise and fall of hallucinated citations](./hallucinated-citations.md) | Fake references in arXiv CS fell 65% from their late-2025 peak; how they were measured, why tool use helps, and a citation-check eval for RAG |
 | [Postmortems as evals](./postmortems-as-evals.md) | Turning your own incidents into a private test suite |
 | [Flawed benchmarks](./flawed-benchmarks.md) | Why a public score should not pick your model |
 | [Agent action reporting](./agent-action-reporting.md) | Coding agents leave most notable changes out of their final report |
