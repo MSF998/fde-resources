@@ -319,6 +319,8 @@ Answer from memory, then open the notes.
 - **Still to come, per the instructor:** activation functions, forward and backward propagation, and the detail of each component in dedicated sessions. Until then, [the math behind attention](./math-for-transformers.md) covers activations and [how models are trained](./how-models-are-trained.md) covers backpropagation.
 - **Review on 20 December 2026:** added the math prerequisites note and the link to it; rewrote section 4 as a map, attention by hand with numbers, multi-head attention and the rest of the block; added pre-norm versus post-norm, the three ways position is given (including RoPE), the decoder mask by hand, cross-attention detail, and the attention formula; fixed the order of the history diagram (encoder-decoder came before attention was added to it); replaced the "Apple in one head, fruit in another" explanation of multi-head attention, which over-promises; added the new points to the misconceptions, Q&A and check-yourself lists. Headings 1 to 9 kept, so links from other notes still work.
 
+**Next for images:** [V1. How an image becomes tokens](../vision/01-how-an-image-becomes-tokens.md) uses everything above, with patches in place of words.
+
 ## Sources
 
 - Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762), 2017: architecture, post-norm `LayerNorm(x + Sublayer(x))`, sine and cosine positions, the attention formula and √d scaling, multi-head attention with 8 heads of 64, the 6 + 6 layers and base model size.

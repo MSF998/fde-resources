@@ -6,7 +6,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 ## Topics
 
-- [AI Engineering](./ai-engineering/) — prompting, RAG, ontologies, agents, computer use, frameworks, tools and MCP, evals, safety, production, cloud, cost estimation
+- [AI Engineering](./ai-engineering/) — prompting, RAG, ontologies, agents, vision models, computer use, frameworks, tools and MCP, evals, safety, production, cloud, cost estimation
 - [System Design](./system-design/) — scaling, databases, auth and OAuth, design documents
 - [Backend](./backend/) — backend engineering from first principles
 - [Programming](./programming/) — NumPy, pandas, SQL
@@ -19,7 +19,7 @@ I'm targeting Forward Deployed Engineering, AI Solutions Engineer, and AI Archit
 
 | Area | Jump to |
 | --- | --- |
-| AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Ontologies](./ai-engineering/ontologies/) · [Agents](./ai-engineering/agents/) · [Computer use](./ai-engineering/computer-use/) · [Generative UI](./ai-engineering/generative-ui/) · [Frameworks](./ai-engineering/frameworks/) · [Tools and MCP](./ai-engineering/tools-and-mcp/) · [Evals](./ai-engineering/evals/) · [Safety](./ai-engineering/safety/) · [Production](./ai-engineering/production/) · [Observability](./ai-engineering/observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) · [Cost estimation](./ai-engineering/cost/) |
+| AI Engineering | [Foundations](./ai-engineering/foundations/) · [Prompting](./ai-engineering/prompting/) · [RAG](./ai-engineering/rag/) · [Ontologies](./ai-engineering/ontologies/) · [Agents](./ai-engineering/agents/) · [Vision models](./ai-engineering/vision/) · [Computer use](./ai-engineering/computer-use/) · [Generative UI](./ai-engineering/generative-ui/) · [Frameworks](./ai-engineering/frameworks/) · [Tools and MCP](./ai-engineering/tools-and-mcp/) · [Evals](./ai-engineering/evals/) · [Safety](./ai-engineering/safety/) · [Production](./ai-engineering/production/) · [Observability](./ai-engineering/observability/) · [Cloud](./ai-engineering/cloud/amazon-bedrock/) · [Cost estimation](./ai-engineering/cost/) |
 | Frameworks | [LangChain](./ai-engineering/frameworks/langchain/) · [LangGraph](./ai-engineering/frameworks/langgraph/) · [Strands](./ai-engineering/frameworks/strands-agents-sdk/) · [MCP](./ai-engineering/tools-and-mcp/model-context-protocol/) |
 | System Design | [The path](./system-design/README.md#the-path) · [Auth and OAuth](./system-design/auth/) · [Case studies](./system-design/case-studies/) · [Design documents](./system-design/design-docs/) |
 | Programming | [NumPy](./programming/numpy/) · [pandas](./programming/pandas/) · [SQL](./programming/sql/) |

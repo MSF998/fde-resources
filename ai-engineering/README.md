@@ -50,6 +50,8 @@ flowchart LR
     AG --> PAT[Agentic patterns]
     AG --> APP[Applied projects: sales and recovery agents]
     AG --> CU[Computer use and NVIDIA NOCA]
+    FD --> VIS[Vision models, applied]
+    VIS --> CU
 
     S4 --> RAG
     S4 --> MEM
@@ -122,6 +124,7 @@ flowchart LR
 | How do I attack or protect it? | [Safety and guardrails](./safety/), [adversarial testing](./evals/adversarial-testing.md) |
 | I only need a decision, not text: is there something cheaper than an LLM? | [System One models and Jev](./foundations/system-one-models-jev.md), [calibrated probabilities](./evals/calibrated-probabilities.md) |
 | What is an ontology, and how do I use one with RAG or agents? | [Ontologies](./ontologies/README.md#the-flow), [what an ontology is](./ontologies/what-is-an-ontology.md), [ontologies as agent context](./ontologies/ontologies-as-agent-context.md) |
+| How does a model read a screenshot or a scanned form, and should I use OCR instead? | [Vision models, applied](./vision/README.md#the-flow), [OCR versus vision models](./vision/04-ocr-vs-vision-models-and-image-costs.md) |
 | How does an agent operate a desktop app with no API, safely? | [Computer use](./computer-use/README.md#the-flow), [NOCA architecture](./computer-use/04-noca-architecture.md), [NOCA's security model](./computer-use/07-noca-security-model.md) |
 | How do I show answers as a UI, not text? | [Generative UI](./generative-ui/notes.md) |
 | How do I prove it is done to a client? | [Project delivery](../consulting/delivery/notes.md) |
@@ -136,6 +139,7 @@ flowchart LR
 | RAG | [rag](./rag/) |
 | Ontologies | [ontologies](./ontologies/) |
 | Agents | [agents](./agents/), [harness engineering](./agents/harness-engineering/) |
+| Vision models | [vision](./vision/) |
 | Computer use | [computer-use](./computer-use/) |
 | Frameworks | [frameworks](./frameworks/) |
 | Tools and MCP | [tools-and-mcp](./tools-and-mcp/) |
