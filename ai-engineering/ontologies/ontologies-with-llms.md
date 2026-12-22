@@ -208,4 +208,4 @@ LangGraph fits this well: each diamond is a conditional edge with a retry counte
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

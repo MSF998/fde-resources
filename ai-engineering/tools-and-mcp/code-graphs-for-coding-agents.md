@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Code graphs and ASTs](./code-graphs-and-asts.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Code graphs and ASTs](./code-graphs-and-asts.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 ## Why it matters to me
 

@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading Through 385 Repositories, Poisoning Configuration Files Agents Load](https://www.air.security/blog-posts/ai-hulud), Shay Lempert and Ariel Shadkhan, AIR Research Lab, 10 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-13.
 

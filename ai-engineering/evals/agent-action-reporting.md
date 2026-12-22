@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [belay](https://getbelay.dev/), Aleksi Svanidze, product page for an alpha tool (v0.1.0-alpha.14, no publication date given). Found via The Daily Diff (tdd.cat), 2026-12-14.
 

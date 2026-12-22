@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [Taking over LiteLLM to compromise an organization's whole AI fleet](https://www.vero.security/blog/litellm-api-key-to-rce-on-every-coding-agent), Dor Benjamin, Vero Security, 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 

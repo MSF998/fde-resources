@@ -85,4 +85,4 @@ At T = 1, about one run in four would write `]` here and produce broken code. At
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

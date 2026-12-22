@@ -19,7 +19,7 @@ How to limit what goes wrong: attacks, unsafe actions and leaking data. The note
 
 ## More notes
 
-In learning order. The [prerequisites tree](../prerequisites-tree.md) says what to read before each.
+In learning order. The [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) says what to read before each.
 
 | Open | What it covers |
 | --- | --- |

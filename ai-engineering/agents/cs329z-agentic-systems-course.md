@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Prompt optimisation and data flywheels](../prompting/prompt-optimisation-and-data-flywheels.md), [Benchmarks and contamination](../evals/benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Prompt optimisation and data flywheels](../prompting/prompt-optimisation-and-data-flywheels.md), [Benchmarks and contamination](../evals/benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [CS 329Z: Engineering AI Agents](https://cs329z.stanford.edu/), Stanford University, Fall 2026, taught by Diyi Yang, Michael Ryan and John Yang. Found via The Daily Diff (tdd.cat), 2026-12-16.
 

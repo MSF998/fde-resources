@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Interpretability and monitors](./interpretability-and-monitors.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Interpretability and monitors](./interpretability-and-monitors.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [Active concealment of information](https://alignment.anthropic.com/reports/active-concealment-of-information/), Anthropic Alignment Blog, 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 

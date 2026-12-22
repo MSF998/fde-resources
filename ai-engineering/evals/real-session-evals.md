@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Statistics for evals](./statistics-for-evals.md), [Git and GitHub beyond the basics](../production/git-and-github-beyond-basics.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Statistics for evals](./statistics-for-evals.md), [Git and GitHub beyond the basics](../production/git-and-github-beyond-basics.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [Neon vs Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus), Cognition (Devin blog), 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
