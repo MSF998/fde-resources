@@ -137,7 +137,7 @@ The client does three things in order: **discover** (ask for the tool list), **u
 
 The server only serves clients that are **authorised**, in the same way a Canva connection in a chat app gives you your own Canva account and nobody else's. The session promised the full authentication walkthrough for the next day and only briefly showed it.
 
-The current rules: authorisation is optional. A **remote** (HTTP) server that needs it should follow **OAuth 2.1**, so the user signs in and the client gets a token for that server only. A **STDIO** server reads its credentials from environment variables.
+The current rules: authorisation is optional. A **remote** (HTTP) server that needs it should follow **OAuth 2.1**, so the user signs in and the client gets a token for that server only. A **STDIO** server reads its credentials from environment variables. New to OAuth? The [system design auth branch](../../../system-design/auth/) builds it from zero, and [note 8 there](../../../system-design/auth/08-oauth-in-system-design-and-ai.md#4-oauth-for-mcp-servers) maps each MCP step to it.
 
 **Signing in from a Python client (SDK 2.4, December 2026).** The Python SDK now has its own OAuth client in `mcp.client.oauth`. It handles the browser redirect, the callback, storing tokens and refreshing them, so you pick one class and pass it to `Client` as `auth=`.
 

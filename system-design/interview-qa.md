@@ -23,6 +23,14 @@ A quick revision sheet. Each core page also ends with its own questions.
 | What is a single point of failure and how do you fix it? | One component whose failure takes the system down (load balancer, database). Add redundant, passive backups. |
 | Explain CAP. | Pick two of consistency, availability, partition tolerance. Partitions are unavoidable in distributed systems, so choose CP (error rather than stale) or AP (answer, maybe stale). |
 | ACID vs BASE? | ACID (atomic, consistent, isolated, durable) for relational and money. BASE (basically available, soft state, eventually consistent) for NoSQL where availability matters more. |
+| Authentication vs authorisation? | Authentication: who are you (401 when missing). Authorisation: what may you do (403 when not allowed). See [auth](./auth/). |
+| What is OAuth, and is it login? | Delegated authorisation: a client gets a limited, expiring token instead of the user's password. Login on top is OpenID Connect's ID token. |
+| Which OAuth grant when? | User with a browser: authorisation code + PKCE. No user: client credentials. No browser: device grant. Expired token: refresh token. Never implicit or password. |
+| What does PKCE protect? | A stolen or injected authorisation code: redeeming it needs the verifier, whose hash was sent at the start. |
+| How does an API validate a JWT? | Allow-listed `alg`, signature against the issuer's JWKS by `kid`, then `iss`, `aud`, `exp`, and the scope for this operation. |
+| Where should a SPA keep its tokens? | In a backend-for-frontend; the browser holds only an HttpOnly, SameSite, `__Host-` session cookie. |
+| How does user identity reach a downstream service? | Token exchange (RFC 8693) for a token with that service's audience, not forwarding the user's token. |
+| How do you revoke JWT access? | Short access tokens, revoke the refresh token; for emergencies a `jti` deny list or key rotation. |
 | How would you choose SQL or NoSQL? | Financial or transactional data: SQL and ACID. Messaging, feeds, fast horizontal scale: NoSQL and eventual consistency. |
 
 ## Check yourself
