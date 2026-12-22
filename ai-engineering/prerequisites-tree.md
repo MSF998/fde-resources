@@ -215,6 +215,22 @@ Added on 21 December 2026 as a branch of its own: [ontologies](./ontologies/READ
 | O10 | [Ontologies as agent context](./ontologies/ontologies-as-agent-context.md) | O7, O9, [18](./safety/authorising-agent-actions.md) |
 | O11 | [Designing an ontology as an FDE](./ontologies/designing-an-ontology-as-an-fde.md) | all of the above |
 
+## Computer use and NVIDIA NOCA
+
+Added on 22 December 2026 as a branch of its own: [computer use](./computer-use/README.md#the-flow). Notes C1 to C3 are prerequisites written from zero; each later note needs the ones listed.
+
+| Order | Note | Read first |
+| --- | --- | --- |
+| C1 | [How computer-use agents see and act](./computer-use/01-how-computer-use-agents-see-and-act.md) (prerequisite) | [What an agent is](./agents/what-is-an-agent.md), [agent loops](./agents/agent-loops.md) |
+| C2 | [Transactions for agent actions](./computer-use/02-transactions-for-agent-actions.md) (prerequisite) | C1, [making agents robust](./agents/making-agents-robust.md) |
+| C3 | [Sandboxes, egress and credential brokers](./computer-use/03-sandboxes-egress-and-credential-brokers.md) (prerequisite) | [18](./safety/authorising-agent-actions.md), [hashes, signatures and TLS](../system-design/auth/02-hashes-signatures-and-tls.md) |
+| C4 | [NOCA architecture](./computer-use/04-noca-architecture.md) | C1, C3 |
+| C5 | [Task runtime](./computer-use/05-noca-task-runtime.md) | C2, C4 |
+| C6 | [Controllers](./computer-use/06-noca-controllers.md) | C1, C2, C4 |
+| C7 | [Security model](./computer-use/07-noca-security-model.md) | C3, C4, C6, [17](./safety/ssrf-and-confused-deputy.md) |
+| C8 | [Results and measuring](./computer-use/08-noca-results-and-measuring.md) | C5, C7, [10](./evals/benchmarks-and-contamination.md) |
+| C9 | [Computer use as an FDE](./computer-use/09-computer-use-as-an-fde.md) | C4 to C8 |
+
 ---
 
 [AI Engineering](./README.md) · [Home](../README.md) · [Tree](./learning-tree.md)

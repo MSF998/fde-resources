@@ -106,6 +106,8 @@ The [agents folder](./agents/README.md#the-flow) has eight stages, one note each
 | 7 | 5 | [Harness engineering](./agents/harness-engineering/) | Name the six areas of a harness and match a symptom to an area | Debug one failing agent by symptom |
 | 8 | 4 | [Sales agent](./agents/applied-project-sales-agent.md), then [recovery agent](./agents/applied-project-recovery-agent.md) | Scope a small agent project, test each tool alone, and write a PRD with a definition of done | The test-each-tool-first exercise from the sales agent |
 
+After stage 6 and [authorising agent actions](./safety/authorising-agent-actions.md), the [computer use branch](./computer-use/README.md#the-flow) shows how an agent operates a desktop, browser and terminal, and how NVIDIA's NOCA keeps it in scope: three prerequisites from zero (how agents see and act, transactions, sandboxes), then NOCA's architecture, runtime, controllers, security model, results and FDE use.
+
 ### Frameworks in detail
 
 Layer 4 has six steps. LangChain, LangGraph and MCP each have their own stages inside their folder.
