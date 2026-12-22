@@ -12,9 +12,11 @@ The background everything else builds on: what machine learning is, the layers o
 | [Silent post-training failures](./silent-post-training-failures.md) | Four fine-tuning and quantisation bugs that raised no error (LoRA never applied, AWQ broke brackets, quant config matched nothing, unclosed think tags) and the checks that catch them |
 | [LoRA fine-tuning pitfalls](./lora-fine-tuning-pitfalls.md) | Why a better perplexity can make a worse agent |
 | [How models are trained](./how-models-are-trained.md) | What loss, gradients and held-out sets actually mean |
+| [Scaling laws](./scaling-laws.md) | C ≈ 6ND, IsoFLOP curves, Chinchilla's 20 tokens per parameter, and what classic laws leave out |
 | [Fine-tuning and LoRA](./fine-tuning-and-lora.md) | What an adapter is, how it is stored, and how it gets attached to a model |
 | [Reinforcement learning and reward hacking](./reinforcement-learning-and-reward-hacking.md) | How a grader can teach a model to cheat |
 | [GRPO](./grpo-group-relative-policy-optimisation.md) | How RL trains a model by comparing a group of its own attempts, with no critic model |
+| [End-to-end scaling favours smaller models](./end-to-end-scaling.md) | Counting SFT and RL makes the compute-optimal model 2 to 3 times smaller; 1.6B beat 3.4B by 6 to 8 points at 10²¹ FLOPs |
 | [One LoRA adapter for every reasoning level](./qwen4-lora-reasoning-levels.md) | Hugging Face's GRPO-trained adapter that cuts agentic coding tokens by about a fifth, and how they proved it |
 | [Tokens, IDs and decoding](./tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
 | [System One models and Jev](./system-one-models-jev.md) | TypeSafe's model that returns typed decisions with probabilities instead of text, and when to use it over an LLM |

@@ -193,6 +193,8 @@ Notes added after the tree was built, with their own prerequisites.
 | [Eggshell: memory as a cache](./agents/eggshell-memory-as-a-cache.md) | [Agent memory](./agents/agent-memory.md), [Memory vs cached context](./agents/memory-vs-cached-context.md), [Persistent agent patterns](./agents/persistent-agent-patterns.md) |
 | [Linear and sparse attention](./inference/linear-and-sparse-attention.md) (prerequisite) | [27](./inference/attention-variants-and-moe.md), [25](./inference/gpu-memory-and-precision.md) |
 | [Mistral 5 architecture](./inference/mistral-5-architecture.md) | [Linear and sparse attention](./inference/linear-and-sparse-attention.md), [27](./inference/attention-variants-and-moe.md), [Inference memory](./inference/inference-memory-calculator.md) |
+| [Scaling laws](./foundations/scaling-laws.md) (prerequisite) | [04](./foundations/how-models-are-trained.md) |
+| [End-to-end scaling favours smaller models](./foundations/end-to-end-scaling.md) | [Scaling laws](./foundations/scaling-laws.md), [04](./foundations/how-models-are-trained.md), [13](./foundations/reinforcement-learning-and-reward-hacking.md), [GRPO](./foundations/grpo-group-relative-policy-optimisation.md) |
 
 ## Ontologies
 
