@@ -103,4 +103,4 @@ Overfitting in numbers (illustrative): training loss 2.1, 1.6, 1.2, 0.8 over fou
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Learning path](../learning-tree.md#the-learning-path) · [Tree](../learning-tree.md)

@@ -1,10 +1,10 @@
 # AI Engineering
 
-Designing a system? Start with [how to approach AI system design](./ai-system-design.md). It is the trunk. Each step raises a question, and each question sends you down one branch. For the order to read things in, use the [learning path](./learning-tree.md#the-learning-path) (core layers 0 to 7, then a deep track of six phases and four branches in the same order as the learning progress checklist).
+Designing a system? Start with [how to approach AI system design](./ai-system-design.md). It is the trunk. Each step raises a question, and each question sends you down one branch. For the order to read things in, use the [learning path](./learning-tree.md#the-learning-path) (15 phases in order, each with a weekend build, a quiz and the interview questions it prepares you for, in the same order as the learning progress checklist).
 
 ## The tree
 
-Each arrow from the trunk is a step that sends you to a branch. Foundations comes before the trunk. The [prerequisites tree](./learning-tree.md#the-prerequisites-tree-note-by-note) gives the order for the notes added in December 2026, and the [branch index](#branch-index) links every folder.
+Each arrow from the trunk is a step that sends you to a branch. Foundations comes before the trunk. The [learning path](./learning-tree.md#the-learning-path) gives the reading order for every note, and the [branch index](#branch-index) links every folder.
 
 ```mermaid
 flowchart LR

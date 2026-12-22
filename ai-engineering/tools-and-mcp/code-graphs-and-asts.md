@@ -97,4 +97,4 @@ Answer: `price`, `total`, and `test_total`. That is three short rows, against gr
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Learning path](../learning-tree.md#the-learning-path) · [Tree](../learning-tree.md)

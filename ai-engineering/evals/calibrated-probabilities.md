@@ -90,4 +90,4 @@ The top bin is overconfident: it claims 95% but delivers 88%. If you auto-route 
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Learning path](../learning-tree.md#the-learning-path) · [Tree](../learning-tree.md)

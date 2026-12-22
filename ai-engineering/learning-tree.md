@@ -1,474 +1,558 @@
-# AI engineering tree: from system design to the branches
+# AI engineering learning path
 
-Start at [how to approach AI system design](./ai-system-design.md). It is the trunk. Each step of it raises a question, and each question sends you down one branch. Read the trunk first, then go down a branch only when a step needs it.
+One path from first principles to delivering for a client: 15 phases in order. Each phase lists what to read, a check, a weekend build you can show as a portfolio project, a quiz, the interview questions it prepares you for and a rough week count.
 
-## The tree
+## How to use it
 
-The tree diagram lives in one place, on the [AI Engineering README](./README.md#the-tree), which also has a branch index linking every folder. This page keeps the branches in order and the learning path.
+1. **Go through the phases in order.** Inside a phase, read the notes in the order listed. Notes marked *prerequisite* explain background that the notes after them assume.
+2. **Read on weekdays, build at the weekend.** The plan assumes about 14 hours a week: about 5 hours reading, the rest building and quizzing.
+3. **Move on when you pass the check.** Answer the quiz from memory, do the "done when" list, and push the build.
+4. **Tick as you go** in the [learning progress checklist (issue #62)](https://github.com/MSF998/fde-resources/issues/62). Its sections use the same phase numbers and names.
+5. **Review once a month** with the [monthly review](#monthly-review), so earlier phases stay fresh.
 
-The notes added in December 2026 (agents deep dives, evals, security, the platform, inference and post-training, and the ontologies, vision and computer use branches) are in [the deep track](#the-deep-track) of the learning path. The [prerequisites tree](#the-prerequisites-tree-note-by-note) shows what to learn before each one.
-
-## The branches in order
-
-| Step in the trunk | Question it raises | Go to |
-| --- | --- | --- |
-| Before the trunk | What is a model, and what can it do? | [Foundations](./foundations/) |
-| 2. Define good | How do I measure quality? | [Evaluation](./evals/) |
-| 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/05-memory/01-agent-memory.md) |
-| 4. Data and context | What do the business's words mean, and how do I give agents that structure? | [Ontologies](./ontologies/README.md#the-flow), after RAG stage 6 |
-| 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) |
-| 5. Components | How does a model read an image, a screenshot or a scanned form? | [Vision models, applied](./vision/README.md#the-flow) |
-| 5. Components | How does the answer become a screen? | [Generative UI](./generative-ui/) |
-| 5. Components | How do tools connect? | [Tools and MCP](./tools-and-mcp/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) |
-| 5. Components | Which library runs the flow? | [LangChain](./frameworks/langchain/), [LangGraph](./frameworks/langgraph/), [Strands](./frameworks/strands-agents-sdk/), [choosing a framework](./frameworks/choosing-a-framework.md), [masterclass](./frameworks/framework-masterclass.md) |
-| 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./production/deployment-and-cicd.md) |
-| 5. Components | What changes at real scale? | [Production](./production/): [architecture in layers](./production/architecture-layers.md), [production concepts at scale](./production/concepts-at-scale.md) |
-| 5. Components | How does an agent work a desktop, browser or terminal? | [Computer use](./computer-use/README.md#the-flow), after [vision](./vision/README.md#the-flow) |
-| 6. Do the numbers | What will it cost, and what does serving it take? | [Cost estimation](./cost/), [inference](./inference/) |
-| 7. Failures | What goes wrong and how do I limit it? | [Safety and guardrails](./safety/), [adversarial evals and prompt injection](./evals/adversarial-testing.md), [productionization](./production/applied-ai-06-productionization-and-gotchas.md), [harness engineering](./agents/07-harness/), [authentication and OAuth](../system-design/auth/README.md#the-flow) |
-| 8. Evals and monitoring | How do I know a change did not break it before release? | [Regression harness](./evals/evals.md#regression-harness) |
-| 8. Evals and monitoring | How do I see it in production? | [Observability](./observability/) |
-| After the build | How do I plan and prove the delivery to a client? | [Project delivery in the agentic era](../consulting/delivery/notes.md) |
-
-## AgentCore branch
-
-| Piece | Note |
-| --- | --- |
-| Overview | [AgentCore](./cloud/amazon-bedrock/agent-core.md) |
-| Runtime | [Runtime](./cloud/amazon-bedrock/agent-core-runtime.md) |
-| Memory | [Memory](./cloud/amazon-bedrock/agent-core-memory.md) |
-| Gateway | [Gateway](./cloud/amazon-bedrock/agent-core-gateway.md) |
-| Identity | [Identity](./cloud/amazon-bedrock/agent-core-identity.md) |
-| Tools | [Tools](./cloud/amazon-bedrock/agent-core-tools.md) |
-| Deploying | [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) |
-| Observability | [AgentCore observability](./observability/agent-core-observability.md) |
-| Choosing a model | [Model selection](./cloud/amazon-bedrock/model-selection.md) |
+**The map:** the tree diagram and an index of every folder are on the [AI Engineering README](./README.md#the-tree). To find a topic by the question you have, use [find a branch by question](#find-a-branch-by-question) at the bottom of this page.
 
 ## The learning path
 
-The tree above is a **map**: it shows which topics connect. It does not say what to read before what. This path does. It has two parts:
-
-1. **The core layers** (trunk, then 0 to 7). Go down them in order. Layers 2 to 5 are broken down in [RAG in detail](#rag-in-detail), [Agents in detail](#agents-in-detail), [Frameworks in detail](#frameworks-in-detail) and [Production in detail](#production-in-detail). Inside a layer, read the notes in the order listed, and read the evals note beside it.
-2. **The deep track** (phases 1 to 6 and four branches). The notes added in December 2026, in the same order as the [learning progress checklist (issue #62)](https://github.com/MSF998/fde-resources/issues/62), where you tick them. Each row says which core layer to finish first. The note-by-note order and what to read before each note are in the [prerequisites tree](#the-prerequisites-tree-note-by-note).
-
-Every layer, phase and branch ends with a check and a build. If you can answer the check and finish the build, move on. Read on weekdays and do the build at the weekend.
-
-```mermaid
-flowchart LR
-    T[Trunk: system design] --> L0[0 Foundations]
-    L0 --> L1[1 Prompting]
-    L1 --> L2[2 RAG]
-    L2 --> L3[3 Agents: stages 1 to 6]
-    L3 --> L4[4 Frameworks]
-    L4 --> L5[5 Production]
-    L5 --> L6[6 Cloud and deploy]
-    L6 --> L7[7 Delivery]
-    L2 -.-> ON[Branch: ontologies]
-    L3 -.-> P1[Phase 1: agents and tools]
-    L5 --> P2[Phase 2: evals you can run]
-    P2 --> P3[Phase 3: how training shapes agents]
-    P3 --> AU[Branch: auth and OAuth]
-    AU --> P4[Phase 4: security]
-    P4 --> VC[Branches: vision, then computer use]
-    L6 --> P5[Phase 5: running the platform yourself]
-    P4 --> P5
-    P3 --> P6[Phase 6: inference and post-training]
-```
-
-Solid arrows are the order. Dotted arrows are deep dives you read with that layer.
-
-### The core layers
-
-| Layer | Read in this order | Evals beside it | Done when you can | Build to prove it |
+| Phase | What you learn | Weekend build | Weeks | Done around |
 | --- | --- | --- | --- | --- |
-| Trunk | 1. [AI system design](./ai-system-design.md) | none | Name the steps and say which branch each sends you to | Sketch the steps for a system you know |
-| 0 | 1. [Foundations](./foundations/) | none | Explain what an LLM is, the context window, context rot, and why RAG and agents exist | Explain it aloud in two minutes |
-| 1 | 1. [Prompting](./prompting/) | [Evals](./evals/evals.md): metrics, golden sets, LLM judges | Write a prompt, version it, and say how you would test it | A prompt plus a 10-case golden set |
-| 2 | [RAG](./rag/README.md#the-flow), stages 1 to 8. Steps are in [RAG in detail](#rag-in-detail) below | RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Decide whether you need RAG, name each stage from chunking to retrieval at scale, and answer the 150 ms to 4 s question | A small index over your own notes |
-| 3 | [Agents](./agents/README.md#the-flow), stages 1 to 6, each stage's main note then its deep dives. Steps are in [Agents in detail](#agents-in-detail) below | Agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md), after stage 4 | Explain the agent loop, pick a pattern, survive a crash, choose a memory strategy, and say when several agents are justified | Write the loop for one task, following [build an agent loop](./agents/07-harness/06-build-an-agent-loop.md), and mark which steps must be idempotent |
-| 4 | [Frameworks](./frameworks/README.md), then build. Steps are in [Frameworks in detail](#frameworks-in-detail) below | [Evals in LangSmith](./evals/langsmith-evals.md). Re-read the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md) | Build a flow, make it stateful, connect a tool through MCP, pick between LangGraph, CrewAI and Microsoft Agent Framework, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs | The meeting-to-issues build in [production failure modes](./frameworks/langchain/production-failure-modes.md), then the test-each-tool-first exercise from the sales agent, then one tool result drawn as a card |
-| 5 | Production. Steps are in [Production in detail](#production-in-detail) below | [Adversarial testing](./evals/adversarial-testing.md) | Name what fails (injection, loops, cost), test for it, and see it in traces | Add tracing and one injection test to your agent |
-| 6 | 1. [Bedrock and AgentCore](./cloud/amazon-bedrock/). 2. [Deploying an AI service](./production/deployment-and-cicd.md). 3. [Deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) | none | Say where it runs and how it ships: model choice, runtime, memory, gateway, identity, containers and CI/CD | Walk the eight deployment steps on paper |
-| 7 | 1. [Project delivery in the agentic era](../consulting/delivery/notes.md) | Evals are the proof in the delivery sheet | Turn a plan into checkable deliverables with named owners and evidence | Rewrite "testing is complete" as evidence |
+| [0. The trunk](#phase-0-the-trunk) | How to approach AI system design | Design one-pager | 0.5 | 25 Dec 2026 |
+| [1. Foundations](#phase-1-foundations) | What a model is, how it is trained, tokens | Token explorer | 0.5 | 28 Dec 2026 |
+| [2. Prompting and first evals](#phase-2-prompting-and-first-evals) | Reliable prompts, golden sets, LLM judges | Simplifier prompt with a golden set | 0.5 | 1 Jan 2027 |
+| [3. Agents](#phase-3-agents) | Loops, robustness, memory, several agents, tools for agents | Resumable ticket agent | 2 | 14 Jan 2027 |
+| [4. RAG](#phase-4-rag) | Chunking, retrieval, scale, taxonomy, GraphRAG | Clinical guideline search | 2 | 28 Jan 2027 |
+| [5. Frameworks and your first agent project](#phase-5-frameworks-and-your-first-agent-project) | LangChain, LangGraph, MCP, scoping a project, generative UI | Meeting-to-issues agent | 2 | 11 Feb 2027 |
+| [6. Production](#phase-6-production) | The harness, production layers, observability, attacks, cost | Production-ready meeting agent | 3 | 5 Mar 2027 |
+| [7. Evals you can run](#phase-7-evals-you-can-run) | Error analysis, judges, statistics, reliability, postmortems | Agent eval suite in CI | 2 | 19 Mar 2027 |
+| [8. How training shapes agents](#phase-8-how-training-shapes-agents) | LoRA, RL and reward hacking, benchmarks, monitors | Action-report auditor | 2 | 2 Apr 2027 |
+| [9. Security](#phase-9-security) | Auth and OAuth, SSRF, authorising agent actions, supply chain | Guarded tool gateway | 3 | 23 Apr 2027 |
+| [10. Ontologies](#phase-10-ontologies) | Graphs, RDF, OWL, SPARQL, enterprise and healthcare ontologies | Care pathway ontology | 2 | 7 May 2027 |
+| [11. Vision and computer use](#phase-11-vision-and-computer-use) | How models see screens, NVIDIA NOCA | Sandboxed form-filling browser agent | 2 | 21 May 2027 |
+| [12. Cloud and running the platform](#phase-12-cloud-and-running-the-platform) | Bedrock, AgentCore, deployment, self-hosting | Agent on AgentCore with self-hosted tracing | 1.5 | 1 Jun 2027 |
+| [13. Inference and post-training](#phase-13-inference-and-post-training) | GPU memory, attention variants, quantisation, serving | Local inference bench | 3 | 22 Jun 2027 |
+| [14. Delivery](#phase-14-delivery) | Planning and proving delivery to a client | Client delivery pack | 1 | 29 Jun 2027 |
 
-### RAG in detail
+**Pace check.** The weeks add up to about 27, counted from 21 December 2026, so the path ends around the end of June 2027. That leaves about 5 weeks of slack before the August 2027 target for an FDE role. Phases 0 to 2 are short because their notes are already read; they are the build only.
 
-The [RAG folder](./rag/README.md#the-flow) has nine stages. Stages 1 to 8 are layer 2 above. Stage 9 (managed RAG on AWS) comes with cloud, in layer 6.
+Two dates matter more than the end date. If you resign in mid-January with 90 days' notice, you are free from mid-April, and phases 0 to 8 (the core of most FDE interviews) are done by early April. If a monthly review shows you more than 2 weeks behind, keep phase 9 as it is, then read only the main notes of phases 10, 11 and 13 and skip their builds.
 
-| Stage | Layer | Read | Done when you can | Build to prove it |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | [Foundations of RAG](./rag/notes.md) | Say what RAG is, why it exists, and name its three stages | Draw the three stages for your own documents |
-| 2 | 2 | [When to use RAG](./rag/when-to-use-rag.md) | Say when retrieval is the wrong tool, and what to use instead | Decide RAG, long context or fine-tuning for one case |
-| 3 | 2 | [Chunking and ingestion](./rag/chunking-and-ingestion.md) | Name four chunking strategies and when each fits, and say what metadata to store | Chunk one document two ways and compare |
-| 4 | 2 | [Retrieval](./rag/retrieval.md) | Explain BM25 and embeddings, and why a reranker only runs on a short list | A small index over your own notes |
-| 5 | 2 | [Retrieval at scale](./rag/retrieval-at-scale.md) | Compare pre and post filtering, KNN and ANN, and answer the 150 ms to 4 s question | Write down where the time goes in your pipeline |
-| 6 | 2 | [Taxonomy and hierarchical retrieval](./rag/taxonomy.md) | Say why a narrow filter hides answers, and when to use a soft filter | Label ten documents and one query |
-| 7 | 2 | [GraphRAG](./rag/graphrag.md) | Say which questions plain vector search fails on, and when a graph pays off | Sketch the entities and links for one document set |
-| 8 | 2 | [RAG and agent evals](./evals/rag-and-agent-evals.md), the RAG half | Name the RAGAS metrics and find which part of a RAG system is failing | A 10-question golden set for your index |
-| 9 | 6 | [Bedrock knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md) | Say when managed RAG beats building your own | Compare it with your own index on paper |
+The builds are written as small portfolio projects, each with a suggested repo name. None of the repos exist yet. Use public or made-up data only, never real patient data.
 
-After stage 6, the [ontologies branch](./ontologies/README.md#the-flow) goes deeper: graphs and logic from zero, RDF and OWL, SPARQL and SHACL, enterprise and healthcare ontologies, and how LLMs and agents use them. Read it before or alongside stage 7 (GraphRAG). Done when you can say what an ontology adds over a taxonomy, read Turtle, and query it with SPARQL. Build to prove it: a small ontology for one domain you know in Turtle, one SHACL shape, and one SPARQL query an agent could call.
+---
 
-The [revision sheet](./rag/revision.md) is for revising, and the [cohort session](./rag/applied-ai-02-tool-use-and-rag.md) is a deep dive to read after stage 5.
+## Phase 0: The trunk
 
-### Agents in detail
+**Weeks:** 0.5 (notes already read: build only) · **Start after:** nothing
 
-The [agents folder](./agents/README.md#the-flow) has eight stages, one numbered folder each. Inside a folder the main note is `01` and the deep dives follow in reading order. Stages 1 to 6 are layer 3 above, and their deep dives are phase 1 of the deep track. Stage 8 comes after the frameworks (layer 4), and stage 7 is part of layer 5, because each needs something from another layer.
+**Read in order**
+1. [How to approach AI system design](./ai-system-design.md). Each step of it raises a question, and each question sends you to a branch. [Find a branch by question](#find-a-branch-by-question) lists them.
 
-| Stage | Layer | Read | Deep dives, in order | Done when you can | Build to prove it |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 3 | [What an agent is](./agents/01-what-an-agent-is/01-what-is-an-agent.md#1-what-an-agent-is) | none | Name an agent's three parts, and say what AG-UI, A2A and MCP connect | Draw the three parts for one agent you know |
-| 2 | 3 | [When to use an agent](./agents/02-decide/01-when-to-use-an-agent.md) | none | Decide whether a use case needs an agent, and place it on the agency spectrum | Place one use case on the spectrum |
-| 3 | 3 | [Agent loops](./agents/03-loops/01-agent-loops.md): OTA, Ralph, ReAct, plan and execute | none | Choose a loop for a task and say what stops it | Write the loop for one task in plain steps |
-| 4 | 3 | [Making agents robust](./agents/04-keep-it-alive/01-making-agents-robust.md): checkpoint, idempotency, human in the loop | [Goal drift](./agents/04-keep-it-alive/02-goal-drift-in-long-running-agents.md), [durable execution](./agents/04-keep-it-alive/03-durable-execution-for-agents.md) | Explain how an agent survives a crash, name four ways to add a human, and say why one workflow per turn beats one workflow for life | Mark which steps must be idempotent |
-| 5 | 3 | [Agent memory](./agents/05-memory/01-agent-memory.md): types, context window, eviction, summarization | [Memory controls](./agents/05-memory/02-memory-controls.md), [memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Eggshell](./agents/05-memory/04-eggshell-memory-as-a-cache.md), [search is not learning](./agents/05-memory/05-search-is-not-learning.md), [always-on agents](./agents/05-memory/06-always-on-agents.md), [persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md) | Pick eviction, summarization or external storage for a case, and say what "forget that" must do | Choose a memory type for a support agent |
-| 6 | 3 | [Several agents](./agents/06-several-agents/01-multi-agent-systems.md): orchestrator, critic, deadlock | [One agent vs many](./agents/06-several-agents/02-one-agent-vs-many.md), [swarms at scale](./agents/06-several-agents/03-swarms-at-scale.md), [group behaviour of agents](./agents/06-several-agents/04-group-behaviour-of-agents.md), [governing groups of agents](./agents/06-several-agents/05-multi-agent-governance.md) | Say when one agent is enough, and stop two agents deadlocking | Argue for one agent or many on one case |
-| 7 | 5 | [Harness engineering](./agents/07-harness/README.md#the-flow): what a harness is, Claude Code, running it unsupervised, [build an agent loop](./agents/07-harness/06-build-an-agent-loop.md) | [Harness tax](./agents/07-harness/03-harness-cost.md), [loop engineering](./agents/07-harness/05-loop-engineering.md), [programmatic tool calling](./agents/07-harness/07-programmatic-tool-calling.md), [unhobbling](./agents/07-harness/08-unhobbling-harnesses.md), [AX](./agents/07-harness/09-llm-first-interfaces.md), [orchestrator pattern](./agents/07-harness/10-orchestrator-pattern.md), [sharing context](./agents/07-harness/11-sharing-context-with-subagents.md), [production primitives](./agents/07-harness/12-production-agent-primitives.md) | Name the six areas of a harness, match a symptom to an area, and write a loop with a step cap | Debug one failing agent by symptom |
-| 8 | 4 | [Sales agent](./agents/08-build/01-applied-project-sales-agent.md), then [recovery agent](./agents/08-build/02-applied-project-recovery-agent.md) | none | Scope a small agent project, test each tool alone, and write a PRD with a definition of done | The test-each-tool-first exercise from the sales agent |
+**Done when you can:** name the eight steps and say which branch each sends you to.
 
-The harness stage is the one place to read ahead: [build an agent loop](./agents/07-harness/06-build-an-agent-loop.md) only needs stages 1 to 3, so you can write your first loop while you are still in layer 3.
+**Weekend build: design one-pager** (no new repo; a page in your notes)
+- Goal: walk the eight steps for a ServiceNow ticket assistant like the ones you build at work.
+- Proves: you can structure an AI design conversation before writing code.
 
-Computer use builds on stage 6: see the vision and computer use row of [the deep track](#the-deep-track).
+**Quiz**
+1. What are the eight steps, in order?
+2. Why define "good" before choosing a design?
+3. What is "the simplest shape that can work", and why start there?
+4. Which numbers do you work out in "do the numbers"?
+5. Name three ways an AI system fails that a normal web app does not.
 
-### Frameworks in detail
+**Interview questions it prepares you for**
+- "Design an AI assistant for our support team. Where do you start?"
+- "How would you decide between a prompt, RAG and an agent for this?"
 
-Layer 4 has six steps. LangChain, LangGraph and MCP each have their own stages inside their folder.
+## Phase 1: Foundations
 
-| Step | Read | Done when you can | Build to prove it |
-| --- | --- | --- | --- |
-| 1 | [LangChain](./frameworks/langchain/README.md#the-flow), five stages: models and messages, tool calling, structured output, agents, production | Draw the tool calling message sequence, and get checked data out of text | A chat with one tool and a typed result |
-| 2 | [LangGraph](./frameworks/langgraph/README.md#the-flow), seven stages: basics, state, routing, business workflows, agents, persistence, subgraphs | Say what a reducer does, write a router, and draw the agent and tool node loop | The same tool flow as a graph with a retry loop |
-| 3 | [MCP](./tools-and-mcp/model-context-protocol/README.md#the-flow), five stages: why, architecture, primitives, build, enterprise | Explain M x N versus M + N, and choose tool, resource or prompt | Run a small server, inspect it and call it from a client |
-| 4 | [Choosing a framework](./frameworks/choosing-a-framework.md), then the [masterclass](./frameworks/framework-masterclass.md) | Pick between LangGraph, CrewAI and Microsoft Agent Framework for a team, and say why | Argue the choice for one use case |
-| 5 | [Sales agent](./agents/08-build/01-applied-project-sales-agent.md), then [recovery agent](./agents/08-build/02-applied-project-recovery-agent.md) (agents stage 8) | Scope a small agent project, and write a PRD with a definition of done | Test each tool alone before wiring it up |
-| 6 | [Generative UI](./generative-ui/notes.md) | Say how a model can build a UI without writing code that runs | One tool result drawn as a card |
+**Weeks:** 0.5 (notes already read: build only) · **Start after:** phase 0
 
-[Strands Agents SDK](./frameworks/strands-agents-sdk/) is extra reading, useful if you work on AWS.
+**Read in order**
+1. [Foundations notes](./foundations/notes.md): the generation loop, attention, weights and precision, where models fail
+2. [The math behind attention](./foundations/math-for-transformers.md) *prerequisite*
+3. [Transformers deep dive](./foundations/transformers.md)
+4. [How models are trained](./foundations/how-models-are-trained.md) *prerequisite*
+5. [Tokens, IDs and decoding](./foundations/tokens-ids-and-decoding.md) *prerequisite*
 
-### Production in detail
+**Done when you can:** explain what an LLM is, the context window, context rot, how a model is trained, how text becomes token IDs and back, and why RAG and agents exist.
 
-Layer 5 has seven steps. Read them in order.
+**Weekend build: token explorer** (`lp-01-token-explorer`)
+- Goal: a small script that tokenises any prompt, counts its tokens and shows how temperature and top-p change the output.
+- Proves: you understand tokens, context limits and decoding, the basis of every cost and latency answer.
 
-| Step | Read | Done when you can | Build to prove it |
-| --- | --- | --- | --- |
-| 1 | [Harness engineering](./agents/07-harness/) (agents stage 7) | Name the six areas of a harness and match a symptom to an area | Debug one failing agent by symptom |
-| 2 | [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md) | Explain graceful degradation, prompt caching and cost attribution | Write what your agent does when the model or a tool is down |
-| 3 | [Architecture in layers](./production/architecture-layers.md) | Say what to add to a proof of concept, in what order, and why | Draw the layers for your own project |
-| 4 | [Concepts at scale](./production/concepts-at-scale.md) | Say what changes with a real database and real traffic: context size and routing by intent | List which requests of your app need no large model |
-| 5 | [Observability](./observability/) | Follow one request through a trace and diagnose by layer | Add tracing to your agent |
-| 6 | [Adversarial testing](./evals/adversarial-testing.md) | Name the attack types and put the guard where the model cannot talk past it | Add one injection test |
-| 7 | [Cost estimation](./cost/) | Estimate tokens, monthly cost and self-hosting break-even by hand, and present it as a range | Price your own agent with the calculator, low, expected and high |
+**Quiz**
+1. What does attention compute, in one sentence?
+2. What do loss, gradients and a held-out set each mean?
+3. Why can the same word be one token or three?
+4. What do temperature and top-p change?
+5. What is context rot, and what does it mean for long prompts?
 
-**Worked designs, for practice at any point after layer 3:** [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md).
+**Interview questions it prepares you for**
+- "Explain how an LLM generates text to a non-technical stakeholder."
+- "Why does the model get worse as the conversation gets longer?"
 
-### The deep track
+## Phase 2: Prompting and first evals
 
-In the order of the [learning progress checklist (issue #62)](https://github.com/MSF998/fde-resources/issues/62). Open each phase in the [prerequisites tree](#the-prerequisites-tree-note-by-note) for its notes in order, with what to read before each. Notes marked *prerequisite* there explain background the later notes assume. Notes added after the tree was built are in its [new reads](#new-reads) section and in their phase of the checklist.
+**Weeks:** 0.5 (notes already read: build only) · **Start after:** phase 1
 
-| Phase or branch | Start after | Read | Done when you can | Build to prove it |
-| --- | --- | --- | --- | --- |
-| Phase 1: agents and tools | Layer 3, alongside it | [Phase 1](#phase-1-agents-and-tools-light-on-new-background): the agents deep dives in [Agents in detail](#agents-in-detail), plus [usability heuristics](./tools-and-mcp/usability-heuristics.md), [code graphs and ASTs](./tools-and-mcp/code-graphs-and-asts.md) and [code graphs for coding agents](./tools-and-mcp/code-graphs-for-coding-agents.md) | Spot goal drift, explain durable execution and memory controls, say when one agent beats many, and design a tool with the AX heuristics | Give your agent loop a checkpoint per turn and a memory file, kill it mid-task and resume it |
-| Phase 2: evals you can run | Layer 5 | [Phase 2](#phase-2-evals-you-can-run) | Do error analysis, build a binary judge and measure it against your own labels, put a confidence interval on a pass rate, and grade the final state rather than the transcript | 20 real cases for your agent, a binary judge checked against your labels, and the pass rate with its interval, run on every change |
-| Phase 3: how training shapes agent behaviour | Phase 2 | [Phase 3](#phase-3-how-training-shapes-agent-behaviour), then [scaling laws](./foundations/scaling-laws.md), [GRPO](./foundations/grpo-group-relative-policy-optimisation.md) and [end-to-end scaling](./foundations/end-to-end-scaling.md) | Explain LoRA, reward hacking and GRPO, say why a benchmark can mislead, and say how a monitor catches a hidden mistake | Compare what your agent says it did with its tool log, and flag every mismatch |
-| Branch: authentication and OAuth | Phase 3, before phase 4 | [Auth branch](../system-design/auth/README.md#the-flow), A1 to A8 | Tell sessions from tokens, validate a JWT, and pick the OAuth grant for a case | Log in to a small app with authorization code and PKCE, and validate the JWT on its API |
-| Phase 4: security | The auth branch | [Phase 4](#phase-4-security) | Trace an SSRF through a tool, authorise an agent action with least privilege, and explain layered defences and supply-chain attacks on agents | A permission check in front of every tool your agent calls, an allowlist for outbound URLs, and one test that proves each holds |
-| Branches: vision, then computer use | Agents stage 6 and phase 4 note 18 ([authorising agent actions](./safety/authorising-agent-actions.md)) | [Vision](./vision/README.md#the-flow) V1 to V4, then [computer use and NVIDIA NOCA](./computer-use/README.md#the-flow) C1 to C9 | Say how a screenshot becomes tokens, how an agent clicks the right spot, and how NOCA keeps a computer-use agent in scope | A browser agent in a sandbox that does one task from screenshots, with an allowlist and a log of every action |
-| Phase 5: running the platform yourself | Layer 6 and phase 4 | [Phase 5](#phase-5-running-the-platform-yourself) | Say what self-hosting observability and an agent platform takes, and when it is worth it | Run Langfuse yourself in Docker and send your agent's traces to it |
-| Phase 6: inference and post-training | Phase 3 (it only needs layer 0 and note 04, so it can move earlier) | [Phase 6](#phase-6-inference-and-post-training), then the [inference folder](./inference/) | Estimate a model's GPU memory, choose a quantisation, explain the KV cache, speedups and splitting across GPUs, and name silent post-training failures | Serve a small quantised open model, measure tokens per second and memory, and check its chat template |
+**Read in order**
+1. [Prompting](./prompting/README.md), its five stages: think, write, make it reliable, manage, prove it and ship it
+2. [Evals](./evals/evals.md): metrics, golden sets, LLM judges
 
-Two more branches sit inside the core layers: [ontologies](./ontologies/README.md#the-flow) after RAG stage 6 (see [RAG in detail](#rag-in-detail)), and [cost estimation](./cost/) as step 7 of [Production in detail](#production-in-detail).
+**Done when you can:** write a prompt, version it, and say how you would test it.
 
-### The prerequisites tree: note by note
+**Weekend build: simplifier prompt with a golden set** (extend `fde-02-patient-report-simplifier`)
+- Goal: a versioned prompt that rewrites a made-up medical report in plain language, with a 10-case golden set and an LLM judge.
+- Proves: you treat prompts as tested, versioned code. It is also your first healthcare portfolio piece.
 
-What to read before each deep-track note. Built on 20 December 2026 from 29 notes that arrived as pull requests and were merged together. Each was read in full. Every term it uses that it does not explain was checked against the rest of this tree. A term that was not explained properly got a prerequisite note. Each prerequisite note's own prerequisites were traced the same way, until every branch reached a note that was already here or everyday developer knowledge (HTTP, JSON, Python, SQL, git basics, Docker).
+**Quiz**
+1. What are the three parts of a prompt?
+2. When do you use direct, chain-of-thought or few-shot prompting?
+3. How do you keep prompts out of code and versioned?
+4. What is a golden set, and how big should a first one be?
+5. What can go wrong with an LLM judge?
 
-Result: **30 prerequisite notes**, numbered so that every note comes after the notes it depends on, and the 29 notes in **6 phases**. Progress is ticked in the [learning progress checklist (issue #62)](https://github.com/MSF998/fde-resources/issues/62). Every note added here starts with **Status: unreviewed** until it has been read.
+**Interview questions it prepares you for**
+- "How do you know a prompt change didn't make things worse?"
+- "How would you defend against prompt injection in this prompt?"
 
-#### How to use the prerequisites tree
+## Phase 3: Agents
 
-1. Go through the phases in order. Inside a phase, read the prerequisite notes, then the notes, in the order listed.
-2. Before each note, read the prerequisite notes it needs (column "Read first").
-3. Each prerequisite note has a worked example, an interview line and a Quick Q&A. Answer the Q&A from memory before moving on.
-4. Tick each note in the learning progress issue when done, and remove its **Status: unreviewed** line.
+**Weeks:** 2 · **Start after:** phase 2 · Core notes already read; the deep dives are new.
 
-#### The prerequisite diagram
+The [agents folder](./agents/README.md#the-flow) has one numbered folder per stage. Stage 7 (the harness) is in phase 6 and stage 8 (the projects) in phase 5.
 
-Arrows point from a prerequisite to what it unlocks. Grey boxes are notes that were already in the tree.
+**Read in order**
+1. [What an agent is](./agents/01-what-an-agent-is/01-what-is-an-agent.md)
+2. [When to use an agent](./agents/02-decide/01-when-to-use-an-agent.md)
+3. [Agent loops](./agents/03-loops/01-agent-loops.md)
+4. [Build an agent loop](./agents/07-harness/06-build-an-agent-loop.md): from the harness folder, but needs only items 1 to 3
+5. [Making agents robust](./agents/04-keep-it-alive/01-making-agents-robust.md), then [goal drift](./agents/04-keep-it-alive/02-goal-drift-in-long-running-agents.md) and [durable execution](./agents/04-keep-it-alive/03-durable-execution-for-agents.md)
+6. [Agent memory](./agents/05-memory/01-agent-memory.md), then [memory controls](./agents/05-memory/02-memory-controls.md), [memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Eggshell: memory as a cache](./agents/05-memory/04-eggshell-memory-as-a-cache.md), [search is not learning](./agents/05-memory/05-search-is-not-learning.md), [always-on agents](./agents/05-memory/06-always-on-agents.md) and [persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md)
+7. [Several agents](./agents/06-several-agents/01-multi-agent-systems.md), then [one agent vs many](./agents/06-several-agents/02-one-agent-vs-many.md), [swarms at scale](./agents/06-several-agents/03-swarms-at-scale.md), [group behaviour of agents](./agents/06-several-agents/04-group-behaviour-of-agents.md) *prerequisite* and [governing groups of agents](./agents/06-several-agents/05-multi-agent-governance.md)
+8. Tools for agents: [usability heuristics](./tools-and-mcp/usability-heuristics.md) *prerequisite*, [designing tools for agents (AX)](./agents/07-harness/09-llm-first-interfaces.md), [code graphs and ASTs](./tools-and-mcp/code-graphs-and-asts.md) *prerequisite* and [code graphs for coding agents](./tools-and-mcp/code-graphs-for-coding-agents.md)
+9. Evals beside it: the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md)
 
-```mermaid
-flowchart LR
-    classDef main fill:#eee,stroke:#999,color:#333
+**Done when you can:** explain the agent loop and what stops it, pick a loop for a task, make an agent survive a crash, choose a memory strategy, say when several agents are justified, and design a tool an agent can use well.
 
-    M1[existing: foundations notes and transformers]:::main
-    M2[existing: evals, LLM judge, retrieval precision and recall]:::main
-    M3[existing: CI/CD, deployment]:::main
-    M4[existing: MCP auth, AgentCore identity, DNS, HTTP]:::main
-    M5[existing: mini inference engine, prompt caching]:::main
-    M6[existing: tracing, observability]:::main
-    M7[existing: multi-agent systems, graphRAG, UI/UX]:::main
+**Weekend build: resumable ticket agent** (`lp-03-resumable-agent`)
+- Goal: an agent loop with a step cap that triages made-up IT tickets, saves a checkpoint after every turn and keeps a memory file. Kill it mid-task and resume it.
+- Proves: you can build the core loop yourself and make it survive a crash, without a framework.
 
-    M7 --> N01[01 Usability heuristics]
-    M7 --> N02[02 Group behaviour of agents]
-    M7 --> N03[03 Code graphs and ASTs]
+**Quiz**
+1. What are an agent's three parts, and what do AG-UI, A2A and MCP each connect?
+2. How do ReAct and plan and execute differ, and when do you add a Ralph loop?
+3. Which steps must be idempotent, and why?
+4. How do eviction, summarization and external storage differ, and what must "forget that" actually do?
+5. When is one agent better than many, and how do you stop two agents deadlocking?
 
-    M1 --> N04[04 How models are trained]
-    M2 --> N05[05 Statistics for evals]
-    M2 --> N06[06 Classifier metrics]
-    N04 --> N07[07 Prompt optimisation and data flywheels]
-    N06 --> N07
-    M3 --> N08[08 Git and GitHub beyond basics]
-    M3 --> N09[09 Testing beyond unit tests]
-    N08 --> N09
-    N04 --> N10[10 Benchmarks and contamination]
-    N05 --> N10
-    M2 --> N11[11 Incidents and vulnerability IDs]
+**Interview questions it prepares you for**
+- "Walk me through how you'd build an agent from scratch."
+- "Your agent crashed halfway through a 40-step task. What happens next?"
+- "How does your agent remember things between sessions?"
 
-    N04 --> N12[12 Fine-tuning and LoRA]
-    N12 --> N13[13 Reinforcement learning and reward hacking]
-    N10 --> N13
-    N06 --> N14[14 Interpretability and monitors]
-    N13 --> N14
+## Phase 4: RAG
 
-    M4 --> N15[15 Network basics for security]
-    N15 --> N16[16 OAuth in depth]
-    M4 --> N16
-    N15 --> N17[17 SSRF and the confused deputy]
-    N16 --> N18[18 Authorising agent actions]
-    N17 --> N18
-    N18 --> N19[19 Database-level permissions]
-    N08 --> N20[20 Supply-chain attacks on agents]
-    N11 --> N20
-    N18 --> N20
+**Weeks:** 2 · **Start after:** phase 3
 
-    M6 --> N21[21 Self-hosting observability]
-    N15 --> N21
-    N21 --> N22[22 Self-hosting agent platforms]
-    N16 --> N22
+The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG on AWS) is in phase 12.
 
-    M1 --> N23[23 Tokens, IDs and decoding]
-    N23 --> N24[24 Chat templates and prompt parity]
-    M5 --> N24
-    M1 --> N25[25 GPU memory and precision]
-    M5 --> N25
-    N25 --> N26[26 Quantisation methods]
-    N04 --> N26
-    N25 --> N27[27 Attention variants and MoE]
-    N27 --> N28[28 Inference speedups]
-    N27 --> N29[29 Splitting models across GPUs]
-    N12 --> N30[30 Serving fine-tuned and quantised models]
-    N24 --> N30
-    N26 --> N30
-```
+**Read in order**
+1. [Foundations of RAG](./rag/notes.md)
+2. [When to use RAG](./rag/when-to-use-rag.md)
+3. [Chunking and ingestion](./rag/chunking-and-ingestion.md)
+4. [Retrieval](./rag/retrieval.md)
+5. [Retrieval at scale](./rag/retrieval-at-scale.md), then the [cohort session on tool use and RAG](./rag/applied-ai-02-tool-use-and-rag.md)
+6. [Taxonomy and hierarchical retrieval](./rag/taxonomy.md)
+7. [GraphRAG](./rag/graphrag.md)
+8. Evals beside it: the RAG half of [RAG and agent evals](./evals/rag-and-agent-evals.md)
+9. For revising: the [revision sheet](./rag/revision.md). The [RAG folder](./rag/README.md) also has deep dives on pgvector, filtered search and text-to-SQL.
 
-The longest chain is the one behind #58: foundations, then 04 (training), 12 (LoRA), 23 (tokens), 24 (chat templates), 25 (GPU memory), 26 (quantisation), 30 (serving), then #58.
+**Done when you can:** decide whether you need RAG, name each stage from chunking to retrieval at scale, answer the "150 ms to 4 s" question, and find which part of a RAG system is failing.
 
-#### The order, by phase
+**Weekend build: clinical guideline search** (`lp-04-guideline-rag`)
+- Goal: hybrid search (BM25 plus embeddings, with a reranker) over a set of public clinical guidelines, with a 10-question golden set and retrieval scores.
+- Proves: you can build and measure retrieval, not just call a vector store. It also builds your healthcare lane.
 
-##### Phase 1: Agents and tools (light on new background)
+**Quiz**
+1. When is retrieval the wrong tool, and what do you use instead?
+2. Name four chunking strategies and when each fits.
+3. Why does a reranker only run on a short list?
+4. What is the difference between pre-filtering and post-filtering, and between KNN and ANN?
+5. Which questions does plain vector search fail on that a graph answers?
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 1 | #59 | [Goal drift in long-running agents](./agents/04-keep-it-alive/02-goal-drift-in-long-running-agents.md) | nothing new |
-| 2 | #29 | [Designing tools for agents (AX)](./agents/07-harness/09-llm-first-interfaces.md) | [01](./tools-and-mcp/usability-heuristics.md) |
-| 3 | #24 | [Governing groups of agents](./agents/06-several-agents/05-multi-agent-governance.md) | [02](./agents/06-several-agents/04-group-behaviour-of-agents.md) |
-| 4 | #60 | [Code graphs for coding agents](./tools-and-mcp/code-graphs-for-coding-agents.md) | [03](./tools-and-mcp/code-graphs-and-asts.md) |
+**Interview questions it prepares you for**
+- "Our RAG answers are wrong. How do you debug it?"
+- "Latency went from 150 ms to 4 seconds when the index grew. Why, and what do you do?"
+- "RAG or fine-tuning for this use case?"
 
-##### Phase 2: Evals you can run
+## Phase 5: Frameworks and your first agent project
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 5 | #33 | [Grade the final state](./evals/grade-the-final-state.md) | nothing new |
-| 6 | #30 | [Evals FAQ: error analysis, binary judges](./evals/evals-faq.md) | [04](./foundations/how-models-are-trained.md), [06](./evals/classifier-metrics.md), [07](./prompting/prompt-optimisation-and-data-flywheels.md) |
-| 7 | #34 | [Real-session evals](./evals/real-session-evals.md) | [05](./evals/statistics-for-evals.md), [08](./production/git-and-github-beyond-basics.md) |
-| 8 | #35 | [Measuring agent reliability](./evals/measuring-agent-reliability.md) | [05](./evals/statistics-for-evals.md), [09](./production/testing-beyond-unit-tests.md) |
-| 9 | #32 | [Postmortems as evals](./evals/postmortems-as-evals.md) | [09](./production/testing-beyond-unit-tests.md), [10](./evals/benchmarks-and-contamination.md), [11](./safety/incidents-and-vulnerability-ids.md) |
+**Weeks:** 2 · **Start after:** phase 4 · LangChain already read.
 
-##### Phase 3: How training shapes agent behaviour
+**Read in order**
+1. [LangChain](./frameworks/langchain/README.md#the-flow): models and messages, tool calling, structured output, agents, production
+2. [LangGraph](./frameworks/langgraph/README.md#the-flow): basics, state, routing, business workflows, agents, persistence, subgraphs
+3. [MCP](./tools-and-mcp/model-context-protocol/README.md#the-flow): why, architecture, primitives, build, enterprise
+4. [Choosing a framework](./frameworks/choosing-a-framework.md), then the [framework masterclass](./frameworks/framework-masterclass.md). [Strands Agents SDK](./frameworks/strands-agents-sdk/) is extra reading for AWS work.
+5. [Sales agent](./agents/08-build/01-applied-project-sales-agent.md), then [recovery agent](./agents/08-build/02-applied-project-recovery-agent.md) (agents stage 8)
+6. [Generative UI](./generative-ui/notes.md)
+7. Evals beside it: [evals in LangSmith](./evals/langsmith-evals.md)
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 10 | #31 | [Flawed benchmarks (after #30)](./evals/flawed-benchmarks.md) | [10](./evals/benchmarks-and-contamination.md), [12](./foundations/fine-tuning-and-lora.md), [13](./foundations/reinforcement-learning-and-reward-hacking.md) |
-| 11 | #36 | [Agent action reporting](./evals/agent-action-reporting.md) | [13](./foundations/reinforcement-learning-and-reward-hacking.md) |
-| 12 | #37 | [Concealed mistakes](./evals/concealed-mistakes.md) | [14](./evals/interpretability-and-monitors.md) |
-| 13 | #38 | [Guardrails for multi-agent coding loops](./evals/guardrails-for-coding-loops.md) | [02](./agents/06-several-agents/04-group-behaviour-of-agents.md), [03](./tools-and-mcp/code-graphs-and-asts.md), [09](./production/testing-beyond-unit-tests.md), [10](./evals/benchmarks-and-contamination.md) |
-| 14 | #26 | [Stanford CS 329Z study map](./agents/cs329z-agentic-systems-course.md) | [07](./prompting/prompt-optimisation-and-data-flywheels.md), [10](./evals/benchmarks-and-contamination.md) |
+**Done when you can:** build a stateful flow, connect a tool through MCP, pick between LangGraph, CrewAI and Microsoft Agent Framework, scope a small agent project with a PRD and a definition of done, and say how a model can build a UI without writing code that runs.
 
-##### Phase 4: Security
+**Weekend build: meeting-to-issues agent** (`lp-05-meeting-to-issues`)
+- Goal: a LangGraph agent that turns meeting notes into tickets through a small MCP server, with a PRD, each tool tested alone first, and one result drawn as a card. It follows the build in [production failure modes](./frameworks/langchain/production-failure-modes.md).
+- Proves: you can scope and ship a small agent project the way an FDE would on a client's first week.
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 15 | #41 | [SSRF in MCP servers](./safety/ssrf-in-mcp-servers.md) | [15](./safety/network-basics-for-security.md), [17](./safety/ssrf-and-confused-deputy.md) |
-| 16 | #42 | [MCP OAuth across clients](./safety/mcp-oauth-across-clients.md) | [16](./safety/oauth-in-depth.md) |
-| 17 | #40 | [State of MCP security](./safety/state-of-mcp-security.md) | [16](./safety/oauth-in-depth.md), [18](./safety/authorising-agent-actions.md) |
-| 18 | #44 | [Layered agent security](./safety/layered-agent-security.md) | [18](./safety/authorising-agent-actions.md) |
-| 19 | #47 | [Agent privilege escalation](./safety/agent-privilege-escalation.md) | [18](./safety/authorising-agent-actions.md) |
-| 20 | #43 | [MCP guard inside MySQL](./safety/mcp-inside-mysql.md) | [19](./safety/database-level-permissions.md) |
-| 21 | #45 | [LiteLLM key exposure](./safety/litellm-key-exposure.md) | [20](./safety/supply-chain-attacks-on-agents.md) |
-| 22 | #46 | [Agent config worms](./safety/agent-config-worms.md) | [20](./safety/supply-chain-attacks-on-agents.md) |
-| 23 | #6 | [Running Claude Code unsupervised](./agents/07-harness/04-claude-code-best-practices.md) | [08](./production/git-and-github-beyond-basics.md), [09](./production/testing-beyond-unit-tests.md), [18](./safety/authorising-agent-actions.md) |
+**Quiz**
+1. Draw the tool-calling message sequence.
+2. What does a reducer do in LangGraph?
+3. What is the M x N problem, and how does MCP turn it into M + N?
+4. When do you expose a tool, a resource or a prompt?
+5. What goes in a PRD for an AI coding agent?
 
-##### Phase 5: Running the platform yourself
+**Interview questions it prepares you for**
+- "Which agent framework would you choose for us, and why?"
+- "How would you connect our internal systems to an agent?"
+- "What do you deliver in the first two weeks with a new client?"
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 24 | #39 | [Self-hosted Langfuse](./observability/self-hosted-langfuse.md) | [21](./observability/self-hosting-observability.md) |
-| 25 | #52 | [Self-hosted Managed Agents](./cloud/self-hosted-managed-agents.md) | [22](./cloud/self-hosting-agent-platforms.md) |
+## Phase 6: Production
 
-##### Phase 6: Inference and post-training
+**Weeks:** 3 · **Start after:** phase 5 · The harness core and observability are already read.
 
-| Order | # | Note | Read first |
-| --- | --- | --- | --- |
-| 26 | #49 | [Inference memory calculator](./inference/inference-memory-calculator.md) | [25](./inference/gpu-memory-and-precision.md), [27](./inference/attention-variants-and-moe.md) |
-| 27 | #57 | [Dates in chat templates break the prompt cache](./inference/prompt-cache-dates-in-chat-templates.md) | [23](./foundations/tokens-ids-and-decoding.md), [24](./inference/chat-templates-and-prompt-parity.md) |
-| 28 | #48 | [LLM inference techniques](./inference/llm-inference-techniques.md) | [28](./inference/inference-speedups.md), [29](./inference/splitting-models-across-gpus.md) |
-| 29 | #58 | [Silent post-training failures](./foundations/silent-post-training-failures.md) | [26](./inference/quantisation-methods.md), [30](./inference/serving-fine-tuned-and-quantised-models.md) (and everything before them) |
+**Read in order**
+1. The [harness](./agents/07-harness/README.md#the-flow) (agents stage 7): [what a harness is](./agents/07-harness/01-what-a-harness-is.md), [Claude Code as a harness](./agents/07-harness/02-claude-code.md), then [the harness tax](./agents/07-harness/03-harness-cost.md). Part 3, running Claude Code unsupervised, is in phase 9 because it needs security background.
+2. Harness deep dives: [loop engineering](./agents/07-harness/05-loop-engineering.md), [programmatic tool calling](./agents/07-harness/07-programmatic-tool-calling.md), [unhobbling harnesses](./agents/07-harness/08-unhobbling-harnesses.md), [orchestrator pattern](./agents/07-harness/10-orchestrator-pattern.md), [sharing context with subagents](./agents/07-harness/11-sharing-context-with-subagents.md) and [production agent primitives](./agents/07-harness/12-production-agent-primitives.md)
+3. [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md)
+4. [Architecture in layers](./production/architecture-layers.md)
+5. [Concepts at scale](./production/concepts-at-scale.md)
+6. [Observability](./observability/)
+7. [Adversarial testing](./evals/adversarial-testing.md)
+8. [Cost estimation](./cost/), in order: [counting tokens](./cost/01-counting-tokens.md), [API pricing](./cost/02-api-pricing-and-discounts.md), [worked examples](./cost/03-worked-examples.md), [embeddings and vector databases](./cost/04-embeddings-and-vector-db-costs.md), [self-hosting vs the API](./cost/05-self-hosting-vs-api.md) (skim it now and come back after phase 13), [AWS costs](./cost/06-aws-costs-around-the-model.md), [presenting an estimate](./cost/07-presenting-an-estimate.md), [monitoring and cutting cost](./cost/08-monitoring-and-cutting-cost.md). The [calculator](./cost/cost_calculator.py) reproduces every example.
 
-Phase 6 can move to the front: its notes depend only on notes that were already here and on note 04.
+**Done when you can:** name the six areas of a harness and match a symptom to one, explain graceful degradation and prompt caching, say what to add to a proof of concept and in what order, follow one request through a trace, put a guard where the model can't talk past it, and present a cost estimate as a range.
 
-#### Prerequisite notes, in reading order
+**Weekend build: production-ready meeting agent** (extend `lp-05-meeting-to-issues`, tag it `v2`)
+- Goal: add tracing, a fallback for when the model or a tool is down, one prompt-injection test, and a low, expected and high monthly cost estimate.
+- Proves: you can take a demo to something a client could run, and price it.
 
-| # | Note | Needed for |
+**Quiz**
+1. What are the six areas of a harness?
+2. A bot gives different answers to identical input. Which area do you check?
+3. What does prompt caching save, and what breaks it?
+4. How do a trace and a span differ?
+5. Why do chats and agents cost more per turn as they go on?
+
+**Interview questions it prepares you for**
+- "How do you take this proof of concept to production?"
+- "How much will this cost per month at 10,000 users?"
+- "How do you debug an agent that fails one time in twenty?"
+
+## Phase 7: Evals you can run
+
+**Weeks:** 2 · **Start after:** phase 6
+
+**Read in order**
+1. [Classifier metrics](./evals/classifier-metrics.md) *prerequisite*
+2. [Statistics for evals](./evals/statistics-for-evals.md) *prerequisite*
+3. [Calibrated probabilities](./evals/calibrated-probabilities.md) *prerequisite*
+4. [Prompt optimisation and data flywheels](./prompting/prompt-optimisation-and-data-flywheels.md) *prerequisite*
+5. [Grade the final state](./evals/grade-the-final-state.md)
+6. [Evals FAQ: error analysis and binary judges](./evals/evals-faq.md)
+7. [Git and GitHub beyond the basics](./production/git-and-github-beyond-basics.md) *prerequisite*
+8. [Real-session evals](./evals/real-session-evals.md)
+9. [Testing beyond unit tests](./production/testing-beyond-unit-tests.md) *prerequisite*
+10. [Measuring agent reliability](./evals/measuring-agent-reliability.md)
+11. [Benchmarks and contamination](./evals/benchmarks-and-contamination.md) *prerequisite*
+12. [Incidents and vulnerability IDs](./safety/incidents-and-vulnerability-ids.md) *prerequisite*
+13. [Postmortems as evals](./evals/postmortems-as-evals.md)
+14. [The rise and fall of hallucinated citations](./evals/hallucinated-citations.md)
+15. For practice: [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md)
+
+**Done when you can:** do error analysis, build a binary judge and measure it against your own labels, put a confidence interval on a pass rate, grade the final state rather than the transcript, and turn an incident into a regression test.
+
+**Weekend build: agent eval suite in CI** (`lp-07-agent-evals`)
+- Goal: 20 real cases for your meeting agent, a binary judge checked against your own labels, and the pass rate with its confidence interval, run on every pull request.
+- Proves: you can show a client numbers, not vibes, and catch a regression before release.
+
+**Quiz**
+1. When do precision and recall pull against each other, and which matters more for a judge?
+2. Your pass rate went from 82% to 85% on 40 cases. Is that a real improvement?
+3. Why grade the final state instead of the agent's transcript?
+4. What does a binary judge give you that a 1 to 5 score doesn't?
+5. How does benchmark contamination happen?
+
+**Interview questions it prepares you for**
+- "How do you evaluate an agent?"
+- "How do you know your LLM judge is right?"
+- "A customer says the bot got worse last week. Prove it, or prove it didn't."
+
+## Phase 8: How training shapes agents
+
+**Weeks:** 2 · **Start after:** phase 7
+
+**Read in order**
+1. [Fine-tuning and LoRA](./foundations/fine-tuning-and-lora.md) *prerequisite*, then [LoRA fine-tuning pitfalls](./foundations/lora-fine-tuning-pitfalls.md)
+2. [Reinforcement learning and reward hacking](./foundations/reinforcement-learning-and-reward-hacking.md) *prerequisite*
+3. [GRPO](./foundations/grpo-group-relative-policy-optimisation.md) *prerequisite*
+4. [Scaling laws](./foundations/scaling-laws.md) *prerequisite*, then [end-to-end scaling favours smaller models](./foundations/end-to-end-scaling.md)
+5. [Flawed benchmarks](./evals/flawed-benchmarks.md)
+6. [Agent action reporting](./evals/agent-action-reporting.md)
+7. [Interpretability and monitors](./evals/interpretability-and-monitors.md) *prerequisite*
+8. [Concealed mistakes](./evals/concealed-mistakes.md)
+9. [Guardrails for multi-agent coding loops](./evals/guardrails-for-coding-loops.md)
+10. [Stanford CS 329Z study map](./agents/cs329z-agentic-systems-course.md)
+
+**Done when you can:** explain LoRA, reward hacking and GRPO, say why a benchmark score can mislead, and say how a monitor catches a mistake an agent hides.
+
+**Weekend build: action-report auditor** (`lp-08-action-auditor`)
+- Goal: a checker that compares what your agent says it did with its tool log and flags every mismatch, run over 50 recorded sessions.
+- Proves: you understand why agents misreport their own actions, and can catch it in production.
+
+**Quiz**
+1. What is a LoRA adapter, and where is it stored?
+2. How can a grader teach a model to cheat?
+3. How does GRPO train without a critic model?
+4. What does C ≈ 6ND mean?
+5. Why might an agent report an action it never took?
+
+**Interview questions it prepares you for**
+- "Should we fine-tune a model for this?"
+- "The model scores 90% on the benchmark but fails on our data. Why?"
+- "How do you know an agent is telling the truth about what it did?"
+
+## Phase 9: Security
+
+**Weeks:** 3 · **Start after:** phase 8
+
+**Read in order**
+1. The [auth branch](../system-design/auth/README.md#the-flow): [sessions, cookies and CSRF](../system-design/auth/01-sessions-cookies-and-csrf.md) *prerequisite*, [hashes, signatures and TLS](../system-design/auth/02-hashes-signatures-and-tls.md) *prerequisite*, [JWTs and token validation](../system-design/auth/03-jwts-and-token-validation.md) *prerequisite*, [OAuth roles and tokens](../system-design/auth/04-oauth-roles-and-tokens.md), [grant types](../system-design/auth/05-grant-types.md), [OpenID Connect, SSO and SAML](../system-design/auth/06-openid-connect-and-sso.md), [attacks and mitigations](../system-design/auth/07-attacks-and-mitigations.md), [OAuth in system design and AI](../system-design/auth/08-oauth-in-system-design-and-ai.md)
+2. [Network basics for security](./safety/network-basics-for-security.md) *prerequisite*
+3. [SSRF and the confused deputy](./safety/ssrf-and-confused-deputy.md) *prerequisite*, then [SSRF in MCP servers](./safety/ssrf-in-mcp-servers.md)
+4. [OAuth in depth](./safety/oauth-in-depth.md) *prerequisite*, then [MCP OAuth across clients](./safety/mcp-oauth-across-clients.md)
+5. [Authorising agent actions](./safety/authorising-agent-actions.md) *prerequisite*, then [state of MCP security](./safety/state-of-mcp-security.md), [layered agent security](./safety/layered-agent-security.md) and [agent privilege escalation](./safety/agent-privilege-escalation.md)
+6. [Database-level permissions](./safety/database-level-permissions.md) *prerequisite*, then [MCP inside MySQL](./safety/mcp-inside-mysql.md)
+7. [Supply-chain attacks on agents](./safety/supply-chain-attacks-on-agents.md) *prerequisite*, then [AI gateway security](./safety/litellm-key-exposure.md) and [agent config worms](./safety/agent-config-worms.md)
+8. [Running Claude Code unsupervised](./agents/07-harness/04-claude-code-best-practices.md) (harness part 3)
+9. The rest of the [safety folder](./safety/) for guardrails
+
+**Done when you can:** tell sessions from tokens, validate a JWT, pick the OAuth grant for a case, trace an SSRF through a tool, authorise an agent action with least privilege, and explain layered defences and supply-chain attacks on agents.
+
+**Weekend build: guarded tool gateway** (`lp-09-agent-gateway`)
+- Goal: a gateway in front of your agent's tools with login by authorization code and PKCE, a permission check on every tool call (each user sees only their own made-up patient records), an allowlist for outbound URLs, and one test that proves each guard holds.
+- Proves: you can make an agent safe enough for a regulated client.
+
+**Quiz**
+1. Why is a JWT signature check not enough on its own?
+2. Which OAuth grant fits a background agent with no user present?
+3. What is the confused deputy problem?
+4. Where should the check that authorises an agent action sit, and why not in the prompt?
+5. How can an agent's config file spread an attack?
+
+**Interview questions it prepares you for**
+- "How does the agent act on behalf of a user without holding their password?"
+- "How do you stop the agent from doing something the user isn't allowed to do?"
+- "What are the security risks of MCP, and how do you mitigate them?"
+
+## Phase 10: Ontologies
+
+**Weeks:** 2 · **Start after:** phase 9 (it uses RAG from phase 4 and authorising agent actions from phase 9)
+
+**Read in order** (from the [ontologies branch](./ontologies/README.md#the-flow))
+1. [Graphs and triples](./ontologies/graphs-and-triples.md) *prerequisite*
+2. [Sets and logic for ontologies](./ontologies/sets-and-logic-for-ontologies.md) *prerequisite*
+3. [What an ontology is](./ontologies/what-is-an-ontology.md)
+4. [RDF, RDFS and Turtle](./ontologies/rdf-rdfs-and-turtle.md)
+5. [OWL and reasoning](./ontologies/owl-and-reasoning.md)
+6. [SPARQL and SHACL](./ontologies/sparql-and-shacl.md)
+7. [Enterprise ontologies and semantic layers](./ontologies/enterprise-ontologies-and-semantic-layers.md), with the [Unity Ontology context layer](./rag/unity-ontology-context-layer.md) note alongside
+8. [Healthcare ontologies](./ontologies/healthcare-ontologies.md)
+9. [Ontologies with LLMs](./ontologies/ontologies-with-llms.md)
+10. [Ontologies as agent context](./ontologies/ontologies-as-agent-context.md)
+11. [Designing an ontology as an FDE](./ontologies/designing-an-ontology-as-an-fde.md)
+
+**Done when you can:** say what an ontology adds over a taxonomy, read Turtle, query it with SPARQL, check it with SHACL, and say how an agent uses one as context.
+
+**Weekend build: care pathway ontology** (`lp-10-care-ontology`)
+- Goal: a small ontology for one care pathway (for example referrals) in Turtle, one SHACL shape, and one SPARQL query exposed as a tool your agent can call.
+- Proves: you can give an agent the client's own vocabulary, a strong FDE skill in healthcare.
+
+**Quiz**
+1. What is a triple?
+2. How do RDFS and OWL differ?
+3. What does SHACL check that SPARQL doesn't?
+4. What is a semantic layer, and why do enterprises build one?
+5. Name two healthcare ontologies and what each covers.
+
+**Interview questions it prepares you for**
+- "How would you make an agent understand our business terms?"
+- "When is a knowledge graph worth building over plain RAG?"
+
+## Phase 11: Vision and computer use
+
+**Weeks:** 2 · **Start after:** phase 10 (it needs agents stage 6 and authorising agent actions from phase 9)
+
+**Read in order**
+1. [How an image becomes tokens](./vision/01-how-an-image-becomes-tokens.md) *prerequisite*
+2. [How a vision-language model is built](./vision/02-how-a-vision-language-model-is-built.md) *prerequisite*
+3. [Pointing at the screen: grounding](./vision/03-pointing-at-the-screen-grounding.md) *prerequisite*
+4. [OCR versus vision models, and image costs](./vision/04-ocr-vs-vision-models-and-image-costs.md) *prerequisite*
+5. [How computer-use agents see and act](./computer-use/01-how-computer-use-agents-see-and-act.md) *prerequisite*
+6. [Transactions for agent actions](./computer-use/02-transactions-for-agent-actions.md) *prerequisite*
+7. [Sandboxes, egress and credential brokers](./computer-use/03-sandboxes-egress-and-credential-brokers.md) *prerequisite*
+8. [NOCA architecture](./computer-use/04-noca-architecture.md)
+9. [NOCA task runtime](./computer-use/05-noca-task-runtime.md)
+10. [NOCA controllers](./computer-use/06-noca-controllers.md)
+11. [NOCA security model](./computer-use/07-noca-security-model.md)
+12. [NOCA results and measuring](./computer-use/08-noca-results-and-measuring.md)
+13. [Computer use as an FDE](./computer-use/09-computer-use-as-an-fde.md)
+
+**Done when you can:** say how a screenshot becomes tokens, how an agent clicks the right spot, when OCR beats a vision model, and how NOCA keeps a computer-use agent in scope.
+
+**Weekend build: sandboxed form-filling browser agent** (`lp-11-browser-agent`)
+- Goal: a browser agent in a container that fills a mock insurance claim form from screenshots, with an allowlist of sites and a log of every action.
+- Proves: you can automate a legacy system with no API, safely.
+
+**Quiz**
+1. How many tokens does a screenshot cost, roughly, and what changes it?
+2. What is grounding?
+3. Why do agent actions need transactions?
+4. What does a credential broker keep away from the agent?
+5. Name NOCA's controllers and what each stops.
+
+**Interview questions it prepares you for**
+- "The client's system has no API. How would you automate it?"
+- "How do you stop a computer-use agent from going outside its task?"
+
+## Phase 12: Cloud and running the platform
+
+**Weeks:** 1.5 · **Start after:** phase 11 · Bedrock and AgentCore already read.
+
+**Read in order**
+1. [Bedrock and AgentCore](./cloud/amazon-bedrock/): [AgentCore overview](./cloud/amazon-bedrock/agent-core.md), [runtime](./cloud/amazon-bedrock/agent-core-runtime.md), [memory](./cloud/amazon-bedrock/agent-core-memory.md), [gateway](./cloud/amazon-bedrock/agent-core-gateway.md), [identity](./cloud/amazon-bedrock/agent-core-identity.md), [tools](./cloud/amazon-bedrock/agent-core-tools.md), [model selection](./cloud/amazon-bedrock/model-selection.md)
+2. [Bedrock knowledge bases](./cloud/amazon-bedrock/knowledge-bases.md) (RAG stage 9)
+3. [Deploying an AI service](./production/deployment-and-cicd.md), then [deploy an agent with AgentCore](./cloud/amazon-bedrock/deploy-an-agent-with-agentcore.md) and [AgentCore observability](./observability/agent-core-observability.md)
+4. [Self-hosting observability](./observability/self-hosting-observability.md) *prerequisite*, then [self-hosted Langfuse](./observability/self-hosted-langfuse.md)
+5. [Self-hosting agent platforms](./cloud/self-hosting-agent-platforms.md) *prerequisite*, then [self-hosted Claude Managed Agents](./cloud/self-hosted-managed-agents.md)
+
+**Done when you can:** say where an agent runs and how it ships (model choice, runtime, memory, gateway, identity, containers and CI/CD), and when self-hosting is worth it.
+
+**Weekend build: agent on AgentCore with self-hosted tracing** (`lp-12-agentcore-deploy`)
+- Goal: deploy your meeting agent to the AgentCore runtime through CI/CD, and send its traces to Langfuse that you run yourself in Docker.
+- Proves: you can ship on a client's AWS account and keep their data in their own stack.
+
+**Quiz**
+1. What does each AgentCore part (runtime, memory, gateway, identity, tools) do?
+2. When does managed RAG beat building your own?
+3. What are the steps from a local agent to a running runtime?
+4. What do you need to run Langfuse yourself?
+5. Why would a client self-host an agent platform?
+
+**Interview questions it prepares you for**
+- "How would you deploy this on our AWS?"
+- "Our data can't leave our network. What changes?"
+
+## Phase 13: Inference and post-training
+
+**Weeks:** 3 · **Start after:** phase 12 (it needs only phase 1 and fine-tuning from phase 8, so you can move it earlier)
+
+**Read in order**
+1. [System One models and Jev](./foundations/system-one-models-jev.md)
+2. [GPU memory and precision](./inference/gpu-memory-and-precision.md) *prerequisite*
+3. [Attention variants and mixture of experts](./inference/attention-variants-and-moe.md) *prerequisite*
+4. [Inference memory calculator](./inference/inference-memory-calculator.md)
+5. [Linear and sparse attention](./inference/linear-and-sparse-attention.md) *prerequisite*, then [Mistral 5 architecture](./inference/mistral-5-architecture.md)
+6. [Chat templates and prompt parity](./inference/chat-templates-and-prompt-parity.md) *prerequisite*, then [dates in chat templates break the prompt cache](./inference/prompt-cache-dates-in-chat-templates.md)
+7. [Inference speedups](./inference/inference-speedups.md) *prerequisite*
+8. [Splitting models across GPUs](./inference/splitting-models-across-gpus.md) *prerequisite*, then [LLM inference techniques](./inference/llm-inference-techniques.md)
+9. [Quantisation methods](./inference/quantisation-methods.md) *prerequisite*
+10. [Serving fine-tuned and quantised models](./inference/serving-fine-tuned-and-quantised-models.md) *prerequisite*
+11. [Silent post-training failures](./foundations/silent-post-training-failures.md)
+12. [One LoRA adapter for every reasoning level](./foundations/qwen4-lora-reasoning-levels.md)
+13. The rest of the [inference folder](./inference/README.md): the mini inference engine, self-hosting open models, structured output with vLLM
+
+**Done when you can:** estimate a model's GPU memory, explain the KV cache, choose a quantisation, name the speedups and ways to split a model across GPUs, and name the post-training failures that raise no error.
+
+**Weekend build: local inference bench** (`lp-13-inference-bench`)
+- Goal: serve a small quantised open model with vLLM, measure tokens per second and memory against your calculator's estimate, and check that its chat template matches the one it was trained with.
+- Proves: you can answer "can we run this ourselves, and on what?" with measurements.
+
+**Quiz**
+1. How much GPU memory does a 7B model need in 16-bit, before the KV cache?
+2. What grows the KV cache, and what do grouped-query attention and mixture of experts change?
+3. Why can a date in a chat template break the prompt cache?
+4. How do speculative decoding and batching speed things up?
+5. Name two fine-tuning or quantisation bugs that raise no error.
+
+**Interview questions it prepares you for**
+- "Can we self-host an open model instead of paying for the API? What would it take?"
+- "Why is our fine-tuned model worse after quantisation?"
+
+## Phase 14: Delivery
+
+**Weeks:** 1 · **Start after:** phase 13
+
+**Read in order**
+1. [Project delivery in the agentic era](../consulting/delivery/notes.md)
+2. Practise on [worked designs](./evals/worked-designs.md)
+
+**Done when you can:** turn a plan into checkable deliverables with named owners and evidence.
+
+**Weekend build: client delivery pack** (in your strongest project's repo, under `docs/delivery/`)
+- Goal: a PRD, a delivery plan where every item has evidence, the cost estimate, and a five-minute demo script.
+- Proves: you can run the client side of a project, the "forward deployed" half of FDE.
+
+**Quiz**
+1. Rewrite "testing is complete" as evidence.
+2. What goes in a definition of done for an AI feature?
+3. Who owns each deliverable, and how do you show it is met?
+4. How do you present a cost estimate without it being taken as a quote?
+5. What do you show in a five-minute demo?
+
+**Interview questions it prepares you for**
+- "Tell me about a project you delivered for a customer end to end."
+- "How do you handle a client who wants more than the scope?"
+
+---
+
+## Monthly review
+
+On the first weekend of each month, retake the quizzes for the phases you finished since the last review, plus one older phase in turn. Reread any note behind a question you missed, then check your pace against the dates in [the learning path](#the-learning-path).
+
+| First weekend of | Retake the quizzes for | Plus one older phase |
 | --- | --- | --- |
-| 01 | [Usability heuristics](./tools-and-mcp/usability-heuristics.md) | #29 |
-| 02 | [Group behaviour of agents](./agents/06-several-agents/04-group-behaviour-of-agents.md) | #24, #38 |
-| 03 | [Code graphs and ASTs](./tools-and-mcp/code-graphs-and-asts.md) | #60, #38 |
-| 04 | [How models are trained](./foundations/how-models-are-trained.md) | #30, #38, #58 |
-| 05 | [Statistics for evals](./evals/statistics-for-evals.md) | #31, #32, #34, #35, #38 |
-| 06 | [Classifier metrics](./evals/classifier-metrics.md) | #30, #37, #38 |
-| 07 | [Prompt optimisation and data flywheels](./prompting/prompt-optimisation-and-data-flywheels.md) | #26, #30 |
-| 08 | [Git and GitHub beyond basics](./production/git-and-github-beyond-basics.md) | #6, #32, #34, #36, #37, #46 |
-| 09 | [Testing beyond unit tests](./production/testing-beyond-unit-tests.md) | #6, #32, #35, #38 |
-| 10 | [Benchmarks and contamination](./evals/benchmarks-and-contamination.md) | #26, #31, #32, #36, #38 |
-| 11 | [Incidents and vulnerability IDs](./safety/incidents-and-vulnerability-ids.md) | #32, #40, #41, #45, #46 |
-| 12 | [Fine-tuning and LoRA](./foundations/fine-tuning-and-lora.md) | #58 |
-| 13 | [Reinforcement learning and reward hacking](./foundations/reinforcement-learning-and-reward-hacking.md) | #31, #36, #37, #38 |
-| 14 | [Interpretability and monitors](./evals/interpretability-and-monitors.md) | #37 |
-| 15 | [Network basics for security](./safety/network-basics-for-security.md) | #39, #41, #42, #45 |
-| 16 | [OAuth in depth](./safety/oauth-in-depth.md) | #40, #42, #44, #52 |
-| 17 | [SSRF and the confused deputy](./safety/ssrf-and-confused-deputy.md) | #41, #42, #44, #47 |
-| 18 | [Authorising agent actions](./safety/authorising-agent-actions.md) | #6, #40, #44, #47, #52 |
-| 19 | [Database-level permissions](./safety/database-level-permissions.md) | #43 |
-| 20 | [Supply-chain attacks on agents](./safety/supply-chain-attacks-on-agents.md) | #45, #46, #47 |
-| 21 | [Self-hosting observability](./observability/self-hosting-observability.md) | #39 |
-| 22 | [Self-hosting agent platforms](./cloud/self-hosting-agent-platforms.md) | #52 |
-| 23 | [Tokens, IDs and decoding](./foundations/tokens-ids-and-decoding.md) | #57, #58 |
-| 24 | [Chat templates and prompt parity](./inference/chat-templates-and-prompt-parity.md) | #57, #58 |
-| 25 | [GPU memory and precision](./inference/gpu-memory-and-precision.md) | #48, #49, #58 |
-| 26 | [Quantisation methods](./inference/quantisation-methods.md) | #49, #58 |
-| 27 | [Attention variants and MoE](./inference/attention-variants-and-moe.md) | #48, #49, #57 |
-| 28 | [Inference speedups](./inference/inference-speedups.md) | #48 |
-| 29 | [Splitting models across GPUs](./inference/splitting-models-across-gpus.md) | #48 |
-| 30 | [Serving fine-tuned and quantised models](./inference/serving-fine-tuned-and-quantised-models.md) | #58 |
+| January 2027 | Phases 0 to 2 | none |
+| February 2027 | Phases 3 and 4 | Phase 1 |
+| March 2027 | Phases 5 and 6 | Phase 2 |
+| April 2027 | Phases 7 and 8 | Phase 3 |
+| May 2027 | Phase 9 | Phase 4 |
+| June 2027 | Phases 10 to 12 | Phase 5 |
+| July 2027 | Phases 13 and 14, then every phase's interview questions before interviews | Phase 6 |
 
-#### New reads
+## Find a branch by question
 
-Notes added after the tree was built, with their own prerequisites.
+The trunk is [how to approach AI system design](./ai-system-design.md). Each of its steps raises a question, and each question sends you to a branch.
 
-| Note | Read first |
-| --- | --- |
-| [Calibrated probabilities](./evals/calibrated-probabilities.md) (prerequisite) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [23](./foundations/tokens-ids-and-decoding.md) |
-| [System One models and Jev](./foundations/system-one-models-jev.md) | [Calibrated probabilities](./evals/calibrated-probabilities.md), [06](./evals/classifier-metrics.md), [23](./foundations/tokens-ids-and-decoding.md) |
-| [Eggshell: memory as a cache](./agents/05-memory/04-eggshell-memory-as-a-cache.md) | [Agent memory](./agents/05-memory/01-agent-memory.md), [Memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md) |
-| [Linear and sparse attention](./inference/linear-and-sparse-attention.md) (prerequisite) | [27](./inference/attention-variants-and-moe.md), [25](./inference/gpu-memory-and-precision.md) |
-| [Mistral 5 architecture](./inference/mistral-5-architecture.md) | [Linear and sparse attention](./inference/linear-and-sparse-attention.md), [27](./inference/attention-variants-and-moe.md), [Inference memory](./inference/inference-memory-calculator.md) |
-| [Scaling laws](./foundations/scaling-laws.md) (prerequisite) | [04](./foundations/how-models-are-trained.md) |
-| [End-to-end scaling favours smaller models](./foundations/end-to-end-scaling.md) | [Scaling laws](./foundations/scaling-laws.md), [04](./foundations/how-models-are-trained.md), [13](./foundations/reinforcement-learning-and-reward-hacking.md), [GRPO](./foundations/grpo-group-relative-policy-optimisation.md) |
-| [The rise and fall of hallucinated citations](./evals/hallucinated-citations.md) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [10](./evals/benchmarks-and-contamination.md) |
-
-#### Cost estimation
-
-Added on 21 December 2026 as a branch of its own: [cost estimation](./cost/). It is step 7 of [Production in detail](#production-in-detail). Read in order; the [calculator](./cost/cost_calculator.py) reproduces every example.
-
-| Order | Note | Read first |
-| --- | --- | --- |
-| 1 | [Counting tokens](./cost/01-counting-tokens.md) | [23](./foundations/tokens-ids-and-decoding.md) |
-| 2 | [API pricing: input, output, cache and batch](./cost/02-api-pricing-and-discounts.md) | 1 |
-| 3 | [Worked examples: triage bot, RAG chatbot, agent](./cost/03-worked-examples.md) | 1, 2 |
-| 4 | [Embeddings and vector database costs](./cost/04-embeddings-and-vector-db-costs.md) | 2 |
-| 5 | [Self-hosting vs the API](./cost/05-self-hosting-vs-api.md) | 2, [25](./inference/gpu-memory-and-precision.md), [inference memory](./inference/inference-memory-calculator.md) |
-| 6 | [AWS costs around the model](./cost/06-aws-costs-around-the-model.md) | 2 |
-| 7 | [Presenting a cost estimate to a client](./cost/07-presenting-an-estimate.md) | 1 to 6 |
-| 8 | [Monitoring cost once live, and cutting it](./cost/08-monitoring-and-cutting-cost.md) | 1 to 7 |
-
-#### Ontologies
-
-Added on 21 December 2026 as a branch of its own: [ontologies](./ontologies/README.md#the-flow). Notes O1 and O2 are prerequisites written from zero; each later note needs the ones listed.
-
-| Order | Note | Read first |
-| --- | --- | --- |
-| O1 | [Graphs and triples](./ontologies/graphs-and-triples.md) (prerequisite) | nothing new |
-| O2 | [Sets and logic for ontologies](./ontologies/sets-and-logic-for-ontologies.md) (prerequisite) | O1 |
-| O3 | [What an ontology is](./ontologies/what-is-an-ontology.md) | O1, O2, [taxonomy](./rag/taxonomy.md) |
-| O4 | [RDF, RDFS and Turtle](./ontologies/rdf-rdfs-and-turtle.md) | O3 |
-| O5 | [OWL and reasoning](./ontologies/owl-and-reasoning.md) | O2, O4 |
-| O6 | [SPARQL and SHACL](./ontologies/sparql-and-shacl.md) | O4 (O5 helps) |
-| O7 | [Enterprise ontologies and semantic layers](./ontologies/enterprise-ontologies-and-semantic-layers.md) | O3, [Unity Ontology article note](./rag/unity-ontology-context-layer.md) |
-| O8 | [Healthcare ontologies](./ontologies/healthcare-ontologies.md) | O3, O5 |
-| O9 | [Ontologies with LLMs](./ontologies/ontologies-with-llms.md) | O6, [GraphRAG](./rag/graphrag.md) |
-| O10 | [Ontologies as agent context](./ontologies/ontologies-as-agent-context.md) | O7, O9, [18](./safety/authorising-agent-actions.md) |
-| O11 | [Designing an ontology as an FDE](./ontologies/designing-an-ontology-as-an-fde.md) | all of the above |
-
-#### Authentication and OAuth
-
-Added on 22 December 2026 as a branch of its own: [auth](../system-design/auth/README.md#the-flow). Read it after phase 3 and before [OAuth in depth](./safety/oauth-in-depth.md) (note 16, phase 4), which is the MCP-specific version. Notes A1 to A3 are prerequisites written from zero.
-
-| Order | Note | Read first |
-| --- | --- | --- |
-| A1 | [Sessions, cookies and CSRF](../system-design/auth/01-sessions-cookies-and-csrf.md) (prerequisite) | nothing new |
-| A2 | [Hashes, signatures and TLS](../system-design/auth/02-hashes-signatures-and-tls.md) (prerequisite) | A1 |
-| A3 | [JWTs and token validation](../system-design/auth/03-jwts-and-token-validation.md) (prerequisite) | A2 |
-| A4 | [OAuth: the problem, roles and tokens](../system-design/auth/04-oauth-roles-and-tokens.md) | A1 to A3 |
-| A5 | [Grant types](../system-design/auth/05-grant-types.md) | A4 |
-| A6 | [OpenID Connect, SSO and SAML](../system-design/auth/06-openid-connect-and-sso.md) | A5 |
-| A7 | [Attacks and mitigations](../system-design/auth/07-attacks-and-mitigations.md) | A5, A6 |
-| A8 | [OAuth in system design and AI systems](../system-design/auth/08-oauth-in-system-design-and-ai.md) | A1 to A7 |
-
-#### Vision models, applied
-
-Added on 22 December 2026 as a branch of its own: [vision models](./vision/README.md#the-flow), the prerequisites for computer use (V1 to V3) and for document work (V4). Applied only: no CNNs, no training vision models, no image generation.
-
-| Order | Note | Read first |
-| --- | --- | --- |
-| V1 | [How an image becomes tokens](./vision/01-how-an-image-becomes-tokens.md) (prerequisite) | [Transformers](./foundations/transformers.md), sections 2 to 4 |
-| V2 | [How a vision-language model is built](./vision/02-how-a-vision-language-model-is-built.md) (prerequisite) | V1 ([12](./foundations/fine-tuning-and-lora.md) helps for section 4) |
-| V3 | [Pointing at the screen: grounding](./vision/03-pointing-at-the-screen-grounding.md) (prerequisite) | V2 |
-| V4 | [OCR versus vision models, and image costs](./vision/04-ocr-vs-vision-models-and-image-costs.md) (prerequisite) | V2, [counting tokens](./cost/01-counting-tokens.md), [API pricing](./cost/02-api-pricing-and-discounts.md) |
-
-#### Computer use and NVIDIA NOCA
-
-Added on 22 December 2026 as a branch of its own: [computer use](./computer-use/README.md#the-flow). Notes C1 to C3 are prerequisites written from zero, after the vision notes V1 to V3; each later note needs the ones listed.
-
-| Order | Note | Read first |
-| --- | --- | --- |
-| C1 | [How computer-use agents see and act](./computer-use/01-how-computer-use-agents-see-and-act.md) (prerequisite) | [What an agent is](./agents/01-what-an-agent-is/01-what-is-an-agent.md), [agent loops](./agents/03-loops/01-agent-loops.md), V1 to V3 |
-| C2 | [Transactions for agent actions](./computer-use/02-transactions-for-agent-actions.md) (prerequisite) | C1, [making agents robust](./agents/04-keep-it-alive/01-making-agents-robust.md) |
-| C3 | [Sandboxes, egress and credential brokers](./computer-use/03-sandboxes-egress-and-credential-brokers.md) (prerequisite) | [18](./safety/authorising-agent-actions.md), [hashes, signatures and TLS](../system-design/auth/02-hashes-signatures-and-tls.md) |
-| C4 | [NOCA architecture](./computer-use/04-noca-architecture.md) | C1, C3 |
-| C5 | [Task runtime](./computer-use/05-noca-task-runtime.md) | C2, C4 |
-| C6 | [Controllers](./computer-use/06-noca-controllers.md) | C1, C2, C4 |
-| C7 | [Security model](./computer-use/07-noca-security-model.md) | C3, C4, C6, [17](./safety/ssrf-and-confused-deputy.md) |
-| C8 | [Results and measuring](./computer-use/08-noca-results-and-measuring.md) | C5, C7, [10](./evals/benchmarks-and-contamination.md) |
-| C9 | [Computer use as an FDE](./computer-use/09-computer-use-as-an-fde.md) | C4 to C8, V4 |
-
-### Why evals is spread across layers
-
-Evals is not one block you read at once. It has three layers, and each needs different background:
-
-| Evals note | Needs first |
-| --- | --- |
-| [Evals](./evals/evals.md) | Foundations only. Read it early, with prompting |
-| [RAG and agent evals](./evals/rag-and-agent-evals.md) | RAG for the first half, agents for the second half |
-| [Adversarial testing](./evals/adversarial-testing.md) and [Evals in LangSmith](./evals/langsmith-evals.md) | Agents and tools, then a framework |
-
-Each of these notes now has a **Read first** line at the top that says what to read before it.
-
-### How to use it
-
-1. Read the trunk once.
-2. Go down the layers. Do not skip a layer, but do not wait to finish everything before touching evals: read each layer's evals note after the layer it belongs to.
-3. When you are in a note and a term is new, follow its **Read first** line back up.
-4. If you are building something specific, jump to its layer and read the layers above it as short refreshers.
-5. Start each deep-track phase once the layer in its "Start after" column is done, and tick its notes in the [learning progress checklist](https://github.com/MSF998/fde-resources/issues/62).
+| Step in the trunk | Question it raises | Go to | Phase |
+| --- | --- | --- | --- |
+| Before the trunk | What is a model, and what can it do? | [Foundations](./foundations/) | 1 |
+| 2. Define good | How do I measure quality? | [Evaluation](./evals/) | 2, 7 |
+| 4. Data and context | What does the model see, and what is remembered? | [RAG](./rag/), [memory](./agents/05-memory/01-agent-memory.md) | 3, 4 |
+| 4. Data and context | What do the business's words mean, and how do I give agents that structure? | [Ontologies](./ontologies/README.md#the-flow) | 10 |
+| 5. Components | How do I ask the model reliably? | [Prompting](./prompting/) | 2 |
+| 5. Components | How does a model read an image, a screenshot or a scanned form? | [Vision models, applied](./vision/README.md#the-flow) | 11 |
+| 5. Components | How does the answer become a screen? | [Generative UI](./generative-ui/) | 5 |
+| 5. Components | How do tools connect? | [Tools and MCP](./tools-and-mcp/), [tool use](./rag/applied-ai-02-tool-use-and-rag.md) | 3, 5 |
+| 5. Components | Which library runs the flow? | [Frameworks](./frameworks/) | 5 |
+| 5. Components | Where does it run? | [Bedrock and AgentCore](./cloud/amazon-bedrock/), [deploying an AI service](./production/deployment-and-cicd.md) | 12 |
+| 5. Components | What changes at real scale? | [Production](./production/) | 6 |
+| 5. Components | How does an agent work a desktop, browser or terminal? | [Computer use](./computer-use/README.md#the-flow) | 11 |
+| 6. Do the numbers | What will it cost, and what does serving it take? | [Cost estimation](./cost/), [inference](./inference/) | 6, 13 |
+| 7. Failures | What goes wrong and how do I limit it? | [Safety](./safety/), [adversarial testing](./evals/adversarial-testing.md), [harness engineering](./agents/07-harness/), [authentication and OAuth](../system-design/auth/README.md#the-flow) | 6, 9 |
+| 8. Evals and monitoring | How do I know a change did not break it, and how do I see it in production? | [Regression harness](./evals/evals.md#regression-harness), [observability](./observability/) | 6, 7 |
+| After the build | How do I plan and prove the delivery to a client? | [Project delivery in the agentic era](../consulting/delivery/notes.md) | 14 |
 
 The order is my suggestion. Change it to match what you are building.
 

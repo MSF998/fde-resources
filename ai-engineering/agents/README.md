@@ -32,7 +32,7 @@ Each stage has its own numbered folder, and the files inside are numbered in rea
 
 Stages 1 to 6 build on each other. Always-on agents also uses stage 4. Stage 7 needs a working agent to debug, and its later deep dives use the four harness parts. Stage 8 uses everything before it, so do the sales agent first. The agent system designs (paper to code, incident remediation) are in [worked designs](../evals/worked-designs.md). They are good practice after stage 6.
 
-The [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) says what to read before the deep dives that need extra background (group behaviour before governing groups, usability heuristics before AX).
+The [learning path](../learning-tree.md#the-learning-path) says what to read before the deep dives that need extra background (group behaviour before governing groups, usability heuristics before AX).
 
 ## Where am I?
 

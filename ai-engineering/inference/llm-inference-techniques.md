@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Inference speedups](./inference-speedups.md), [Splitting models across GPUs](./splitting-models-across-gpus.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Inference speedups](./inference-speedups.md), [Splitting models across GPUs](./splitting-models-across-gpus.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Overlap:** sections 1 to 3 (prefill and decode, the KV cache, batching and paging) repeat [how an inference engine works](./mini-inference-engine.md). If you have read that note, skim them and start at section 4.
 

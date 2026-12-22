@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [A Layer Cake Approach to Securing Agent Capabilities](https://hubspot.engineering/blog/a-layer-cake-approach-to-securing-agent-capabilities/), Paul Hemberger, HubSpot Engineering, 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 
