@@ -12,6 +12,7 @@ flowchart TD
         A[1 Approach] --> B[2 Networking] --> C[3 Scaling servers] --> D[4 Databases] --> E[5 Scaling databases]
         E --> F[6 Caching] --> G[7 Queues and streams] --> H[8 Live updates] --> I[9 Resilience] --> J[10 Storage and data]
     end
+    B --> AU[Auth and OAuth branch]
     J --> K[12 case studies]
     K --> L[9 design documents]
 ```
@@ -28,6 +29,7 @@ flowchart TD
 | 8 | How does the client hear about changes? | [Live updates: polling, SSE and WebSockets](./08-live-updates.md) | Pick the lightest pattern that works |
 | 9 | What happens when something breaks? | [Availability and resilience](./09-availability-and-resilience.md) | Stop one failure from becoming an outage |
 | 10 | What about files, huge sets and huge jobs? | [Blob storage, Bloom filters and big data](./10-storage-and-data-structures.md) | Name the right tool for each |
+| Auth | How do users and services prove who they are and what they may do? | [Authentication and OAuth](./auth/) | Explain OAuth with PKCE, OIDC and token validation, and design auth for a SaaS and for an AI agent |
 | Cases | Can I put it together? | [Case studies](./case-studies/) | Design one unseen product in 40 minutes |
 | Documents | What do I write before building? | [Design documents](./design-docs/) | Take an idea from BRD to LLD |
 

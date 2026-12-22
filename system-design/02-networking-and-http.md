@@ -124,6 +124,8 @@ Common status codes: 200 OK, 201 created, 301 and 302 redirect, 400 bad request,
 
 **Interview line:** "I split features by domain into services, keep authentication as its own service, and pass a token that carries what the caller may access."
 
+**Go deeper:** the [Authentication and OAuth branch](./auth/) explains what that token is (a JWT), how a client gets one without your password (OAuth), and how login works on top (OpenID Connect).
+
 ## 7. Quick Q&A
 
 | Question | Answer |
