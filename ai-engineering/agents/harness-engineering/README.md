@@ -20,6 +20,17 @@ flowchart LR
 | 3. Run it unsupervised | What keeps a long session safe and the code good when I stop watching? | [Running Claude Code unsupervised](./claude-code-best-practices.md) | Say what steers, approves, blocks and checks, and why exit code 2 matters in a Stop hook |
 | 4. Build one | What is the smallest agent loop, and how do I add agents? | [Build an agent loop](./build-an-agent-loop.md) | Write the loop with a step cap, pick the tools, and choose sequential or parallel agents |
 
+### Deep dives
+
+Read each after the part it builds on.
+
+| After part | Open | What it covers |
+| --- | --- | --- |
+| 2 | [The harness tax](./harness-cost.md) | Eight models in three harnesses: the harness barely moves success but moves cost a lot |
+| 3 | [Loop engineering](./loop-engineering.md) | Nine principles for several loops that ship work on their own: backpressure, one owner per output, a kill switch |
+| 4 | [Programmatic tool calling](./programmatic-tool-calling.md) | The model writes a short program that calls tools, instead of one call and wait at a time |
+| 4 | [Unhobbling harnesses](./unhobbling-harnesses.md) | Removing structure the model no longer needs as models improve |
+
 ## Jump to
 
 **Part 1: [Harness engineering](./notes.md)**
@@ -38,7 +49,7 @@ flowchart LR
 - [Why build your own](./build-an-agent-loop.md#1-why-build-your-own), [one tool](./build-an-agent-loop.md#2-one-tool-hard-coded), [the loop](./build-an-agent-loop.md#3-the-loop)
 - [General tools](./build-an-agent-loop.md#4-general-tools), [several agents](./build-an-agent-loop.md#5-several-agents), [traces and model changes](./build-an-agent-loop.md#6-traces-and-model-changes)
 
-**Quick Q&A:** [part 1](./notes.md#quick-qa), [part 2](./claude-code.md#quick-qa), [part 3](./claude-code-best-practices.md#quick-qa), [part 4](./build-an-agent-loop.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
+**Quick Q&A:** [part 1](./notes.md#quick-qa), [part 2](./claude-code.md#quick-qa), [part 3](./claude-code-best-practices.md#quick-qa), [part 4](./build-an-agent-loop.md#quick-qa), [harness tax](./harness-cost.md#quick-qa), [loop engineering](./loop-engineering.md#quick-qa), [programmatic tool calling](./programmatic-tool-calling.md#quick-qa), [unhobbling](./unhobbling-harnesses.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
 
 ## Check yourself
 
