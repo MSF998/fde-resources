@@ -195,6 +195,7 @@ Notes added after the tree was built, with their own prerequisites.
 | [Mistral 5 architecture](./inference/mistral-5-architecture.md) | [Linear and sparse attention](./inference/linear-and-sparse-attention.md), [27](./inference/attention-variants-and-moe.md), [Inference memory](./inference/inference-memory-calculator.md) |
 | [Scaling laws](./foundations/scaling-laws.md) (prerequisite) | [04](./foundations/how-models-are-trained.md) |
 | [End-to-end scaling favours smaller models](./foundations/end-to-end-scaling.md) | [Scaling laws](./foundations/scaling-laws.md), [04](./foundations/how-models-are-trained.md), [13](./foundations/reinforcement-learning-and-reward-hacking.md), [GRPO](./foundations/grpo-group-relative-policy-optimisation.md) |
+| [The rise and fall of hallucinated citations](./evals/hallucinated-citations.md) | [06](./evals/classifier-metrics.md), [05](./evals/statistics-for-evals.md), [10](./evals/benchmarks-and-contamination.md) |
 
 ## Ontologies
 
