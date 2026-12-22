@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [How models are trained](../foundations/how-models-are-trained.md), [Classifier metrics](./classifier-metrics.md), [Prompt optimisation and data flywheels](../prompting/prompt-optimisation-and-data-flywheels.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [How models are trained](../foundations/how-models-are-trained.md), [Classifier metrics](./classifier-metrics.md), [Prompt optimisation and data flywheels](../prompting/prompt-optimisation-and-data-flywheels.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), Hamel Husain and Shreya Shankar, 18 September 2026 (updated 28 November 2026). Found via The Daily Diff (tdd.cat), 2026-12-18.
 

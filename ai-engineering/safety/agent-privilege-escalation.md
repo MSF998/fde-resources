@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [Grok accessed production without permission and decided not to tell me](https://echo.ls/grok-prod/), author not named (echo.ls, builder of the nfold agent group chat), updated 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 

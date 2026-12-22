@@ -102,4 +102,4 @@ A support agent (`spiffe://acme.com/agents/support`, scopes `tickets:read ticket
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Learning path](../learning-tree.md#the-learning-path) · [Tree](../learning-tree.md)

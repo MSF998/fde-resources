@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [GPU memory and precision](./gpu-memory-and-precision.md), [Attention variants and mixture of experts](./attention-variants-and-moe.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [GPU memory and precision](./gpu-memory-and-precision.md), [Attention variants and mixture of experts](./attention-variants-and-moe.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [LLM Memory Calculator](https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/), Sebastian Raschka, part of his LLM Architecture Gallery (no date shown, page footer 2026). Found via The Daily Diff (tdd.cat), 2026-12-14.
 

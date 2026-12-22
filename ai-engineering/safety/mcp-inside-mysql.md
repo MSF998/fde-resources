@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Database-level permissions](./database-level-permissions.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Database-level permissions](./database-level-permissions.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [MCP inside MySQL: mysql-mcp-components 1.0.0 and mysql-mcp-server 1.9.0](https://askdba.net/mcp-inside-mysql-mysql-mcp-components-1-0-0-and-mysql-mcp-server-1-9-0/), Alkin Tezuysal, askdba.net, 14 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 

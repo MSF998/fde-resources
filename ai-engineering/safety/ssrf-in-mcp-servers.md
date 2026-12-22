@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Network basics for security](./network-basics-for-security.md), [SSRF and the confused deputy](./ssrf-and-confused-deputy.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Network basics for security](./network-basics-for-security.md), [SSRF and the confused deputy](./ssrf-and-confused-deputy.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [Six MCP servers that fetched whatever address they were handed](https://www.cognivators.com/research/mcp-server-ssrf), Syed Anas Mohiuddin, Cognivators, 18 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 

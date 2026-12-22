@@ -24,7 +24,7 @@ The cohort note is one file with three parts, so you move between it and the oth
 
 ## More notes
 
-In learning order. The [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) says what to read before each.
+In learning order. The [learning path](../learning-tree.md#the-learning-path) says what to read before each.
 
 | Open | What it covers |
 | --- | --- |

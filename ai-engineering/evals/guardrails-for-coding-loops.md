@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Group behaviour of agents](../agents/06-several-agents/04-group-behaviour-of-agents.md), [Code graphs and ASTs](../tools-and-mcp/code-graphs-and-asts.md), [Testing beyond unit tests](../production/testing-beyond-unit-tests.md), [Benchmarks and contamination](./benchmarks-and-contamination.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [Group behaviour of agents](../agents/06-several-agents/04-group-behaviour-of-agents.md), [Code graphs and ASTs](../tools-and-mcp/code-graphs-and-asts.md), [Testing beyond unit tests](../production/testing-beyond-unit-tests.md), [Benchmarks and contamination](./benchmarks-and-contamination.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [Designing better loops: how to build reliable guardrails for multi-agent coding](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding), Joe Shirey and Amanda Fitch with Jason Davenport and Wei Hsia, Google Cloud Blog, 12 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-14.
 

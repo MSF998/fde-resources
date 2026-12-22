@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [OAuth in depth](./oauth-in-depth.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
+**Learn these first:** [OAuth in depth](./oauth-in-depth.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
 **Source:** [What MCP clients disagree about in OAuth](https://gtdbrain.com/blog/mcp-clients-oauth-differences), The GTD Brain team (Minosin AB), 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 
