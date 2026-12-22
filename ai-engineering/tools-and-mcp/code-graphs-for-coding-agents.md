@@ -10,7 +10,7 @@ Agents on large client codebases burn tokens on grep and full-file reads, and ev
 
 **Source:** [Reduce your AI spend and accelerate coding agent development with Spanner Graph](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner), Charlie Qian and Piyush Mathur (Google Cloud blog), 19 December 2026. Picked for the daily AI engineering reading list, 20 December 2026.
 
-**Read first:** [Model Context Protocol](./model-context-protocol/), [Local embeddings for code search](../rag/local-embeddings-for-code-search.md), [Harness cost](../agents/harness-engineering/harness-cost.md)
+**Read first:** [Model Context Protocol](./model-context-protocol/), [Local embeddings for code search](../rag/local-embeddings-for-code-search.md), [Harness cost](../agents/07-harness/03-harness-cost.md)
 
 The post says coding agents often spend 40% to 60% of their turns and tokens searching for code with grep, find and full-file reads. Because each loaded file stays in the conversation, early exploration becomes a cost on every later turn. Google's answer is SpannerCG, an open-source indexer and MCP tool that stores a graph of the code in Spanner and lets the agent query it.
 

@@ -18,7 +18,7 @@ How a model reaches live data and takes actions: tool calling, and the protocol 
 ## Related
 
 - [Production failure modes](../frameworks/langchain/production-failure-modes.md) for when a tool call goes wrong
-- [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions) for how a real harness wires tools
+- [Claude Code: tools, MCP, hooks, permissions](../agents/07-harness/02-claude-code.md#3-tools-mcp-hooks-permissions) for how a real harness wires tools
 - [Safety](../safety/) for tool permissions and human approval
 
 ---

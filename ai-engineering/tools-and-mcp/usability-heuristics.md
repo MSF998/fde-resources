@@ -2,10 +2,10 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Needed for:** [PR #29](../agents/llm-first-interfaces.md) (LLM-first interfaces, the AX field guide)
+**Needed for:** [PR #29](../agents/07-harness/09-llm-first-interfaces.md) (LLM-first interfaces, the AX field guide)
 **Read first:** [What is UI/UX design](../../system-design/design-docs/what-is-ui-ux-design.md), [MCP: tools, resources, prompts](./model-context-protocol/notes.md#3-tools-resources-prompts)
 
-*Question this note answers: what are Nielsen's 10 usability heuristics, how do you run a heuristic evaluation, and why does [PR #29](../agents/llm-first-interfaces.md) rebuild them for an agent?*
+*Question this note answers: what are Nielsen's 10 usability heuristics, how do you run a heuristic evaluation, and why does [PR #29](../agents/07-harness/09-llm-first-interfaces.md) rebuild them for an agent?*
 
 ## 1. What a heuristic is
 
@@ -15,7 +15,7 @@ The UI/UX note covers how a screen looks. Heuristics sit one level up: they judg
 
 ## 2. The 10 heuristics, and what each becomes for an LLM user
 
-| # | Nielsen heuristic | For a human | For an LLM calling a tool ([PR #29](../agents/llm-first-interfaces.md) number) |
+| # | Nielsen heuristic | For a human | For an LLM calling a tool ([PR #29](../agents/07-harness/09-llm-first-interfaces.md) number) |
 | --- | --- | --- | --- |
 | 1 | Visibility of system status | Spinner, progress bar, "saved" toast | Return the post-state after every call (H-01) |
 | 2 | Match between system and real world | Familiar words and order | Follow conventions the model saw in training, like REST verbs and ISO dates (H-05) |
@@ -28,7 +28,7 @@ The UI/UX note covers how a screen looks. Heuristics sit one level up: they judg
 | 9 | Help users recognise, diagnose and recover from errors | Plain-language error plus a fix | Error names field, received value, expected value, next valid call (H-11) |
 | 10 | Help and documentation | Searchable, task-focused help | Short inline examples in descriptions and errors (H-09) |
 
-Three more of [PR #29](../agents/llm-first-interfaces.md)'s heuristics adapt wider UX ideas outside Nielsen's list: empty states (H-02), avoiding dark patterns (H-13) and information scent, meaning cues that tell you whether a path leads to what you want (H-16). It also adds three "AX-native" heuristics with no human ancestor: freshness of observations (H-04), forgetting working debris (H-14) and telling the agent elapsed turns and budget (H-15). They exist because an LLM user has a context window instead of a memory, and no sense of time passing.
+Three more of [PR #29](../agents/07-harness/09-llm-first-interfaces.md)'s heuristics adapt wider UX ideas outside Nielsen's list: empty states (H-02), avoiding dark patterns (H-13) and information scent, meaning cues that tell you whether a path leads to what you want (H-16). It also adds three "AX-native" heuristics with no human ancestor: freshness of observations (H-04), forgetting working debris (H-14) and telling the agent elapsed turns and budget (H-15). They exist because an LLM user has a context window instead of a memory, and no sense of time passing.
 
 ## 3. Why an LLM is a strange user
 

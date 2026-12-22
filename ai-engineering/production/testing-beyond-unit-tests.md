@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Needed for:** [PR #6](../agents/harness-engineering/claude-code-best-practices.md) (Claude Code best practices), [PR #32](../evals/postmortems-as-evals.md) (postmortems as evals), [PR #35](../evals/measuring-agent-reliability.md) (measuring agent reliability), [PR #38](../evals/guardrails-for-coding-loops.md) (guardrails for coding loops)
+**Needed for:** [PR #6](../agents/07-harness/04-claude-code-best-practices.md) (Claude Code best practices), [PR #32](../evals/postmortems-as-evals.md) (postmortems as evals), [PR #35](../evals/measuring-agent-reliability.md) (measuring agent reliability), [PR #38](../evals/guardrails-for-coding-loops.md) (guardrails for coding loops)
 **Read first:** [Deploying an AI service: CI/CD](./deployment-and-cicd.md), [Git and GitHub beyond the basics](./git-and-github-beyond-basics.md)
 
 *Question this note answers: what are integration, end-to-end, acceptance, property, differential and mutation tests, what are mocks and why ban them, what are merge gates and ratchets, and what is a change-failure rate?*
@@ -16,7 +16,7 @@
 | End-to-end (E2E) | The whole running system, the way a user uses it | Slow, sometimes flaky; write few | **Playwright** (Microsoft's browser automation library) opens a real browser, logs in, buys an item |
 | Acceptance | "Is it done?" from the user's side, at any level above | Varies | "A refunded order shows status Refunded and emails the customer" |
 
-The **test pyramid** says: many unit tests, fewer integration tests, very few E2E tests. [PR #32](../evals/postmortems-as-evals.md) leans the other way for agent evals on purpose: Vercel grades outcomes with Playwright on the running app, because a clean build and green unit tests can hide broken navigation or caching. [PR #6](../agents/harness-engineering/claude-code-best-practices.md) has the agent write acceptance tests first, a human approves them, and then edits to them are denied.
+The **test pyramid** says: many unit tests, fewer integration tests, very few E2E tests. [PR #32](../evals/postmortems-as-evals.md) leans the other way for agent evals on purpose: Vercel grades outcomes with Playwright on the running app, because a clean build and green unit tests can hide broken navigation or caching. [PR #6](../agents/07-harness/04-claude-code-best-practices.md) has the agent write acceptance tests first, a human approves them, and then edits to them are denied.
 
 ## 2. Tests that generate their own inputs
 

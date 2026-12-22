@@ -11,10 +11,10 @@ How to limit what goes wrong: attacks, unsafe actions and leaking data. The note
 | How do I attack my own system, and defend it? | [Adversarial testing and prompt injection](../evals/adversarial-testing.md) |
 | What is prompt injection, in one session? | [Prompt injection (cohort session 1)](../prompting/applied-ai-01-prompting-llms-reliably.md#prompt-injection) |
 | Where do input and output guardrails sit? | [Router and guardrails](../production/architecture-layers.md#3-router-and-guardrails) |
-| When must a person approve an action? | [Human in the loop](../agents/making-agents-robust.md#human-in-the-loop-hitl) |
+| When must a person approve an action? | [Human in the loop](../agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl) |
 | Does the person approving actually understand what the agent did? | [Human oversight of agents](../evals/human-oversight-of-agents.md) |
 | How do I stop retrieval leaking documents? | [Permissions and escalation](../rag/retrieval-at-scale.md#permissions-and-escalation) |
-| What does a real harness allow and block? | [Claude Code: tools, MCP, hooks, permissions](../agents/harness-engineering/claude-code.md#3-tools-mcp-hooks-permissions) |
+| What does a real harness allow and block? | [Claude Code: tools, MCP, hooks, permissions](../agents/07-harness/02-claude-code.md#3-tools-mcp-hooks-permissions) |
 | How do I keep a generated UI safe? | [Generative UI safety checklist](../generative-ui/notes.md#5-safety-checklist) |
 
 ## More notes

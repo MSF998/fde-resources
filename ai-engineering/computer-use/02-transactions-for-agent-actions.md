@@ -3,7 +3,7 @@
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
 **Prerequisite** for [NOCA's task runtime](./05-noca-task-runtime.md) and [controllers](./06-noca-controllers.md).
-**Read first:** [How computer-use agents see and act](./01-how-computer-use-agents-see-and-act.md). [Making agents robust](../agents/making-agents-robust.md) (checkpoints, idempotency keys) and [queues and streams](../../system-design/07-queues-and-streams.md) (at-least-once delivery) give a head start.
+**Read first:** [How computer-use agents see and act](./01-how-computer-use-agents-see-and-act.md). [Making agents robust](../agents/04-keep-it-alive/01-making-agents-robust.md) (checkpoints, idempotency keys) and [queues and streams](../../system-design/07-queues-and-streams.md) (at-least-once delivery) give a head start.
 
 *Question this note answers: which ideas from databases and distributed systems does NOCA borrow, and why does an agent clicking on a screen need them?*
 

@@ -2,7 +2,7 @@
 
 **Source:** FDE course, technical session 13
 
-**Read first:** [Agentic AI](../agents/what-is-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
+**Read first:** [Agentic AI](../agents/01-what-an-agent-is/01-what-is-an-agent.md). See the [learning path](../learning-tree.md#the-learning-path).
 
 **Date:** 2026-07-31 | **Track:** Technical | **Session:** 13
 

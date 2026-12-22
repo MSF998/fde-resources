@@ -149,7 +149,7 @@ flowchart LR
 
 ## System design: paper to code
 
-From the Applied AI cohort, session 3. It applies the single-agent loops in [agent loops](../agents/agent-loops.md).
+From the Applied AI cohort, session 3. It applies the single-agent loops in [agent loops](../agents/03-loops/01-agent-loops.md).
 
 ```mermaid
 flowchart LR
@@ -197,7 +197,7 @@ flowchart LR
 
 ## System design: incident auto-remediation
 
-From the Applied AI cohort, session 4. It applies the [multi-agent patterns](../agents/multi-agent-systems.md) and [memory](../agents/agent-memory.md).
+From the Applied AI cohort, session 4. It applies the [multi-agent patterns](../agents/06-several-agents/01-multi-agent-systems.md) and [memory](../agents/05-memory/01-agent-memory.md).
 
 ```mermaid
 flowchart LR

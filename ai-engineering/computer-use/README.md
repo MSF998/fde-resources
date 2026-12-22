@@ -2,7 +2,7 @@
 
 How an AI agent operates a real machine through its screen, browser and shell, and how NVIDIA's open-source **NOCA** (NVIDIA-Labs Open Computer Agent) makes that safe: models propose, deterministic code outside the model decides what takes effect.
 
-Added 22 December 2026 from the [NOCA repository](https://github.com/NVIDIA/NOCA), its [paper (arXiv 2612.29645)](https://arxiv.org/abs/2612.29645) and NVIDIA's [five controls blog post](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope). Start after [agent loops](../agents/agent-loops.md) and [authorising agent actions](../safety/authorising-agent-actions.md). If vision models are new, read the [vision prerequisites](../vision/README.md#the-flow) V1 to V3 first (V4 before C9). The first three notes here are prerequisites written from zero.
+Added 22 December 2026 from the [NOCA repository](https://github.com/NVIDIA/NOCA), its [paper (arXiv 2612.29645)](https://arxiv.org/abs/2612.29645) and NVIDIA's [five controls blog post](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope). Start after [agent loops](../agents/03-loops/01-agent-loops.md) and [authorising agent actions](../safety/authorising-agent-actions.md). If vision models are new, read the [vision prerequisites](../vision/README.md#the-flow) V1 to V3 first (V4 before C9). The first three notes here are prerequisites written from zero.
 
 ## The flow
 
@@ -77,8 +77,8 @@ Answer from memory, then open the note.
 ## Related
 
 - [Vision models, applied](../vision/README.md): how the model reads the screenshot and points at a spot.
-- [Agent loops](../agents/agent-loops.md) and [build an agent loop](../agents/harness-engineering/build-an-agent-loop.md): the loop NOCA wraps.
-- [Making agents robust](../agents/making-agents-robust.md): checkpoints and idempotency keys in a general agent.
+- [Agent loops](../agents/03-loops/01-agent-loops.md) and [build an agent loop](../agents/07-harness/06-build-an-agent-loop.md): the loop NOCA wraps.
+- [Making agents robust](../agents/04-keep-it-alive/01-making-agents-robust.md): checkpoints and idempotency keys in a general agent.
 - [Authorising agent actions](../safety/authorising-agent-actions.md), [layered agent security](../safety/layered-agent-security.md), [SSRF and the confused deputy](../safety/ssrf-and-confused-deputy.md): the security background.
 - [Grade the final state](../evals/grade-the-final-state.md) and [benchmarks and contamination](../evals/benchmarks-and-contamination.md): reading computer-use results.
 

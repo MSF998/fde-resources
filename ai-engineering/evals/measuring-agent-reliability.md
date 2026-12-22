@@ -6,7 +6,7 @@
 
 **Source:** [LLM Agents Are Measurably Unreliable: 68% of the Time, It Works Every Time](https://dumbideas.xyz/posts/llm-agents-are-measurably-unreliable/), omegastick (dumbideas.xyz), 15 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-15.
 
-**Read first:** [Regression harness](./evals.md#regression-harness), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Critic and refiner](../agents/multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock).
+**Read first:** [Regression harness](./evals.md#regression-harness), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer), [Critic and refiner](../agents/06-several-agents/01-multi-agent-systems.md#critic-and-refiner-mixture-of-agents-deadlock).
 
 Agents can look strong on benchmarks and still fail unpredictably on ordinary work. The author measured it on their own work: almost 1,000 coding tasks over ten weeks, each traced from spec to post-deployment follow-up. When an agent declared a task done, the work matched the spec only **68%** of the time. Task size mattered most, and a review loop brought small and medium tasks close to human-team reliability.
 
