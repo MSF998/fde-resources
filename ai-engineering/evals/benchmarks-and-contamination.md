@@ -106,4 +106,4 @@ Using note 05: SE for 80% of 120 is 3.7 points, for 60% of 80 is 5.5 points. The
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

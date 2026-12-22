@@ -108,4 +108,4 @@ Each row cuts the blast radius; only the combination of the last two stops the c
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

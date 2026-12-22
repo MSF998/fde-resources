@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Self-hosting observability](./self-hosting-observability.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Self-hosting observability](./self-hosting-observability.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [An audit trail for every prompt](https://conn3x.org/blog/an-audit-trail-for-every-prompt), James Conway, Conn3x blog, 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 

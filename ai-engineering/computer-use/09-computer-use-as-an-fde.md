@@ -94,4 +94,4 @@ Short answers are in the earlier notes: 1 in [4](./04-noca-architecture.md), 2 a
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

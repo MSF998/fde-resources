@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md), [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md), [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 ## Why it matters to me
 

@@ -4,7 +4,7 @@ Designing a system? Start with [how to approach AI system design](./ai-system-de
 
 ## The tree
 
-Each arrow from the trunk is a step that sends you to a branch. Foundations comes before the trunk. The [prerequisites tree](./prerequisites-tree.md) gives the order for the notes added in December 2026, and the [branch index](#branch-index) links every folder.
+Each arrow from the trunk is a step that sends you to a branch. Foundations comes before the trunk. The [prerequisites tree](./learning-tree.md#the-prerequisites-tree-note-by-note) gives the order for the notes added in December 2026, and the [branch index](#branch-index) links every folder.
 
 ```mermaid
 flowchart LR

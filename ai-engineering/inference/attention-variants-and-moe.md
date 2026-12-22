@@ -88,4 +88,4 @@ MoE: Mixtral in BF16 stores 47B × 2 = 94 GB, more than one 80 GB GPU, yet at ba
 
 ---
 
-[Up one level](./README.md) · [Prerequisites tree](../prerequisites-tree.md) · [Tree](../learning-tree.md)
+[Up one level](./README.md) · [Prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) · [Tree](../learning-tree.md)

@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [OAuth in depth](./oauth-in-depth.md), [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [OAuth in depth](./oauth-in-depth.md), [Authorising agent actions](./authorising-agent-actions.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [State of MCP Security](https://www.michaelcgood.com/research/state-of-mcp-security/), Michael Good (Vector Access Group), 16 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-16.
 

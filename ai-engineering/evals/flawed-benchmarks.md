@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Benchmarks and contamination](./benchmarks-and-contamination.md), [Fine-tuning and LoRA](../foundations/fine-tuning-and-lora.md), [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first:** [Benchmarks and contamination](./benchmarks-and-contamination.md), [Fine-tuning and LoRA](../foundations/fine-tuning-and-lora.md), [Reinforcement learning and reward hacking](../foundations/reinforcement-learning-and-reward-hacking.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** [Lies, Damned Lies, and AI Benchmarks](https://hamel.dev/blog/posts/benchmarks/), Hamel Husain and Antaripa Saha, 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
 

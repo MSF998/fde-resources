@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first, in this order:** [How models are trained](./how-models-are-trained.md), [Fine-tuning and LoRA](./fine-tuning-and-lora.md), [Tokens, IDs and decoding](./tokens-ids-and-decoding.md), [Chat templates and prompt parity](../inference/chat-templates-and-prompt-parity.md), [GPU memory and precision](../inference/gpu-memory-and-precision.md), [Quantisation methods](../inference/quantisation-methods.md), [Serving fine-tuned and quantised models](../inference/serving-fine-tuned-and-quantised-models.md). The full order is in the [prerequisites tree](../prerequisites-tree.md).
+**Learn these first, in this order:** [How models are trained](./how-models-are-trained.md), [Fine-tuning and LoRA](./fine-tuning-and-lora.md), [Tokens, IDs and decoding](./tokens-ids-and-decoding.md), [Chat templates and prompt parity](../inference/chat-templates-and-prompt-parity.md), [GPU memory and precision](../inference/gpu-memory-and-precision.md), [Quantisation methods](../inference/quantisation-methods.md), [Serving fine-tuned and quantised models](../inference/serving-fine-tuned-and-quantised-models.md). The full order is in the [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 ## Why it matters to me
 

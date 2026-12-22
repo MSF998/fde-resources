@@ -2,7 +2,7 @@
 
 How a model is served: what happens on the GPU for each request, how much memory it needs, how serving engines make it fast, and how fine-tuned or quantised models are deployed.
 
-**Read first:** [Foundations](../foundations/) (the generation loop, weights and precision) and the [transformers deep dive](../foundations/transformers.md). The [prerequisites tree](../prerequisites-tree.md) gives the full order (phase 6).
+**Read first:** [Foundations](../foundations/) (the generation loop, weights and precision) and the [transformers deep dive](../foundations/transformers.md). The [prerequisites tree](../learning-tree.md#the-prerequisites-tree-note-by-note) gives the full order (phase 6).
 
 ## Index
 

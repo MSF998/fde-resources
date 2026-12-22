@@ -2,7 +2,7 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
-**Learn these first:** [Git and GitHub beyond the basics](../../production/git-and-github-beyond-basics.md), [Testing beyond unit tests](../../production/testing-beyond-unit-tests.md), [Authorising agent actions](../../safety/authorising-agent-actions.md). The full order is in the [prerequisites tree](../../prerequisites-tree.md).
+**Learn these first:** [Git and GitHub beyond the basics](../../production/git-and-github-beyond-basics.md), [Testing beyond unit tests](../../production/testing-beyond-unit-tests.md), [Authorising agent actions](../../safety/authorising-agent-actions.md). The full order is in the [prerequisites tree](../../learning-tree.md#the-prerequisites-tree-note-by-note).
 
 **Source:** Lydia Hallie, ["Rethinking Claude Code best practices"](https://claude.dev/blog/rethinking-claude-code-best-practices/), Claude blog, Playbooks (2026-12-16)
 
