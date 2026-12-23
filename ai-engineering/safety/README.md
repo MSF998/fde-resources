@@ -38,6 +38,7 @@ In learning order. The [learning path](../learning-tree.md#the-learning-path) sa
 | [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md) | How trusted inputs run code, steal tokens and spread |
 | [AI gateway security](./litellm-key-exposure.md) | How one low-privilege LiteLLM key could reach every agent |
 | [Agent config worms](./agent-config-worms.md) | When opening a repo in a coding agent runs someone else's code |
+| [Malicious skills on skills.sh](./malicious-skills-on-skills-sh.md) | How 8,000+ fake agent skills gamed a leaderboard to deliver a Windows infostealer, and how to gate skill installs |
 
 ## Check yourself
 

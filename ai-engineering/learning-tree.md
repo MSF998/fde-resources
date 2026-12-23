@@ -334,7 +334,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 4. [OAuth in depth](./safety/oauth-in-depth.md) *prerequisite*, then [MCP OAuth across clients](./safety/mcp-oauth-across-clients.md)
 5. [Authorising agent actions](./safety/authorising-agent-actions.md) *prerequisite*, then [state of MCP security](./safety/state-of-mcp-security.md), [layered agent security](./safety/layered-agent-security.md) and [agent privilege escalation](./safety/agent-privilege-escalation.md)
 6. [Database-level permissions](./safety/database-level-permissions.md) *prerequisite*, then [MCP inside MySQL](./safety/mcp-inside-mysql.md)
-7. [Supply-chain attacks on agents](./safety/supply-chain-attacks-on-agents.md) *prerequisite*, then [AI gateway security](./safety/litellm-key-exposure.md) and [agent config worms](./safety/agent-config-worms.md)
+7. [Supply-chain attacks on agents](./safety/supply-chain-attacks-on-agents.md) *prerequisite*, then [AI gateway security](./safety/litellm-key-exposure.md), [agent config worms](./safety/agent-config-worms.md) and [malicious skills on skills.sh](./safety/malicious-skills-on-skills-sh.md)
 8. [Running Claude Code unsupervised](./agents/07-harness/04-claude-code-best-practices.md) (harness part 3)
 9. The rest of the [safety folder](./safety/) for guardrails
 
