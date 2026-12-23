@@ -269,7 +269,8 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 12. [Incidents and vulnerability IDs](./safety/incidents-and-vulnerability-ids.md) *prerequisite*
 13. [Postmortems as evals](./evals/postmortems-as-evals.md)
 14. [The rise and fall of hallucinated citations](./evals/hallucinated-citations.md)
-15. For practice: [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md)
+15. [Vending-Bench 3: agents running a business for a year](./evals/vending-bench-3.md)
+16. For practice: [worked designs](./evals/worked-designs.md) and the [Applied AI cohort index](./applied-ai-cohort.md)
 
 **Done when you can:** do error analysis, build a binary judge and measure it against your own labels, put a confidence interval on a pass rate, grade the final state rather than the transcript, and turn an incident into a regression test.
 
