@@ -23,6 +23,7 @@ In learning order. The [learning path](../learning-tree.md#the-learning-path) sa
 
 | Open | What it covers |
 | --- | --- |
+| [Personal data, retention and deletion](./personal-data-retention-and-deletion.md) | Where a user's words get copied, what GDPR, DPDP and HIPAA ask, and keeping tenants apart. Read in phase 6 |
 | [Incidents and vulnerability IDs](./incidents-and-vulnerability-ids.md) | How security problems are named, scored and handled |
 | [Network basics for security](./network-basics-for-security.md) | Which addresses are "inside", what listens where, and what sits in front |
 | [SSRF and the confused deputy](./ssrf-and-confused-deputy.md) | When your server's network position does an attacker's errand |

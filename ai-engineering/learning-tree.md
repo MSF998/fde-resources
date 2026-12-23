@@ -129,7 +129,7 @@ The [agents folder](./agents/README.md#the-flow) has one numbered folder per sta
 3. [Agent loops](./agents/03-loops/01-agent-loops.md)
 4. [Build an agent loop](./agents/07-harness/06-build-an-agent-loop.md): from the harness folder, but needs only items 1 to 3
 5. [Making agents robust](./agents/04-keep-it-alive/01-making-agents-robust.md), then [goal drift](./agents/04-keep-it-alive/02-goal-drift-in-long-running-agents.md) and [durable execution](./agents/04-keep-it-alive/03-durable-execution-for-agents.md)
-6. [Agent memory](./agents/05-memory/01-agent-memory.md), then [memory controls](./agents/05-memory/02-memory-controls.md), [memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Eggshell: memory as a cache](./agents/05-memory/04-eggshell-memory-as-a-cache.md), [search is not learning](./agents/05-memory/05-search-is-not-learning.md), [always-on agents](./agents/05-memory/06-always-on-agents.md) and [persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md)
+6. [Agent memory](./agents/05-memory/01-agent-memory.md), then [memory controls](./agents/05-memory/02-memory-controls.md), [memory vs cached context](./agents/05-memory/03-memory-vs-cached-context.md), [Eggshell: memory as a cache](./agents/05-memory/04-eggshell-memory-as-a-cache.md), [search is not learning](./agents/05-memory/05-search-is-not-learning.md), [always-on agents](./agents/05-memory/06-always-on-agents.md), [persistent agent patterns](./agents/05-memory/07-persistent-agent-patterns.md), [sessions and conversation state](./agents/05-memory/08-sessions-and-conversation-state.md) and [user preferences and long-term memory](./agents/05-memory/09-user-preferences-and-long-term-memory.md)
 7. [Several agents](./agents/06-several-agents/01-multi-agent-systems.md), then [one agent vs many](./agents/06-several-agents/02-one-agent-vs-many.md), [swarms at scale](./agents/06-several-agents/03-swarms-at-scale.md), [group behaviour of agents](./agents/06-several-agents/04-group-behaviour-of-agents.md) *prerequisite* and [governing groups of agents](./agents/06-several-agents/05-multi-agent-governance.md)
 8. Tools for agents: [usability heuristics](./tools-and-mcp/usability-heuristics.md) *prerequisite*, [designing tools for agents (AX)](./agents/07-harness/09-llm-first-interfaces.md), [code graphs and ASTs](./tools-and-mcp/code-graphs-and-asts.md) *prerequisite* and [code graphs for coding agents](./tools-and-mcp/code-graphs-for-coding-agents.md)
 9. Evals beside it: the agent half of [RAG and agent evals](./evals/rag-and-agent-evals.md)
@@ -228,9 +228,10 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 3. [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md)
 4. [Architecture in layers](./production/architecture-layers.md)
 5. [Concepts at scale](./production/concepts-at-scale.md)
-6. [Observability](./observability/)
+6. [Observability](./observability/), then [tracking every LLM request](./observability/tracking-every-llm-request.md)
 7. [Adversarial testing](./evals/adversarial-testing.md)
 8. [Cost estimation](./cost/), in order: [counting tokens](./cost/01-counting-tokens.md), [API pricing](./cost/02-api-pricing-and-discounts.md), [worked examples](./cost/03-worked-examples.md), [embeddings and vector databases](./cost/04-embeddings-and-vector-db-costs.md), [self-hosting vs the API](./cost/05-self-hosting-vs-api.md) (skim it now and come back after phase 13), [AWS costs](./cost/06-aws-costs-around-the-model.md), [presenting an estimate](./cost/07-presenting-an-estimate.md), [monitoring and cutting cost](./cost/08-monitoring-and-cutting-cost.md). The [calculator](./cost/cost_calculator.py) reproduces every example.
+9. [Personal data, retention and deletion](./safety/personal-data-retention-and-deletion.md) *prerequisite*, then [sessions and memory at scale](./production/sessions-and-memory-at-scale.md): the worked 1-million-user design that pulls phases 3 and 6 together
 
 **Done when you can:** name the six areas of a harness and match a symptom to one, explain graceful degradation and prompt caching, say what to add to a proof of concept and in what order, follow one request through a trace, put a guard where the model can't talk past it, and present a cost estimate as a range.
 
@@ -249,6 +250,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 - "How do you take this proof of concept to production?"
 - "How much will this cost per month at 10,000 users?"
 - "How do you debug an agent that fails one time in twenty?"
+- "Design chat history, user preferences and request tracking for a million users."
 
 ## Phase 7: Evals you can run
 
