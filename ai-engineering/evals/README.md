@@ -18,6 +18,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Evals FAQ](./evals-faq.md) | Error analysis first, binary judges, and how to trust them |
 | [Statistics for evals](./statistics-for-evals.md) | How big a gap has to be before it means anything |
 | [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |
+| [commontraces](./commontraces-agent-traces.md) | An open CC0 dataset of real Claude Code and Codex sessions, redacted on the contributor's device; using real traces for evals |
 | [Measuring agent reliability](./measuring-agent-reliability.md) | How often "done" really means done |
 | [Benchmarks and contamination](./benchmarks-and-contamination.md) | What a public score measures and how it leaks |
 | [The rise and fall of hallucinated citations](./hallucinated-citations.md) | Fake references in arXiv CS fell 65% from their late-2025 peak; how they were measured, why tool use helps, and a citation-check eval for RAG |
