@@ -111,6 +111,23 @@ A user writes a plain text instruction (for example "every hour, sum all payment
 - Idea: an API to inject a critical message as a system-priority message (rather than a user message) was mentioned by a participant for a recent model release. Not verified.
 - Future topics the instructor plans to add: deployment (workers, spot instances) and security (should an agent run as a system user or impersonate the user, RBAC).
 
+## Claude 5.6 gotchas (added 23 Dec 2026)
+
+Opus 5.6 and Sonnet 5.6 came out on 21 December 2026. Two behaviours can break a client's integration when they switch model IDs:
+
+- **Thinking is always on.** Both models use adaptive thinking that cannot be turned off; you set its depth with effort (default `medium`). Anthropic's announcement says a request that turns thinking off returns an error, so code that sends a "thinking disabled" setting for older models has to drop it. Thinking tokens bill as output, so budget for them.
+- **Some requests are quietly answered by an older model.** Safety classifiers send certain requests to an earlier model instead of failing them:
+  - Biology: Opus 5.6 falls back to Opus 5, Sonnet 5.6 to Sonnet 5.5.
+  - Cryptography and some advanced math: Opus 5.6 to Opus 5.5, Sonnet 5.6 to Sonnet 5.5.
+  - LLM pretraining research: Opus 5.6 to Opus 5.5 (Sonnet 5.6 has no such classifier).
+  - Cybersecurity classifiers also apply, but the announcement names no fallback model; harmful images are blocked, not redirected.
+
+*Why it matters for a client:* evals and quality numbers measured on 5.6 may not hold for these topics, so a pharma, security or research client should test their own prompts in those areas. Log the model that actually answered each request, not the one you asked for, if the API reports it.
+
+Also new: Opus 5.6 needs 30-day data retention unless the organization is eligible for zero data retention; on the Claude API a request that does not meet this gets a 400 error.
+
+Sources (read 23 Dec 2026): Anthropic, [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6); Claude Platform docs, [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview).
+
 ## Interview questions
 
 | Question | Short answer |
@@ -128,6 +145,7 @@ A user writes a plain text instruction (for example "every hour, sum all payment
 | How do you stop a negotiation agent from over-promising? | Backend caps, separate say vs commit, max turns, walk-away criteria, evals. |
 | How do you protect a shared database from agents? | Pooling, read replicas, per-agent roles, quotas, and a circuit breaker. |
 | How do you stop a scheduling agent leaking calendar details? | Return only free or busy from the retrieval layer, so sensitive fields never enter the context. |
+| What breaks when a client moves to Claude 5.6? | Requests that turn thinking off now error, and some biology, cryptography, math and pretraining requests are answered by an older model. |
 
 ---
 

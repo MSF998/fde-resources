@@ -57,8 +57,8 @@ Each provider turns pixels into tokens its own way, then bills them at the model
 | Provider | Rule | Cap |
 | --- | --- | --- |
 | **Claude** | `ceil(width/28) x ceil(height/28)` tokens | Standard tier: 1,568 px edge and 1,568 tokens. High-resolution tier (Claude 4.7 and later): 2,576 px and 4,784 tokens. Larger images are shrunk |
-| **OpenAI, patch models** (gpt-5.x, gpt-6) | `ceil(width/32) x ceil(height/32)` patches, times a multiplier (1.2 for these; 1.62 for gpt-4.1-mini) | `detail: low` fits 512 x 512; `high` caps at 2,500 patches (limits differ by model) |
-| **OpenAI, tile models** (gpt-4o, gpt-4.1) | 85 base + 170 per 512 x 512 tile (`low` = 85 only) | Fit 2048 x 2048, short side to 768 |
+| **OpenAI, patch models** (gpt-5.x, gpt-6) | `ceil(width/32) x ceil(height/32)` patches, times a multiplier (1.2 for these; 1.62 for gpt-4.1-mini, which also shuts down on 14 Jan 2027) | `detail: low` fits 512 x 512; `high` caps at 2,500 patches (limits differ by model) |
+| **OpenAI, tile models** (gpt-4o, gpt-4.1). **Legacy:** OpenAI shuts these down on 14 Jan 2027 and names gpt-6-luna as the replacement | 85 base + 170 per 512 x 512 tile (`low` = 85 only) | Fit 2048 x 2048, short side to 768 |
 | **Gemini 3 and 4** | Fixed per image by `media_resolution`: low 280, medium 560, high 1,120 (the default), ultra_high 2,240 | Per image |
 | **Older Gemini** | 258 tokens if both sides are 384 px or less; otherwise 258 per 768 x 768 tile | Per tile |
 
@@ -94,7 +94,7 @@ Input only; add the prompt, the output JSON and any retries, as in [worked examp
 | Pattern to catch VLM rewriting? | Verify each extracted value against OCR words at that location |
 | Claude image tokens for 1240 x 1754 on the high-res tier? | 2,835 |
 | Gemini 3 default tokens per image? | 1,120 |
-| OpenAI gpt-4o tile rule? | 85 + 170 per 512 x 512 tile |
+| OpenAI gpt-4o tile rule? | 85 + 170 per 512 x 512 tile (legacy: gpt-4o and gpt-4.1 shut down 14 Jan 2027) |
 | Is Textract HIPAA eligible? | Yes, with a signed BAA |
 | What does ColPali do? | Embeds page images for retrieval, skipping OCR |
 
@@ -102,6 +102,7 @@ Input only; add the prompt, the output JSON and any retries, as in [worked examp
 
 - Anthropic, [Vision](https://platform.claude.com/docs/en/build-with-claude/vision): 28-pixel token rule, tiers, caps. Read 22 Dec 2026.
 - OpenAI, [Images and vision](https://developers.openai.com/api/docs/guides/images-vision): patch and tile rules, multipliers, detail levels, the 2,500-patch cap. Read 22 Dec 2026 (stored copy dated 19 Dec 2026).
+- OpenAI, [Deprecations](https://developers.openai.com/api/docs/deprecations): gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini (and their dated and fine-tuned versions) shut down on 14 Jan 2027, notice given 14 Oct 2026, replacement gpt-6-luna. Read 23 Dec 2026.
 - Google, [Media resolution](https://ai.google.dev/gemini-api/docs/media-resolution) (Gemini 3 and 4 tokens) and [Understand and count tokens](https://ai.google.dev/gemini-api/docs/tokens) (258 tokens, 768 x 768 tiles; the page does not say which models). Read 22 Dec 2026.
 - [Do VLMs Read or Rewrite? On Transcription Faithfulness in Vision-Language Models](https://arxiv.org/abs/2607.21617), 2026: rewrite rates and WER degradation.
 - Wei et al., [DeepSeek-OCR: Contexts Optical Compression](https://arxiv.org/abs/2510.18234), 2025, abstract.
