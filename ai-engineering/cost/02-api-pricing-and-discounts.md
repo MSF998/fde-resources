@@ -22,7 +22,7 @@ Providers quote **USD per million tokens (MTok)**. One request can be billed at 
 | Output | Tokens the model writes, thinking included | 5× |
 | Cache write (5 minutes) | First time a prefix is stored | 1.25× |
 | Cache write (1 hour) | Same, longer life | 2× |
-| Cache read (hit) | A later request reuses the prefix | 0.1× on most models; 0.05× on Opus 5.5 and Sonnet 5.5; 0.025× on Fable 5.1 and 5.2 |
+| Cache read (hit) | A later request reuses the prefix | 0.1× on most models; 0.05× on Opus 5.5, Sonnet 5.5, Opus 5.6 and Sonnet 5.6; 0.025× on Fable 5.1 and 5.2 |
 
 **The formula for one call:**
 
@@ -32,16 +32,20 @@ cost = (input × P_in + cache_write × P_write + cache_read × P_read + output �
 
 Anthropic's usage fields map straight onto it: `input_tokens` is only the uncached part after the last cache breakpoint, so total input = `cache_read_input_tokens + cache_creation_input_tokens + input_tokens`.
 
-## 2. Prices on 21 December 2026
+## 2. Prices on 21 December 2026 (Claude 5.6 added 23 December)
 
 **Anthropic (Claude API).** Amazon Bedrock's global endpoints in us-east-1 charge the same per-token prices (from the AWS price list API); regional endpoints cost 10 percent more.
 
 | Model | Input | 5-min cache write | Cache read | Output | Batch in / out |
 | --- | --- | --- | --- | --- | --- |
+| Claude Opus 5.6 | $4.00 | $5.00 | $0.20 | $20.00 | $2.00 / $10.00 |
+| Claude Sonnet 5.6 | $2.00 | $2.50 | $0.10 | $10.00 | $1.00 / $5.00 |
 | Claude Opus 5.5 | $4.00 | $5.00 | $0.20 | $20.00 | $2.00 / $10.00 |
 | Claude Sonnet 5.5 | $2.00 | $2.50 | $0.10 | $10.00 | $1.00 / $5.00 |
 | Claude Haiku 5.5 (prompt up to 100K tokens) | $0.10 | $0.125 | $0.01 | $0.50 | $0.05 / $0.25 |
 | Claude Haiku 5.5 (prompt over 100K) | $0.50 | $0.625 | $0.05 | $2.50 | $0.25 / $1.25 |
+
+Opus 5.6 and Sonnet 5.6 came out on 21 December 2026 at the same list prices as 5.5 (the 5.6 rows come from each model's overview page; the main pricing page did not list them yet). **Fast mode on Opus 5.6** costs $8 input and $40 output per MTok, for up to 2.5× speed. Anthropic's announcement says it is on Google Cloud now, with Claude Platform support "coming soon". I did not check Bedrock prices for the 5.6 models.
 
 **OpenAI** (standard tier; batch and flex are half).
 
@@ -137,10 +141,11 @@ The [calculator](./cost_calculator.py) reproduces every number here (`python cos
 
 ## Sources
 
-All read on 21 December 2026.
+Read on 21 December 2026, except the two 5.6 sources, read on 23 December 2026.
 
 - [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), Claude Platform docs
 - [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), Claude Platform docs (minimum lengths, usage fields)
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), Anthropic (list prices, fast mode), and the [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) overview pages (cache and batch prices)
 - [Pricing](https://developers.openai.com/api/docs/pricing), OpenAI API docs, and the [gpt-6.2-sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 - [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing), Google AI for Developers
 - [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), Google, 18 December 2026 (Helium prices and context window)
