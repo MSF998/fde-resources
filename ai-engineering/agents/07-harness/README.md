@@ -27,6 +27,7 @@ Read each after the part it builds on.
 | After part | Open | What it covers |
 | --- | --- | --- |
 | 2 | [The harness tax](./03-harness-cost.md) | Eight models in three harnesses: the harness barely moves success but moves cost a lot |
+| 2 | [Harnesses that break prompt caching](./13-harnesses-breaking-prompt-caching.md) | UT Austin's HOpt found 11 silent cache-breaking issues in four harnesses, worth 5.8% to 80.3% of cost. Read after [API pricing](../../cost/02-api-pricing-and-discounts.md) |
 | 3 | [Loop engineering](./05-loop-engineering.md) | Nine principles for several loops that ship work on their own: backpressure, one owner per output, a kill switch |
 | 4 | [Programmatic tool calling](./07-programmatic-tool-calling.md) | The model writes a short program that calls tools, instead of one call and wait at a time |
 | 4 | [Unhobbling harnesses](./08-unhobbling-harnesses.md) | Removing structure the model no longer needs as models improve |
@@ -56,7 +57,7 @@ Read each after the part it builds on.
 **Deep dives after part 4**
 - [Designing tools for agents (AX)](./09-llm-first-interfaces.md), [orchestrator pattern](./10-orchestrator-pattern.md#the-three-roles), [sharing context with subagents](./11-sharing-context-with-subagents.md#how-polyact-handles-context), [production agent primitives](./12-production-agent-primitives.md#the-grid)
 
-**Quick Q&A:** [part 1](./01-what-a-harness-is.md#quick-qa), [part 2](./02-claude-code.md#quick-qa), [part 3](./04-claude-code-best-practices.md#quick-qa), [part 4](./06-build-an-agent-loop.md#quick-qa), [harness tax](./03-harness-cost.md#quick-qa), [loop engineering](./05-loop-engineering.md#quick-qa), [programmatic tool calling](./07-programmatic-tool-calling.md#quick-qa), [unhobbling](./08-unhobbling-harnesses.md#quick-qa), [orchestrator pattern](./10-orchestrator-pattern.md#quick-qa), [sharing context](./11-sharing-context-with-subagents.md#quick-qa), [primitives](./12-production-agent-primitives.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
+**Quick Q&A:** [part 1](./01-what-a-harness-is.md#quick-qa), [part 2](./02-claude-code.md#quick-qa), [part 3](./04-claude-code-best-practices.md#quick-qa), [part 4](./06-build-an-agent-loop.md#quick-qa), [harness tax](./03-harness-cost.md#quick-qa), [prompt caching](./13-harnesses-breaking-prompt-caching.md#quick-qa), [loop engineering](./05-loop-engineering.md#quick-qa), [programmatic tool calling](./07-programmatic-tool-calling.md#quick-qa), [unhobbling](./08-unhobbling-harnesses.md#quick-qa), [orchestrator pattern](./10-orchestrator-pattern.md#quick-qa), [sharing context](./11-sharing-context-with-subagents.md#quick-qa), [primitives](./12-production-agent-primitives.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
 
 ## Check yourself
 
