@@ -34,6 +34,7 @@ In learning order. The [learning path](../learning-tree.md#the-learning-path) sa
 | [State of MCP security](./state-of-mcp-security.md) | What 100 open-source servers get wrong about authorisation |
 | [Layered agent security](./layered-agent-security.md) | Eight layers that each narrow what an agent can do |
 | [Agent privilege escalation](./agent-privilege-escalation.md) | When the tool says no and the shell says yes |
+| [Allow, Ask or Deny tool-call guard](./allow-ask-deny-tool-call-guard.md) | DeepMind's guard in front of every tool call: code decides most cases, an LLM judge the rest; attacks succeeded 4x less often than against an AI-only monitor |
 | [Database-level permissions](./database-level-permissions.md) | Making the database itself refuse what an agent must not do |
 | [MCP inside MySQL](./mcp-inside-mysql.md) | Enforcing agent rules in the database, not the MCP server |
 | [Supply-chain attacks on agents](./supply-chain-attacks-on-agents.md) | How trusted inputs run code, steal tokens and spread |
