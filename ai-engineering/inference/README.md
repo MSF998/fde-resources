@@ -24,6 +24,7 @@ In learning order.
 | [LLM inference techniques](./llm-inference-techniques.md) | How serving runtimes make models fast and cheap |
 | [Quantisation methods](./quantisation-methods.md) | How 16-bit weights become 4-bit, and what can break |
 | [LFM3 with DFlash2 draft trees](./lfm3-dflash2-draft-trees.md) | Tree-based speculative decoding on 4-bit edge models: 3x to 4.5x faster on a Mac and a phone NPU with identical output |
+| [OXIL: quantised KV cache persistence](./oxil-kv-cache-persistence.md) | A 4-bit KV cache saved to SSD: a 500K-token session resumes in 3.3 s instead of about 17 min on Apple Silicon |
 | [Serving fine-tuned and quantised models](./serving-fine-tuned-and-quantised-models.md) | How to deploy them on vLLM and prove they work |
 | [Self-hosting an open model behind a coding agent](./self-hosting-open-models.md) | What it took and what it saved |
 | [Structured output loops in vLLM](./structured-output-loops-vllm.md) | When grammar-constrained JSON goes wrong |

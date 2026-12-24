@@ -470,7 +470,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 6. [Chat templates and prompt parity](./inference/chat-templates-and-prompt-parity.md) *prerequisite*, then [dates in chat templates break the prompt cache](./inference/prompt-cache-dates-in-chat-templates.md)
 7. [Inference speedups](./inference/inference-speedups.md) *prerequisite*
 8. [Splitting models across GPUs](./inference/splitting-models-across-gpus.md) *prerequisite*, then [LLM inference techniques](./inference/llm-inference-techniques.md)
-9. [Quantisation methods](./inference/quantisation-methods.md) *prerequisite*, then [LFM3 with DFlash2 draft trees](./inference/lfm3-dflash2-draft-trees.md)
+9. [Quantisation methods](./inference/quantisation-methods.md) *prerequisite*, then [LFM3 with DFlash2 draft trees](./inference/lfm3-dflash2-draft-trees.md) and [OXIL: quantised KV cache persistence](./inference/oxil-kv-cache-persistence.md)
 10. [Serving fine-tuned and quantised models](./inference/serving-fine-tuned-and-quantised-models.md) *prerequisite*
 11. [Silent post-training failures](./foundations/silent-post-training-failures.md)
 12. [One LoRA adapter for every reasoning level](./foundations/qwen4-lora-reasoning-levels.md)
