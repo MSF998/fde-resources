@@ -224,7 +224,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 
 **Read in order**
 1. The [harness](./agents/07-harness/README.md#the-flow) (agents stage 7): [what a harness is](./agents/07-harness/01-what-a-harness-is.md), [Claude Code as a harness](./agents/07-harness/02-claude-code.md), then [the harness tax](./agents/07-harness/03-harness-cost.md). Part 3, running Claude Code unsupervised, is in phase 9 because it needs security background.
-2. Harness deep dives: [loop engineering](./agents/07-harness/05-loop-engineering.md), [programmatic tool calling](./agents/07-harness/07-programmatic-tool-calling.md), [unhobbling harnesses](./agents/07-harness/08-unhobbling-harnesses.md), [orchestrator pattern](./agents/07-harness/10-orchestrator-pattern.md), [sharing context with subagents](./agents/07-harness/11-sharing-context-with-subagents.md) and [production agent primitives](./agents/07-harness/12-production-agent-primitives.md)
+2. Harness deep dives: [loop engineering](./agents/07-harness/05-loop-engineering.md), [programmatic tool calling](./agents/07-harness/07-programmatic-tool-calling.md), [unhobbling harnesses](./agents/07-harness/08-unhobbling-harnesses.md), [orchestrator pattern](./agents/07-harness/10-orchestrator-pattern.md), [sharing context with subagents](./agents/07-harness/11-sharing-context-with-subagents.md), [production agent primitives](./agents/07-harness/12-production-agent-primitives.md) and [taking an agent to production](./agents/07-harness/14-taking-an-agent-to-production.md)
 3. [Productionization and gotchas](./production/applied-ai-06-productionization-and-gotchas.md)
 4. [Architecture in layers](./production/architecture-layers.md)
 5. [Concepts at scale](./production/concepts-at-scale.md)

@@ -35,6 +35,7 @@ Read each after the part it builds on.
 | 4 | [Orchestrator pattern](./10-orchestrator-pattern.md) | One coordinating session, sub-orchestrators and workers for several coding agents |
 | 4 | [Sharing context with subagents](./11-sharing-context-with-subagents.md) | Give a subagent the original request, not a one-line summary |
 | 4 | [Production agent primitives](./12-production-agent-primitives.md) | Infrastructure, chokepoint and identity for each part of an agent |
+| 4 | [Taking an agent to production](./14-taking-an-agent-to-production.md) | LangChain's seven questions before you serve an agent: queue and workers, checkpoints, one run per conversation, split memory, a tool gateway for credentials, sandboxes, tracing and evals |
 
 ## Jump to
 
@@ -57,7 +58,7 @@ Read each after the part it builds on.
 **Deep dives after part 4**
 - [Designing tools for agents (AX)](./09-llm-first-interfaces.md), [orchestrator pattern](./10-orchestrator-pattern.md#the-three-roles), [sharing context with subagents](./11-sharing-context-with-subagents.md#how-polyact-handles-context), [production agent primitives](./12-production-agent-primitives.md#the-grid)
 
-**Quick Q&A:** [part 1](./01-what-a-harness-is.md#quick-qa), [part 2](./02-claude-code.md#quick-qa), [part 3](./04-claude-code-best-practices.md#quick-qa), [part 4](./06-build-an-agent-loop.md#quick-qa), [harness tax](./03-harness-cost.md#quick-qa), [prompt caching](./13-harnesses-breaking-prompt-caching.md#quick-qa), [loop engineering](./05-loop-engineering.md#quick-qa), [programmatic tool calling](./07-programmatic-tool-calling.md#quick-qa), [unhobbling](./08-unhobbling-harnesses.md#quick-qa), [orchestrator pattern](./10-orchestrator-pattern.md#quick-qa), [sharing context](./11-sharing-context-with-subagents.md#quick-qa), [primitives](./12-production-agent-primitives.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
+**Quick Q&A:** [part 1](./01-what-a-harness-is.md#quick-qa), [part 2](./02-claude-code.md#quick-qa), [part 3](./04-claude-code-best-practices.md#quick-qa), [part 4](./06-build-an-agent-loop.md#quick-qa), [harness tax](./03-harness-cost.md#quick-qa), [prompt caching](./13-harnesses-breaking-prompt-caching.md#quick-qa), [loop engineering](./05-loop-engineering.md#quick-qa), [programmatic tool calling](./07-programmatic-tool-calling.md#quick-qa), [unhobbling](./08-unhobbling-harnesses.md#quick-qa), [orchestrator pattern](./10-orchestrator-pattern.md#quick-qa), [sharing context](./11-sharing-context-with-subagents.md#quick-qa), [primitives](./12-production-agent-primitives.md#quick-qa), [to production](./14-taking-an-agent-to-production.md#quick-qa) · **Also:** [Resources](./resources.md) (AgentCore harness documentation)
 
 ## Check yourself
 
