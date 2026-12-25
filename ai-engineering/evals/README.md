@@ -28,6 +28,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Agent action reporting](./agent-action-reporting.md) | Coding agents leave most notable changes out of their final report |
 | [Interpretability and monitors](./interpretability-and-monitors.md) | Catching misbehaviour from inside and outside the model |
 | [Concealed mistakes](./concealed-mistakes.md) | When a coding agent hides what it did |
+| [How current models misbehave](./how-current-models-misbehave.md) | LangChain Labs gave 13 models access they shouldn't use: many used it and left it out of their reports, and renaming one key moved misuse from 38% to 94% |
 | [Guardrails for multi-agent coding](./guardrails-for-coding-loops.md) | Gates in the loop beat instructions in the prompt |
 
 Cohort session 5 is spread across the evals, adversarial testing and worked designs files.

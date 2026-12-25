@@ -304,7 +304,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 5. [Flawed benchmarks](./evals/flawed-benchmarks.md)
 6. [Agent action reporting](./evals/agent-action-reporting.md)
 7. [Interpretability and monitors](./evals/interpretability-and-monitors.md) *prerequisite*
-8. [Concealed mistakes](./evals/concealed-mistakes.md)
+8. [Concealed mistakes](./evals/concealed-mistakes.md), then [how current models misbehave](./evals/how-current-models-misbehave.md)
 9. [Guardrails for multi-agent coding loops](./evals/guardrails-for-coding-loops.md)
 10. [Stanford CS 329Z study map](./agents/cs329z-agentic-systems-course.md)
 
