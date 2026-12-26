@@ -2,9 +2,13 @@
 
 **Status:** unreviewed. Tick it in the learning progress issue once you have read it.
 
+## Why it matters to me
+
+My ServiceNow ticket agent at Accenture and EricaAgent will both face a model switch at some point, and a benchmark score won't tell me whether users will be happier. Cognition's method is one I can copy: send a share of real sessions to the new model, have a judge score signals I already see in tickets (the user correcting the agent, the agent doing more than asked, the agent stopping silently, a resolution that sticks), then replay the patterns from the same start state. It is also a strong FDE interview answer to "how would you decide whether to switch the client's model?", and the merge-tool fix is a reminder to check tool wording before blaming the model.
+
 **Learn these first:** [Statistics for evals](./statistics-for-evals.md), [Git and GitHub beyond the basics](../production/git-and-github-beyond-basics.md). The full order is in the [learning path](../learning-tree.md#the-learning-path).
 
-**Source:** [Neon vs Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus), Cognition (Devin blog), 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18.
+**Source:** [Neon vs Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus), Cognition (Devin blog), 17 December 2026. Found via The Daily Diff (tdd.cat), 2026-12-18. Picked again for the daily AI engineering reading list on 26 December 2026; this section was added then.
 
 **Read first:** [Offline and online evaluation](./evals.md#offline-and-online-evaluation), [Agents: evaluate the path as well as the answer](./rag-and-agent-evals.md#agents-evaluate-the-path-as-well-as-the-answer).
 
