@@ -15,6 +15,7 @@ Read in this order.
 | 3. [Cohort session 6: productionization and gotchas](./applied-ai-06-productionization-and-gotchas.md) | Graceful degradation, prompt caching, cost attribution, Agent Studio design, production gotchas |
 | 4. [Deploying an AI service](./deployment-and-cicd.md) | Docker image rules, Cloud Run, image tags, CI vs CD, three deployment patterns |
 | 5. [Sessions and memory at scale](./sessions-and-memory-at-scale.md) | Worked design for 1 million users: numbers, architecture, schema, sticky sessions, partitioning, prompt caching, idempotency, interview questions |
+| 6. [Distributed AI system on AWS](./distributed-ai-system-on-aws.md) | Classic and AI system design together on AWS: the planes, the chat and ingestion flows, a classic-to-AI mapping table, a sample monorepo layout and CI/CD with an eval gate |
 | [Git and GitHub beyond the basics](./git-and-github-beyond-basics.md) | How changes get recorded, hidden, guarded and stolen |
 | [Testing beyond unit tests](./testing-beyond-unit-tests.md) | The kinds of test and gate that catch an agent's "looks done" code |
 
