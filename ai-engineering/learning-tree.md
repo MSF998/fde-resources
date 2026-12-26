@@ -498,7 +498,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 **Weeks:** 1 · **Start after:** phase 13
 
 **Read in order**
-1. [Project delivery in the agentic era](../consulting/delivery/notes.md)
+1. [Project delivery in the agentic era](../consulting/delivery/notes.md), then [the software singularity](../consulting/delivery/software-singularity.md)
 2. Practise on [worked designs](./evals/worked-designs.md)
 
 **Done when you can:** turn a plan into checkable deliverables with named owners and evidence.

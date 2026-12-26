@@ -4,7 +4,7 @@
 
 *Question this note answers: when an agent builds most of the code, what does a forward deployed engineer (FDE) plan, and how do you prove it is done?*
 
-**You are here:** the only note in this folder. It follows [discovery](../discovery/notes.md) and [costing](../costing/notes.md), and it connects to [evals](../../ai-engineering/evals/evals.md) (the proof) and [human in the loop](../../ai-engineering/agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl).
+**You are here:** the first note in this folder; [the software singularity](./software-singularity.md) follows it. It follows [discovery](../discovery/notes.md) and [costing](../costing/notes.md), and it connects to [evals](../../ai-engineering/evals/evals.md) (the proof) and [human in the loop](../../ai-engineering/agents/04-keep-it-alive/01-making-agents-robust.md#human-in-the-loop-hitl).
 **Read first:** [discovery and problem definition](../discovery/notes.md).
 
 ```mermaid
