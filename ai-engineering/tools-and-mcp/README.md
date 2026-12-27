@@ -14,6 +14,7 @@ How a model reaches live data and takes actions: tool calling, and the protocol 
 | [Cohort session 2: tool use and RAG](../rag/applied-ai-02-tool-use-and-rag.md) | Tool use alongside retrieval |
 | [Usability heuristics](./usability-heuristics.md) | What they are and how they carry over to tools an LLM uses |
 | [Code graphs and ASTs](./code-graphs-and-asts.md) | How a tool turns source code into a graph an agent can query |
+| [Oversized tool results](./oversized-tool-results.md) | What a tool should return when its answer is too big: five options, a size budget filled in priority order, a list of what was left out, and stopping rules for "call again" |
 
 ## Related
 
