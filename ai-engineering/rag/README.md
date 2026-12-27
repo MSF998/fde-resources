@@ -34,6 +34,7 @@ flowchart TD
 | 9. Managed | [Bedrock knowledge bases](../cloud/amazon-bedrock/knowledge-bases.md) | Managed RAG on AWS and when to choose it over DIY |
 | Cohort deep dive | [Cohort session 2](./applied-ai-02-tool-use-and-rag.md) | Tool use, hybrid search, re-ranking, HyDE, 10 million document design. Read after stage 5 |
 | Deep dive | [Context layers: Unity Ontology](./unity-ontology-context-layer.md) | What a context layer is, why Databricks open-sourced its one, and how it differs from RAG over documents. Read after stage 6 |
+| Deep dive | [Semantic contracts: Google's supply chain agent](./semantic-contracts-google-supply-chain.md) | Concept-first routing, contracts as versioned code, SQL checked by its syntax tree, math kept in code, one layer served to chat and IDE agents over MCP. Read after the Unity Ontology note |
 
 ## Jump to
 

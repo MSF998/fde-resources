@@ -370,7 +370,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 4. [RDF, RDFS and Turtle](./ontologies/rdf-rdfs-and-turtle.md)
 5. [OWL and reasoning](./ontologies/owl-and-reasoning.md)
 6. [SPARQL and SHACL](./ontologies/sparql-and-shacl.md)
-7. [Enterprise ontologies and semantic layers](./ontologies/enterprise-ontologies-and-semantic-layers.md), with the [Unity Ontology context layer](./rag/unity-ontology-context-layer.md) note alongside
+7. [Enterprise ontologies and semantic layers](./ontologies/enterprise-ontologies-and-semantic-layers.md), with the [Unity Ontology context layer](./rag/unity-ontology-context-layer.md) note alongside, then [semantic contracts at Google's supply chain platform](./rag/semantic-contracts-google-supply-chain.md)
 8. [Healthcare ontologies](./ontologies/healthcare-ontologies.md)
 9. [Ontologies with LLMs](./ontologies/ontologies-with-llms.md)
 10. [Ontologies as agent context](./ontologies/ontologies-as-agent-context.md)
