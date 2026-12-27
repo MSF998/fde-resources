@@ -113,7 +113,7 @@ A user writes a plain text instruction (for example "every hour, sum all payment
 
 ## Claude 5.6 gotchas (added 23 Dec 2026)
 
-Opus 5.6 and Sonnet 5.6 came out on 21 December 2026. Two behaviours can break a client's integration when they switch model IDs:
+Opus 5.6 and Sonnet 5.6 came out on 21 December 2026. These behaviours can break a client's integration when they switch model IDs:
 
 - **Thinking is always on.** Both models use adaptive thinking that cannot be turned off; you set its depth with effort (default `medium`). Anthropic's announcement says a request that turns thinking off returns an error, so code that sends a "thinking disabled" setting for older models has to drop it. Thinking tokens bill as output, so budget for them.
 - **Some requests are quietly answered by an older model.** Safety classifiers send certain requests to an earlier model instead of failing them:
@@ -121,12 +121,14 @@ Opus 5.6 and Sonnet 5.6 came out on 21 December 2026. Two behaviours can break a
   - Cryptography and some advanced math: Opus 5.6 to Opus 5.5, Sonnet 5.6 to Sonnet 5.5.
   - LLM pretraining research: Opus 5.6 to Opus 5.5 (Sonnet 5.6 has no such classifier).
   - Cybersecurity classifiers also apply, but the announcement names no fallback model; harmful images are blocked, not redirected.
+- **Structured output can fail with a new stop reason** (added 27 Dec 2026). In rare cases a response with structured outputs (JSON schema) or strict tool calls stops with `schema_enforcement_failed`: the output did not match the schema. Models up to 5.5 never return it, so old code that assumes a schema match will break. Anthropic's migration guide says: use JSON only when the stop reason is `end_turn` and run tool calls only at `tool_use`; on `schema_enforcement_failed`, discard the response and retry a limited number of times; read the JSON from the last `text` block; and update to the latest SDK. On Amazon Bedrock the same failure comes back as an error, not a stop reason, so handle both.
+- **Sonnet 5.6 defaults to `medium` effort** (added 27 Dec 2026). A request that sets no effort ran at `high` on Sonnet 5.5 and runs at `medium` on Sonnet 5.6, at the same price per token. Opus 5.5 already defaulted to `medium`, so only Sonnet changes. If a client's quality depends on the old default, set `high` explicitly, or test several levels with their evals.
 
 *Why it matters for a client:* evals and quality numbers measured on 5.6 may not hold for these topics, so a pharma, security or research client should test their own prompts in those areas. Log the model that actually answered each request, not the one you asked for, if the API reports it.
 
 Also new: Opus 5.6 needs 30-day data retention unless the organization is eligible for zero data retention; on the Claude API a request that does not meet this gets a 400 error.
 
-Sources (read 23 Dec 2026): Anthropic, [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6); Claude Platform docs, [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview).
+Sources (read 23 Dec 2026): Anthropic, [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6); Claude Platform docs, [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview). Read 27 Dec 2026 for the stop reason and effort default: Claude Platform [release notes](https://platform.claude.com/docs/en/release-notes/overview) (21 Dec 2026), [Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) and [Effort](https://platform.claude.com/docs/en/build-with-claude/effort).
 
 ## Interview questions
 
@@ -145,7 +147,7 @@ Sources (read 23 Dec 2026): Anthropic, [Introducing Claude Opus 5.6 and Claude S
 | How do you stop a negotiation agent from over-promising? | Backend caps, separate say vs commit, max turns, walk-away criteria, evals. |
 | How do you protect a shared database from agents? | Pooling, read replicas, per-agent roles, quotas, and a circuit breaker. |
 | How do you stop a scheduling agent leaking calendar details? | Return only free or busy from the retrieval layer, so sensitive fields never enter the context. |
-| What breaks when a client moves to Claude 5.6? | Requests that turn thinking off now error, and some biology, cryptography, math and pretraining requests are answered by an older model. |
+| What breaks when a client moves to Claude 5.6? | Requests that turn thinking off now error, some biology, cryptography, math and pretraining requests are answered by an older model, structured output can stop with `schema_enforcement_failed`, and Sonnet's default effort drops from `high` to `medium`. |
 
 ---
 
