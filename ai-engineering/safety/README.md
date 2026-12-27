@@ -34,6 +34,7 @@ In learning order. The [learning path](../learning-tree.md#the-learning-path) sa
 | [State of MCP security](./state-of-mcp-security.md) | What 100 open-source servers get wrong about authorisation |
 | [Layered agent security](./layered-agent-security.md) | Eight layers that each narrow what an agent can do |
 | [Agent privilege escalation](./agent-privilege-escalation.md) | When the tool says no and the shell says yes |
+| [Authority and provenance primitives (Pydantic)](./authority-and-provenance-primitives.md) | Every message carries its source and authority, history is append-only, and why proxies that move system messages are a security bug |
 | [Allow, Ask or Deny tool-call guard](./allow-ask-deny-tool-call-guard.md) | DeepMind's guard in front of every tool call: code decides most cases, an LLM judge the rest; attacks succeeded 4x less often than against an AI-only monitor |
 | [METR's assessment of Anthropic's agent controls](./metr-anthropic-agent-control-assessment.md) | 85% of injected attacks got past the blocking classifiers and the async monitor flagged none; why permissions must hold without monitors |
 | [Firecracker vs gVisor sandboxes](./firecracker-vs-gvisor-sandboxes.md) | MicroVMs with their own kernel against a user-space kernel for agent code: compatibility, Docker inside, GPUs, pause with memory, 2026 escapes, and which to pick |
