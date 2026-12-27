@@ -52,6 +52,8 @@ print(order.model_dump())        # a plain dict
 
 `order` is an `Order` object, not an `AIMessage`. Add `include_raw=True` to get a dict with `raw`, `parsed` and `parsing_error`, which you want when you log or retry.
 
+**On Claude Opus 5.6 and Sonnet 5.6** the schema is no longer guaranteed. In rare cases a structured or strict tool response stops with `schema_enforcement_failed` (on Bedrock, an error instead). With `include_raw=True`, check the stop reason in `raw.response_metadata` and treat that case like a `parsing_error`: discard it and retry a limited number of times. See [Claude 5.6 gotchas](../../production/applied-ai-06-productionization-and-gotchas.md#claude-56-gotchas-added-23-dec-2026).
+
 ## 4. Extract or act
 
 | You want | Use | You get |
@@ -98,6 +100,7 @@ Do not encode a policy as `le=10`. In class, a request for 90 percent then came 
 - **Updated 2026-12-19:** the hand-written prompt, loop and chain code was removed. Agents (stage 4) do that now.
 - **Corrected:** the class called the 90 to 10 result clamping. Pydantic rejects out-of-range values, so the 10 came from the model.
 - **Docs:** [structured output](https://docs.langchain.com/oss/python/langchain/structured-output).
+- **Updated 2026-12-27:** added the Claude 5.6 `schema_enforcement_failed` stop reason, from the Claude Platform [release notes](https://platform.claude.com/docs/en/release-notes/overview) of 21 Dec 2026 and the [Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide).
 
 **Next: [Stage 4: Agents](./create-agent.md)** LangChain can run the tool loop for you.
 

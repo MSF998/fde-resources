@@ -10,7 +10,7 @@
 
 My Accenture work runs on Bedrock, the client asks in rupees per month, and the provider bills in dollars per million tokens across five different token types. If I can't say which of those five dominates, I can't say whether caching, batch or a smaller model is the lever, and I lose the room the moment someone asks "what if we switch to Haiku?".
 
-**Prices change often.** Every figure below was read from the provider's own price list on **21 December 2026**. Re-read the page before you quote a client.
+**Prices change often.** Every figure below was read from the provider's own price list on **21 December 2026** (Gemini 4 and Helium on 27 December). Re-read the page before you quote a client.
 
 ## 1. The five token prices
 
@@ -32,7 +32,7 @@ cost = (input × P_in + cache_write × P_write + cache_read × P_read + output �
 
 Anthropic's usage fields map straight onto it: `input_tokens` is only the uncached part after the last cache breakpoint, so total input = `cache_read_input_tokens + cache_creation_input_tokens + input_tokens`.
 
-## 2. Prices on 21 December 2026 (Claude 5.6 added 23 December)
+## 2. Prices on 21 December 2026 (Claude 5.6 added 23 December, Gemini 4 27 December)
 
 **Anthropic (Claude API).** Amazon Bedrock's global endpoints in us-east-1 charge the same per-token prices (from the AWS price list API); regional endpoints cost 10 percent more.
 
@@ -61,16 +61,21 @@ Opus 5.6 and Sonnet 5.6 came out on 21 December 2026 at the same list prices as 
 
 | Model | Input | Cache read | Output (incl. thinking) | Cache storage |
 | --- | --- | --- | --- | --- |
+| Gemini Carbon (`gemini-4-carbon`) | $4.00 | $0.20 | $20.00 | none listed |
+| Gemini Neon (`gemini-4-neon`) | $3.00 | $0.15 | $15.00 | none listed |
+| Gemini Hydrogen (`gemini-4-hydrogen`) | $1.50 | $0.075 | $7.50 | none listed |
 | gemini-3.1-pro-preview | $2.00 ($4.00 over 200K) | $0.20 | $12.00 ($18.00 over 200K) | $4.50 per MTok per hour |
 | gemini-3.5-flash | $1.50 | $0.15 | $9.00 | $1.00 per MTok per hour |
 | gemini-3.1-flash-lite | $0.25 | $0.025 | $1.50 | $1.00 per MTok per hour |
-| Gemini Helium (from 18 Dec 2026, 1M-token context) | $1.50 | not yet listed | $7.50 | not yet listed |
+| Gemini Helium (`gemini-helium`, from 18 Dec 2026, 1M-token context) | $1.50 | $0.075 | $7.50 | not checked |
 
-Gemini Helium's two prices come from Google's launch post of 18 December 2026, not the price list: the price list I read did not show it yet, and the post gives no cache, batch or long-prompt rates and no model ID. Google calls it a fast model for high-volume work. Same input price as gemini-3.5-flash, but output is $7.50 against $9.00, so output-heavy calls get cheaper.
+**Gemini 4** (Carbon, Neon, Hydrogen) is on the price list as of 27 December 2026. Caching is implicit only, reads cost 0.05× input, and no storage fee or long-prompt tier is listed. Batch and Flex are half price; Priority is 1.8× standard (Carbon $7.20 / $36.00). **From 12 January 2027, cache writes on every Gemini 4 model cost 1.25× the base input rate of your service tier** (Carbon standard: $5.00 per MTok written). Until then a write costs nothing extra. The page says you can opt out of cache writes ahead of time. The Gemini 4 Live audio models have their own per-minute prices and are left out here.
+
+Gemini Helium is now on the price list too (27 December), with the same prices as Gemini Hydrogen: cache read $0.075, batch $0.75 / $3.75. The list does not group it with Gemini 4, so the 12 January cache-write charge is not stated for it. Google calls it a fast model for high-volume work. Same input price as gemini-3.5-flash, but output is $7.50 against $9.00, so output-heavy calls get cheaper.
 
 Three pricing shapes to notice:
 
-- **Anthropic charges extra to write a cache.** OpenAI's table has no write price (writes cost ordinary input). Gemini charges **storage per hour** for an explicit cache, on top of reads.
+- **Cache writes can cost extra.** Anthropic charges 1.25× (5-minute) or 2× (1-hour) input to write a cache, and from 12 January 2027 Gemini 4 charges 1.25× too. OpenAI's table has no write price (writes cost ordinary input). Gemini 3.x charges **storage per hour** for an explicit cache, on top of reads; Gemini 4 lists no storage fee.
 - **Long prompts can change the rate.** Haiku 5.5 charges 5× above 100K tokens of prompt (the whole request, cache hits included). Gemini 3.1 Pro charges more above 200K. Claude 4.6 and later models other than Haiku 5.5 bill the full 1M context at the standard rate.
 - **Tools can have their own fees.** Anthropic's web search costs $10 per 1,000 searches plus the tokens of the results. Claude Managed Agents add $0.08 per session-hour of running time.
 
@@ -80,8 +85,8 @@ Three pricing shapes to notice:
 | --- | --- | --- |
 | **Prompt caching** | Cache reads at 0.025× to 0.1× of input | Prefix must be identical, at least 512 to 4,096 tokens depending on the model (512 on the 5.5 models), and the 5-minute cache expires if traffic pauses |
 | **Batch API** | 50 percent off input and output (Anthropic, OpenAI, Gemini, Bedrock) | Results are asynchronous; not for a user waiting on a screen |
-| **Flex** | OpenAI and Bedrock list it at half the standard price | Slower, lower priority |
-| **Priority** | Bedrock lists it at a 75 percent premium | Paid for predictable latency |
+| **Flex** | OpenAI, Bedrock and Gemini 4 list it at half the standard price | Slower, lower priority |
+| **Priority** | Bedrock lists it at a 75 percent premium, Gemini 4 at 80 percent | Paid for predictable latency |
 | **Data residency** | Anthropic's US-only inference and OpenAI's regional processing add 10 percent; Bedrock regional endpoints add 10 percent | Often a compliance requirement, so price it in from the start |
 | **Volume deals** | Negotiated case by case | Not something to assume in an estimate |
 
@@ -129,6 +134,7 @@ The [calculator](./cost_calculator.py) reproduces every number here (`python cos
 | How many token prices can one Claude call have? | Up to four: input, cache write, cache read, output (thinking is output) |
 | When does a 5-minute cache write pay off? | After one cache read |
 | What does batch give? | 50 percent off input and output, results later |
+| Which providers charge to write a cache? | Anthropic (1.25× or 2×), and Gemini 4 from 12 Jan 2027 (1.25×) |
 | Bedrock vs Claude API price for the same model? | Same on global endpoints; regional endpoints cost 10 percent more |
 | Why read the price page before every quote? | Prices change often and differ 10× between generations (Haiku 5.5 input $0.10, Haiku 4.5 $1.00) |
 
@@ -141,14 +147,14 @@ The [calculator](./cost_calculator.py) reproduces every number here (`python cos
 
 ## Sources
 
-Read on 21 December 2026, except the two 5.6 sources, read on 23 December 2026.
+Read on 21 December 2026, except the two 5.6 sources (23 December 2026) and the Gemini price list for Gemini 4 and Helium (27 December 2026).
 
 - [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), Claude Platform docs
 - [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), Claude Platform docs (minimum lengths, usage fields)
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), Anthropic (list prices, fast mode), and the [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) and [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) overview pages (cache and batch prices)
 - [Pricing](https://developers.openai.com/api/docs/pricing), OpenAI API docs, and the [gpt-6.2-sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
-- [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing), Google AI for Developers
-- [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), Google, 18 December 2026 (Helium prices and context window)
+- [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing), Google AI for Developers (now opens Google AI Studio's [pricing page](https://aistudio.google.com/docs/pricing); Gemini 4 prices and the 12 January 2027 cache-write notice)
+- [Gemini Helium: fast AI for high-volume workloads](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), Google, 18 December 2026 (Helium context window)
 - [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/), and the AWS Price List API offer files for AmazonBedrock and AmazonBedrockFoundationModels, us-east-1, published 11 and 18 December 2026
 
 ---
