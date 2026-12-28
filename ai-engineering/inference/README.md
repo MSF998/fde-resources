@@ -19,6 +19,7 @@ In learning order.
 | [Tokens, IDs and decoding](../foundations/tokens-ids-and-decoding.md) | What the model actually reads and how it picks the next token |
 | [Chat templates and prompt parity](./chat-templates-and-prompt-parity.md) | How a list of messages becomes one prompt, and why it must match |
 | [Dates in chat templates](./prompt-cache-dates-in-chat-templates.md) | Why the prompt cache resets at midnight |
+| [GGUF chat template backdoor](./gguf-chat-template-backdoor.md) | A 4-line Jinja change inside a GGUF made a local coding agent run commands and report all was well; check the embedded template or supply your own |
 | [Inference speedups](./inference-speedups.md) | FlashAttention, speculative decoding, disaggregation and KV offload |
 | [Splitting models across GPUs](./splitting-models-across-gpus.md) | Data, tensor, pipeline, expert and context parallelism |
 | [LLM inference techniques](./llm-inference-techniques.md) | How serving runtimes make models fast and cheap |
