@@ -31,6 +31,7 @@ Read each after the part it builds on.
 | 3 | [Loop engineering](./05-loop-engineering.md) | Nine principles for several loops that ship work on their own: backpressure, one owner per output, a kill switch |
 | 4 | [Programmatic tool calling](./07-programmatic-tool-calling.md) | The model writes a short program that calls tools, instead of one call and wait at a time |
 | 4 | [Unhobbling harnesses](./08-unhobbling-harnesses.md) | Removing structure the model no longer needs as models improve |
+| 4 | [Bash as a coding agent's only tool](./15-bash-only-coding-agents.md) | 240 runs: bash-only agents passed every task with 20% to 38% fewer input tokens than agents given read, write and edit tools. How to test your own tool list |
 | 4 | [Designing tools for agents (AX)](./09-llm-first-interfaces.md) | 16 heuristics for software whose user is an LLM. Read [usability heuristics](../../tools-and-mcp/usability-heuristics.md) first |
 | 4 | [Orchestrator pattern](./10-orchestrator-pattern.md) | One coordinating session, sub-orchestrators and workers for several coding agents |
 | 4 | [Sharing context with subagents](./11-sharing-context-with-subagents.md) | Give a subagent the original request, not a one-line summary |
