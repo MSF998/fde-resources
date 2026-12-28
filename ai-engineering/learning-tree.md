@@ -467,7 +467,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 3. [Attention variants and mixture of experts](./inference/attention-variants-and-moe.md) *prerequisite*
 4. [Inference memory calculator](./inference/inference-memory-calculator.md)
 5. [Linear and sparse attention](./inference/linear-and-sparse-attention.md) *prerequisite*, then [Mistral 5 architecture](./inference/mistral-5-architecture.md)
-6. [Chat templates and prompt parity](./inference/chat-templates-and-prompt-parity.md) *prerequisite*, then [dates in chat templates break the prompt cache](./inference/prompt-cache-dates-in-chat-templates.md)
+6. [Chat templates and prompt parity](./inference/chat-templates-and-prompt-parity.md) *prerequisite*, then [dates in chat templates break the prompt cache](./inference/prompt-cache-dates-in-chat-templates.md) and [a GGUF chat template backdoor](./inference/gguf-chat-template-backdoor.md)
 7. [Inference speedups](./inference/inference-speedups.md) *prerequisite*
 8. [Splitting models across GPUs](./inference/splitting-models-across-gpus.md) *prerequisite*, then [LLM inference techniques](./inference/llm-inference-techniques.md)
 9. [Quantisation methods](./inference/quantisation-methods.md) *prerequisite*, then [LFM3 with DFlash2 draft trees](./inference/lfm3-dflash2-draft-trees.md), [OXIL: quantised KV cache persistence](./inference/oxil-kv-cache-persistence.md) and [decision models](./inference/decision-models.md)
