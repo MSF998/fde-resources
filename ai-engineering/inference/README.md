@@ -23,6 +23,7 @@ In learning order.
 | [Inference speedups](./inference-speedups.md) | FlashAttention, speculative decoding, disaggregation and KV offload |
 | [Splitting models across GPUs](./splitting-models-across-gpus.md) | Data, tensor, pipeline, expert and context parallelism |
 | [LLM inference techniques](./llm-inference-techniques.md) | How serving runtimes make models fast and cheap |
+| [Agent-aware scheduling in vLLM-Router](./vllm-router-agent-aware-scheduling.md) | A router that schedules whole multi-turn agent sessions: session IDs, replica affinity for KV cache reuse, holding capacity between tool calls; time to first token 21 s to 16 s at 128 concurrent |
 | [Quantisation methods](./quantisation-methods.md) | How 16-bit weights become 4-bit, and what can break |
 | [LFM3 with DFlash2 draft trees](./lfm3-dflash2-draft-trees.md) | Tree-based speculative decoding on 4-bit edge models: 3x to 4.5x faster on a Mac and a phone NPU with identical output |
 | [OXIL: quantised KV cache persistence](./oxil-kv-cache-persistence.md) | A 4-bit KV cache saved to SSD: a 500K-token session resumes in 3.3 s instead of about 17 min on Apple Silicon |
