@@ -28,6 +28,7 @@ Read in this order.
 | 6. [AWS costs around the model](./06-aws-costs-around-the-model.md) | Bedrock on-demand, batch and reserved; Lambda, Fargate, AgentCore, storage and logs |
 | 7. [Presenting an estimate](./07-presenting-an-estimate.md) | Assumptions, low, expected and high scenarios, sensitivity, a template for proposals |
 | 8. [Monitoring and cutting cost](./08-monitoring-and-cutting-cost.md) | Usage fields, dashboards, budgets, and the levers that cut cost |
+| 9. [Coding agent ROI: cost per merged PR](./09-coding-agent-roi-cost-per-merged-pr.md) | Tying coding agent spend to merged PRs per task type, the share that never ships, model choice and outliers |
 | [Cost calculator](./cost_calculator.py) | `python cost_calculator.py` prints every worked example; edit `PRICES` when prices change |
 
 ## Check yourself
