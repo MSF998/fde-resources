@@ -28,6 +28,7 @@ In learning order.
 | [LFM3 with DFlash2 draft trees](./lfm3-dflash2-draft-trees.md) | Tree-based speculative decoding on 4-bit edge models: 3x to 4.5x faster on a Mac and a phone NPU with identical output |
 | [OXIL: quantised KV cache persistence](./oxil-kv-cache-persistence.md) | A 4-bit KV cache saved to SSD: a 500K-token session resumes in 3.3 s instead of about 17 min on Apple Silicon |
 | [The 2KB token: shared cross-layer KV cache](./shared-cross-layer-kv-cache-2kb-token.md) | Every layer's keys and values for a token in one 2 KB int4 code, attended directly: 64 sequences of 32k tokens on one 24 GB GPU at about 99% of bf16 accuracy, frozen weights |
+| [Marlin: recurrent KV memory for looped models](./marlin-recurrent-kv-memory-looped-models.md) | A looped model writes its intermediate states into a few KV slots before the prompt, with no added weights: unseen two-hop questions go from 0% to about 99% without chain of thought; a 2.6 GB 4B model |
 | [Decision models](./decision-models.md) | Baseten's models that pick an option per question with probabilities, prefill only, in one pass: under 100 ms on one GPU, a fit for routing and triage |
 | [Serving fine-tuned and quantised models](./serving-fine-tuned-and-quantised-models.md) | How to deploy them on vLLM and prove they work |
 | [Self-hosting an open model behind a coding agent](./self-hosting-open-models.md) | What it took and what it saved |
