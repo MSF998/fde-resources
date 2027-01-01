@@ -17,6 +17,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Calibrated probabilities](./calibrated-probabilities.md) | When "90% sure" should mean right 9 times in 10: reliability diagrams, ECE, Brier score and thresholds |
 | [Evals FAQ](./evals-faq.md) | Error analysis first, binary judges, and how to trust them |
 | [raven-1: judging million-token trajectories](./raven-1-trajectory-judge.md) | LangChain's two-step judge: a 70M model picks the relevant chunks, a pruned 35B-A3B decision model answers with evidence pointers; 77.3 vs 85.3 for a frontier model at $1.14 vs $497 per 1,000 traces (self-reported) |
+| [Classic ML on your eval scores](./classic-ml-on-eval-scores.md) | A gradient-boosted tree copies each evaluator's verdicts from trace features; importance, ALE and SHAP show what drives pass and fail, and caught a judge that passed empty answers |
 | [Statistics for evals](./statistics-for-evals.md) | How big a gap has to be before it means anything |
 | [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |
 | [commontraces](./commontraces-agent-traces.md) | An open CC0 dataset of real Claude Code and Codex sessions, redacted on the contributor's device; using real traces for evals |

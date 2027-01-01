@@ -262,7 +262,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 3. [Calibrated probabilities](./evals/calibrated-probabilities.md) *prerequisite*
 4. [Prompt optimisation and data flywheels](./prompting/prompt-optimisation-and-data-flywheels.md) *prerequisite*
 5. [Grade the final state](./evals/grade-the-final-state.md)
-6. [Evals FAQ: error analysis and binary judges](./evals/evals-faq.md), then [raven-1: judging million-token agent trajectories](./evals/raven-1-trajectory-judge.md)
+6. [Evals FAQ: error analysis and binary judges](./evals/evals-faq.md), then [raven-1: judging million-token agent trajectories](./evals/raven-1-trajectory-judge.md) and [what classic machine learning finds in your eval scores](./evals/classic-ml-on-eval-scores.md)
 7. [Git and GitHub beyond the basics](./production/git-and-github-beyond-basics.md) *prerequisite*
 8. [Real-session evals](./evals/real-session-evals.md), then [commontraces: real coding-agent sessions](./evals/commontraces-agent-traces.md) and [placebo review comments: do coding agents just agree?](./evals/placebo-review-comments.md)
 9. [Testing beyond unit tests](./production/testing-beyond-unit-tests.md) *prerequisite*
