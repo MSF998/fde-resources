@@ -22,6 +22,7 @@ Measuring whether a system works: the first thing to define in an AI design and 
 | [Real-session evals](./real-session-evals.md) | Measuring how a model works with users, not just whether it solves tasks |
 | [commontraces](./commontraces-agent-traces.md) | An open CC0 dataset of real Claude Code and Codex sessions, redacted on the contributor's device; using real traces for evals |
 | [Placebo review comments](./placebo-review-comments.md) | Coding agents accepted 37% of planted useless review comments (59% of real ones); planted negatives and shadow copies for testing an LLM reviewer that rewrites its own guidance |
+| [Automating eval engineering](./automating-eval-engineering.md) | LangChain's skill has a coding agent read the repo and traces, interview you, and build containerised Harbor eval tasks; reading the verifier's trajectory to catch reward hacking |
 | [Measuring agent reliability](./measuring-agent-reliability.md) | How often "done" really means done |
 | [Benchmarks and contamination](./benchmarks-and-contamination.md) | What a public score measures and how it leaks |
 | [The rise and fall of hallucinated citations](./hallucinated-citations.md) | Fake references in arXiv CS fell 65% from their late-2025 peak; how they were measured, why tool use helps, and a citation-check eval for RAG |
