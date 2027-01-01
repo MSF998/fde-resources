@@ -267,7 +267,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 8. [Real-session evals](./evals/real-session-evals.md), then [commontraces: real coding-agent sessions](./evals/commontraces-agent-traces.md), [placebo review comments: do coding agents just agree?](./evals/placebo-review-comments.md) and [towards automating eval engineering](./evals/automating-eval-engineering.md)
 9. [Testing beyond unit tests](./production/testing-beyond-unit-tests.md) *prerequisite*
 10. [Measuring agent reliability](./evals/measuring-agent-reliability.md)
-11. [Benchmarks and contamination](./evals/benchmarks-and-contamination.md) *prerequisite*
+11. [Benchmarks and contamination](./evals/benchmarks-and-contamination.md) *prerequisite*, then [where LLM routing gain comes from](./cost/10-llm-routing-gain.md)
 12. [Incidents and vulnerability IDs](./safety/incidents-and-vulnerability-ids.md) *prerequisite*
 13. [Postmortems as evals](./evals/postmortems-as-evals.md)
 14. [The rise and fall of hallucinated citations](./evals/hallucinated-citations.md)
