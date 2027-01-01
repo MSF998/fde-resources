@@ -29,6 +29,7 @@ Read in this order.
 | 7. [Presenting an estimate](./07-presenting-an-estimate.md) | Assumptions, low, expected and high scenarios, sensitivity, a template for proposals |
 | 8. [Monitoring and cutting cost](./08-monitoring-and-cutting-cost.md) | Usage fields, dashboards, budgets, and the levers that cut cost |
 | 9. [Coding agent ROI: cost per merged PR](./09-coding-agent-roi-cost-per-merged-pr.md) | Tying coding agent spend to merged PRs per task type, the share that never ships, model choice and outliers |
+| 10. [Where LLM routing gain comes from](./10-llm-routing-gain.md) | A per-question router barely beats one model per task type at the same cost (+0.19 points, CI includes zero); the baseline to demand before building a router. Read after statistics for evals (phase 7) |
 | [Cost calculator](./cost_calculator.py) | `python cost_calculator.py` prints every worked example; edit `PRICES` when prices change |
 
 ## Check yourself
