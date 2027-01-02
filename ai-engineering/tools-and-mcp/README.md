@@ -15,6 +15,7 @@ How a model reaches live data and takes actions: tool calling, and the protocol 
 | [Usability heuristics](./usability-heuristics.md) | What they are and how they carry over to tools an LLM uses |
 | [Code graphs and ASTs](./code-graphs-and-asts.md) | How a tool turns source code into a graph an agent can query |
 | [Oversized tool results](./oversized-tool-results.md) | What a tool should return when its answer is too big: five options, a size budget filled in priority order, a list of what was left out, and stopping rules for "call again" |
+| [Agentic Resource Discovery 1.0 and Banyan](./agentic-resource-discovery.md) | Agents search a catalog for tools, skills and datasets at runtime, then fetch live figures from the publisher; 56% fewer tokens and 65% less time in Hugging Face's test, accuracy claimed but not shown |
 
 ## Related
 
