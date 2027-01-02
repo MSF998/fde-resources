@@ -498,7 +498,7 @@ The [RAG folder](./rag/README.md#the-flow) has nine stages. Stage 9 (managed RAG
 **Weeks:** 1 · **Start after:** phase 13
 
 **Read in order**
-1. [Project delivery in the agentic era](../consulting/delivery/notes.md), then [the software singularity](../consulting/delivery/software-singularity.md)
+1. [Project delivery in the agentic era](../consulting/delivery/notes.md), then [the software singularity](../consulting/delivery/software-singularity.md) and [how Commure deploys AI agents in healthcare](../consulting/domain-context/commure-healthcare-agents.md) (read [US healthcare](../consulting/domain-context/us-healthcare.md) first)
 2. Practise on [worked designs](./evals/worked-designs.md)
 
 **Done when you can:** turn a plan into checkable deliverables with named owners and evidence.

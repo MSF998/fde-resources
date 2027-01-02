@@ -9,6 +9,7 @@ Learning the client's world.
 | [Notes](./notes.md) | Domains, discovery checklist, bounded context |
 | [Verticals and horizontals](./verticals-and-horizontals.md) | Why an FDE needs both technology and a domain |
 | [US healthcare](./us-healthcare.md) | Players, a visit, a medical record, coding, how to learn it fast |
+| [How Commure deploys AI agents in healthcare](./commure-healthcare-agents.md) | Agents write about 70% of appeals and do 90% of payer-portal checks while doctors sign notes and codes; where the money is in the revenue cycle, and Commure's FDEs turning one hospital's fix into a product. Read after US healthcare (phase 14) |
 
 ## Check yourself
 
