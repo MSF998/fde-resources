@@ -12,7 +12,7 @@ On the ServiceNow platform, preferences are real and boring: one assignment grou
 
 **Read first:** [Agent memory](./01-agent-memory.md#memory-types) (memory types), [memory controls](./02-memory-controls.md) (does "forget that" work), [memory vs cached context](./03-memory-vs-cached-context.md), [sessions and conversation state](./08-sessions-and-conversation-state.md).
 
-**Sources:** [OpenAI: Memory and new controls for ChatGPT](https://openai.com/blog/memory-and-new-controls-for-chatgpt), [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [LangGraph stores](https://docs.langchain.com/oss/python/langgraph/stores), [AgentCore Memory organization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html) and [built-in strategies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-configuring-built-in-strategies.html), [Mem0 paper (arXiv 2504.19413)](https://arxiv.org/abs/2504.19413). Read 23 December 2026.
+**Sources:** [OpenAI: Memory and new controls for ChatGPT](https://openai.com/blog/memory-and-new-controls-for-chatgpt), [Claude memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [LangGraph stores](https://docs.langchain.com/oss/python/langgraph/stores), [AgentCore Memory organization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-organization.html) and [built-in strategies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-configuring-built-in-strategies.html), [Mem0 paper (arXiv 2504.19413)](https://arxiv.org/abs/2504.19413), [EasyMem paper (arXiv 2612.50633)](https://arxiv.org/abs/2612.50633). Read 23 December 2026; EasyMem added 2 January 2027.
 
 ```mermaid
 flowchart LR
@@ -44,6 +44,10 @@ Most products need both. Anything the app's code acts on (language, units, notif
 | **LangGraph Store** | Key-value items under a namespace tuple, e.g. `(user_id, "memories")`, with optional embedding search. `PostgresStore` for production | Namespacing by user. Watch out: a prefix search on `("alice",)` also matches deeper namespaces, so isolation depends on how you build them |
 | **AgentCore Memory** | Short-term events per `sessionId` and `actorId`; long-term records extracted by built-in strategies (user preferences, semantic, session summaries, episodic) into namespaces such as `/strategy/{memoryStrategyId}/actor/{actorId}/` | Trailing slash in namespaces "prevents prefix collisions in multi-tenant applications" |
 | **Mem0** | Extraction: an LLM reads the new message pair plus a conversation summary and the last 10 messages and proposes facts. Update: for each fact, fetch the 10 most similar existing memories and let the LLM choose **ADD, UPDATE, DELETE or NOOP** | The four-operation update step is the cleanest answer to "how do you avoid duplicates and stale facts". The paper reports 91% lower p95 latency and over 90% token savings than resending full history |
+
+**Counterpoint: a memory product is not automatically better than plain retrieval.** The EasyMem paper ([arXiv 2612.50633](https://arxiv.org/abs/2612.50633), 31 Dec 2026) ran five published memory systems against simple retrieval of raw conversation turns. The memory systems did worse in 39 of 50 comparisons across ten settings and three open-weight model families, including 13 of 15 at the small 1.7B to 4B scale. These systems lean on a strong LLM to rewrite history, plan retrieval and reason, and a small local model can't do all of that well. EasyMem's fix keeps every turn word for word, adds anchors on the human turns, and moves storage, retrieval control and checking into plain code: date alignment, scoping to the right speaker and symbolic checks, with the model doing only a one-token routing choice. End to end with Qwen3-4B it reports 81.3% (LoCoMo) and 74.6% (LongMemEval-S).
+
+What to take from it: before adding Mem0 or a similar extraction layer, measure it against raw-turn retrieval on my own traffic and model size. Keep the original turns as the source of truth, and do dates and "who said it" in code rather than asking the model.
 
 ## 3. Write path: extract, dedupe, update
 
@@ -124,6 +128,7 @@ Answer outline: profile row plus memory items with `tenant_id`, `user_id`, `sour
 | Profile vs memory items? | Profile: fixed keys, always loaded. Items: free text, retrieved |
 | When is memory written? | After the reply, by a worker, except explicit "remember" or "forget" |
 | What are Mem0's four update operations? | ADD, UPDATE, DELETE, NOOP |
+| Does a memory product always beat plain retrieval? | No. EasyMem found five memory systems lost to raw-turn retrieval in 39 of 50 comparisons, mostly on small models |
 | Does deleting a ChatGPT chat delete its memories? | No. You delete the memory itself |
 | Where does the Claude memory tool store data? | In your storage. The model only requests file operations |
 | How do you keep tenants apart? | Tenant and user filter in the query, namespaces with a trailing separator, leakage evals |
@@ -131,7 +136,7 @@ Answer outline: profile row plus memory items with `tenant_id`, `user_id`, `sour
 
 ## Sources and changes
 
-- **From the sources:** ChatGPT's saved memories, chat history and deletion behaviour; the Claude memory tool commands and safeguards; LangGraph namespaces and the prefix-search caveat; AgentCore namespaces and its four built-in strategies; Mem0's extraction context (summary plus last 10 messages), top-10 lookup, four operations and headline results.
+- **From the sources:** ChatGPT's saved memories, chat history and deletion behaviour; the Claude memory tool commands and safeguards; LangGraph namespaces and the prefix-search caveat; AgentCore namespaces and its four built-in strategies; Mem0's extraction context (summary plus last 10 messages), top-10 lookup, four operations and headline results; EasyMem's 39-of-50 finding, its verbatim-turns-plus-code design and its Qwen3-4B scores.
 - **Added by me:** the profile vs items table, the write and read pipelines, the rendered prompt block, the conflicts table, the stated-vs-inferred rule, the mapping to my work, the interview line and question.
 
 ---

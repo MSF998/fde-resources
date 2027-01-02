@@ -33,6 +33,7 @@ A score means "this model, in this harness, with these settings, as judged by th
 ## Why the same model scores differently
 
 - **Harness:** prompt, tools and context handling. [PR #31](./flawed-benchmarks.md) cites one model moving from 34% to 68% on harness alone. The harness tax paper found well-built production harnesses barely change success (a standard deviation of 1.8 points across harnesses vs 15.9 across models), but a broken harness, such as a tool described in prose instead of a schema, can.
+- **Prompt or chat template:** a Dec 30 paper ([arXiv 2612.49352](https://arxiv.org/abs/2612.49352), *Derail, Then Repair*) found that putting a base model's math questions in a chat template alone cut its score by 11 to 26 points across six Qwen base models (1.5B to 8B). For example, Qwen2.5-Math-1.5B fell from 61.5% to 34.8% on MATH-500. RL trained under that template then partly repairs the damage and gets credit for it. For the public Oat-Zero-1.5B checkpoint, the reported 38.8-point gain is 12.0 points under a shared neutral prompt. The authors suggest splitting any reported gain into the base model's prompt penalty, the fair gain under a neutral prompt, and the trained model's leftover prompt effect. So when a paper reports a training gain, check that the before and after were scored with the same prompt.
 - **Budget and attempts:** more turns, more time, or best of n inflate scores.
 - **Grader bugs:** graders that reject valid answers or check unstated rules ([PR #31](./flawed-benchmarks.md)'s DeepSWE and OSWorld cases).
 - **Noise:** agent runs vary (note 05), so one run on a few dozen tasks cannot rank close models.
@@ -94,6 +95,7 @@ Using note 05: SE for 80% of 120 is 3.7 points, for 60% of 80 is 5.5 points. The
 | What is contamination? | The answer reaches the model through training data or reaches the agent through its environment |
 | What is a canary string? | A unique marker in benchmark files; data builders filter it out, and a model that can complete it saw the data |
 | Why can harness choice change a score? | Prompts, tools, budgets and broken tool specs change what the model can do |
+| How can a chat template inflate an RL gain? | The template drags the base score down, and RL gets credit for repairing it. Compare both under the same neutral prompt |
 | What makes a benchmark task valid? | Solvable only with the target skill, and a pass that really means success |
 | Inspect vs Harbor? | Inspect: dataset, solver, scorer. Harbor: instruction, environment, test script in a container |
 
@@ -102,6 +104,7 @@ Using note 05: SE for 80% of 120 is 3.7 points, for 60% of 80 is 5.5 points. The
 - [Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/abs/2507.02825), Yuxuan Zhu, Daniel Kang et al., 2025.
 - [Inspect](https://inspect.aisi.org.uk/), UK AI Security Institute and Meridian Labs.
 - [Harbor](https://github.com/harbor-framework/harbor), the Terminal-Bench makers, GitHub.
+- [Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models](https://arxiv.org/abs/2612.49352), Tusher Bhomik and Soumik Bhattacharjee, 30 Dec 2026.
 - [Evaluations Canary](https://alignment.org/canary), Alignment Research Center (inspired by the BIG-bench canary string).
 
 ---
