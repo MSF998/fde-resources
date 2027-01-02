@@ -33,7 +33,7 @@ flowchart TD
 | Cases | Can I put it together? | [Case studies](./case-studies/) | Design one unseen product in 40 minutes |
 | Documents | What do I write before building? | [Design documents](./design-docs/) | Take an idea from BRD to LLD |
 
-Revising: [interview Q&A](./interview-qa.md). Designing with a model in the loop: [AI system design](../ai-engineering/ai-system-design.md).
+Revising: [interview Q&A](./interview-qa.md). Designing with a model in the loop: [AI system design](../ai-engineering/ai-system-design.md). Both together on AWS, with a repo layout: [distributed AI system on AWS](../ai-engineering/production/distributed-ai-system-on-aws.md).
 
 ---
 
